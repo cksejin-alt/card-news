@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="스영툴">
 <meta property="og:url" content="https://cksejin-alt.github.io/card-news/">
 <meta property="og:title" content="스영툴! 메리츠화재 영업가족을 위한 스마트 영업TOOL">
-<meta property="og:description" content="보장 제안서 · 돈되는 정보 · 간병인·운전자·수술비 제안서 · 수수료 계산기 · 미팅 장소, 매일 아침 한 곳에서 여세요.">
+<meta property="og:description" content="보장 제안서 · 돈되는 정보 · 간병인·운전자·수술비 제안서 · 수수료 계산기 · 미팅 장소 · 모임 코스, 매일 아침 한 곳에서 여세요.">
 <meta property="og:image" content="https://cksejin-alt.github.io/card-news/og.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -184,7 +184,8 @@
       { key: '4', url: 'https://cksejin-alt.github.io/card-news/income-calc/', icon: 'solar:calculator-minimalistic-bold-duotone', tone: 'bg-sky-50 text-sky-600' },
       { key: '5', url: 'https://cksejin-alt.github.io/meetpoint-cheonan/#cheonan', icon: 'solar:map-point-wave-bold-duotone', tone: 'bg-violet-50 text-violet-600' },
       { key: '6', url: 'https://cksejin-alt.github.io/card-news/driver-proposal/make.html', icon: 'solar:wheel-bold-duotone', tone: 'bg-slate-100 text-slate-700' },
-      { key: '7', url: 'https://cksejin-alt.github.io/card-news/surgery-proposal/make.html', icon: 'solar:health-bold-duotone', tone: 'bg-teal-50 text-teal-600' }
+      { key: '7', url: 'https://cksejin-alt.github.io/card-news/surgery-proposal/make.html', icon: 'solar:health-bold-duotone', tone: 'bg-teal-50 text-teal-600' },
+      { key: '8', url: 'https://cksejin-alt.github.io/chachacha/#plan', icon: 'solar:confetti-minimalistic-bold-duotone', tone: 'bg-orange-50 text-orange-600' }
     ];
 
     /* 화면 문구 4개 언어 */
@@ -192,9 +193,9 @@
       ko: {
         title: '스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL', brandSub: '메리츠화재 영업가족을 위한', brandMain: '스마트 영업TOOL', ask: '무엇부터 할까요?',
         aboutTitle: '매일 아침, 여기서 시작하세요',
-        aboutText: '상담에 쓰는 도구 7가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
+        aboutText: '상담에 쓰는 도구 8가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
         greet: ['늦은 시간까지 수고 많으세요.', '좋은 아침이에요.', '오후도 힘내세요.', '오늘도 수고 많으셨어요.'],
-        hint: '숫자 키 {1}~{7}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
+        hint: '숫자 키 {1}~{8}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
         open: '열기', first: '매일 첫 도구', recent: '최근 사용',
         tools: [
           ['보장 제안서', '가입한 보험을 분석해 필요한 보장을 보여 줘요.'],
@@ -203,16 +204,17 @@
           ['수수료 계산기', '수정P로 다음 달 지급액을 계산해요.'],
           ['미팅 장소 추천', '카페·회식 장소를 주차·로드뷰까지 확인.'],
           ['운전자보험 제안서', '성함·나이·보험료로 운전자(+화재) 제안 링크.'],
-          ['수술비 제안서', '많이 하는 수술별 보장을 고객이 직접 눌러 봐요.']
+          ['수술비 제안서', '많이 하는 수술별 보장을 고객이 직접 눌러 봐요.'],
+          ['모임 코스 짜기', '인원·분위기·예산만 고르면 1차부터 3차까지.']
         ],
         date: function (d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'.charAt(d.getDay()) + '요일'; }
       },
       zh: {
         title: '스영툴 · 为Meritz火灾销售家人打造的智能销售TOOL', brandSub: '为Meritz火灾销售家人打造', brandMain: '智能销售TOOL', ask: '先从哪个开始？',
         aboutTitle: '每天早上，从这里开始',
-        aboutText: '汇集了咨询时常用的7个工具。点击即在新窗口打开。',
+        aboutText: '汇集了咨询时常用的8个工具。点击即在新窗口打开。',
         greet: ['这么晚还在忙，辛苦了。', '早上好。', '下午也加油。', '今天辛苦了。'],
-        hint: '按数字键 {1}~{7} 即可直接打开', footer: '加入收藏，每天早上打开',
+        hint: '按数字键 {1}~{8} 即可直接打开', footer: '加入收藏，每天早上打开',
         open: '打开', first: '每日首选', recent: '最近使用',
         tools: [
           ['保障方案书', '分析已投保的保险，显示所需保障。'],
@@ -221,16 +223,17 @@
           ['佣金计算器', '按修正保费计算下月发放金额。'],
           ['会面地点推荐', '咖啡厅·聚餐地点，停车·街景一并确认。'],
           ['驾驶人保险方案书', '输入姓名·年龄·保费即可生成驾驶人(+火灾)方案链接。'],
-          ['手术费方案书', '常见手术的保障，客户可亲自点开查看。']
+          ['手术费方案书', '常见手术的保障，客户可亲自点开查看。'],
+          ['聚会行程规划', '选好人数·氛围·预算，安排第1~3场。']
         ],
         date: function (d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + '日一二三四五六'.charAt(d.getDay()); }
       },
       vi: {
         title: '스영툴 · Smart Sales TOOL cho gia đình kinh doanh Meritz Fire', brandSub: 'Dành cho gia đình kinh doanh Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'Bắt đầu với công cụ nào?',
         aboutTitle: 'Mỗi sáng, hãy bắt đầu từ đây',
-        aboutText: '7 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
+        aboutText: '8 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
         greet: ['Muộn rồi, bạn vất vả quá.', 'Chào buổi sáng.', 'Chúc buổi chiều tốt lành.', 'Hôm nay bạn đã vất vả rồi.'],
-        hint: 'Nhấn phím số {1}~{7} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
+        hint: 'Nhấn phím số {1}~{8} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
         open: 'Mở', first: 'Dùng đầu tiên', recent: 'Dùng gần đây',
         tools: [
           ['Đề xuất bảo hiểm', 'Phân tích bảo hiểm đã tham gia, chỉ ra quyền lợi cần thiết.'],
@@ -239,7 +242,8 @@
           ['Máy tính hoa hồng', 'Tính khoản nhận tháng sau theo phí quy đổi.'],
           ['Gợi ý địa điểm gặp', 'Quán cà phê·nhà hàng, kèm bãi đỗ xe và ảnh đường phố.'],
           ['Đề xuất BH lái xe', 'Nhập tên·tuổi·phí là có link đề xuất BH lái xe (+cháy nổ).'],
-          ['Đề xuất BH phẫu thuật', 'Khách tự nhấn xem quyền lợi theo từng ca phẫu thuật phổ biến.']
+          ['Đề xuất BH phẫu thuật', 'Khách tự nhấn xem quyền lợi theo từng ca phẫu thuật phổ biến.'],
+          ['Lên lịch buổi gặp mặt', 'Chọn số người·không khí·ngân sách, có ngay lịch từ tăng 1 đến tăng 3.']
         ],
         date: function (d) {
           var days = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
@@ -249,9 +253,9 @@
       ru: {
         title: '스영툴 · Smart Sales TOOL для команды продаж Meritz Fire', brandSub: 'Для команды продаж Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'С чего начнём?',
         aboutTitle: 'Каждое утро начинайте здесь',
-        aboutText: '7 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
+        aboutText: '8 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
         greet: ['Уже поздно — спасибо за работу.', 'Доброе утро.', 'Хорошего дня.', 'Спасибо за работу сегодня.'],
-        hint: 'Нажмите цифру {1}–{7}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
+        hint: 'Нажмите цифру {1}–{8}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
         open: 'Открыть', first: 'Первый за день', recent: 'Недавно',
         tools: [
           ['Страховое предложение', 'Анализ действующих полисов и нужной защиты.'],
@@ -260,7 +264,8 @@
           ['Калькулятор комиссии', 'Расчёт выплаты следующего месяца.'],
           ['Места для встреч', 'Кафе и рестораны с парковкой и панорамой улиц.'],
           ['Страхование водителя', 'Имя, возраст и взнос — ссылка на страховку водителя (+пожар).'],
-          ['Расходы на операции', 'Клиент сам смотрит выплаты по частым операциям.']
+          ['Расходы на операции', 'Клиент сам смотрит выплаты по частым операциям.'],
+          ['План встречи', 'Число гостей, настроение и бюджет — маршрут из 1–3 мест.']
         ],
         date: function (d) {
           var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
@@ -327,13 +332,13 @@
         '</a>';
     }
 
-    /* 요약 카드: 7번 카드 옆 빈칸(휴대폰 2칸·태블릿 3칸·PC 4칸 줄 모두 마지막 자리) */
+    /* 요약 카드: 휴대폰은 숨김(카드 8개로 꽉 참), 태블릿은 9번째 칸, PC는 카드 아래 가로 띠 */
     function aboutHtml(txt) {
       return '' +
-        '<div class="about col-span-1 sm:col-span-2 lg:col-span-1">' +
-          '<div class="flex h-full min-h-[120px] flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:min-h-[220px] sm:p-6 lg:min-h-[260px]">' +
+        '<div class="about hidden sm:block lg:col-span-4">' +
+          '<div class="flex h-full min-h-[120px] flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:min-h-[220px] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-5">' +
             '<span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/15 sm:h-12 sm:w-12"><iconify-icon icon="solar:sun-2-bold-duotone" width="28"></iconify-icon></span>' +
-            '<div class="pt-3">' +
+            '<div class="pt-3 lg:pt-0">' +
               '<p class="text-[15px] font-bold leading-snug sm:text-lg">' + esc(txt.aboutTitle) + '</p>' +
               '<p class="mt-1.5 hidden text-[12px] leading-snug text-white/80 sm:block sm:text-sm sm:leading-relaxed">' + esc(txt.aboutText) + '</p>' +
             '</div>' +
@@ -421,7 +426,7 @@
     var GOATCOUNTER_CODE = 'moneyweekly'; /* 돈되는 정보와 같은 계정. 스영툴 기록은 'sytool-' / '스영툴 ·' 로 구분 */
     if (!GOATCOUNTER_CODE) return;
 
-    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서' };
+    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기' };
 
     var s = document.createElement('script');
     s.async = true;
