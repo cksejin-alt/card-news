@@ -5,13 +5,13 @@
 const API_BASE = (document.querySelector('meta[name="api-base"]')?.content ?? '').replace(/\/$/, '');
 const MAX_IMAGE_SIDE = 1600;
 const JPEG_QUALITY = 0.85;
-const LOADING_STEP_MS = 2200;
+const LOADING_STEP_MS = { product: 2200, budget: 9000 };
 const MAN_WON = 10_000;
 const COUNT_UP_MS = 900;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LOADING_STEPS = {
   product: ['사진과 품번을 살펴보는 중이에요…', '비슷한 모델을 떠올리는 중이에요…', '사양을 나란히 비교하는 중이에요…'],
-  budget: ['예산을 살펴보는 중이에요…', '꼭 필요한 사양을 고르는 중이에요…', '모델 예시를 정리하는 중이에요…'],
+  budget: ['예산을 살펴보는 중이에요…', '지금 쇼핑몰 가격을 검색하는 중이에요… (30초쯤 걸려요)', '예산 안에 드는 모델만 고르는 중이에요…'],
 };
 const TIER = {
   target: { label: '이 상품', tone: 'peach' },
@@ -229,7 +229,7 @@ function startLoading(kind) {
   const timer = setInterval(() => {
     step = Math.min(step + 1, steps.length - 1);
     paint();
-  }, LOADING_STEP_MS);
+  }, LOADING_STEP_MS[kind]);
   return () => {
     clearInterval(timer);
     els.loading.hidden = true;
@@ -376,6 +376,7 @@ function optionCard(option, rank) {
         el('strong', { text: option.name }),
       ]),
     ]),
+    option.priceText ? el('p', { className: 'price-now' }, [icon('tag-price-bold-duotone'), option.priceText]) : null,
     option.reason ? el('p', { className: 'reason' }, [icon('lightbulb-bolt-bold-duotone'), option.reason]) : null,
     option.pros?.length ? el('ul', { className: 'pros' }, option.pros.map((p) => el('li', {}, [icon('check-circle-bold-duotone'), p]))) : null,
     el('p', { className: 'price-hint' }, [icon('tag-price-bold-duotone'), '가격 확인하기']),
@@ -486,9 +487,26 @@ function renderProduct(data) {
 
 /* ---------- 결과: 예산으로 찾기 ---------- */
 
+const VERDICT = {
+  ok: { tone: 'mint', icon: 'check-circle-bold-duotone', label: '이 예산이면 충분해요' },
+  tight: { tone: 'butter', icon: 'lightbulb-bolt-bold-duotone', label: '조금 빠듯해요' },
+  too_low: { tone: 'peach', icon: 'danger-triangle-bold-duotone', label: '이 예산으로는 어려워요' },
+};
+
+/** 예산 판정 배지: 지금 가격으로 이 예산이 현실적인지 알려줘요. */
+function budgetVerdict(check) {
+  const v = VERDICT[check?.status];
+  if (!v) return null;
+  return el('div', { className: `verdict ${v.tone}` }, [
+    el('strong', {}, [icon(v.icon), v.label]),
+    check.message ? el('p', { text: check.message }) : null,
+    check.suggestedBudget ? el('p', { className: 'verdict-suggest', text: `추천 예산: 약 ${Math.round(check.suggestedBudget / MAN_WON).toLocaleString('ko-KR')}만 원` }) : null,
+  ]);
+}
+
 function renderBudget(data) {
   if (data.status !== 'ok') return showResults(notFound(data));
-  const { request, summary, links, priorities, specGuide, within, stretch, cautions, warnings, mode } = data;
+  const { request, summary, links, priorities, specGuide, within, stretch, cautions, warnings, mode, budgetCheck, checkedOn } = data;
   const amount = el('span', { className: 'v-num', text: '0' });
 
   showResults([
@@ -499,6 +517,7 @@ function renderBudget(data) {
       el('p', { className: 'found-tag' }, [icon('wallet-money-bold-duotone'), request.category]),
       el('div', { className: 'budget-amount' }, [el('span', { className: 'k', text: '내 예산' }), el('span', { className: 'v' }, [amount, el('small', { text: '원' })])]),
       summary ? el('p', { className: 'summary-text', text: summary }) : null,
+      budgetVerdict(budgetCheck),
     ], 0),
     priorities.length ? card('priority-card', [
       ...sectionHead('graph-up-bold-duotone', '이 용도에서 중요한 순서', '막대가 길수록 돈을 더 써도 좋은 부분이에요.', 'peach'),
@@ -516,7 +535,8 @@ function renderBudget(data) {
       ...sectionHead('tag-price-bold-duotone', '이 조건으로 가격 보기', '사양 가이드에 맞는 상품을 쇼핑몰에서 바로 찾아볼 수 있어요.', 'peach'),
       shopGrid(links),
     ], 3),
-    optionSection({ items: within, iconName: 'check-circle-bold-duotone', title: '예산 안에서 많이 찾는 모델', desc: '실제 가격은 쇼핑몰에서 꼭 확인해 주세요.', tone: 'mint', i: 4 }),
+    optionSection({ items: within, iconName: 'check-circle-bold-duotone', title: '예산 안에서 고를 만한 모델', desc: `${checkedOn} 쇼핑몰 가격 기준이에요. 가격은 자주 바뀌니 쇼핑몰에서 꼭 확인해 주세요.`, tone: 'mint', i: 4 }),
+    within.length === 0 && stretch.length === 0 && mode !== 'demo' ? card('no-picks', [asset('mascot-think'), el('p', { text: '지금 가격으로 예산에 맞는 모델을 찾지 못했어요. 위의 사양 가이드와 쇼핑몰 바로가기로 찾아보세요.' })], 4) : null,
     optionSection({ items: stretch, iconName: 'graph-up-bold-duotone', title: '예산을 조금 넘으면', desc: '조금 더 쓰면 확실히 좋아지는 모델이에요.', tone: 'peach', i: 5 }),
     checklist('흔히 놓치는 점', cautions, 6),
     helpCard(`${request.category} ${won(request.budget)} 예산으로 구매 도와주세요`, 7),

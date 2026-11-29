@@ -462,6 +462,21 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .option.peach .pros .ico { color: var(--accent); }
 .price-hint { display: flex; align-items: center; gap: 4px; margin: 2px 0 -4px; color: var(--ink-3); font-size: 12px; font-weight: 700; }
 
+.price-now { display: inline-flex; align-items: center; gap: 5px; justify-self: start; margin: 0; padding: 5px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--num), sans-serif; font-size: 14px; font-weight: 600; }
+.price-now .ico { color: #FFD24D; }
+
+/* ---------- 예산 판정 ---------- */
+.verdict { display: grid; gap: 4px; margin-top: 14px; padding: 14px 16px; border-radius: var(--r-md); }
+.verdict strong { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; }
+.verdict p { margin: 0; font-size: 14px; }
+.verdict.mint { background: var(--mint-soft); color: #175E4C; }
+.verdict.butter { background: var(--butter); color: #6B5310; }
+.verdict.peach { background: #FFE6E0; color: #8A2E1C; }
+.verdict-suggest { font-weight: 800; }
+.no-picks { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; }
+.no-picks img { width: 72px; }
+.no-picks p { margin: 0; color: var(--ink-2); }
+
 /* ---------- 체크리스트 ---------- */
 .check-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .check-list li { display: flex; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #FFFAEB; font-size: 14px; }
