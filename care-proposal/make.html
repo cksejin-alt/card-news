@@ -161,6 +161,7 @@
           <div class="out">
             <div class="linkbox"><code id="link">—</code><button type="button" class="btn btn--copy" id="copyLink">링크 복사</button></div>
             <div class="btns">
+              <button type="button" class="btn btn--main" id="share" hidden><iconify-icon icon="solar:share-linear"></iconify-icon>카톡으로 보내기</button>
               <button type="button" class="btn btn--main" id="copyMsg"><iconify-icon icon="solar:chat-round-line-linear"></iconify-icon>카톡 보낼 문장 + 링크 복사</button>
               <a class="btn btn--line" id="open" href="#" target="_blank" rel="noopener"><iconify-icon icon="solar:square-top-down-linear"></iconify-icon>새 창에서 보기</a>
               <button type="button" class="btn btn--line" id="reset"><iconify-icon icon="solar:restart-linear"></iconify-icon>고객 정보 지우기</button>
@@ -340,6 +341,7 @@
       $('link').textContent = link ? (cached || '짧은 링크 만드는 중…') : '—';
       $('copyLink').disabled = !link;
       $('copyMsg').disabled = !link;
+      $('share').disabled = !link;
       $('open').classList.toggle('is-off', !link);
       $('open').href = cached || link || '#';
 
@@ -445,6 +447,33 @@
       if (ok) logMade(v);
       toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');
     });
+    // ---------- 카톡으로 보내기: 휴대폰 공유 창 → 카카오톡 → 고객 선택 ----------
+    // 공유 창이 있는 기기(휴대폰)에서만 보이고, 없는 PC에서는 복사 버튼을 쓴다
+    const canShare = typeof navigator.share === 'function';
+    if (canShare) {
+      $('share').hidden = false;
+      $('copyMsg').classList.replace('btn--main', 'btn--line');
+      $('copyMsg').lastChild.textContent = '문장 + 링크 복사';
+    }
+    $('share').addEventListener('click', async () => {
+      const v = state();
+      const long = buildLink(v);
+      if (!long) return;
+      // 짧은 링크가 이미 준비돼 있으면 바로 공유(누른 순간의 권한 유지). 아니면 잠깐 만든 뒤 공유
+      const link = shortReady.get(long) || await shortLink(v);
+      const text = greeting(v) + link;
+      try {
+        await navigator.share({ text });
+        logMade(v);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return; // 사용자가 공유 창을 닫음
+        // 공유가 막힌 경우: 복사로 대신
+        const ok = await copy(text);
+        if (ok) logMade(v);
+        toast(ok ? '공유 창을 열 수 없어 문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '공유가 안 됐어요. 복사 버튼을 써 주세요');
+      }
+    });
+
     $('reset').addEventListener('click', () => {
       ['to', 'age', 'a', 'a20', 'b'].forEach((id) => { $(id).value = ''; });
       try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* 저장 불가 환경 */ }
