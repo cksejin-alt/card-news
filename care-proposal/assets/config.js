@@ -2,6 +2,16 @@
  * 링크 형식: ?c=컨설턴트&to=고객&age=나이&a=지원일당보험료&a20=20년뒤예상보험료&b=사용일당보험료
  * a만 있으면 지원일당 모드, b만 있으면 사용일당 모드, 둘 다 있으면 비교(지원일당 추천) 모드
  */
+// 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+// "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+(() => {
+  try {
+    if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+    if (new URLSearchParams(location.search).get('inapp') === '1') return;
+    location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+  } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+})();
+
 (() => {
   'use strict';
 

@@ -182,6 +182,13 @@
   (() => {
     'use strict';
     const $ = (id) => document.getElementById(id);
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저로 연다 (복사·미리보기가 더 잘 동작)
+    try {
+      if (/KAKAOTALK/i.test(navigator.userAgent || '') && new URLSearchParams(location.search).get('inapp') !== '1') {
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      }
+    } catch (e) { /* 그대로 진행 */ }
+
     const KEY = 'care-proposal-consultant';
     const digits = (s) => String(s || '').replace(/[^\d]/g, '');
     const comma = (s) => { const d = digits(s).slice(0, 8); return d ? Number(d).toLocaleString('ko-KR') : ''; };

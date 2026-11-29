@@ -114,7 +114,9 @@
     };
 
     let lenis = null;
-    if (window.Lenis && !REDUCED) {
+    // 카카오톡 안의 인터넷 창은 관성 스크롤이 버벅여서 기본 스크롤을 쓴다
+    const IN_KAKAO = /KAKAOTALK/i.test(navigator.userAgent || '');
+    if (window.Lenis && !REDUCED && !IN_KAKAO) {
       lenis = new window.Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
       lenis.on('scroll', ({ scroll }) => onScroll(scroll));
       const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
