@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+    // "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+    (() => {
+      try {
+        if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+        if (new URLSearchParams(location.search).get('inapp') === '1') return;
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+    })();
+  </script>
+  <title>驾驶人保险建议书</title>
+  <meta name="description" content="涵盖刑事和解金、罚款、律师费用及自身伤害治疗费。投保驾驶人保险时，还可实惠地加入火灾保险。">
+  <meta name="theme-color" content="#FFF7F8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="从握住方向盘开始，到回家之后">
+  <meta property="og:description" content="驾驶人保险建议书 · 还可实惠地加入火灾保险">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/driver-proposal/assets/og-zh.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/driver-proposal/zh/">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = { corePlugins: { preflight: false }, theme: { extend: { fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/drv.css?v=2">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- section -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__beam"></div>
+    <div class="intro__beam intro__beam--r"></div>
+    <div class="intro__inner">
+      <p class="intro__eyebrow">DRIVER &amp; HOME PROPOSAL</p>
+      <p class="intro__to"><span class="js-name">尊敬的客户</span>专属</p>
+      <p class="intro__title">驾驶人保险指南</p>
+      <span class="intro__line"></span>
+      <p class="intro__from m-con"><span data-v="consultant"></span>顾问敬上</p>
+    </div>
+  </div>
+
+  <a href="#top" class="brandpill">
+    <span class="brandpill__dot"></span>
+    <span>驾驶人保险建议书</span>
+    <span class="brandpill__no m-con"><span data-v="consultant"></span>顾问</span>
+  </a>
+
+  <nav class="dock" id="dock" aria-label="页面导航">
+    <a href="#why" data-dock="why">为什么需要</a>
+    <a href="#sim" data-dock="sim">事故情况</a>
+    <a href="#lawyer" data-dock="lawyer">律师</a>
+    <a href="#cover" data-dock="cover">保障</a>
+    <a href="#price" data-dock="price">保费</a>
+    <a href="#fire" data-dock="fire">火灾保险</a>
+    <a href="#ask" data-dock="ask" class="dock__ask">咨询</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow" data-reveal>Driver Care Proposal</span>
+          <h1 class="hero__title" data-split><span class="js-name">尊敬的客户</span>,<br>从您握住方向盘开始<br><em>到您回家之后</em></h1>
+          <p class="hero__meta" data-reveal style="--i:2">
+            <span class="m-age"><iconify-icon icon="solar:user-linear"></iconify-icon><span data-v="age"></span>投保</span>
+            <span class="m-con"><iconify-icon icon="solar:user-id-linear"></iconify-icon>负责顾问：<span data-v="consultant"></span></span>
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon>缴费20年，保障20年 · 非续保型（保费不变）</span>
+          </p>
+          <p class="lead" data-reveal style="--i:3">汽车保险负责对方的损失，驾驶人保险则保障<b>刑事和解金、罚款、律师费用</b>以及<b>您受伤时的费用</b>。<span class="m-fp">这里还加入了火灾保险。</span><span class="m-nofp">您还可以实惠地加入火灾保险。</span></p>
+          <div class="hero__price" data-reveal style="--i:4">
+            <div class="bezel"><div class="bezel__core hp">
+              <div class="hp__top"><span class="hp__label"><span class="m-fp">驾驶人 + 火灾 ·  </span>月保费</span><span class="hp__day">每天约<span data-v="day">898</span>韩元</span></div>
+              <p class="hp__num num"><span data-count-key="total" data-count="26948">26,948</span><small>韩元</small></p>
+              <div class="hp__bar m-fp" aria-hidden="true"><i id="barD" style="width:67%"></i><i id="barF" style="width:33%"></i></div>
+              <div class="hp__rows m-fp">
+                <div><span>驾驶人保障</span><b class="num"><span data-v="d">18,034</span>韩元</b></div>
+                <div><span>火灾保障</span><b class="num"><span data-v="f">8,914</span>韩元</b></div>
+              </div>
+            </div></div>
+          </div>
+          <div class="hero__btns" data-reveal style="--i:5">
+            <a href="#sim" class="cta cta--main" data-magnetic><span>按事故情况查看</span><span class="cta__ic"><iconify-icon icon="solar:arrow-right-down-linear"></iconify-icon></span></a>
+            <a href="#fire" class="cta cta--ghost" data-magnetic><span>查看火灾保险</span><span class="cta__ic"><iconify-icon icon="solar:home-2-linear"></iconify-icon></span></a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal style="--i:2">
+          <div class="scene" data-parallax="-0.05">
+            <img class="art" src="../assets/hero.webp" width="900" height="1125" alt="红色汽车沿着粉色晚霞中的道路驶向家" decoding="async" fetchpriority="high">
+          </div>
+          <div class="fbadge fbadge--1"><iconify-icon icon="solar:hand-money-linear"></iconify-icon><div><small>交通事故处理支援金</small><b>最高2亿韩元</b></div></div>
+          <div class="fbadge fbadge--2"><iconify-icon icon="solar:scale-linear"></iconify-icon><div><small>从警察调查起</small><b>直接派遣律师</b></div></div>
+          <div class="fbadge fbadge--3"><iconify-icon icon="solar:home-smile-linear"></iconify-icon><div><small>火灾损失</small><b>最高4亿韩元</b></div></div>
+        </div>
+      </div>
+      <a href="#why" class="scrollcue" aria-label="向下"><span>请慢慢向下浏览</span><i></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- ============ WHY ============ -->
+    <section class="sec why" id="why">
+      <div class="wrap why__grid">
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>与汽车保险有什么不同</span>
+          <h2 class="h2" data-split>一次事故可能带来<br>三方面<em>责任</em></h2>
+          <p class="lead" data-reveal>汽车保险负责对方的治疗费和车辆维修费。但<b>与刑事处罚有关的费用</b>，以及<b>驾驶人自己的伤害</b>，仅靠汽车保险无法保障。驾驶人保险可以补足这些保障。</p>
+        </div>
+        <div class="stack">
+          <div class="layer" data-reveal style="--i:1">
+            <span class="layer__ic"><iconify-icon icon="solar:wheel-angle-linear"></iconify-icon></span>
+            <div><p class="layer__t">对方治疗费 · 车辆维修费</p><p class="layer__d">民事责任 · 您已有的汽车保险</p></div>
+            <span class="layer__who">汽车保险</span>
+          </div>
+          <div class="layer is-key" data-reveal style="--i:2">
+            <span class="layer__ic"><iconify-icon icon="solar:shield-check-linear"></iconify-icon></span>
+            <div><p class="layer__t">刑事和解金 · 罚款 · 律师费用</p><p class="layer__d">刑事责任 · 重大违规事故、学校区域（儿童保护区）事故</p></div>
+            <span class="layer__who">驾驶人保险</span>
+          </div>
+          <div class="layer is-key" data-reveal style="--i:3">
+            <span class="layer__ic"><iconify-icon icon="solar:health-linear"></iconify-icon></span>
+            <div><p class="layer__t">驾驶人自己受伤时</p><p class="layer__d">按伤害等级支付治疗费 · 严重受伤时免缴保费</p></div>
+            <span class="layer__who">驾驶人保险</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIM ============ -->
+    <section class="sec sim" id="sim">
+      <div class="wrap">
+        <div class="sim__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>请亲自选择</span>
+            <h2 class="h2" data-split>发生这些情况时<br><em>最高能获得多少</em>？</h2>
+          </div>
+          <p class="lead" data-reveal>请选择情况并移动滑块。马上为您展示按本方案可获得的<b>限额</b>。</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="事故情况" data-reveal style="--i:1">
+          <button type="button" class="tab is-on" role="tab" aria-selected="true" data-tab="s1"><iconify-icon icon="solar:traffic-linear"></iconify-icon>闯红灯事故</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s2"><iconify-icon icon="solar:backpack-linear"></iconify-icon>学校区域（儿童保护区）事故</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s3"><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>对方严重受伤</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s4"><iconify-icon icon="solar:health-linear"></iconify-icon>我受伤了</button>
+        </div>
+
+        <div class="panel is-on" id="s1" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">因闯红灯、越过中线等<br>重大违规事故导致对方受伤</p>
+              <p class="panel__p">这类事故属于重大违规，即使投保了综合保险，也可能受到刑事处罚。与受害人和解时支付的刑事和解金是最大的负担。</p>
+              <div class="ctl">
+                <div class="ctl__head"><span>受害人诊断期间</span><b class="num"><span id="w1">8</span><small>周</small></b></div>
+                <input type="range" id="r1" min="1" max="32" value="8" aria-label="受害人诊断周数">
+                <div class="ctl__scale"><span>1周</span><span>10周</span><span>20周</span><span>30周以上</span></div>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">本方案可获得的限额</p>
+              <div class="pay pay--main" id="p1main">
+                <p class="pay__name">交通事故处理支援金<small id="p1why">诊断6周以上、不满10周</small></p>
+                <p class="pay__amt num" id="p1amt">2,000万韩元</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">律师聘请费用<small>从警察调查起直接派遣律师，或领取费用</small></p>
+                <p class="pay__amt num">500万韩元</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">罚款（人身）<small>确定的罚款金额 · 每次事故</small></p>
+                <p class="pay__amt num">2,000万韩元</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s2" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">在学校区域（儿童保护区）<br>孩子受伤了</p>
+              <p class="panel__p">学校区域（儿童保护区）事故属于重大违规事故，可能被加重处罚，罚款也可能更高。本方案单独将儿童保护区罚款限额提高到3,000万韩元。</p>
+              <div class="chips" role="group" aria-label="诊断期间">
+                <button type="button" class="chip is-on" data-s2="lt6">孩子诊断不满6周</button>
+                <button type="button" class="chip" data-s2="ge6">孩子诊断6周以上</button>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">本方案可获得的限额</p>
+              <div class="pay pay--main" id="p2main">
+                <p class="pay__name">交通事故处理支援金<small id="p2why">重大违规不满6周保障 · 诊断4周以上、不满6周</small></p>
+                <p class="pay__amt num" id="p2amt">1,000万韩元</p>
+                <p class="pay__warn m-c6low" id="p2warn"><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>低于建议标准（1,000万韩元）</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">学校区域（儿童保护区）儿童事故处理支援金<small>未满13周岁 · 诊断不满42天时单独设置的保障</small></p>
+                <p class="pay__amt num">500万韩元</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">罚款（儿童保护区）<small>儿童伤亡加重处罚的罚款确定时</small></p>
+                <p class="pay__amt num">3,000万韩元</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s3" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">普通事故，并非重大违规，<br>但对方严重受伤</p>
+              <p class="panel__p">即使是普通事故，损害严重时也可能需要刑事和解。可获得的限额因情况而异。</p>
+              <div class="chips" role="group" aria-label="受伤程度">
+                <button type="button" class="chip is-on" data-s3="g13">对方伤害等级1～3级</button>
+                <button type="button" class="chip" data-s3="sue">重伤 · 提起公诉</button>
+                <button type="button" class="chip" data-s3="drop">重伤 · 不起诉／不移送检察</button>
+                <button type="button" class="chip" data-s3="death">对方死亡</button>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">本方案可获得的限额</p>
+              <div class="pay pay--main" id="p3main">
+                <p class="pay__name">交通事故处理支援金<small id="p3why">普通事故 · 对方伤害等级1～3级</small></p>
+                <p class="pay__amt num" id="p3amt">2亿韩元</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">律师聘请费用<small>被拘留、被起诉或符合保险条款条件时</small></p>
+                <p class="pay__amt num">500万韩元</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">罚款（人身）<small>确定的罚款金额 · 每次事故</small></p>
+                <p class="pay__amt num">2,000万韩元</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s4" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">我在驾驶时<br>受伤了</p>
+              <p class="panel__p">按汽车事故伤害等级领取治疗费，1级最严重。1～3级时可同时获得两项保障。</p>
+              <div class="ctl">
+                <div class="ctl__head"><span>我的伤害等级</span><b class="num"><span id="g4">5</span><small>级</small></b></div>
+                <input type="range" id="r4" min="1" max="14" value="10" aria-label="伤害程度（越往右越严重）">
+                <div class="ctl__scale"><span>较轻 14级</span><span>较重 1级</span></div>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">本方案可获得的金额</p>
+              <div class="pay pay--main" id="p4main">
+                <p class="pay__name">汽车事故伤害治疗费合计<small id="p4why">按5级计算</small></p>
+                <p class="pay__amt num" id="p4amt">450万韩元</p>
+              </div>
+              <div class="pay pay--waive" id="p4waive">
+                <p class="pay__name">免缴剩余保费<small>伤害等级为1～7级时，之后无需缴纳保障保费</small></p>
+                <p class="pay__amt" id="p4wtxt">符合条件</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <p class="sim__note" data-reveal><iconify-icon icon="solar:info-circle-linear"></iconify-icon><span>金额为本方案的<b>最高限额</b>。处理支援金按实际支付的刑事和解金、罚款按确定的罚款金额在限额内支付。酒驾、无证驾驶、药物驾驶和肇事逃逸事故不予保障。具体给付条件会与您一起查看保险条款。</span></p>
+      </div>
+    </section>
+
+    <!-- ============ LAWYER ============ -->
+    <section class="sec lawyer" id="lawyer">
+      <div class="wrap">
+        <div class="lw__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>律师直接派遣服务</span>
+            <h2 class="h2" data-split>接受警察调查之前，<br><em>律师先</em>陪在您身边</h2>
+            <p class="lead" data-reveal>交通事故成为刑事案件时，第一次警察调查中的陈述可能一直产生影响。现在，<b>只需给Meritz Fire打一个电话</b>，就会将合作律师事务所的律师<b>直接派遣给您</b>。如果您愿意，也可以像现在一样自行聘请律师并领取费用。</p>
+          </div>
+          <div data-reveal style="--i:1">
+            <div class="artcard"><img class="art" src="../assets/lawyer.webp" width="1100" height="825" alt="律师在忧心的驾驶人身旁进行说明" loading="lazy" decoding="async"><span class="artcard__chip"><iconify-icon icon="solar:phone-calling-rounded-linear"></iconify-icon>一个电话，律师就来</span></div>
+          </div>
+        </div>
+        <div class="swap swap--row">
+            <div class="swap__box" data-reveal style="--i:1">
+              <span class="swap__ic"><iconify-icon icon="solar:document-add-linear"></iconify-icon></span>
+              <div><span class="swap__tag">以前</span><p>自行寻找并聘请律师，先支付费用，再向保险公司申请理赔。</p></div>
+            </div>
+            <iconify-icon class="swap__arrow" icon="solar:arrow-down-linear" aria-hidden="true"></iconify-icon>
+            <div class="swap__box swap__box--new" data-reveal style="--i:2">
+              <span class="swap__ic"><iconify-icon icon="solar:phone-calling-rounded-linear"></iconify-icon></span>
+              <div><span class="swap__tag">现在</span><p>只需一个电话，<b>就能直接派遣律师</b>。减少先筹措聘请费用的担忧。</p></div>
+            </div>
+          </div>
+
+        <div class="courts">
+          <div class="court" style="--i:0"><div class="court__top"><b>一审</b><span>从警察调查开始陪同</span></div><iconify-icon icon="solar:scale-linear"></iconify-icon><p>通过直接派遣服务聘请律师</p><p class="court__zero">额外费用<b class="num">0韩元</b></p></div>
+          <div class="court" style="--i:1"><div class="court__top"><b>二审</b><span>上诉审继续提供服务</span></div><iconify-icon icon="solar:document-text-linear"></iconify-icon><p>聘请上诉审律师</p><p class="court__zero">额外费用<b class="num">0韩元</b></p></div>
+          <div class="court" style="--i:2"><div class="court__top"><b>三审</b><span>一直到终审</span></div><iconify-icon icon="solar:buildings-3-linear"></iconify-icon><p>聘请终审律师</p><p class="court__zero">额外费用<b class="num">0韩元</b></p></div>
+        </div>
+
+        <div class="lw__grid">
+          <div class="lw__card" data-reveal>
+            <h3>律师费用的差别<small>假设每个审级都产生费用的示例</small></h3>
+            <div class="cost">
+              <div class="cost__row"><span>自行聘请</span><div class="cost__track"><span class="cost__fill cost__fill--self" data-grow="1"></span></div><b class="num">1,000万韩元</b></div>
+              <div class="cost__split"><span>一审 500万</span><span>二审 250万</span><span>三审 250万</span></div>
+              <div class="cost__row cost__row--free"><span>直接派遣服务</span><div class="cost__track"><span class="cost__fill cost__fill--free" data-grow="0.02"></span></div><b class="num">0韩元</b></div>
+            </div>
+            <p class="fine" style="margin-top:16px">实际费用和赔付因投保条件及保险条款而异。以上以符合直接派遣服务条件且在服务范围内为前提。</p>
+          </div>
+          <div class="lw__card" data-reveal style="--i:1">
+            <h3>服务流程</h3>
+            <ol class="flow">
+              <li><div><b>受理事故</b><span>受理已成为刑事案件的汽车事故</span></div></li>
+              <li><div><b>申请直接派遣服务</b><span>以回复理赔材料为准，约需3个工作日</span></div></li>
+              <li><div><b>合作律师事务所审核</b><span>审核通过后移交案件</span></div></li>
+              <li><div><b>协助处理案件</b><span>签订委托合同后，协助处理警察、检察及审判全过程</span></div></li>
+              <li><div><b>案件结束</b><span>案件结束后服务也随之结束</span></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="who" data-reveal>
+          <div><iconify-icon icon="solar:heart-broken-linear"></iconify-icon>对方死亡的事故</div>
+          <div><iconify-icon icon="solar:traffic-linear"></iconify-icon>闯红灯等重大违规事故导致对方受伤</div>
+          <div><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>普通事故导致对方伤害等级为1～3级</div>
+          <div><iconify-icon icon="solar:shield-warning-linear"></iconify-icon>被拘留或被移送审判</div>
+        </div>
+        <div class="net" data-reveal>
+          <div><b>全国6家合作律师事务所</b><br><span>向客服中心报案后，立即为您联系附近地区的律师事务所</span></div>
+          <div class="net__dots" aria-hidden="true"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i></div>
+        </div>
+        <p class="fine" data-reveal style="margin-top:16px">2026年1月1日以后投保律师聘请费用（Ⅲ）保障时，同时适用直接派遣服务。酒驾、无证驾驶、药物驾驶和肇事逃逸事故不提供服务。服务对象和条件由保险条款及保险公司审核决定。</p>
+      </div>
+    </section>
+
+    <!-- ============ COVER ============ -->
+    <section class="sec cover" id="cover">
+      <div class="wrap">
+        <span class="eyebrow eyebrow--ko" data-reveal>驾驶人保障一览</span>
+        <h2 class="h2" data-split>驾驶途中发生的事，<br><em>全面</em>保障</h2>
+
+        <div class="bento">
+          <article class="cell cell--8" data-reveal data-spot>
+            <span class="cell__tag">核心</span>
+            <span class="cell__ic"><iconify-icon icon="solar:hand-money-linear"></iconify-icon></span>
+            <h3>交通事故处理支援金（刑事和解金）</h3>
+            <p class="cell__amt num">最高2亿韩元 <small>· 每位受害人</small></p>
+            <p>除了驾驶中发生的事故，驾驶后立即下车时发生的事故，符合条件时也包括在内。重大违规事故的限额随受害人诊断期间增加。</p>
+            <div class="ladder" aria-label="重大违规事故按诊断期间的限额">
+              <div class="ladder__row"><span>不满4周</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.025"></span></div><b class="num" data-v="c6half">500万</b></div>
+              <div class="ladder__row"><span>4～6周</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.05"></span></div><b class="num" data-v="c6full">1,000万</b></div>
+              <div class="ladder__row"><span>6～10周</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.1"></span></div><b class="num">2,000万</b></div>
+              <div class="ladder__row"><span>10～20周</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.4"></span></div><b class="num">8,000万</b></div>
+              <div class="ladder__row"><span>20～25周</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.5"></span></div><b class="num">1亿</b></div>
+              <div class="ladder__row"><span>25～30周</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.75"></span></div><b class="num">1.5亿</b></div>
+              <div class="ladder__row"><span>30周以上</span><div class="ladder__track"><span class="ladder__fill" data-grow="1"></span></div><b class="num">2亿</b></div>
+            </div>
+          </article>
+          <article class="cell" data-reveal style="--i:1" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:scale-linear"></iconify-icon></span>
+            <h3>汽车事故律师聘请费用</h3>
+            <p class="cell__amt num">500万韩元</p>
+            <p>只需一个电话，就能<b>直接派遣合作律师（直接派遣服务）</b>。您也可以自行聘请律师并领取费用。</p>
+          </article>
+          <article class="cell" data-reveal style="--i:2" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:bill-list-linear"></iconify-icon></span>
+            <h3>罚款</h3>
+            <p class="cell__amt num">2,000万韩元 <small>· 人身</small></p>
+            <p>学校区域（儿童保护区）儿童事故最高<b>3,000万韩元</b>，财产损失罚款另可领取最高<b>500万韩元</b>。</p>
+          </article>
+          <article class="cell cell--6" data-reveal style="--i:1" data-spot>
+            <span class="cell__tag">自身伤害</span>
+            <span class="cell__ic"><iconify-icon icon="solar:health-linear"></iconify-icon></span>
+            <h3>汽车事故伤害治疗费（1～14级）</h3>
+            <p class="cell__amt num">1级最高6,000万韩元</p>
+            <div class="grade">
+              <span class="is-top"><b>1级</b>6,000万</span><span class="is-top"><b>2级</b>4,200万</span><span class="is-top"><b>3级</b>3,900万</span>
+              <span><b>4级</b>900万</span><span><b>5级</b>450万</span><span><b>6级</b>240万</span><span><b>7级</b>120万</span>
+              <span class="is-wide"><b>8～11级</b>100万</span><span class="is-wide"><b>12～14级</b>30万</span>
+            </div>
+          </article>
+          <article class="cell cell--6" data-reveal style="--i:2" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:bolt-linear"></iconify-icon></span>
+            <h3>其他驾驶保障</h3>
+            <div class="split2">
+              <div><b class="num"><span data-v="c6full">1,000万</span>韩元</b>处理支援金（重大违规不满6周）<span class="m-c6low warn-inline">低于建议标准（1,000万韩元）</span></div>
+              <div><b class="num">500万韩元</b>车辆突然加速事故律师费用</div>
+              <div><b class="num">5,000万韩元</b>驾驶中交通伤害死亡</div>
+              <div><b class="num">50万韩元</b>远处发生事故时的拖车运输费</div>
+            </div>
+            <p>面部、头部或颈部受伤并接受手术时，还可领取10万韩元特定外貌伤害手术费。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIFE ============ -->
+    <section class="sec life" id="life">
+      <div class="wrap">
+        <div class="life__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>下车之后</span>
+            <h2 class="h2" data-split>驾驶之外的日常生活<br><em>也</em>一起守护</h2>
+          </div>
+          <p class="lead" data-reveal>例如孩子损坏了别人的东西，或家中漏水流到楼下，也加入了日常生活赔偿责任保障。</p>
+        </div>
+        <div class="strip">
+          <article class="lcard lcard--big" data-reveal style="--i:1">
+            <iconify-icon icon="solar:users-group-rounded-linear"></iconify-icon>
+            <h3>家庭日常生活赔偿责任</h3>
+            <p class="lcard__amt num">1亿韩元</p>
+            <p>家人在日常生活中给他人造成损害时赔偿。财产损失自付额为20万韩元（漏水为50万韩元）。这项保障每3年续保一次，最长20年。</p>
+          </article>
+          <article class="lcard" data-reveal style="--i:2"><iconify-icon icon="solar:shield-warning-linear"></iconify-icon><h3>暴力犯罪受害</h3><p class="lcard__amt num">1,000万韩元</p><p>日常生活中因暴力犯罪受伤时</p></article>
+          <article class="lcard" data-reveal style="--i:3"><iconify-icon icon="solar:wheel-angle-linear"></iconify-icon><h3>报复性驾驶受害</h3><p class="lcard__amt num">100万韩元</p><p>因报复性驾驶受害且检察机关作出处分时</p></article>
+          <article class="lcard" data-reveal style="--i:4"><iconify-icon icon="solar:chat-round-unread-linear"></iconify-icon><h3>网络名誉侵害</h3><p class="lcard__amt num">100万韩元</p><p>加害人被起诉时</p></article>
+          <article class="lcard" data-reveal style="--i:5"><iconify-icon icon="solar:cart-large-minimalistic-linear"></iconify-icon><h3>网络个人交易诈骗</h3><p class="lcard__amt num">50万韩元</p><p>加害人被起诉时，最高赔付损失的70%</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WAIVER ============ -->
+    <section class="sec waive" id="waive">
+      <div class="wrap">
+        <div class="bezel" data-reveal><div class="bezel__core waive__card">
+          <div class="waive__text">
+            <span class="eyebrow eyebrow--ko">免缴保费型</span>
+            <h2 class="h2" data-split>如果您严重受伤，<br><em>剩余保费</em><br>可以免缴</h2>
+            <p class="lead">交通事故造成严重伤害、影响生活时，让您不必再担心保费。保障持续至期满。</p>
+          </div>
+          <div class="waive__vis">
+            <div class="tl" aria-hidden="true"><span class="tl__track"></span><span class="tl__paid"></span><span class="tl__mark"></span></div>
+            <div class="tl__labels"><span>投保</span><span><b>事故</b> · 从这里开始免缴</span><span>20年期满</span></div>
+            <div class="waive__rule">
+              <div><iconify-icon icon="solar:check-circle-linear"></iconify-icon><span>因交通事故<b>伤害等级为1～7级</b>时</span></div>
+              <div><iconify-icon icon="solar:check-circle-linear"></iconify-icon><span>因交通伤害<b>留下50%以上后遗伤残</b>时</span></div>
+              <div><iconify-icon icon="solar:info-circle-linear"></iconify-icon><span>由于这项功能，保费略有增加。部分附加保障不在免缴范围内。</span></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ PRICE ============ -->
+    <section class="sec price" id="price">
+      <div class="wrap price__grid">
+        <div data-reveal>
+          <div class="donut" id="donut">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="d-bg" cx="100" cy="100" r="84"/>
+              <circle class="d-a" id="dA" cx="100" cy="100" r="84" stroke-dasharray="0 528"/>
+              <circle class="d-b m-fp" id="dB" cx="100" cy="100" r="84" stroke-dasharray="0 528"/>
+            </svg>
+            <div class="donut__mid">
+              <small>每月</small>
+              <b class="num"><span data-count-key="total" data-count="26948">26,948</span>韩元</b>
+              <span>每天约<span data-v="day">898</span>韩元</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>保费</span>
+          <h2 class="h2" data-split>确定后<br><em>20年保持不变</em></h2>
+          <p class="lead" data-reveal>大部分为非续保型，20年内保费不会上涨。只有家庭日常生活赔偿责任每3年续保一次。</p>
+          <div class="prows" data-reveal style="--i:2">
+            <div class="prow"><i></i><div><b>驾驶人保障</b><small>处理支援金 · 律师 · 罚款 · 伤害治疗费 · 生活保障</small></div><span class="prow__n num"><span data-v="d">18,034</span>韩元</span></div>
+            <div class="prow prow--f m-fp"><i></i><div><b>火灾保障</b><small>火灾损失 · 漏水 · 临时住宿费 · 赔偿责任</small></div><span class="prow__n num"><span data-v="f">8,914</span>韩元</span></div>
+          </div>
+          <div class="terms" data-reveal style="--i:3">
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon>缴费20年，保障20年</span>
+            <span><iconify-icon icon="solar:card-linear"></iconify-icon>按月缴费 · 自动转账</span>
+            <span><iconify-icon icon="solar:lock-keyhole-linear"></iconify-icon>非续保型（保费不变）</span>
+            <span><iconify-icon icon="solar:shield-plus-linear"></iconify-icon>免缴保费型</span>
+          </div>
+          <p class="fine" data-reveal style="--i:4; margin-top:18px">这是保障型保险（消费型），中途解约时几乎没有退款。保费可能根据投保前的审核结果略有变化。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIRE ============ -->
+    <section class="sec fire" id="fire">
+      <canvas id="embers" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="fire__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>投保驾驶人保险时一起加入</span>
+            <h2 class="fire__title" data-split>火灾保险也能<br><em>实惠地</em>加入</h2>
+            <p class="lead" data-reveal>驾驶人保险中加入火灾保障，无需另行安排。火灾、漏水或无法住在家中时，一次做好准备。</p>
+          </div>
+          <div data-reveal style="--i:2">
+            <div class="artcard artcard--home"><img class="art" src="../assets/home.webp" width="1100" height="825" alt="粉色保护罩中的温暖家园" loading="lazy" decoding="async"></div>
+            <div class="bezel fire__pricewrap"><div class="bezel__core fire__price">
+              <div class="m-fp">
+                <p class="fp__label">增加火灾保障 · 每月</p>
+                <p class="fp__num num"><span data-count-key="f" data-count="8914">8,914</span><small>韩元</small></p>
+                <div class="fp__sum"><span>驾驶人<b class="num"><span data-v="d">18,034</span>韩元</b>  + 火灾</span><span>合计<b class="num"><span data-v="total">26,948</span>韩元</b></span></div>
+              </div>
+              <div class="m-nofp">
+                <p class="fp__label">增加火灾保障</p>
+                <p class="fp__ask">根据房屋大小和结构<br>马上为您计算</p>
+                <a href="#ask" class="cta cta--main" style="margin-top:18px" data-magnetic><span>一起定制火灾保险</span><span class="cta__ic"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span></a>
+              </div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="fire__bento">
+          <article class="fcell fcell--8" data-reveal data-spot>
+            <iconify-icon icon="solar:fire-linear"></iconify-icon>
+            <h3>火灾损失</h3>
+            <p class="fcell__amt num">4亿韩元 <small>· 火灾、爆炸、破裂造成的损失</small></p>
+            <div class="split2">
+              <div><b class="num">2亿韩元</b>建筑物</div>
+              <div><b class="num">2亿韩元</b>全部家庭财物</div>
+            </div>
+            <p>灭火时的损失、避难时的损失以及清理残留物的费用也包括在内。重新建造新房时不足的差额，由住宅火灾恢复费用<b>4,000万韩元</b>补足。</p>
+          </article>
+          <article class="fcell" data-reveal style="--i:1" data-spot>
+            <iconify-icon icon="solar:buildings-2-linear"></iconify-icon>
+            <h3>火灾赔偿责任</h3>
+            <p class="fcell__amt num">20亿韩元 <small>· 财产损失每次事故</small></p>
+            <p>家中火灾蔓延到邻居家时适用。有人受伤或死亡时，每人限额为1亿韩元。</p>
+          </article>
+          <article class="fcell fcell--6" data-reveal style="--i:1" data-spot>
+            <iconify-icon icon="solar:waterdrops-linear"></iconify-icon>
+            <h3>发生漏水时<span class="drops" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+            <div class="leak">
+              <div class="leak__box"><small>自家损失</small><b>给排水设施漏水损失 1,000万韩元</b><p>水管破裂导致自家被水浸湿时（水管本身的维修费除外）</p></div>
+              <div class="leak__box"><small>楼下损失</small><b>家庭日常生活赔偿责任 1亿韩元</b><p>自家漏水蔓延到楼下时（自付额50万韩元）</p></div>
+            </div>
+          </article>
+          <article class="fcell fcell--6" data-reveal style="--i:2" data-spot>
+            <iconify-icon icon="solar:bed-linear"></iconify-icon>
+            <h3>无法住在家中时的临时住宿费</h3>
+            <p class="fcell__amt num">每天25万韩元</p>
+            <p>因火灾、漏水、坍塌或沉降修理房屋期间，支付家人的住宿费和餐费。</p>
+            <div class="split2">
+              <div><b class="num">4亿韩元</b>喷淋设施漏水损失</div>
+              <div><b class="num">500万韩元</b>家中盗窃损失</div>
+            </div>
+          </article>
+        </div>
+        <p class="fine" data-reveal style="margin-top:22px">火灾保障以投保的住宅为准。保费因房屋面积和结构而异。漏水及喷淋设施保障在投保90天后开始。</p>
+      </div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="sec steps" id="steps">
+      <div class="wrap">
+        <span class="eyebrow eyebrow--ko" data-reveal>办理流程</span>
+        <h2 class="h2" data-split>投保只需四步</h2>
+        <ol class="steps__list">
+          <li style="--i:1"><span class="steps__dot num">1</span><b>轻松提问</b><p>有疑问请通过KakaoTalk发送给我们。保障金额也可以一起调整。</p></li>
+          <li style="--i:2"><span class="steps__dot num">2</span><b>确认驾驶和职业情况</b><p>请如实告知是否驾驶私家车、您的职业，以及是否使用摩托车。</p></li>
+          <li style="--i:3"><span class="steps__dot num">3</span><b>确定方案 · 签名</b><p>再次通过保险条款确认保障内容和给付条件，然后电子签名。</p></li>
+          <li style="--i:4"><span class="steps__dot num">4</span><b>保障开始</b><p>收到首期保费后保障开始。我们会为您整理事故发生时的联系方式。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ASK ============ -->
+    <section class="sec ask" id="ask">
+      <div class="wrap ask__grid">
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>如果您有疑问</span>
+          <h2 class="ask__title" data-split>请随时<br>咨询</h2>
+          <p class="lead" data-reveal>点击按钮即可复制文字。请粘贴到KakaoTalk聊天窗口发送，<span class="m-con"> <b><span data-v="consultant"></span>顾问</b></span>会马上回复您。</p>
+        </div>
+        <div>
+          <div class="ask__btns" data-reveal style="--i:2">
+            <button type="button" class="cta cta--main" data-magnetic data-copy-key="driver"><span>了解更多驾驶人保险</span><span class="cta__ic"><iconify-icon icon="solar:copy-linear"></iconify-icon></span></button>
+            <button type="button" class="cta cta--ghost" data-magnetic data-copy-key="fire"><span>一起咨询火灾保险</span><span class="cta__ic"><iconify-icon icon="solar:home-2-linear"></iconify-icon></span></button>
+            <a class="cta cta--ghost m-phone" id="callBtn" href="#ask" data-magnetic><span>电话咨询</span><span class="cta__ic"><iconify-icon icon="solar:phone-calling-linear"></iconify-icon></span></a>
+          </div>
+          <button type="button" class="pdfbtn" id="pdfBtn" data-reveal style="--i:3"><iconify-icon icon="solar:file-download-linear"></iconify-icon>将本指南保存为PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__brand"><span>Meritz Fire · (무) 메리츠 운전자 상해 종합보험2610 (보험료 납입면제형)</span><span class="m-con">负责顾问：<span data-v="consultant"></span></span></div>
+      <p>本指南以通俗方式说明投保建议书的内容（2026年11月29日设计，缴费20年、保障20年、按月缴费）。这是审核（承保规则）前的内容，确定后可能变更，请务必查看投保书和产品说明书。</p>
+      <p>保障金额为限额，实际给付以保险条款规定的条件和实际损失为准。酒驾、无证驾驶、药物驾驶和肇事逃逸事故不予保障。持续使用摩托车、电动滑板车等时，必须告知保险公司。</p>
+      <p>投保人可在收到保险单之日起15天内（且投保申请之日起30天内）撤回投保申请。根据存款人保护法，每人最高受保护金额为1亿韩元。客服中心 1566-7711</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/drv.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+    // "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+    (() => {
+      try {
+        if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+        if (new URLSearchParams(location.search).get('inapp') === '1') return;
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+    })();
+  </script>
+  <title>Đề xuất bảo hiểm lái xe</title>
+  <meta name="description" content="Đề xuất bảo hiểm lái xe cho tiền hòa giải hình sự, tiền phạt, chi phí luật sư và điều trị thương tích của Quý khách. Có thể thêm bảo hiểm cháy nổ nhà ở với phí thấp.">
+  <meta name="theme-color" content="#FFF7F8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Từ lúc cầm lái đến khi trở về nhà">
+  <meta property="og:description" content="Đề xuất bảo hiểm lái xe · Có thể thêm bảo hiểm cháy nổ nhà ở với phí thấp">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/driver-proposal/assets/og-vi.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/driver-proposal/vi/">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = { corePlugins: { preflight: false }, theme: { extend: { fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/drv.css?v=2">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- 인트로 -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__beam"></div>
+    <div class="intro__beam intro__beam--r"></div>
+    <div class="intro__inner">
+      <p class="intro__eyebrow">DRIVER &amp; HOME PROPOSAL</p>
+      <p class="intro__to"><span class="js-name">Quý khách</span> — Kính tặng</p>
+      <p class="intro__title">Hướng dẫn bảo hiểm lái xe</p>
+      <span class="intro__line"></span>
+      <p class="intro__from m-con">Gửi từ tư vấn viên <span data-v="consultant"></span></p>
+    </div>
+  </div>
+
+  <a href="#top" class="brandpill">
+    <span class="brandpill__dot"></span>
+    <span>Đề xuất bảo hiểm lái xe</span>
+    <span class="brandpill__no m-con">Tư vấn viên <span data-v="consultant"></span></span>
+  </a>
+
+  <nav class="dock" id="dock" aria-label="Đi đến các mục">
+    <a href="#why" data-dock="why">Vì sao cần</a>
+    <a href="#sim" data-dock="sim">Tình huống tai nạn</a>
+    <a href="#lawyer" data-dock="lawyer">Luật sư</a>
+    <a href="#cover" data-dock="cover">Quyền lợi</a>
+    <a href="#price" data-dock="price">Phí bảo hiểm</a>
+    <a href="#fire" data-dock="fire">Bảo hiểm cháy nổ</a>
+    <a href="#ask" data-dock="ask" class="dock__ask">Liên hệ</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow" data-reveal>Driver Care Proposal</span>
+          <h1 class="hero__title" data-split><span class="js-name">Quý khách</span>,<br>Từ lúc cầm lái<br><em>đến khi trở về nhà</em></h1>
+          <p class="hero__meta" data-reveal style="--i:2">
+            <span class="m-age"><iconify-icon icon="solar:user-linear"></iconify-icon><span data-v="age"></span> tham gia</span>
+            <span class="m-con"><iconify-icon icon="solar:user-id-linear"></iconify-icon>Tư vấn viên phụ trách: <span data-v="consultant"></span></span>
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon>Đóng phí 20 năm, thời hạn 20 năm · phí cố định, không tái tục</span>
+          </p>
+          <p class="lead" data-reveal style="--i:3">Bảo hiểm ô tô lo cho bên kia, còn bảo hiểm lái xe hỗ trợ <b>tiền hòa giải hình sự, tiền phạt và chi phí luật sư</b> và hỗ trợ <b>khi Quý khách bị thương</b>. <span class="m-fp">Đề xuất này còn có bảo hiểm cháy nổ nhà ở.</span><span class="m-nofp">Quý khách cũng có thể thêm bảo hiểm cháy nổ nhà ở với phí thấp.</span></p>
+          <div class="hero__price" data-reveal style="--i:4">
+            <div class="bezel"><div class="bezel__core hp">
+              <div class="hp__top"><span class="hp__label"><span class="m-fp">Lái xe + cháy nổ · </span>Phí mỗi tháng</span><span class="hp__day">khoảng <span data-v="day">898</span> won mỗi ngày</span></div>
+              <p class="hp__num num"><span data-count-key="total" data-count="26948">26,948</span><small> won</small></p>
+              <div class="hp__bar m-fp" aria-hidden="true"><i id="barD" style="width:67%"></i><i id="barF" style="width:33%"></i></div>
+              <div class="hp__rows m-fp">
+                <div><span>Quyền lợi lái xe</span><b class="num"><span data-v="d">18,034</span> won</b></div>
+                <div><span>Quyền lợi cháy nổ</span><b class="num"><span data-v="f">8,914</span> won</b></div>
+              </div>
+            </div></div>
+          </div>
+          <div class="hero__btns" data-reveal style="--i:5">
+            <a href="#sim" class="cta cta--main" data-magnetic><span>Xem theo tình huống tai nạn</span><span class="cta__ic"><iconify-icon icon="solar:arrow-right-down-linear"></iconify-icon></span></a>
+            <a href="#fire" class="cta cta--ghost" data-magnetic><span>Xem bảo hiểm cháy nổ</span><span class="cta__ic"><iconify-icon icon="solar:home-2-linear"></iconify-icon></span></a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal style="--i:2">
+          <div class="scene" data-parallax="-0.05">
+            <img class="art" src="../assets/hero.webp" width="900" height="1125" alt="Xe đỏ chạy về nhà trên đường lúc hoàng hôn màu hồng" decoding="async" fetchpriority="high">
+          </div>
+          <div class="fbadge fbadge--1"><iconify-icon icon="solar:hand-money-linear"></iconify-icon><div><small>Tiền hỗ trợ xử lý tai nạn giao thông</small><b>Tối đa 200 triệu won</b></div></div>
+          <div class="fbadge fbadge--2"><iconify-icon icon="solar:scale-linear"></iconify-icon><div><small>Từ khi lấy lời khai tại công an</small><b>Cử luật sư trực tiếp</b></div></div>
+          <div class="fbadge fbadge--3"><iconify-icon icon="solar:home-smile-linear"></iconify-icon><div><small>Thiệt hại do cháy</small><b>Đến 400 triệu won</b></div></div>
+        </div>
+      </div>
+      <a href="#why" class="scrollcue" aria-label="Xuống dưới"><span>Mời Quý khách cuộn xuống</span><i></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- ============ WHY ============ -->
+    <section class="sec why" id="why">
+      <div class="wrap why__grid">
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>Khác bảo hiểm ô tô thế nào?</span>
+          <h2 class="h2" data-split>Một tai nạn có thể dẫn đến<br> trách nhiệm <em>ba mặt</em></h2>
+          <p class="lead" data-reveal>Bảo hiểm ô tô chi trả tiền điều trị và sửa xe cho bên kia. Nhưng <b>các khoản liên quan đến xử phạt hình sự</b> và <b>thương tích của người lái</b> chưa được bảo hiểm ô tô chi trả. Bảo hiểm lái xe hỗ trợ những phần này.</p>
+        </div>
+        <div class="stack">
+          <div class="layer" data-reveal style="--i:1">
+            <span class="layer__ic"><iconify-icon icon="solar:wheel-angle-linear"></iconify-icon></span>
+            <div><p class="layer__t">Tiền điều trị và sửa xe cho bên kia</p><p class="layer__d">Trách nhiệm dân sự · bảo hiểm ô tô Quý khách đã có</p></div>
+            <span class="layer__who">Bảo hiểm ô tô</span>
+          </div>
+          <div class="layer is-key" data-reveal style="--i:2">
+            <span class="layer__ic"><iconify-icon icon="solar:shield-check-linear"></iconify-icon></span>
+            <div><p class="layer__t">Tiền hòa giải hình sự · tiền phạt · chi phí luật sư</p><p class="layer__d">Trách nhiệm hình sự · tai nạn do vi phạm nghiêm trọng hoặc trong khu vực trường học</p></div>
+            <span class="layer__who">Bảo hiểm lái xe</span>
+          </div>
+          <div class="layer is-key" data-reveal style="--i:3">
+            <span class="layer__ic"><iconify-icon icon="solar:health-linear"></iconify-icon></span>
+            <div><p class="layer__t">Khi người lái bị thương</p><p class="layer__d">Tiền điều trị theo độ thương tật · miễn đóng phí nếu bị thương nặng</p></div>
+            <span class="layer__who">Bảo hiểm lái xe</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIM ============ -->
+    <section class="sec sim" id="sim">
+      <div class="wrap">
+        <div class="sim__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Mời Quý khách chọn</span>
+            <h2 class="h2" data-split>Nếu xảy ra việc này<br><em>tối đa bao nhiêu</em> được chi trả?</h2>
+          </div>
+          <p class="lead" data-reveal>Chọn tình huống và kéo thanh bên dưới. Chúng tôi sẽ cho Quý khách xem ngay <b>giới hạn</b> theo đề xuất này.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Tình huống tai nạn" data-reveal style="--i:1">
+          <button type="button" class="tab is-on" role="tab" aria-selected="true" data-tab="s1"><iconify-icon icon="solar:traffic-linear"></iconify-icon>Tai nạn do vượt đèn đỏ</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s2"><iconify-icon icon="solar:backpack-linear"></iconify-icon>Tai nạn tại khu vực trường học</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s3"><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>Bên kia bị thương nặng</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s4"><iconify-icon icon="solar:health-linear"></iconify-icon>Quý khách bị thương</button>
+        </div>
+
+        <div class="panel is-on" id="s1" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">Vượt đèn đỏ, lấn làn ngược chiều<br>khiến bên kia bị thương</p>
+              <p class="panel__p">Tai nạn do vi phạm luật giao thông nghiêm trọng như vậy có thể bị xử lý hình sự dù đã có bảo hiểm tổng hợp. Tiền hòa giải hình sự với người bị hại có thể là gánh nặng lớn nhất.</p>
+              <div class="ctl">
+                <div class="ctl__head"><span>Thời gian chẩn đoán của người bị hại</span><b class="num"><span id="w1">8</span><small> tuần</small></b></div>
+                <input type="range" id="r1" min="1" max="32" value="8" aria-label="Số tuần chẩn đoán của người bị hại">
+                <div class="ctl__scale"><span>1 tuần</span><span>10 tuần</span><span>20 tuần</span><span>30 tuần+</span></div>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Giới hạn có thể nhận theo đề xuất này</p>
+              <div class="pay pay--main" id="p1main">
+                <p class="pay__name">Tiền hỗ trợ xử lý tai nạn giao thông<small id="p1why">Chẩn đoán từ 6 đến dưới 10 tuần</small></p>
+                <p class="pay__amt num" id="p1amt">20 triệu won</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Chi phí thuê luật sư<small>Cử luật sư trực tiếp từ khi lấy lời khai tại công an hoặc nhận chi phí</small></p>
+                <p class="pay__amt num">5 triệu won</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Tiền phạt đối với thiệt hại về người<small>Số tiền phạt đã xác định · mỗi tai nạn</small></p>
+                <p class="pay__amt num">20 triệu won</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s2" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">Tại khu vực trường học<br>một trẻ em bị thương</p>
+              <p class="panel__p">Tai nạn tại khu vực trường học là tai nạn do vi phạm luật giao thông nghiêm trọng, có thể bị xử phạt nặng hơn. Đề xuất này nâng riêng giới hạn tiền phạt tại khu vực bảo vệ trẻ em lên 30 triệu won.</p>
+              <div class="chips" role="group" aria-label="Thời gian chẩn đoán">
+                <button type="button" class="chip is-on" data-s2="lt6">Trẻ được chẩn đoán dưới 6 tuần</button>
+                <button type="button" class="chip" data-s2="ge6">Trẻ được chẩn đoán từ 6 tuần</button>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Giới hạn có thể nhận theo đề xuất này</p>
+              <div class="pay pay--main" id="p2main">
+                <p class="pay__name">Tiền hỗ trợ xử lý tai nạn giao thông<small id="p2why">Quyền lợi vi phạm nghiêm trọng dưới 6 tuần · chẩn đoán từ 4 đến dưới 6 tuần</small></p>
+                <p class="pay__amt num" id="p2amt">10 triệu won</p>
+                <p class="pay__warn m-c6low" id="p2warn"><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>Mức đề xuất thấp hơn mức khuyến nghị (10 triệu won)</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Tiền hỗ trợ xử lý tai nạn trẻ em tại khu vực trường học<small>Quyền lợi riêng khi trẻ dưới 13 tuổi được chẩn đoán dưới 42 ngày</small></p>
+                <p class="pay__amt num">5 triệu won</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Tiền phạt tại khu vực bảo vệ trẻ em<small>Khi tiền phạt tăng nặng do trẻ em bị thương hoặc tử vong đã được xác định</small></p>
+                <p class="pay__amt num">30 triệu won</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s3" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">Tai nạn thông thường, không do vi phạm nghiêm trọng<br>nhưng bên kia bị thương nặng</p>
+              <p class="panel__p">Tai nạn thông thường vẫn có thể cần hòa giải hình sự nếu thiệt hại lớn. Giới hạn chi trả tùy tình huống.</p>
+              <div class="chips" role="group" aria-label="Mức độ thiệt hại">
+                <button type="button" class="chip is-on" data-s3="g13">Bên kia thương tật độ 1–3</button>
+                <button type="button" class="chip" data-s3="sue">Thương tích nặng · bị khởi tố ra tòa</button>
+                <button type="button" class="chip" data-s3="drop">Thương tích nặng · không khởi tố/không chuyển hồ sơ sang viện kiểm sát</button>
+                <button type="button" class="chip" data-s3="death">Bên kia tử vong</button>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Giới hạn có thể nhận theo đề xuất này</p>
+              <div class="pay pay--main" id="p3main">
+                <p class="pay__name">Tiền hỗ trợ xử lý tai nạn giao thông<small id="p3why">Tai nạn thông thường · bên kia thương tật độ 1–3</small></p>
+                <p class="pay__amt num" id="p3amt">200 triệu won</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Chi phí thuê luật sư<small>Khi bị tạm giam, truy tố hoặc đáp ứng điều kiện trong điều khoản bảo hiểm</small></p>
+                <p class="pay__amt num">5 triệu won</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Tiền phạt đối với thiệt hại về người<small>Số tiền phạt đã xác định · mỗi tai nạn</small></p>
+                <p class="pay__amt num">20 triệu won</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s4" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">Khi đang lái xe<br>Quý khách bị thương</p>
+              <p class="panel__p">Tiền điều trị theo độ thương tật do tai nạn ô tô (bảng độ 1–14 của Hàn Quốc, độ 1 nặng nhất). Độ 1–3 được nhận cả hai quyền lợi.</p>
+              <div class="ctl">
+                <div class="ctl__head"><span>Độ thương tật của Quý khách</span><b class="num"><span id="g4">5</span><small> độ</small></b></div>
+                <input type="range" id="r4" min="1" max="14" value="10" aria-label="Mức độ thương tật (càng sang phải càng nặng)">
+                <div class="ctl__scale"><span>Nhẹ: độ 14</span><span>Nặng: độ 1</span></div>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Số tiền có thể nhận theo đề xuất này</p>
+              <div class="pay pay--main" id="p4main">
+                <p class="pay__name">Tổng tiền điều trị thương tích do tai nạn ô tô<small id="p4why">Theo độ 5</small></p>
+                <p class="pay__amt num" id="p4amt">4,5 triệu won</p>
+              </div>
+              <div class="pay pay--waive" id="p4waive">
+                <p class="pay__name">Miễn đóng phí còn lại<small>Thương tật độ 1–7 được miễn đóng phí cho quyền lợi về sau</small></p>
+                <p class="pay__amt" id="p4wtxt">Đủ điều kiện</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <p class="sim__note" data-reveal><iconify-icon icon="solar:info-circle-linear"></iconify-icon><span>Các số tiền là <b>giới hạn tối đa</b> của đề xuất này. Tiền hỗ trợ bằng tiền hòa giải hình sự thực trả; tiền phạt bằng mức đã xác định, trong giới hạn. Không bảo hiểm tai nạn do uống rượu, không có bằng lái, dùng ma túy hoặc bỏ chạy. Chúng tôi sẽ cùng Quý khách kiểm tra điều kiện chi trả trong điều khoản bảo hiểm.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ LAWYER ============ -->
+    <section class="sec lawyer" id="lawyer">
+      <div class="wrap">
+        <div class="lw__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Dịch vụ cử luật sư trực tiếp</span>
+            <h2 class="h2" data-split>Trước khi lấy lời khai tại công an,<br><em>luật sư đã</em> ở bên Quý khách</h2>
+            <p class="lead" data-reveal>Nếu tai nạn giao thông trở thành vụ án hình sự, lời khai đầu tiên tại công an có thể ảnh hưởng đến toàn bộ vụ việc. Chỉ cần <b>gọi Meritz Fire một cuộc</b> chúng tôi sẽ <b>cử luật sư từ công ty luật đối tác đến trực tiếp</b>. Quý khách cũng có thể tự thuê và nhận chi phí.</p>
+          </div>
+          <div data-reveal style="--i:1">
+            <div class="artcard"><img class="art" src="../assets/lawyer.webp" width="1100" height="825" alt="Luật sư giải thích bên cạnh người lái xe đang lo lắng" loading="lazy" decoding="async"><span class="artcard__chip"><iconify-icon icon="solar:phone-calling-rounded-linear"></iconify-icon>Gọi một cuộc để được cử luật sư</span></div>
+          </div>
+        </div>
+        <div class="swap swap--row">
+            <div class="swap__box" data-reveal style="--i:1">
+              <span class="swap__ic"><iconify-icon icon="solar:document-add-linear"></iconify-icon></span>
+              <div><span class="swap__tag">Trước đây</span><p>Quý khách tự tìm và thuê luật sư, trả phí trước rồi yêu cầu công ty bảo hiểm chi trả.</p></div>
+            </div>
+            <iconify-icon class="swap__arrow" icon="solar:arrow-down-linear" aria-hidden="true"></iconify-icon>
+            <div class="swap__box swap__box--new" data-reveal style="--i:2">
+              <span class="swap__ic"><iconify-icon icon="solar:phone-calling-rounded-linear"></iconify-icon></span>
+              <div><span class="swap__tag">Bây giờ</span><p>Chỉ cần một cuộc gọi, <b>chúng tôi cử luật sư trực tiếp</b>. Quý khách bớt lo chuẩn bị trước phí thuê.</p></div>
+            </div>
+          </div>
+
+        <div class="courts">
+          <div class="court" style="--i:0"><div class="court__top"><b>Sơ thẩm</b><span>Đồng hành từ khi lấy lời khai tại công an</span></div><iconify-icon icon="solar:scale-linear"></iconify-icon><p>Thuê luật sư qua dịch vụ cử trực tiếp</p><p class="court__zero">Chi phí thêm <b class="num">0 won</b></p></div>
+          <div class="court" style="--i:1"><div class="court__top"><b>Phúc thẩm</b><span>Tiếp tục ở cấp phúc thẩm</span></div><iconify-icon icon="solar:document-text-linear"></iconify-icon><p>Thuê luật sư phúc thẩm</p><p class="court__zero">Chi phí thêm <b class="num">0 won</b></p></div>
+          <div class="court" style="--i:2"><div class="court__top"><b>Giám đốc thẩm</b><span>Tiếp tục đến tòa tối cao</span></div><iconify-icon icon="solar:buildings-3-linear"></iconify-icon><p>Thuê luật sư giám đốc thẩm</p><p class="court__zero">Chi phí thêm <b class="num">0 won</b></p></div>
+        </div>
+
+        <div class="lw__grid">
+          <div class="lw__card" data-reveal>
+            <h3>Chi phí luật sư khác nhau thế này<small>Ví dụ giả định có chi phí ở mỗi cấp xét xử</small></h3>
+            <div class="cost">
+              <div class="cost__row"><span>Tự thuê</span><div class="cost__track"><span class="cost__fill cost__fill--self" data-grow="1"></span></div><b class="num">10 triệu won</b></div>
+              <div class="cost__split"><span>Sơ thẩm 5 triệu</span><span>Phúc thẩm 2,5 triệu</span><span>Giám đốc thẩm 2,5 triệu</span></div>
+              <div class="cost__row cost__row--free"><span>Cử luật sư trực tiếp</span><div class="cost__track"><span class="cost__fill cost__fill--free" data-grow="0.02"></span></div><b class="num">0 won</b></div>
+            </div>
+            <p class="fine" style="margin-top:16px">Chi phí và khoản chi trả thực tế tùy điều kiện tham gia và điều khoản bảo hiểm. Ví dụ áp dụng khi đáp ứng điều kiện cử luật sư trực tiếp và trong phạm vi hỗ trợ.</p>
+          </div>
+          <div class="lw__card" data-reveal style="--i:1">
+            <h3>Các bước thực hiện</h3>
+            <ol class="flow">
+              <li><div><b>Báo tai nạn</b><span>Báo tai nạn ô tô đã trở thành vụ án hình sự</span></div></li>
+              <li><div><b>Yêu cầu cử luật sư trực tiếp</b><span>Mất khoảng 3 ngày làm việc kể từ khi gửi lại hồ sơ yêu cầu</span></div></li>
+              <li><div><b>Công ty luật đối tác xem xét</b><span>Vụ việc được chuyển sau khi xét duyệt</span></div></li>
+              <li><div><b>Hỗ trợ xử lý vụ việc</b><span>Sau hợp đồng ủy quyền, hỗ trợ trong toàn bộ quá trình tại công an, viện kiểm sát và tòa án</span></div></li>
+              <li><div><b>Kết thúc vụ việc</b><span>Hỗ trợ kết thúc khi vụ việc kết thúc</span></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="who" data-reveal>
+          <div><iconify-icon icon="solar:heart-broken-linear"></iconify-icon>Tai nạn khiến bên kia tử vong</div>
+          <div><iconify-icon icon="solar:traffic-linear"></iconify-icon>Bên kia bị thương do vi phạm nghiêm trọng như vượt đèn đỏ</div>
+          <div><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>Tai nạn thông thường khiến bên kia thương tật độ 1–3</div>
+          <div><iconify-icon icon="solar:shield-warning-linear"></iconify-icon>Bị tạm giam hoặc đưa ra xét xử</div>
+        </div>
+        <div class="net" data-reveal>
+          <div><b>6 công ty luật đối tác trên toàn quốc</b><br><span>Báo với trung tâm khách hàng để được kết nối ngay với công ty luật gần Quý khách</span></div>
+          <div class="net__dots" aria-hidden="true"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i></div>
+        </div>
+        <p class="fine" data-reveal style="margin-top:16px">Dịch vụ cử luật sư trực tiếp áp dụng khi tham gia quyền lợi chi phí thuê luật sư (Ⅲ) từ ngày 1 tháng 1 năm 2026. Không hỗ trợ tai nạn do uống rượu, không có bằng lái, dùng ma túy hoặc bỏ chạy. Đối tượng và điều kiện hỗ trợ theo điều khoản bảo hiểm và xét duyệt của công ty.</p>
+      </div>
+    </section>
+
+    <!-- ============ COVER ============ -->
+    <section class="sec cover" id="cover">
+      <div class="wrap">
+        <span class="eyebrow eyebrow--ko" data-reveal>Tổng quan quyền lợi lái xe</span>
+        <h2 class="h2" data-split>Những việc xảy ra khi lái xe,<br><em>được chuẩn bị</em> đầy đủ</h2>
+
+        <div class="bento">
+          <article class="cell cell--8" data-reveal data-spot>
+            <span class="cell__tag">Chính</span>
+            <span class="cell__ic"><iconify-icon icon="solar:hand-money-linear"></iconify-icon></span>
+            <h3>Tiền hỗ trợ xử lý tai nạn giao thông (tiền hòa giải hình sự)</h3>
+            <p class="cell__amt num">Tối đa 200 triệu won <small>· mỗi người bị hại</small></p>
+            <p>Bao gồm tai nạn khi lái xe và cả khi đã xuống xe ngay sau khi lái, nếu đáp ứng điều kiện. Với tai nạn do vi phạm nghiêm trọng, giới hạn tăng theo thời gian chẩn đoán của người bị hại.</p>
+            <div class="ladder" aria-label="Giới hạn theo thời gian chẩn đoán trong tai nạn do vi phạm nghiêm trọng">
+              <div class="ladder__row"><span>Dưới 4 tuần</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.025"></span></div><b class="num" data-v="c6half">5 triệu</b></div>
+              <div class="ladder__row"><span>4~6 tuần</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.05"></span></div><b class="num" data-v="c6full">10 triệu</b></div>
+              <div class="ladder__row"><span>6~10 tuần</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.1"></span></div><b class="num">20 triệu</b></div>
+              <div class="ladder__row"><span>10~20 tuần</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.4"></span></div><b class="num">80 triệu</b></div>
+              <div class="ladder__row"><span>20~25 tuần</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.5"></span></div><b class="num">100 triệu</b></div>
+              <div class="ladder__row"><span>25~30 tuần</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.75"></span></div><b class="num">150 triệu</b></div>
+              <div class="ladder__row"><span>30 tuần trở lên</span><div class="ladder__track"><span class="ladder__fill" data-grow="1"></span></div><b class="num">200 triệu</b></div>
+            </div>
+          </article>
+          <article class="cell" data-reveal style="--i:1" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:scale-linear"></iconify-icon></span>
+            <h3>Chi phí thuê luật sư tai nạn ô tô</h3>
+            <p class="cell__amt num">5 triệu won</p>
+            <p>Chỉ cần một cuộc gọi, chúng tôi <b>cử luật sư đối tác trực tiếp</b>. Quý khách cũng có thể tự thuê và nhận chi phí.</p>
+          </article>
+          <article class="cell" data-reveal style="--i:2" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:bill-list-linear"></iconify-icon></span>
+            <h3>Tiền phạt</h3>
+            <p class="cell__amt num">20 triệu won <small>· thiệt hại về người</small></p>
+            <p>Tai nạn trẻ em tại khu vực trường học được hỗ trợ đến <b>30 triệu won</b>; tiền phạt thiệt hại tài sản được hỗ trợ riêng đến <b>5 triệu won</b>.</p>
+          </article>
+          <article class="cell cell--6" data-reveal style="--i:1" data-spot>
+            <span class="cell__tag">Thương tích</span>
+            <span class="cell__ic"><iconify-icon icon="solar:health-linear"></iconify-icon></span>
+            <h3>Tiền điều trị thương tích do tai nạn ô tô (độ 1–14)</h3>
+            <p class="cell__amt num">Độ 1 tối đa 60 triệu won</p>
+            <div class="grade">
+              <span class="is-top"><b>Độ 1</b>60 triệu</span><span class="is-top"><b>Độ 2</b>42 triệu</span><span class="is-top"><b>Độ 3</b>39 triệu</span>
+              <span><b>Độ 4</b>9 triệu</span><span><b>Độ 5</b>4,5 triệu</span><span><b>Độ 6</b>2,4 triệu</span><span><b>Độ 7</b>1,2 triệu</span>
+              <span class="is-wide"><b>Độ 8~11</b>1 triệu</span><span class="is-wide"><b>Độ 12~14</b>300 nghìn</span>
+            </div>
+          </article>
+          <article class="cell cell--6" data-reveal style="--i:2" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:bolt-linear"></iconify-icon></span>
+            <h3>Quyền lợi lái xe khác</h3>
+            <div class="split2">
+              <div><b class="num"><span data-v="c6full">10 triệu</span> won</b>Tiền hỗ trợ xử lý (vi phạm nghiêm trọng dưới 6 tuần)<span class="m-c6low warn-inline">Thấp hơn mức khuyến nghị (10 triệu won)</span></div>
+              <div><b class="num">5 triệu won</b>Chi phí luật sư khi xe tăng tốc đột ngột</div>
+              <div><b class="num">50 triệu won</b>Tử vong do tai nạn giao thông khi lái xe</div>
+              <div><b class="num">500 nghìn won</b>Chi phí kéo xe khi gặp tai nạn ở xa</div>
+            </div>
+            <p>Nếu phẫu thuật do bị thương ở mặt, đầu hoặc cổ, còn nhận 100 nghìn won chi phí phẫu thuật thương tích ngoại hình quy định.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIFE ============ -->
+    <section class="sec life" id="life">
+      <div class="wrap">
+        <div class="life__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Cả sau khi xuống xe</span>
+            <h2 class="h2" data-split>Trong cuộc sống hằng ngày<br><em>cùng</em> bảo vệ</h2>
+          </div>
+          <p class="lead" data-reveal>Đề xuất cũng có trách nhiệm bồi thường trong sinh hoạt, như khi con làm hỏng đồ của người khác hoặc nước nhà mình rò xuống nhà dưới.</p>
+        </div>
+        <div class="strip">
+          <article class="lcard lcard--big" data-reveal style="--i:1">
+            <iconify-icon icon="solar:users-group-rounded-linear"></iconify-icon>
+            <h3>Trách nhiệm bồi thường trong sinh hoạt gia đình</h3>
+            <p class="lcard__amt num">100 triệu won</p>
+            <p> Bồi thường khi gia đình gây thiệt hại cho người khác trong sinh hoạt. Thiệt hại tài sản có phần tự chịu 200 nghìn won (rò nước: 500 nghìn won). Quyền lợi tái tục mỗi 3 năm (tối đa 20 năm).</p>
+          </article>
+          <article class="lcard" data-reveal style="--i:2"><iconify-icon icon="solar:shield-warning-linear"></iconify-icon><h3>Thiệt hại do tội phạm bạo lực</h3><p class="lcard__amt num">10 triệu won</p><p>Khi bị thương do tội phạm bạo lực trong sinh hoạt</p></article>
+          <article class="lcard" data-reveal style="--i:3"><iconify-icon icon="solar:wheel-angle-linear"></iconify-icon><h3>Thiệt hại do lái xe trả đũa</h3><p class="lcard__amt num">1 triệu won</p><p>Khi viện kiểm sát có quyết định về vụ lái xe trả đũa</p></article>
+          <article class="lcard" data-reveal style="--i:4"><iconify-icon icon="solar:chat-round-unread-linear"></iconify-icon><h3>Phỉ báng trên mạng</h3><p class="lcard__amt num">1 triệu won</p><p>Khi người gây hại bị truy tố</p></article>
+          <article class="lcard" data-reveal style="--i:5"><iconify-icon icon="solar:cart-large-minimalistic-linear"></iconify-icon><h3>Lừa đảo giao dịch trực tiếp trên mạng</h3><p class="lcard__amt num">500 nghìn won</p><p>Khi người gây hại bị truy tố, chi trả đến 70% thiệt hại</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WAIVER ============ -->
+    <section class="sec waive" id="waive">
+      <div class="wrap">
+        <div class="bezel" data-reveal><div class="bezel__core waive__card">
+          <div class="waive__text">
+            <span class="eyebrow eyebrow--ko">Loại miễn đóng phí</span>
+            <h2 class="h2" data-split>Nếu Quý khách bị thương nặng,<br><em>phí bảo hiểm còn lại</em><br>có thể được miễn đóng</h2>
+            <p class="lead">Khi bị thương nặng do tai nạn giao thông, Quý khách bớt lo về phí bảo hiểm. Quyền lợi tiếp tục đến hết thời hạn.</p>
+          </div>
+          <div class="waive__vis">
+            <div class="tl" aria-hidden="true"><span class="tl__track"></span><span class="tl__paid"></span><span class="tl__mark"></span></div>
+            <div class="tl__labels"><span>Tham gia</span><span><b>Tai nạn</b> · miễn đóng từ đây</span><span>Hết hạn sau 20 năm</span></div>
+            <div class="waive__rule">
+              <div><iconify-icon icon="solar:check-circle-linear"></iconify-icon><span>Khi tai nạn giao thông gây <b>thương tật độ 1–7</b></span></div>
+              <div><iconify-icon icon="solar:check-circle-linear"></iconify-icon><span>Khi thương tích giao thông để lại <b>di chứng từ 50% trở lên</b></span></div>
+              <div><iconify-icon icon="solar:info-circle-linear"></iconify-icon><span>Phí bảo hiểm có tính thêm một ít cho quyền lợi này. Một số quyền lợi bổ sung không được miễn phí.</span></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ PRICE ============ -->
+    <section class="sec price" id="price">
+      <div class="wrap price__grid">
+        <div data-reveal>
+          <div class="donut" id="donut">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="d-bg" cx="100" cy="100" r="84"/>
+              <circle class="d-a" id="dA" cx="100" cy="100" r="84" stroke-dasharray="0 528"/>
+              <circle class="d-b m-fp" id="dB" cx="100" cy="100" r="84" stroke-dasharray="0 528"/>
+            </svg>
+            <div class="donut__mid">
+              <small>Mỗi tháng</small>
+              <b class="num"><span data-count-key="total" data-count="26948">26,948</span> won</b>
+              <span>khoảng <span data-v="day">898</span> won mỗi ngày</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>Phí bảo hiểm</span>
+          <h2 class="h2" data-split>Sau khi xác định<br><em>giữ nguyên trong 20 năm</em></h2>
+          <p class="lead" data-reveal>Phần lớn có phí cố định, không tái tục nên phí không tăng trong 20 năm. Chỉ quyền lợi trách nhiệm bồi thường trong sinh hoạt gia đình tái tục mỗi 3 năm.</p>
+          <div class="prows" data-reveal style="--i:2">
+            <div class="prow"><i></i><div><b>Quyền lợi lái xe</b><small>Tiền hỗ trợ xử lý · luật sư · tiền phạt · điều trị thương tích · quyền lợi sinh hoạt</small></div><span class="prow__n num"><span data-v="d">18,034</span> won</span></div>
+            <div class="prow prow--f m-fp"><i></i><div><b>Quyền lợi cháy nổ</b><small>Thiệt hại do cháy · rò nước · chỗ ở tạm · trách nhiệm bồi thường</small></div><span class="prow__n num"><span data-v="f">8,914</span> won</span></div>
+          </div>
+          <div class="terms" data-reveal style="--i:3">
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon>Đóng phí 20 năm, thời hạn 20 năm</span>
+            <span><iconify-icon icon="solar:card-linear"></iconify-icon>Đóng hàng tháng · chuyển khoản tự động</span>
+            <span><iconify-icon icon="solar:lock-keyhole-linear"></iconify-icon>Phí cố định, không tái tục</span>
+            <span><iconify-icon icon="solar:shield-plus-linear"></iconify-icon>Loại miễn đóng phí</span>
+          </div>
+          <p class="fine" data-reveal style="--i:4; margin-top:18px">Đây là bảo hiểm bảo vệ, không tích lũy; nếu hủy giữa chừng, tiền hoàn lại hầu như không có. Phí có thể thay đổi đôi chút theo kết quả xét duyệt trước khi đăng ký.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIRE ============ -->
+    <section class="sec fire" id="fire">
+      <canvas id="embers" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="fire__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Thêm khi tham gia bảo hiểm lái xe</span>
+            <h2 class="fire__title" data-split>Bảo hiểm cháy nổ nhà ở cũng<br><em>có thể thêm với phí thấp</em></h2>
+            <p class="lead" data-reveal>Thêm quyền lợi cháy nổ vào bảo hiểm lái xe giúp Quý khách chuẩn bị cho hỏa hoạn, rò nước hoặc khi không thể ở nhà mà không cần thu xếp thêm hợp đồng riêng.</p>
+          </div>
+          <div data-reveal style="--i:2">
+            <div class="artcard artcard--home"><img class="art" src="../assets/home.webp" width="1100" height="825" alt="Ngôi nhà ấm áp trong lớp bảo vệ màu hồng" loading="lazy" decoding="async"></div>
+            <div class="bezel fire__pricewrap"><div class="bezel__core fire__price">
+              <div class="m-fp">
+                <p class="fp__label">Thêm quyền lợi cháy nổ · mỗi tháng</p>
+                <p class="fp__num num"><span data-count-key="f" data-count="8914">8,914</span><small> won</small></p>
+                <div class="fp__sum"><span>Lái xe <b class="num"><span data-v="d">18,034</span> won</b> + cháy nổ</span><span>Tổng <b class="num"><span data-v="total">26,948</span> won</b></span></div>
+              </div>
+              <div class="m-nofp">
+                <p class="fp__label">Thêm quyền lợi cháy nổ</p>
+                <p class="fp__ask">Theo diện tích và kết cấu nhà<br>chúng tôi sẽ tính ngay</p>
+                <a href="#ask" class="cta cta--main" style="margin-top:18px" data-magnetic><span>Nhận đề xuất bảo hiểm cháy nổ</span><span class="cta__ic"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span></a>
+              </div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="fire__bento">
+          <article class="fcell fcell--8" data-reveal data-spot>
+            <iconify-icon icon="solar:fire-linear"></iconify-icon>
+            <h3>Thiệt hại do cháy</h3>
+            <p class="fcell__amt num">400 triệu won <small>· thiệt hại do cháy, nổ, vỡ</small></p>
+            <div class="split2">
+              <div><b class="num">200 triệu won</b>Tòa nhà</div>
+              <div><b class="num">200 triệu won</b>Toàn bộ đồ dùng trong nhà</div>
+            </div>
+            <p>Cũng xem xét thiệt hại khi chữa cháy, sơ tán và chi phí dọn dẹp phần còn lại. Phần thiếu để xây lại như mới được bù bằng chi phí khôi phục nhà sau cháy <b>40 triệu won</b>.</p>
+          </article>
+          <article class="fcell" data-reveal style="--i:1" data-spot>
+            <iconify-icon icon="solar:buildings-2-linear"></iconify-icon>
+            <h3>Trách nhiệm bồi thường do cháy</h3>
+            <p class="fcell__amt num">2 tỷ won <small>· thiệt hại tài sản mỗi tai nạn</small></p>
+            <p>Khi lửa từ nhà mình lan sang nhà hàng xóm. Nếu có người bị thương hoặc tử vong, giới hạn là 100 triệu won mỗi người.</p>
+          </article>
+          <article class="fcell fcell--6" data-reveal style="--i:1" data-spot>
+            <iconify-icon icon="solar:waterdrops-linear"></iconify-icon>
+            <h3>Khi nước rò rỉ<span class="drops" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+            <div class="leak">
+              <div class="leak__box"><small>Thiệt hại nhà mình</small><b>Thiệt hại do rò rỉ đường ống nước: 10 triệu won</b><p>Khi đường ống vỡ làm ướt nhà (không gồm chi phí sửa chính đường ống)</p></div>
+              <div class="leak__box"><small>Thiệt hại nhà dưới</small><b> Trách nhiệm bồi thường trong sinh hoạt gia đình: 100 triệu won</b><p>Khi nước từ nhà mình lan xuống nhà dưới (phần tự chịu 500 nghìn won)</p></div>
+            </div>
+          </article>
+          <article class="fcell fcell--6" data-reveal style="--i:2" data-spot>
+            <iconify-icon icon="solar:bed-linear"></iconify-icon>
+            <h3>Chi phí chỗ ở tạm khi không thể ở nhà</h3>
+            <p class="fcell__amt num">250 nghìn won mỗi ngày</p>
+            <p>Nhận chi phí ăn ở của gia đình trong khi sửa nhà do cháy, rò nước, sập hoặc lún.</p>
+            <div class="split2">
+              <div><b class="num">400 triệu won</b>Thiệt hại do rò rỉ hệ thống phun nước</div>
+              <div><b class="num">5 triệu won</b>Thiệt hại do trộm trong nhà</div>
+            </div>
+          </article>
+        </div>
+        <p class="fine" data-reveal style="margin-top:22px">Quyền lợi cháy nổ áp dụng cho nhà đã tham gia bảo hiểm. Phí tùy diện tích và kết cấu nhà. Quyền lợi rò nước và hệ thống phun nước bắt đầu sau 90 ngày kể từ khi tham gia.</p>
+      </div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="sec steps" id="steps">
+      <div class="wrap">
+        <span class="eyebrow eyebrow--ko" data-reveal>Các bước thực hiện</span>
+        <h2 class="h2" data-split>Chỉ cần bốn bước để tham gia</h2>
+        <ol class="steps__list">
+          <li style="--i:1"><span class="steps__dot num">1</span><b>Cứ hỏi chúng tôi</b><p>Gửi câu hỏi qua KakaoTalk. Quý khách cũng có thể cùng điều chỉnh số tiền bảo hiểm.</p></li>
+          <li style="--i:2"><span class="steps__dot num">2</span><b>Xác nhận lái xe và nghề nghiệp</b><p>Vui lòng cho biết đúng sự thật về việc lái xe cá nhân, nghề nghiệp và việc sử dụng xe máy.</p></li>
+          <li style="--i:3"><span class="steps__dot num">3</span><b>Chốt đề xuất · ký tên</b><p>Kiểm tra lại quyền lợi và điều kiện chi trả trong điều khoản bảo hiểm, rồi ký điện tử.</p></li>
+          <li style="--i:4"><span class="steps__dot num">4</span><b>Bắt đầu bảo hiểm</b><p>Quyền lợi bắt đầu khi phí đầu tiên được đóng. Chúng tôi sẽ cung cấp thông tin liên hệ khi xảy ra tai nạn.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ASK ============ -->
+    <section class="sec ask" id="ask">
+      <div class="wrap ask__grid">
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>Nếu Quý khách có thắc mắc</span>
+          <h2 class="ask__title" data-split>Xin cứ<br>hỏi chúng tôi</h2>
+          <p class="lead" data-reveal>Nhấn nút để sao chép tin nhắn. Dán và gửi trong KakaoTalk,<span class="m-con"> tư vấn viên <b><span data-v="consultant"></span></b> sẽ</span> trả lời ngay.</p>
+        </div>
+        <div>
+          <div class="ask__btns" data-reveal style="--i:2">
+            <button type="button" class="cta cta--main" data-magnetic data-copy-key="driver"><span>Tìm hiểu thêm bảo hiểm lái xe</span><span class="cta__ic"><iconify-icon icon="solar:copy-linear"></iconify-icon></span></button>
+            <button type="button" class="cta cta--ghost" data-magnetic data-copy-key="fire"><span>Tư vấn thêm bảo hiểm cháy nổ</span><span class="cta__ic"><iconify-icon icon="solar:home-2-linear"></iconify-icon></span></button>
+            <a class="cta cta--ghost m-phone" id="callBtn" href="#ask" data-magnetic><span>Hỏi qua điện thoại</span><span class="cta__ic"><iconify-icon icon="solar:phone-calling-linear"></iconify-icon></span></a>
+          </div>
+          <button type="button" class="pdfbtn" id="pdfBtn" data-reveal style="--i:3"><iconify-icon icon="solar:file-download-linear"></iconify-icon>Lưu hướng dẫn này dưới dạng PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__brand"><span>Meritz Fire · (무) 메리츠 운전자 상해 종합보험2610 (보험료 납입면제형)</span><span class="m-con">Tư vấn viên phụ trách: <span data-v="consultant"></span></span></div>
+      <p>Hướng dẫn này diễn giải đơn giản đề xuất tham gia (lập ngày 29 tháng 11 năm 2026, đóng phí 20 năm, thời hạn 20 năm, đóng hàng tháng). Nội dung trước khi xét duyệt theo hướng dẫn nhận bảo hiểm có thể thay đổi sau khi chốt. Vui lòng kiểm tra đơn yêu cầu và tài liệu giải thích sản phẩm.</p>
+      <p>Số tiền bảo hiểm là giới hạn; chi trả thực tế theo điều kiện trong điều khoản bảo hiểm và thiệt hại thực tế. Không bảo hiểm tai nạn do uống rượu, không có bằng lái, dùng ma túy hoặc bỏ chạy. Nếu tiếp tục sử dụng xe máy, xe điện đứng hoặc phương tiện tương tự, Quý khách phải báo cho công ty.</p>
+      <p>Bên mua bảo hiểm có thể rút yêu cầu trong vòng 15 ngày từ ngày nhận hợp đồng bảo hiểm (trong vòng 30 ngày từ ngày đăng ký). Theo luật bảo vệ người gửi tiền, mỗi người được bảo vệ đến 100 triệu won. Trung tâm khách hàng 1566-7711</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/drv.js?v=2"></script>
+</body>
+</html>

@@ -63,8 +63,6 @@
     .seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 999px; background: rgba(120,20,40,.06); }
     .seg button { position: relative; min-height: 46px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text2); cursor: pointer; transition: all .5s var(--ease); }
     .seg button.is-on { background: #fff; color: var(--amber-t); box-shadow: 0 6px 16px -8px rgba(120,20,40,.35); }
-    .seg button .soon { display: block; font-size: 11.5px; font-weight: 600; color: var(--text2); line-height: 1.2; }
-    .seg button.is-wait { color: rgba(62,45,49,.75); }
     .seg--2 { grid-template-columns: 1fr 1fr; background: rgba(120,20,40,.07); }
     .lang-pick { margin-top: 14px; }
     .age { margin-top: 14px; max-width: calc(50% - 6px); }
@@ -118,9 +116,9 @@
               <span class="lab">고객 언어 <small>제안서·카톡 문장이 이 언어로 나가요</small></span>
               <div class="seg" role="group" aria-label="고객 언어">
                 <button type="button" class="is-on" data-lang="">한국어</button>
-                <button type="button" class="is-wait" data-lang="zh">中文<span class="soon">준비 중</span></button>
-                <button type="button" class="is-wait" data-lang="ru">Русский<span class="soon">준비 중</span></button>
-                <button type="button" class="is-wait" data-lang="vi">Tiếng Việt<span class="soon">준비 중</span></button>
+                <button type="button" data-lang="zh">中文</button>
+                <button type="button" data-lang="ru">Русский</button>
+                <button type="button" data-lang="vi">Tiếng Việt</button>
               </div>
             </div>
             <div class="row" style="margin-top:14px">
@@ -156,7 +154,7 @@
               <a class="btn btn--line" id="open" href="#" target="_blank" rel="noopener"><iconify-icon icon="solar:square-top-down-linear"></iconify-icon>새 창에서 보기</a>
               <button type="button" class="btn btn--line" id="reset"><iconify-icon icon="solar:restart-linear"></iconify-icon>고객 정보 지우기</button>
             </div>
-            <p class="hint">컨설턴트 이름과 전화번호만 이 기기에 기억되고, 고객 정보는 저장되지 않고 링크 안에만 담겨요. 보장 금액은 첫 가입제안서(20년납 20년만기) 기준으로 고정돼 있어요.</p>
+            <p class="hint">쓰던 내용은 이 기기에만 기억돼서, 뒤로 갔다 오거나 다시 열어도 이어서 쓸 수 있어요. 고객 정보는 3일이 지나면 자동으로 지워지고, "고객 정보 지우기"를 누르면 바로 지워져요. 보장 금액은 첫 가입제안서(20년납 20년만기) 기준으로 고정돼 있어요.</p>
           </div>
         </form>
       </div></div>
@@ -184,7 +182,9 @@
     const comma = (s) => { const d = digits(s).slice(0, 7); return d ? Number(d).toLocaleString('ko-KR') : ''; };
     const phoneFmt = (s) => { const d = digits(s).slice(0, 11); return d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}` : d; };
     // 번역이 준비된 언어만 여기에 넣는다 (한국어판 확정 후 zh·ru·vi 추가)
-    const READY_LANGS = [''];
+    const READY_LANGS = ['', 'zh', 'ru', 'vi'];
+    const DRAFT_KEY = 'driver-proposal-draft';
+    const DRAFT_DAYS = 3;
 
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -250,7 +250,12 @@
       return url.toString();
     }
 
+    // 카톡으로 보낼 안내 문장 (고객 언어)
     function greeting(v) {
+      const n0 = v.to; const c0 = v.c;
+      if (v.l === 'zh') return `${n0 ? `${n0}客户` : '尊敬的客户'}您好，${c0 ? `我是${c0}顾问。` : ''}给您发送我们沟通过的${v.f ? '含火灾保险的' : ''}驾驶人保险方案。您可以点击查看不同事故情况下最多能获得多少保障。请慢慢查看，有任何问题随时问我。\n`;
+      if (v.l === 'ru') return `${n0 ? `${n0}, з` : 'З'}дравствуйте! ${c0 ? `Это ваш консультант ${c0}. ` : ''}Отправляю предложение по страхованию водителя${v.f ? ' вместе со страхованием от пожара' : ''}, о котором мы говорили. Там можно нажать и посмотреть, сколько выплатят в разных ситуациях. Смотрите в удобное время и задавайте любые вопросы.\n`;
+      if (v.l === 'vi') return `Chào ${n0 ? `Quý khách ${n0}` : 'Quý khách'}, ${c0 ? `tôi là tư vấn viên ${c0}. ` : ''}Tôi gửi Quý khách bản đề xuất bảo hiểm lái xe${v.f ? ' kèm bảo hiểm cháy nổ' : ''} mà chúng ta đã trao đổi. Quý khách có thể bấm để xem mức chi trả tối đa trong từng tình huống. Cứ xem thoải mái, có thắc mắc gì cứ hỏi tôi nhé.\n`;
       const n = v.to ? `${v.to} 고객님` : '고객님';
       const c = v.c ? `${v.c} 컨설턴트입니다. ` : '';
       const fire = v.f ? '화재보험까지 함께 담은 ' : '';
@@ -286,7 +291,14 @@
       timer = setTimeout(() => {
         if (link && link !== lastLink) { lastLink = link; $('frame').src = link; }
       }, 700);
-      try { localStorage.setItem(KEY, JSON.stringify({ c: v.c, p: $('p').value.trim() })); } catch (e) { /* 저장 불가 환경 */ }
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ c: v.c, p: $('p').value.trim() }));
+        if (v.to || v.age || v.d || v.f) {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({ to: v.to, age: v.age, d: v.d, f: v.f, l: v.l, c6: v.c6, t: Date.now() }));
+        } else {
+          localStorage.removeItem(DRAFT_KEY);
+        }
+      } catch (e) { /* 저장 불가 환경 */ }
     }
 
     function toast(msg) {
@@ -314,10 +326,35 @@
     });
     $('reset').addEventListener('click', () => {
       ['to', 'age', 'd', 'f'].forEach((id) => { $(id).value = ''; });
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* 저장 불가 환경 */ }
+      setChoice('data-lang', ''); lang = '';
+      setChoice('data-c6', '1000'); c6 = '1000';
       render();
       $('to').focus();
     });
+
+    // 쓰던 내용 이어서 쓰기: 뒤로 갔다 오거나 다시 열어도 그대로 (이 기기에만, 3일 뒤 자동 삭제)
+    function setChoice(attr, value) {
+      document.querySelectorAll(`[${attr}]`).forEach((x) => x.classList.toggle('is-on', x.getAttribute(attr) === value));
+    }
+    function restoreDraft() {
+      try {
+        const dr = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+        if (!dr) return;
+        if (!dr.t || Date.now() - dr.t > DRAFT_DAYS * 86400000) { localStorage.removeItem(DRAFT_KEY); return; }
+        $('to').value = dr.to || '';
+        $('age').value = dr.age || '';
+        $('d').value = comma(dr.d);
+        $('f').value = comma(dr.f);
+        if (READY_LANGS.includes(dr.l)) { lang = dr.l; setChoice('data-lang', lang); }
+        if (dr.c6 === '500' || dr.c6 === '1000') { c6 = dr.c6; setChoice('data-c6', c6); }
+        if (dr.to || dr.d) toast('쓰던 내용을 불러왔어요. 새로 쓰려면 "고객 정보 지우기"를 누르세요');
+      } catch (e) { /* 저장 불가 환경 */ }
+    }
+    restoreDraft();
     render();
+    // 뒤로 가기로 돌아왔을 때(페이지가 그대로 복원된 경우)도 미리보기·링크를 다시 맞춘다
+    window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
   })();
   </script>
 </body>

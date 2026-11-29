@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+    // "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+    (() => {
+      try {
+        if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+        if (new URLSearchParams(location.search).get('inapp') === '1') return;
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+    })();
+  </script>
+  <title>Предложение по страхованию водителя</title>
+  <meta name="description" content="Предложение по страхованию водителя: примирение с потерпевшим, штрафы, адвокат и лечение травм. Можно недорого добавить страхование от пожара.">
+  <meta name="theme-color" content="#FFF7F8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="С момента, когда Вы садитесь за руль, до возвращения домой">
+  <meta property="og:description" content="Предложение по страхованию водителя · можно недорого добавить страхование от пожара">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/driver-proposal/assets/og-ru.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/driver-proposal/ru/">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = { corePlugins: { preflight: false }, theme: { extend: { fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/drv.css?v=2">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- INTRO -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__beam"></div>
+    <div class="intro__beam intro__beam--r"></div>
+    <div class="intro__inner">
+      <p class="intro__eyebrow">DRIVER &amp; HOME PROPOSAL</p>
+      <p class="intro__to"><span class="js-name">Уважаемый клиент</span>, для Вас</p>
+      <p class="intro__title">Путеводитель по страхованию водителя</p>
+      <span class="intro__line"></span>
+      <p class="intro__from m-con"><span data-v="consultant"></span> Ваш консультант</p>
+    </div>
+  </div>
+
+  <a href="#top" class="brandpill">
+    <span class="brandpill__dot"></span>
+    <span>Предложение по страхованию водителя</span>
+    <span class="brandpill__no m-con"><span data-v="consultant"></span> консультант</span>
+  </a>
+
+  <nav class="dock" id="dock" aria-label="Переход по разделам">
+    <a href="#why" data-dock="why">Зачем это нужно</a>
+    <a href="#sim" data-dock="sim">Ситуации при ДТП</a>
+    <a href="#lawyer" data-dock="lawyer">Адвокат</a>
+    <a href="#cover" data-dock="cover">Покрытие</a>
+    <a href="#price" data-dock="price">Взносы</a>
+    <a href="#fire" data-dock="fire">Страхование от пожара</a>
+    <a href="#ask" data-dock="ask" class="dock__ask">Связаться</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow" data-reveal>Driver Care Proposal</span>
+          <h1 class="hero__title" data-split><span class="js-name">Уважаемый клиент</span>,<br>с момента, когда Вы садитесь за руль,<br><em>до возвращения домой</em></h1>
+          <p class="hero__meta" data-reveal style="--i:2">
+            <span class="m-age"><iconify-icon icon="solar:user-linear"></iconify-icon><span data-v="age"></span> оформление</span>
+            <span class="m-con"><iconify-icon icon="solar:user-id-linear"></iconify-icon>Ответственный консультант <span data-v="consultant"></span> </span>
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon>Взносы 20 лет · срок 20 лет · без пересмотра взноса</span>
+          </p>
+          <p class="lead" data-reveal style="--i:3">Автостраховка покрывает ответственность перед другими людьми. Страхование водителя помогает оплатить <b>примирение с потерпевшим, штрафы и адвоката</b> и помогает, <b>если Вы получили травму</b>. <span class="m-fp">Сюда также включено страхование от пожара.</span><span class="m-nofp">Вы также можете недорого добавить страхование от пожара.</span></p>
+          <div class="hero__price" data-reveal style="--i:4">
+            <div class="bezel"><div class="bezel__core hp">
+              <div class="hp__top"><span class="hp__label"><span class="m-fp">Водитель + пожар · </span>взнос в месяц</span><span class="hp__day">около <span data-v="day">898</span> вон в день</span></div>
+              <p class="hp__num num"><span data-count-key="total" data-count="26948">26,948</span><small> вон</small></p>
+              <div class="hp__bar m-fp" aria-hidden="true"><i id="barD" style="width:67%"></i><i id="barF" style="width:33%"></i></div>
+              <div class="hp__rows m-fp">
+                <div><span>Страхование водителя</span><b class="num"><span data-v="d">18,034</span> вон</b></div>
+                <div><span>Страхование от пожара</span><b class="num"><span data-v="f">8,914</span> вон</b></div>
+              </div>
+            </div></div>
+          </div>
+          <div class="hero__btns" data-reveal style="--i:5">
+            <a href="#sim" class="cta cta--main" data-magnetic><span>Посмотреть ситуации при ДТП</span><span class="cta__ic"><iconify-icon icon="solar:arrow-right-down-linear"></iconify-icon></span></a>
+            <a href="#fire" class="cta cta--ghost" data-magnetic><span>Посмотреть страхование от пожара</span><span class="cta__ic"><iconify-icon icon="solar:home-2-linear"></iconify-icon></span></a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal style="--i:2">
+          <div class="scene" data-parallax="-0.05">
+            <img class="art" src="../assets/hero.webp" width="900" height="1125" alt="Красная машина едет домой по дороге в розовых лучах заката" decoding="async" fetchpriority="high">
+          </div>
+          <div class="fbadge fbadge--1"><iconify-icon icon="solar:hand-money-linear"></iconify-icon><div><small>Компенсация по уголовному делу</small><b>до 200 млн вон</b></div></div>
+          <div class="fbadge fbadge--2"><iconify-icon icon="solar:scale-linear"></iconify-icon><div><small>С допроса в полиции</small><b>Адвокат от страховой</b></div></div>
+          <div class="fbadge fbadge--3"><iconify-icon icon="solar:home-smile-linear"></iconify-icon><div><small>Ущерб от пожара</small><b>до 400 млн вон</b></div></div>
+        </div>
+      </div>
+      <a href="#why" class="scrollcue" aria-label="Вниз"><span>Прокрутите вниз</span><i></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- ============ WHY ============ -->
+    <section class="sec why" id="why">
+      <div class="wrap why__grid">
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>Чем это отличается от автостраховки</span>
+          <h2 class="h2" data-split>После одного ДТП<br>может возникнуть <em>три вида</em> ответственности</h2>
+          <p class="lead" data-reveal>Автостраховка покрывает лечение другого человека и ремонт машины. Но <b>расходы по уголовному делу</b> и <b>травмы самого водителя</b> остаются за пределами одной только автостраховки. Страхование водителя помогает с ними.</p>
+        </div>
+        <div class="stack">
+          <div class="layer" data-reveal style="--i:1">
+            <span class="layer__ic"><iconify-icon icon="solar:wheel-angle-linear"></iconify-icon></span>
+            <div><p class="layer__t">Лечение другого человека · ремонт машины</p><p class="layer__d">Гражданская ответственность · Ваша автостраховка</p></div>
+            <span class="layer__who">Автостраховка</span>
+          </div>
+          <div class="layer is-key" data-reveal style="--i:2">
+            <span class="layer__ic"><iconify-icon icon="solar:shield-check-linear"></iconify-icon></span>
+            <div><p class="layer__t">Примирение с потерпевшим · штраф · адвокат</p><p class="layer__d">Уголовная ответственность · грубое нарушение ПДД, ДТП в школьной зоне</p></div>
+            <span class="layer__who">Страхование водителя</span>
+          </div>
+          <div class="layer is-key" data-reveal style="--i:3">
+            <span class="layer__ic"><iconify-icon icon="solar:health-linear"></iconify-icon></span>
+            <div><p class="layer__t">Если водитель получил травму</p><p class="layer__d">Лечение по степени травмы · освобождение от взносов при тяжёлой травме</p></div>
+            <span class="layer__who">Страхование водителя</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIM ============ -->
+    <section class="sec sim" id="sim">
+      <div class="wrap">
+        <div class="sim__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Попробуйте выбрать</span>
+            <h2 class="h2" data-split>Если это случится,<br><em>какой лимит</em> предусмотрен?</h2>
+          </div>
+          <p class="lead" data-reveal>Выберите ситуацию и передвиньте ползунок. Мы сразу покажем <b>лимит</b> по этому предложению.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Ситуация при ДТП" data-reveal style="--i:1">
+          <button type="button" class="tab is-on" role="tab" aria-selected="true" data-tab="s1"><iconify-icon icon="solar:traffic-linear"></iconify-icon>ДТП из-за нарушения сигнала</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s2"><iconify-icon icon="solar:backpack-linear"></iconify-icon>ДТП в школьной зоне</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s3"><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>Другой человек тяжело ранен</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="s4"><iconify-icon icon="solar:health-linear"></iconify-icon>Я получил травму</button>
+        </div>
+
+        <div class="panel is-on" id="s1" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">При грубом нарушении ПДД,<br>например проезде на красный или выезде на встречную, пострадал другой человек</p>
+              <p class="panel__p">За такое ДТП с грубым нарушением ПДД возможно уголовное наказание даже при наличии комплексной автостраховки. Самые большие расходы могут быть связаны с примирением с потерпевшим.</p>
+              <div class="ctl">
+                <div class="ctl__head"><span>Срок лечения по диагнозу потерпевшего</span><b class="num"><span id="w1">8</span><small> нед.</small></b></div>
+                <input type="range" id="r1" min="1" max="32" value="8" aria-label="Срок лечения потерпевшего в неделях">
+                <div class="ctl__scale"><span>1 нед.</span><span>10 нед.</span><span>20 нед.</span><span>30+ нед.</span></div>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Лимит по этому предложению</p>
+              <div class="pay pay--main" id="p1main">
+                <p class="pay__name">Компенсация по уголовному делу<small id="p1why">Диагноз от 6 до 10 недель</small></p>
+                <p class="pay__amt num" id="p1amt">20 млн вон</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Расходы на адвоката<small>Адвокат от страховой с допроса в полиции или возмещение расходов</small></p>
+                <p class="pay__amt num">5 млн вон</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Штраф за вред людям<small>Сумма назначенного штрафа · за одно ДТП</small></p>
+                <p class="pay__amt num">20 млн вон</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s2" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">В школьной зоне<br>пострадал ребёнок</p>
+              <p class="panel__p">ДТП в школьной зоне считается грубым нарушением ПДД и может повлечь более строгое наказание и крупный штраф. В этом предложении лимит штрафа в школьной зоне отдельно повышен до 30 млн вон.</p>
+              <div class="chips" role="group" aria-label="Срок лечения по диагнозу">
+                <button type="button" class="chip is-on" data-s2="lt6">Диагноз ребёнка менее 6 недель</button>
+                <button type="button" class="chip" data-s2="ge6">Диагноз ребёнка от 6 недель</button>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Лимит по этому предложению</p>
+              <div class="pay pay--main" id="p2main">
+                <p class="pay__name">Компенсация по уголовному делу<small id="p2why">Грубое нарушение ПДД, диагноз менее 6 недель · от 4 до 6 недель</small></p>
+                <p class="pay__amt num" id="p2amt">10 млн вон</p>
+                <p class="pay__warn m-c6low" id="p2warn"><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>Лимит ниже рекомендуемых 10 млн вон</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Компенсация при ДТП с ребёнком в школьной зоне<small>Отдельное покрытие: ребёнку менее 13 лет, диагноз менее 42 дней</small></p>
+                <p class="pay__amt num">5 млн вон</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Штраф в школьной зоне<small>При назначении повышенного штрафа за смерть или травму ребёнка</small></p>
+                <p class="pay__amt num">30 млн вон</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s3" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">Обычное ДТП без грубого нарушения ПДД,<br>но другой человек тяжело ранен</p>
+              <p class="panel__p">Даже при обычном ДТП при тяжёлом вреде может понадобиться примирение в рамках уголовного дела. Лимит зависит от ситуации.</p>
+              <div class="chips" role="group" aria-label="Тяжесть вреда">
+                <button type="button" class="chip is-on" data-s3="g13">Травма другого человека 1–3 степени</button>
+                <button type="button" class="chip" data-s3="sue">Тяжёлый вред · дело передано в суд</button>
+                <button type="button" class="chip" data-s3="drop">Тяжёлый вред · отказ от обвинения / дело не передано в прокуратуру</button>
+                <button type="button" class="chip" data-s3="death">Другой человек погиб</button>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Лимит по этому предложению</p>
+              <div class="pay pay--main" id="p3main">
+                <p class="pay__name">Компенсация по уголовному делу<small id="p3why">Обычное ДТП · травма другого человека 1–3 степени</small></p>
+                <p class="pay__amt num" id="p3amt">200 млн вон</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Расходы на адвоката<small>При задержании, обвинении или выполнении условий страхования</small></p>
+                <p class="pay__amt num">5 млн вон</p>
+              </div>
+              <div class="pay">
+                <p class="pay__name">Штраф за вред людям<small>Сумма назначенного штрафа · за одно ДТП</small></p>
+                <p class="pay__amt num">20 млн вон</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel" id="s4" role="tabpanel">
+          <div class="bezel"><div class="bezel__core panel__core">
+            <div class="panel__story">
+              <p class="panel__q">Я получил травму<br>за рулём</p>
+              <p class="panel__p">Расходы на лечение зависят от степени травмы при ДТП по корейской таблице 1–14: 1-я степень самая тяжёлая. При 1–3 степени выплачиваются обе суммы покрытия.</p>
+              <div class="ctl">
+                <div class="ctl__head"><span>Моя степень травмы</span><b class="num"><span id="g4">5</span><small> степень</small></b></div>
+                <input type="range" id="r4" min="1" max="14" value="10" aria-label="Степень травмы (вправо тяжелее)">
+                <div class="ctl__scale"><span>Легче: 14-я степень</span><span>Тяжелее: 1-я степень</span></div>
+              </div>
+            </div>
+            <div class="panel__pay">
+              <p class="pay__cap">Сумма по этому предложению</p>
+              <div class="pay pay--main" id="p4main">
+                <p class="pay__name">Всего на лечение травмы при ДТП<small id="p4why">Для 5-й степени</small></p>
+                <p class="pay__amt num" id="p4amt">4,5 млн вон</p>
+              </div>
+              <div class="pay pay--waive" id="p4waive">
+                <p class="pay__name">Освобождение от оставшихся взносов<small>При травме 1–7 степени дальнейшие взносы за покрытие платить не нужно</small></p>
+                <p class="pay__amt" id="p4wtxt">Применяется</p>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <p class="sim__note" data-reveal><iconify-icon icon="solar:info-circle-linear"></iconify-icon><span>Указаны <b>максимальные лимиты</b> по этому предложению. Компенсация по уголовному делу выплачивается в пределах фактически уплаченной суммы примирения, штраф — в пределах назначенной суммы и лимита. ДТП в состоянии опьянения, без прав, под действием наркотиков и при оставлении места ДТП не покрываются. Точные условия выплаты мы проверим вместе по условиям страхования.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ LAWYER ============ -->
+    <section class="sec lawyer" id="lawyer">
+      <div class="wrap">
+        <div class="lw__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Адвокат от страховой</span>
+            <h2 class="h2" data-split>Ещё до допроса в полиции<br><em>адвокат</em> будет рядом</h2>
+            <p class="lead" data-reveal>Если ДТП стало уголовным делом, слова на первом допросе в полиции могут повлиять на весь процесс. <b>Одного звонка в Meritz Fire</b> достаточно, чтобы <b>страховая направила адвоката</b> из партнёрской юридической фирмы. При желании Вы можете сами нанять адвоката и получить возмещение расходов.</p>
+          </div>
+          <div data-reveal style="--i:1">
+            <div class="artcard"><img class="art" src="../assets/lawyer.webp" width="1100" height="825" alt="Адвокат объясняет ситуацию обеспокоенному водителю" loading="lazy" decoding="async"><span class="artcard__chip"><iconify-icon icon="solar:phone-calling-rounded-linear"></iconify-icon>Один звонок — и приедет адвокат</span></div>
+          </div>
+        </div>
+        <div class="swap swap--row">
+            <div class="swap__box" data-reveal style="--i:1">
+              <span class="swap__ic"><iconify-icon icon="solar:document-add-linear"></iconify-icon></span>
+              <div><span class="swap__tag">Раньше</span><p>Нужно было самим найти и нанять адвоката, сначала оплатить его услуги, а затем обратиться в страховую.</p></div>
+            </div>
+            <iconify-icon class="swap__arrow" icon="solar:arrow-down-linear" aria-hidden="true"></iconify-icon>
+            <div class="swap__box swap__box--new" data-reveal style="--i:2">
+              <span class="swap__ic"><iconify-icon icon="solar:phone-calling-rounded-linear"></iconify-icon></span>
+              <div><span class="swap__tag">Теперь</span><p>После одного звонка <b>страховая сама направит адвоката</b>. Вам будет проще обойтись без предварительной оплаты его услуг.</p></div>
+            </div>
+          </div>
+
+        <div class="courts">
+          <div class="court" style="--i:0"><div class="court__top"><b>1-я инстанция</b><span>Рядом с допроса в полиции</span></div><iconify-icon icon="solar:scale-linear"></iconify-icon><p>Адвокат от страховой</p><p class="court__zero">Доплата <b class="num">0 вон</b></p></div>
+          <div class="court" style="--i:1"><div class="court__top"><b>2-я инстанция</b><span>Помощь продолжается при апелляции</span></div><iconify-icon icon="solar:document-text-linear"></iconify-icon><p>Адвокат для апелляции</p><p class="court__zero">Доплата <b class="num">0 вон</b></p></div>
+          <div class="court" style="--i:2"><div class="court__top"><b>3-я инстанция</b><span>Помощь до кассации</span></div><iconify-icon icon="solar:buildings-3-linear"></iconify-icon><p>Адвокат для кассации</p><p class="court__zero">Доплата <b class="num">0 вон</b></p></div>
+        </div>
+
+        <div class="lw__grid">
+          <div class="lw__card" data-reveal>
+            <h3>Разница в расходах на адвоката<small>Пример: предполагается плата за каждую инстанцию</small></h3>
+            <div class="cost">
+              <div class="cost__row"><span>Нанять самостоятельно</span><div class="cost__track"><span class="cost__fill cost__fill--self" data-grow="1"></span></div><b class="num">10 млн вон</b></div>
+              <div class="cost__split"><span>1-я инстанция: 5 млн</span><span>2-я инстанция: 2,5 млн</span><span>3-я инстанция: 2,5 млн</span></div>
+              <div class="cost__row cost__row--free"><span>Адвокат от страховой</span><div class="cost__track"><span class="cost__fill cost__fill--free" data-grow="0.02"></span></div><b class="num">0 вон</b></div>
+            </div>
+            <p class="fine" style="margin-top:16px">Фактические расходы и возмещение зависят от условий договора и страхования. Пример действует при выполнении условий помощи и в пределах её объёма.</p>
+          </div>
+          <div class="lw__card" data-reveal style="--i:1">
+            <h3>Как это происходит</h3>
+            <ol class="flow">
+              <li><div><b>Сообщите о ДТП</b><span>Сообщите о ДТП, по которому возбуждено уголовное дело</span></div></li>
+              <li><div><b>Запросите адвоката от страховой</b><span>Рассмотрение занимает около 3 рабочих дней с момента возврата документов по заявлению</span></div></li>
+              <li><div><b>Проверка партнёрской фирмой</b><span>После одобрения дело передают фирме</span></div></li>
+              <li><div><b>Помощь по делу</b><span>После договора поручения помогают на всех этапах: полиция, прокуратура и суд</span></div></li>
+              <li><div><b>Завершение дела</b><span>Когда дело завершится, помощь тоже закончится</span></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="who" data-reveal>
+          <div><iconify-icon icon="solar:heart-broken-linear"></iconify-icon>ДТП со смертью другого человека</div>
+          <div><iconify-icon icon="solar:traffic-linear"></iconify-icon>Травма другого человека при грубом нарушении ПДД, например проезде на красный</div>
+          <div><iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>Травма другого человека 1–3 степени при обычном ДТП</div>
+          <div><iconify-icon icon="solar:shield-warning-linear"></iconify-icon>Задержание или передача дела в суд</div>
+        </div>
+        <div class="net" data-reveal>
+          <div><b>6 партнёрских юридических фирм по всей стране</b><br><span>После обращения в центр поддержки Вас сразу свяжут с ближайшей партнёрской фирмой</span></div>
+          <div class="net__dots" aria-hidden="true"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i></div>
+        </div>
+        <p class="fine" data-reveal style="margin-top:16px">Помощь адвоката от страховой также действует при оформлении покрытия расходов на адвоката (Ⅲ) с 1 января 2026 года. Помощь не предоставляется при ДТП в состоянии опьянения, без прав, под действием наркотиков и при оставлении места ДТП. Круг получателей и условия определяются условиями страхования и проверкой страховой.</p>
+      </div>
+    </section>
+
+    <!-- ============ COVER ============ -->
+    <section class="sec cover" id="cover">
+      <div class="wrap">
+        <span class="eyebrow eyebrow--ko" data-reveal>Покрытие водителя с первого взгляда</span>
+        <h2 class="h2" data-split>Для ситуаций<br><em>за рулём</em> предусмотрено покрытие</h2>
+
+        <div class="bento">
+          <article class="cell cell--8" data-reveal data-spot>
+            <span class="cell__tag">Главное</span>
+            <span class="cell__ic"><iconify-icon icon="solar:hand-money-linear"></iconify-icon></span>
+            <h3>Компенсация по уголовному делу (на примирение с потерпевшим)</h3>
+            <p class="cell__amt num">До 200 млн вон <small>· на каждого потерпевшего</small></p>
+            <p>При соблюдении условий покрывается ДТП не только во время вождения, но и сразу после выхода из машины. При грубом нарушении ПДД лимит растёт в зависимости от срока лечения потерпевшего по диагнозу.</p>
+            <div class="ladder" aria-label="Лимиты при грубом нарушении ПДД по сроку лечения">
+              <div class="ladder__row"><span>Менее 4 недель</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.025"></span></div><b class="num" data-v="c6half">5 млн</b></div>
+              <div class="ladder__row"><span>4–6 недель</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.05"></span></div><b class="num" data-v="c6full">10 млн</b></div>
+              <div class="ladder__row"><span>6–10 недель</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.1"></span></div><b class="num">20 млн</b></div>
+              <div class="ladder__row"><span>10–20 недель</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.4"></span></div><b class="num">80 млн</b></div>
+              <div class="ladder__row"><span>20–25 недель</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.5"></span></div><b class="num">100 млн</b></div>
+              <div class="ladder__row"><span>25–30 недель</span><div class="ladder__track"><span class="ladder__fill" data-grow="0.75"></span></div><b class="num">150 млн</b></div>
+              <div class="ladder__row"><span>От 30 недель</span><div class="ladder__track"><span class="ladder__fill" data-grow="1"></span></div><b class="num">200 млн</b></div>
+            </div>
+          </article>
+          <article class="cell" data-reveal style="--i:1" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:scale-linear"></iconify-icon></span>
+            <h3>Расходы на адвоката при ДТП</h3>
+            <p class="cell__amt num">5 млн вон</p>
+            <p>После звонка <b>страховая сама направит партнёрского адвоката</b>. Вы также можете сами нанять адвоката и получить возмещение расходов.</p>
+          </article>
+          <article class="cell" data-reveal style="--i:2" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:bill-list-linear"></iconify-icon></span>
+            <h3>Штраф</h3>
+            <p class="cell__amt num">20 млн вон <small>· вред людям</small></p>
+            <p>За ДТП с ребёнком в школьной зоне — до <b>30 млн вон</b>, отдельно за вред имуществу — до <b>5 млн вон</b>.</p>
+          </article>
+          <article class="cell cell--6" data-reveal style="--i:1" data-spot>
+            <span class="cell__tag">Ваше здоровье</span>
+            <span class="cell__ic"><iconify-icon icon="solar:health-linear"></iconify-icon></span>
+            <h3>Лечение травм при ДТП (1–14 степень)</h3>
+            <p class="cell__amt num">1-я степень: до 60 млн вон</p>
+            <div class="grade">
+              <span class="is-top"><b>1-я</b>60 млн</span><span class="is-top"><b>2-я</b>42 млн</span><span class="is-top"><b>3-я</b>39 млн</span>
+              <span><b>4-я</b>9 млн</span><span><b>5-я</b>4,5 млн</span><span><b>6-я</b>2,4 млн</span><span><b>7-я</b>1,2 млн</span>
+              <span class="is-wide"><b>8–11-я</b>1 млн</span><span class="is-wide"><b>12–14-я</b>300 тыс.</span>
+            </div>
+          </article>
+          <article class="cell cell--6" data-reveal style="--i:2" data-spot>
+            <span class="cell__ic"><iconify-icon icon="solar:bolt-linear"></iconify-icon></span>
+            <h3>Другое покрытие водителя</h3>
+            <div class="split2">
+              <div><b class="num"><span data-v="c6full">10 млн</span> вон</b>Компенсация по уголовному делу (грубое нарушение ПДД, менее 6 недель)<span class="m-c6low warn-inline">Ниже рекомендуемых 10 млн вон</span></div>
+              <div><b class="num">5 млн вон</b>Расходы на адвоката при ДТП из-за внезапного ускорения</div>
+              <div><b class="num">50 млн вон</b>Смерть от травмы в ДТП за рулём</div>
+              <div><b class="num">500 тыс. вон</b>Эвакуация машины при ДТП вдали от дома</div>
+            </div>
+            <p>При операции после травмы лица, головы или шеи также выплачивается 100 тыс. вон за операцию при определённой травме внешности.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIFE ============ -->
+    <section class="sec life" id="life">
+      <div class="wrap">
+        <div class="life__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Даже после выхода из машины</span>
+            <h2 class="h2" data-split>Защита<br><em>также</em> в повседневной жизни</h2>
+          </div>
+          <p class="lead" data-reveal>Включена и ответственность в быту: например, если ребёнок испортил чужую вещь или вода из Вашей квартиры протекла к соседям снизу.</p>
+        </div>
+        <div class="strip">
+          <article class="lcard lcard--big" data-reveal style="--i:1">
+            <iconify-icon icon="solar:users-group-rounded-linear"></iconify-icon>
+            <h3>Ответственность семьи в быту</h3>
+            <p class="lcard__amt num">100 млн вон</p>
+            <p>Покрывает ущерб, причинённый семьёй другим людям в быту. Франшиза за ущерб имуществу — 200 тыс. вон, при протечке — 500 тыс. вон. Покрытие пересматривается каждые 3 года, максимум на 20 лет.</p>
+          </article>
+          <article class="lcard" data-reveal style="--i:2"><iconify-icon icon="solar:shield-warning-linear"></iconify-icon><h3>Вред от насильственного преступления</h3><p class="lcard__amt num">10 млн вон</p><p>При травме в результате насильственного преступления в быту</p></article>
+          <article class="lcard" data-reveal style="--i:3"><iconify-icon icon="solar:wheel-angle-linear"></iconify-icon><h3>Вред от агрессивного вождения из мести</h3><p class="lcard__amt num">1 млн вон</p><p>При решении прокуратуры по делу об агрессивном вождении из мести</p></article>
+          <article class="lcard" data-reveal style="--i:4"><iconify-icon icon="solar:chat-round-unread-linear"></iconify-icon><h3>Клевета в интернете</h3><p class="lcard__amt num">1 млн вон</p><p>Если виновному предъявлено обвинение</p></article>
+          <article class="lcard" data-reveal style="--i:5"><iconify-icon icon="solar:cart-large-minimalistic-linear"></iconify-icon><h3>Мошенничество при прямой сделке в интернете</h3><p class="lcard__amt num">500 тыс. вон</p><p>До 70% ущерба, если виновному предъявлено обвинение</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WAIVER ============ -->
+    <section class="sec waive" id="waive">
+      <div class="wrap">
+        <div class="bezel" data-reveal><div class="bezel__core waive__card">
+          <div class="waive__text">
+            <span class="eyebrow eyebrow--ko">С освобождением от взносов</span>
+            <h2 class="h2" data-split>При тяжёлой травме<br><em>оставшиеся взносы</em><br> можно не платить</h2>
+            <p class="lead">При тяжёлой травме в ДТП Вам не придётся дополнительно беспокоиться о взносах. Покрытие сохранится до окончания срока.</p>
+          </div>
+          <div class="waive__vis">
+            <div class="tl" aria-hidden="true"><span class="tl__track"></span><span class="tl__paid"></span><span class="tl__mark"></span></div>
+            <div class="tl__labels"><span>Оформление</span><span><b>ДТП</b> · освобождение с этого момента</span><span>Срок 20 лет</span></div>
+            <div class="waive__rule">
+              <div><iconify-icon icon="solar:check-circle-linear"></iconify-icon><span>При ДТП получена <b>травма 1–7 степени</b> </span></div>
+              <div><iconify-icon icon="solar:check-circle-linear"></iconify-icon><span>При травме в ДТП осталась <b>стойкая утрата трудоспособности 50% и более</b> </span></div>
+              <div><iconify-icon icon="solar:info-circle-linear"></iconify-icon><span>Из-за этой функции взнос немного выше. Некоторые дополнительные покрытия не освобождаются от взносов.</span></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ PRICE ============ -->
+    <section class="sec price" id="price">
+      <div class="wrap price__grid">
+        <div data-reveal>
+          <div class="donut" id="donut">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="d-bg" cx="100" cy="100" r="84"/>
+              <circle class="d-a" id="dA" cx="100" cy="100" r="84" stroke-dasharray="0 528"/>
+              <circle class="d-b m-fp" id="dB" cx="100" cy="100" r="84" stroke-dasharray="0 528"/>
+            </svg>
+            <div class="donut__mid">
+              <small>В месяц</small>
+              <b class="num"><span data-count-key="total" data-count="26948">26,948</span> вон</b>
+              <span>около <span data-v="day">898</span> вон в день</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>Взносы</span>
+          <h2 class="h2" data-split>После оформления<br><em>на 20 лет</em></h2>
+          <p class="lead" data-reveal>Большая часть покрытия без пересмотра взноса: он не растёт 20 лет. Только ответственность семьи в быту пересматривается каждые 3 года.</p>
+          <div class="prows" data-reveal style="--i:2">
+            <div class="prow"><i></i><div><b>Страхование водителя</b><small>Компенсация · адвокат · штраф · лечение травм · защита в быту</small></div><span class="prow__n num"><span data-v="d">18,034</span> вон</span></div>
+            <div class="prow prow--f m-fp"><i></i><div><b>Страхование от пожара</b><small>Пожар · протечка · временное жильё · ответственность</small></div><span class="prow__n num"><span data-v="f">8,914</span> вон</span></div>
+          </div>
+          <div class="terms" data-reveal style="--i:3">
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon>Взносы 20 лет · срок 20 лет</span>
+            <span><iconify-icon icon="solar:card-linear"></iconify-icon>Ежемесячно · автоплатёж</span>
+            <span><iconify-icon icon="solar:lock-keyhole-linear"></iconify-icon>Без пересмотра взноса</span>
+            <span><iconify-icon icon="solar:shield-plus-linear"></iconify-icon>С освобождением от взносов</span>
+          </div>
+          <p class="fine" data-reveal style="--i:4; margin-top:18px">Это страхование ради покрытия без накопления: при досрочном расторжении возврат будет очень небольшим. Взнос может немного измениться по результатам проверки до подачи заявления.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIRE ============ -->
+    <section class="sec fire" id="fire">
+      <canvas id="embers" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="fire__head">
+          <div>
+            <span class="eyebrow eyebrow--ko" data-reveal>Вместе со страхованием водителя</span>
+            <h2 class="fire__title" data-split>Страхование от пожара<br><em>можно недорого</em> добавить</h2>
+            <p class="lead" data-reveal>Добавив покрытие от пожара к страхованию водителя, Вам не придётся оформлять его отдельно. Оно поможет при пожаре, протечке или если нельзя остаться дома.</p>
+          </div>
+          <div data-reveal style="--i:2">
+            <div class="artcard artcard--home"><img class="art" src="../assets/home.webp" width="1100" height="825" alt="Уютный дом под розовым защитным куполом" loading="lazy" decoding="async"></div>
+            <div class="bezel fire__pricewrap"><div class="bezel__core fire__price">
+              <div class="m-fp">
+                <p class="fp__label">Дополнительное покрытие от пожара · в месяц</p>
+                <p class="fp__num num"><span data-count-key="f" data-count="8914">8,914</span><small> вон</small></p>
+                <div class="fp__sum"><span>Водитель <b class="num"><span data-v="d">18,034</span> вон</b> + пожар</span><span>Итого <b class="num"><span data-v="total">26,948</span> вон</b></span></div>
+              </div>
+              <div class="m-nofp">
+                <p class="fp__label">Добавить покрытие от пожара</p>
+                <p class="fp__ask">Мы сразу рассчитаем стоимость<br>по размеру и конструкции жилья</p>
+                <a href="#ask" class="cta cta--main" style="margin-top:18px" data-magnetic><span>Рассчитать страхование от пожара</span><span class="cta__ic"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span></a>
+              </div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="fire__bento">
+          <article class="fcell fcell--8" data-reveal data-spot>
+            <iconify-icon icon="solar:fire-linear"></iconify-icon>
+            <h3>Ущерб от пожара</h3>
+            <p class="fcell__amt num">400 млн вон <small>· ущерб от огня, взрыва или разрыва</small></p>
+            <div class="split2">
+              <div><b class="num">200 млн вон</b>Здание</div>
+              <div><b class="num">200 млн вон</b>Всё домашнее имущество</div>
+            </div>
+            <p>Также учитываются ущерб при тушении пожара и эвакуации и расходы на уборку остатков. Разницу, которой не хватает для нового строительства, покрывают расходы на восстановление жилья после пожара в размере <b>40 млн вон</b>.</p>
+          </article>
+          <article class="fcell" data-reveal style="--i:1" data-spot>
+            <iconify-icon icon="solar:buildings-2-linear"></iconify-icon>
+            <h3>Ответственность при пожаре</h3>
+            <p class="fcell__amt num">2 млрд вон <small>· ущерб имуществу за один случай</small></p>
+            <p>Если огонь из Вашего дома перекинется к соседям. При травме или смерти человека лимит — 100 млн вон на человека.</p>
+          </article>
+          <article class="fcell fcell--6" data-reveal style="--i:1" data-spot>
+            <iconify-icon icon="solar:waterdrops-linear"></iconify-icon>
+            <h3>При протечке<span class="drops" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+            <div class="leak">
+              <div class="leak__box"><small>Ущерб Вашему дому</small><b>Ущерб от протечки водопровода: 10 млн вон</b><p>Если лопнувшая труба залила Ваш дом (ремонт самой трубы исключён)</p></div>
+              <div class="leak__box"><small>Ущерб соседям снизу</small><b>Ответственность семьи в быту: 100 млн вон</b><p>Если вода из Вашего дома протекла к соседям снизу (франшиза 500 тыс. вон)</p></div>
+            </div>
+          </article>
+          <article class="fcell fcell--6" data-reveal style="--i:2" data-spot>
+            <iconify-icon icon="solar:bed-linear"></iconify-icon>
+            <h3>Временное жильё, если нельзя остаться дома</h3>
+            <p class="fcell__amt num">250 тыс. вон в день</p>
+            <p>Расходы семьи на проживание и питание во время ремонта после пожара, протечки, обрушения или проседания.</p>
+            <div class="split2">
+              <div><b class="num">400 млн вон</b>Ущерб от протечки спринклера</div>
+              <div><b class="num">5 млн вон</b>Ущерб от кражи из дома</div>
+            </div>
+          </article>
+        </div>
+        <p class="fine" data-reveal style="margin-top:22px">Страхование от пожара действует для застрахованного жилья. Взнос зависит от площади и конструкции дома. Покрытие протечек и спринклеров начинается через 90 дней после оформления.</p>
+      </div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="sec steps" id="steps">
+      <div class="wrap">
+        <span class="eyebrow eyebrow--ko" data-reveal>Как это происходит</span>
+        <h2 class="h2" data-split>Оформление в четыре шага</h2>
+        <ol class="steps__list">
+          <li style="--i:1"><span class="steps__dot num">1</span><b>Задайте вопросы</b><p>Напишите свои вопросы в KakaoTalk. Суммы покрытия тоже можно изменить.</p></li>
+          <li style="--i:2"><span class="steps__dot num">2</span><b>Вождение и работа</b><p>Пожалуйста, сообщите достоверно, водите ли Вы личную машину, кем работаете и пользуетесь ли мотоциклом.</p></li>
+          <li style="--i:3"><span class="steps__dot num">3</span><b>Утверждение и подпись</b><p>Ещё раз проверьте покрытие и условия выплат в условиях страхования и подпишите электронно.</p></li>
+          <li style="--i:4"><span class="steps__dot num">4</span><b>Начало покрытия</b><p>Покрытие начнётся после оплаты первого взноса. Мы сообщим, куда обращаться при ДТП.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ASK ============ -->
+    <section class="sec ask" id="ask">
+      <div class="wrap ask__grid">
+        <div>
+          <span class="eyebrow eyebrow--ko" data-reveal>Если у Вас есть вопросы</span>
+          <h2 class="ask__title" data-split>Смело<br>спрашивайте</h2>
+          <p class="lead" data-reveal>Нажмите кнопку, чтобы скопировать сообщение. Вставьте его в чат KakaoTalk и отправьте. <span class="m-con"> <b><span data-v="consultant"></span> консультант</b> </span> ответит Вам.</p>
+        </div>
+        <div>
+          <div class="ask__btns" data-reveal style="--i:2">
+            <button type="button" class="cta cta--main" data-magnetic data-copy-key="driver"><span>Узнать больше о страховании водителя</span><span class="cta__ic"><iconify-icon icon="solar:copy-linear"></iconify-icon></span></button>
+            <button type="button" class="cta cta--ghost" data-magnetic data-copy-key="fire"><span>Обсудить страхование от пожара</span><span class="cta__ic"><iconify-icon icon="solar:home-2-linear"></iconify-icon></span></button>
+            <a class="cta cta--ghost m-phone" id="callBtn" href="#ask" data-magnetic><span>Спросить по телефону</span><span class="cta__ic"><iconify-icon icon="solar:phone-calling-linear"></iconify-icon></span></a>
+          </div>
+          <button type="button" class="pdfbtn" id="pdfBtn" data-reveal style="--i:3"><iconify-icon icon="solar:file-download-linear"></iconify-icon>Сохранить этот путеводитель в PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__brand"><span>Meritz Fire · (무) 메리츠 운전자 상해 종합보험2610 (보험료 납입면제형)</span><span class="m-con">Ответственный консультант <span data-v="consultant"></span> </span></div>
+      <p>Этот путеводитель простыми словами объясняет предложение по страхованию (расчёт от 29 ноября 2026 года, взносы 20 лет, срок 20 лет, ежемесячная оплата). Оно составлено до проверки по правилам приёма и может измениться после утверждения. Обязательно проверьте заявление и описание продукта.</p>
+      <p>Указанные суммы являются лимитами. Фактическая выплата зависит от условий страхования и размера ущерба. ДТП в состоянии опьянения, без прав, под действием наркотиков и при оставлении места ДТП не покрываются. Если Вы начнёте постоянно пользоваться мотоциклом, электросамокатом и т. п., сообщите компании.</p>
+      <p>Страхователь может отозвать заявление в течение 15 дней после получения полиса и не позднее 30 дней после подачи заявления. По закону о защите вкладчиков защищено до 100 млн вон на человека. Центр поддержки клиентов: 1566-7711</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/drv.js?v=2"></script>
+</body>
+</html>
