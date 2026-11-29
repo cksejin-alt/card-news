@@ -354,6 +354,12 @@ section { position: relative; }
 .vs-card.best .core { background: var(--ink); color: #fff; }
 .vs-card.best .k, .vs-card.best .s { color: rgba(255,255,255,.7); }
 .vs-card.best .v { color: var(--mark); }
+/* 금액이 긴 카드: "공제"는 작은 윗줄, 금액은 한 줄 고정 + 카드 폭에 맞춰 글자 크기 조절 (opt-in: .vs-card.fit) */
+.vs-card.fit .core { container-type: inline-size; }
+.vs-card.fit .v { font-size: 2.3rem; font-size: clamp(1.9rem, 15cqi, 3.2rem); }
+.vs-card.fit .v .pre { display: block; font-family: 'Pretendard Variable', 'Pretendard', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0; opacity: .8; margin-bottom: 6px; }
+.vs-card.fit .v .amt { display: block; white-space: nowrap; }
+.vs-card.fit .s { text-wrap: pretty; }
 
 /* 계산기 */
 .calc .core { padding: 28px 24px; display: grid; gap: 24px; }
