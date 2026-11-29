@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>똑똑한 최저가 · 알뜰이</title>
+  <meta name="description" content="사진·품번이나 예산만 알려 주세요. 알뜰이가 더 나은 선택지를 찾고 쇼핑몰 가격 비교로 이어 드려요.">
+  <meta name="theme-color" content="#FFF8F0">
+  <!-- 내 컴퓨터에서는 비워 둬요. GitHub Pages로 올릴 때 scripts/publish-pages.mjs가 Worker 주소를 채워요. -->
+  <meta name="api-base" content="https://product-finder-api.bojang-plan.workers.dev">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com; script-src 'self'; connect-src https://product-finder-api.bojang-plan.workers.dev">
+  <link rel="icon" href="assets/mascot-hello.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="mesh" aria-hidden="true">
+    <span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span>
+  </div>
+
+  <nav class="nav" aria-label="상단">
+    <a class="brand" href="./">
+      <img src="assets/mascot-hello.svg" alt="" width="32" height="32">
+      <span>똑똑한 최저가</span>
+    </a>
+    <span class="nav-tag"><i class="ico i-monitor-bold-duotone" aria-hidden="true"></i>가전 · 디지털</span>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow reveal"><i class="ico i-stars-bold-duotone" aria-hidden="true"></i>사진 한 장이면 충분해요</p>
+        <h1 class="reveal" data-i="1">더 나은 선택도, 가격 비교도<br><span class="hl">알뜰이</span>가 도와드려요</h1>
+        <p class="sub reveal" data-i="2">품번이나 상품 사진을 넣으면 어떤 상품인지 알아보고, 같은 급의 더 좋은 모델과 사양을 나란히 비교해 드려요. 가격은 쇼핑몰 바로가기로 한 번에 확인해요.</p>
+        <ul class="hero-chips reveal" data-i="3" aria-label="할 수 있는 일">
+          <li><i class="ico i-shop-bold-duotone" aria-hidden="true"></i>쇼핑몰 바로 비교</li>
+          <li><i class="ico i-transfer-horizontal-bold-duotone" aria-hidden="true"></i>같은 값 더 좋은 상품</li>
+          <li><i class="ico i-wallet-money-bold-duotone" aria-hidden="true"></i>예산 맞춤 추천</li>
+        </ul>
+      </div>
+      <div class="hero-art reveal" data-i="2" aria-hidden="true">
+        <div class="hero-halo"></div>
+        <img class="mascot float" src="assets/mascot-hello.svg" alt="" width="260" height="260">
+        <img class="deco d1" src="assets/deco-star.svg" alt="">
+        <img class="deco d2" src="assets/deco-heart.svg" alt="">
+        <img class="deco d3" src="assets/deco-cloud.svg" alt="">
+        <img class="deco d4" src="assets/deco-star.svg" alt="">
+        <div class="bubble">어떤 걸 찾아볼까요?</div>
+      </div>
+    </header>
+
+    <div class="layout" id="app">
+      <aside class="side">
+        <div class="bezel reveal" data-i="1">
+          <div class="bezel-core panel">
+            <div class="tabs" role="tablist" aria-label="찾는 방법">
+              <span class="tab-thumb" aria-hidden="true"></span>
+              <button id="tabProduct" class="tab" role="tab" aria-selected="true" aria-controls="searchForm" type="button">
+                <i class="ico i-magnifer-bold-duotone" aria-hidden="true"></i>상품으로 찾기
+              </button>
+              <button id="tabBudget" class="tab" role="tab" aria-selected="false" aria-controls="budgetForm" type="button">
+                <i class="ico i-wallet-money-bold-duotone" aria-hidden="true"></i>예산으로 찾기
+              </button>
+            </div>
+
+            <form id="searchForm" class="form" role="tabpanel" aria-labelledby="tabProduct" novalidate>
+              <label class="drop" for="photoInput">
+                <input id="photoInput" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp">
+                <img id="photoPreview" alt="올린 사진 미리보기" hidden>
+                <span id="photoHint" class="drop-hint">
+                  <span class="drop-icon"><i class="ico i-camera-bold-duotone" aria-hidden="true"></i></span>
+                  <strong>상품 사진 · 스크린샷 올리기</strong>
+                  <small>품번이 보이게 찍으면 더 정확해요</small>
+                </span>
+              </label>
+              <button id="clearPhoto" type="button" class="ghost-btn" hidden>
+                <i class="ico i-close-circle-bold" aria-hidden="true"></i>사진 지우기
+              </button>
+
+              <div class="divider"><span>또는 직접 입력</span></div>
+
+              <label class="label" for="textInput">품번 · 상품명</label>
+              <div class="field">
+                <i class="ico i-pen-new-square-bold-duotone" aria-hidden="true"></i>
+                <input id="textInput" type="search" maxlength="100"
+                       placeholder="예: 27GR83Q, 갤럭시북5 프로" autocomplete="off" enterkeyhint="search">
+              </div>
+
+              <button class="cta" type="submit">
+                <span>알뜰이에게 물어보기</span>
+                <span class="cta-arrow"><i class="ico i-arrow-right-linear" aria-hidden="true"></i></span>
+              </button>
+              <p class="form-error" role="alert" hidden></p>
+            </form>
+
+            <form id="budgetForm" class="form" role="tabpanel" aria-labelledby="tabBudget" hidden novalidate>
+              <label class="label" for="categoryInput">찾으시는 품목 · 용도</label>
+              <div class="field">
+                <i class="ico i-cart-large-2-bold-duotone" aria-hidden="true"></i>
+                <input id="categoryInput" type="search" maxlength="50"
+                       placeholder="예: 사무용 데스크탑" autocomplete="off">
+              </div>
+              <div class="quick" aria-label="자주 찾는 품목">
+                <button type="button" class="chip-btn" data-category="사무용 데스크탑"><i class="ico i-monitor-bold-duotone" aria-hidden="true"></i>사무용 데스크탑</button>
+                <button type="button" class="chip-btn" data-category="27인치 QHD 모니터"><i class="ico i-monitor-bold-duotone" aria-hidden="true"></i>27인치 모니터</button>
+                <button type="button" class="chip-btn" data-category="노트북"><i class="ico i-laptop-bold-duotone" aria-hidden="true"></i>노트북</button>
+                <button type="button" class="chip-btn" data-category="게이밍 데스크탑"><i class="ico i-gamepad-bold-duotone" aria-hidden="true"></i>게이밍 PC</button>
+              </div>
+
+              <label class="label" for="budgetInput">예산</label>
+              <div class="field money">
+                <i class="ico i-wallet-money-bold-duotone" aria-hidden="true"></i>
+                <input id="budgetInput" type="number" inputmode="numeric" min="1" max="2000" step="1" placeholder="80">
+                <span class="unit">만 원</span>
+              </div>
+              <div class="quick" aria-label="예산 빠르게 고르기">
+                <button type="button" class="chip-btn small" data-budget="50">50만</button>
+                <button type="button" class="chip-btn small" data-budget="80">80만</button>
+                <button type="button" class="chip-btn small" data-budget="100">100만</button>
+                <button type="button" class="chip-btn small" data-budget="150">150만</button>
+              </div>
+
+              <button class="cta" type="submit">
+                <span>예산에 맞게 찾기</span>
+                <span class="cta-arrow"><i class="ico i-arrow-right-linear" aria-hidden="true"></i></span>
+              </button>
+              <p class="form-error" role="alert" hidden></p>
+            </form>
+          </div>
+        </div>
+      </aside>
+
+      <section class="main-col" aria-live="polite">
+        <div id="placeholder" class="guide reveal" data-i="2">
+          <p class="eyebrow"><i class="ico i-map-point-bold-duotone" aria-hidden="true"></i>이렇게 찾아드려요</p>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-no">1</span>
+              <span class="step-icon peach"><i class="ico i-camera-bold-duotone" aria-hidden="true"></i></span>
+              <strong>사진이나 품번 넣기</strong>
+              <p>알뜰이가 어떤 상품인지 알아봐요</p>
+            </li>
+            <li class="step">
+              <span class="step-no">2</span>
+              <span class="step-icon mint"><i class="ico i-shop-bold-duotone" aria-hidden="true"></i></span>
+              <strong>쇼핑몰에서 가격 확인</strong>
+              <p>다나와·네이버·쿠팡·11번가로 바로 이어 드려요</p>
+            </li>
+            <li class="step">
+              <span class="step-no">3</span>
+              <span class="step-icon sky"><i class="ico i-medal-ribbon-star-bold-duotone" aria-hidden="true"></i></span>
+              <strong>더 나은 선택 고르기</strong>
+              <p>같은 값에 더 좋은 상품, 조금 더 쓰면 좋은 상품까지</p>
+            </li>
+          </ol>
+          <img class="guide-mascot" src="assets/mascot-coin.svg" alt="" width="120" height="120">
+        </div>
+
+        <div id="loading" class="loading" hidden>
+          <img class="loading-mascot" src="assets/mascot-search.svg" alt="" width="140" height="140">
+          <p id="loadingText" class="loading-text">찾는 중이에요…</p>
+          <ol class="progress" aria-hidden="true"><li></li><li></li><li></li></ol>
+        </div>
+
+        <div id="results" hidden></div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p>알뜰이는 가격을 직접 조회하지 않아요. 가격은 각 쇼핑몰에서 확인해 주세요. 카드 할인·쿠폰·배송비에 따라 실제 결제 금액은 달라져요.</p>
+      <p>모델 추천과 사양 비교는 AI가 정리한 참고용 정보예요. 최신 모델은 빠져 있을 수 있어요.</p>
+    </footer>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
