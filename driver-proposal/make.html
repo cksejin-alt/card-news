@@ -250,6 +250,50 @@
       return url.toString();
     }
 
+    // 짧은 링크(…/p/코드): 링크 서버에 값을 맡기고 코드를 받는다. 카톡 미리보기 제목에 고객 성함도 들어간다.
+    // 서버에 연결이 안 되면 긴 링크를 그대로 쓴다.
+    const SHARE_BASE = 'https://care-proposal-link.bojang-plan.workers.dev/';
+    const shortPending = new Map(); // 긴 링크 → Promise<짧은 링크>
+    const shortReady = new Map();   // 긴 링크 → 짧은 링크
+    function shortLink(v) {
+      const long = buildDirect(v);
+      if (!long) return Promise.resolve('');
+      if (shortReady.has(long)) return Promise.resolve(shortReady.get(long));
+      if (!shortPending.has(long)) {
+        const body = `k=drv&${new URL(long).search.slice(1)}`;
+        const p = fetch(`${SHARE_BASE}new`, { method: 'POST', body, headers: { 'content-type': 'text/plain' } })
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+          .then((j) => { const s = j.url || long; shortReady.set(long, s); return s; })
+          .catch(() => long)
+          .finally(() => shortPending.delete(long));
+        shortPending.set(long, p);
+      }
+      return shortPending.get(long);
+    }
+    // 짧은 링크가 준비 중이어도 버튼을 누른 순간의 복사 권한이 유지되도록 ClipboardItem(약속된 내용) 사용
+    async function copyLater(textPromise) {
+      try {
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          await navigator.clipboard.write([new ClipboardItem({ 'text/plain': textPromise.then((t) => new Blob([t], { type: 'text/plain' })) })]);
+          return true;
+        }
+      } catch (e) { /* 아래 방법으로 다시 시도 */ }
+      return copy(await textPromise);
+    }
+    // 사용 통계: 링크를 복사하면 "링크 만듦" 1회 기록 (컨설턴트 이름만, 고객 정보는 보내지 않음)
+    const logged = new Set();
+    function logMade(v) {
+      const long = buildDirect(v);
+      if (!long || logged.has(long)) return;
+      logged.add(long);
+      const body = JSON.stringify({ c: v.c, mode: 'drv' });
+      try {
+        if (!(navigator.sendBeacon && navigator.sendBeacon(`${SHARE_BASE}log`, new Blob([body], { type: 'text/plain' })))) {
+          fetch(`${SHARE_BASE}log`, { method: 'POST', body, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(() => {});
+        }
+      } catch (e) { /* 기록 실패는 무시: 링크 복사에는 영향 없음 */ }
+    }
+
     // 카톡으로 보낼 안내 문장 (고객 언어)
     function greeting(v) {
       const n0 = v.to; const c0 = v.c;
@@ -281,15 +325,24 @@
       mode.querySelector('span').textContent = t2;
 
       const link = ageBad ? '' : buildDirect(v);
-      $('link').textContent = link || '—';
+      const cached = link ? shortReady.get(link) : '';
+      $('link').textContent = link ? (cached || '짧은 링크 만드는 중…') : '—';
       $('copyLink').disabled = !link;
       $('copyMsg').disabled = !link;
       $('open').classList.toggle('is-off', !link);
-      $('open').href = link || '#';
+      $('open').href = cached || link || '#';
 
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (link && link !== lastLink) { lastLink = link; $('frame').src = link; }
+        // 입력이 멈추면 짧은 링크를 미리 만들어 둔다
+        if (link && !cached) {
+          shortLink(v).then((s) => {
+            if (buildDirect(state()) !== link) return;
+            $('link').textContent = s;
+            $('open').href = s;
+          });
+        }
       }, 700);
       try {
         localStorage.setItem(KEY, JSON.stringify({ c: v.c, p: $('p').value.trim() }));
@@ -316,12 +369,15 @@
 
     ['c', 'to', 'age', 'p', 'd', 'f'].forEach((id) => $(id).addEventListener('input', render));
     $('copyLink').addEventListener('click', async () => {
-      const ok = await copy(buildDirect(state()));
+      const v = state();
+      const ok = await copyLater(shortLink(v));
+      if (ok) logMade(v);
       toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요');
     });
     $('copyMsg').addEventListener('click', async () => {
       const v = state();
-      const ok = await copy(greeting(v) + buildDirect(v));
+      const ok = await copyLater(shortLink(v).then((s) => greeting(v) + s));
+      if (ok) logMade(v);
       toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');
     });
     $('reset').addEventListener('click', () => {
