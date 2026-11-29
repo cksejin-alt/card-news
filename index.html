@@ -18,6 +18,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f6f4">
+<!-- 카카오톡 안에서 열면 곧바로 바깥 브라우저(크롬·사파리)로 넘기고, 카톡 창은 닫습니다 -->
+<style>
+  #kakaoJump { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; background: #f6f6f4; font-family: 'Pretendard', system-ui, sans-serif; color: #18181b; text-align: center; padding: 24px;
+    transition: opacity .5s cubic-bezier(0.16, 1, 0.3, 1); }
+  #kakaoJump .spin { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #f3c6cd; border-top-color: #e11d38; animation: kjspin .8s linear infinite; }
+  #kakaoJump p { margin: 0; font-size: 17px; font-weight: 700; word-break: keep-all; }
+  #kakaoJump button { margin-top: 6px; border: 0; background: #fff; color: #52525b; font: inherit; font-size: 14px; font-weight: 600;
+    padding: 12px 20px; border-radius: 9999px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 30px -14px rgba(0,0,0,.25); cursor: pointer; }
+  @keyframes kjspin { to { transform: rotate(360deg); } }
+</style>
+<script>
+  (function () {
+    var ua = navigator.userAgent;
+    if (!/KAKAOTALK/i.test(ua)) return;
+    var params = new URLSearchParams(location.search);
+    var tried = false;
+    try { tried = sessionStorage.getItem('sytool.jumped') === '1'; } catch (e) { /* 기록 불가 */ }
+    if (params.get('stay') === '1' || tried) return; /* 이미 한 번 시도했거나 "여기서 볼게요"를 고른 경우 */
+    try { sessionStorage.setItem('sytool.jumped', '1'); } catch (e) { /* 기록 불가 */ }
+
+    function savedLang() {
+      var v = null;
+      try { v = localStorage.getItem('toolkit.lang'); } catch (e) { /* 저장소 불가 */ }
+      if (!v) { var m = document.cookie.match(/(?:^|; )toolkit\.lang=([^;]*)/); if (m) v = decodeURIComponent(m[1]); }
+      return params.get('lang') || v || 'ko';
+    }
+    var MSG = {
+      ko: ['인터넷 창으로 여는 중이에요', '카카오톡에서 그냥 볼게요'],
+      zh: ['正在用浏览器打开', '就在 KakaoTalk 里看'],
+      vi: ['Đang mở bằng trình duyệt', 'Xem luôn trong KakaoTalk'],
+      ru: ['Открываем в браузере', 'Остаться в KakaoTalk']
+    };
+    var msg = MSG[savedLang()] || MSG.ko;
+
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+    var closeUrl = /iPad|iPhone|iPod/i.test(ua) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
+    var closer = setTimeout(function () { location.href = closeUrl; }, 900);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var box = document.createElement('div');
+      box.id = 'kakaoJump';
+      box.innerHTML = '<div class="spin"></div><p></p><button type="button"></button>';
+      box.querySelector('p').textContent = msg[0];
+      var stay = box.querySelector('button');
+      stay.textContent = msg[1];
+      stay.addEventListener('click', function () {
+        clearTimeout(closer);
+        box.style.opacity = '0';
+        setTimeout(function () { box.remove(); }, 500);
+      });
+      document.body.appendChild(box);
+      setTimeout(function () { box.querySelector('.spin').style.display = 'none'; }, 2500);
+    });
+  })();
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,8 +341,27 @@
       return true;
     }
 
-    function store(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* 저장 불가 환경은 기억만 생략 */ } }
-    function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    /* 언어·최근 도구는 브라우저 저장소 + 쿠키(1년) 두 곳에 저장. 저장소가 지워져도 쿠키로 기억합니다 */
+    var COOKIE_DAYS = 365;
+    function setCookie(key, val) {
+      try {
+        document.cookie = key + '=' + encodeURIComponent(val) + '; max-age=' + (COOKIE_DAYS * 86400) +
+          '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      } catch (e) { /* 쿠키 불가 환경 */ }
+    }
+    function getCookie(key) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + key.replace(/\./g, '\\.') + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+    function store(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) { /* 저장 불가 환경은 쿠키만 */ }
+      setCookie(key, val);
+    }
+    function load(key) {
+      var v = null;
+      try { v = localStorage.getItem(key); } catch (e) { /* 쿠키로 대체 */ }
+      return v || getCookie(key);
+    }
 
     function initialLang() {
       var q = new URLSearchParams(location.search).get('lang');
@@ -381,7 +456,7 @@
       document.title = txt.title;
       document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = txt[el.getAttribute('data-i18n')]; });
       document.getElementById('hint').innerHTML = esc(txt.hint)
-        .replace('{1}', '<span class="kbd">1</span>').replace('{6}', '<span class="kbd">6</span>');
+        .replace(/\{(\d)\}/g, '<span class="kbd">$1</span>');
       document.querySelectorAll('.lang button').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
       });
