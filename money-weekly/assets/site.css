@@ -560,3 +560,10 @@ section { position: relative; }
 .langs a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 @media print { .langs { display: none; } }
 @media (max-width: 420px) { .langs { gap: 5px; } .langs .g { display: none; } .langs a { font-size: 13px; padding: 8px 10px; } }
+
+/* 마감 지난 자료: 글은 그대로, 배지와 흐린 썸네일로 표시 (site.js 12) */
+.closed-badge { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; background: #E8590C; color: #fff; font-size: 12.5px; font-weight: 800; line-height: 1.3; vertical-align: middle; white-space: nowrap; }
+.closed-badge iconify-icon { font-size: 14px; }
+.item.is-closed .th img { filter: grayscale(1); opacity: .55; }
+.item.is-closed h5 { color: var(--muted); }
+.item .closed-badge { display: flex; width: max-content; margin: 6px 0 0; }

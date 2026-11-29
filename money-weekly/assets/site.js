@@ -269,4 +269,22 @@
     }
     range.addEventListener('input', calc); calc();
   }
+
+  // 12) 마감 지난 자료 표시: [data-end="YYYY-MM-DD"] 는 그날(한국 날짜)까지 유효. 지나면 글은 그대로 두고 '마감' 배지만 붙인다
+  var ends = document.querySelectorAll('[data-end]');
+  if (ends.length) {
+    var testDay = (location.search.match(/[?&]today=(\d{4}-\d{2}-\d{2})/) || [])[1];   // 확인용: ?today=2026-12-02
+    var today = testDay || new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    var lang = (document.documentElement.lang || 'ko').slice(0, 2);
+    var label = { ko: '마감', zh: '已截止', ru: 'Срок истёк', vi: 'Đã hết hạn' }[lang] || '마감';
+    Array.prototype.forEach.call(ends, function (el) {
+      if (today <= el.getAttribute('data-end') || el.querySelector('.closed-badge')) return;
+      el.classList.add('is-closed');
+      var b = document.createElement('span');
+      b.className = 'closed-badge';
+      b.innerHTML = '<iconify-icon icon="solar:alarm-sleep-bold" aria-hidden="true"></iconify-icon>' + label;
+      var tag = el.querySelector('.tag');
+      if (tag) tag.parentNode.insertBefore(b, tag.nextSibling); else el.insertBefore(b, el.firstChild);
+    });
+  }
 })();
