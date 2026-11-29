@@ -1,15 +1,26 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+    // "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+    (() => {
+      try {
+        if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+        if (new URLSearchParams(location.search).get('inapp') === '1') return;
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+    })();
+  </script>
   <title>운전자보험 제안서</title>
   <meta name="description" content="형사합의금, 벌금, 변호사 비용, 내 부상 치료비까지. 운전자보험과 함께 화재보험도 저렴하게 더하는 제안서예요.">
   <meta name="theme-color" content="#FFF7F8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="운전대를 잡는 순간부터, 집에 돌아온 뒤까지">
   <meta property="og:description" content="운전자보험 제안서 · 화재보험도 저렴하게 함께 가입할 수 있어요">
-  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/driver-proposal/assets/og.png">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/driver-proposal/assets/og.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://cksejin-alt.github.io/card-news/driver-proposal/">
@@ -343,7 +354,17 @@
     .net__dots i { width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; animation: pulseDot 1.8s ease-in-out infinite; animation-delay: calc(var(--d) * 200ms); }
     @keyframes pulseDot { 50% { transform: scale(1.6); opacity: .5; } }
     @media (max-width: 860px) { .lw__head, .lw__grid { grid-template-columns: 1fr; } .who { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { .courts { grid-template-columns: 1fr; } .courts::before { display: none; } .who { grid-template-columns: 1fr; } .cost__row { grid-template-columns: 84px 1fr auto; } }
+    @media (max-width: 640px) {
+      .courts { gap: 8px; margin-top: 36px; } .courts::before { top: 28px; }
+      .court { padding-bottom: 14px; border-radius: 18px; }
+      .court__top { padding: 12px 4px 10px; }
+      .court__top b { font-size: 26px; }
+      .court__top span { font-size: 13px; line-height: 1.35; }
+      .court iconify-icon, .court > p:not(.court__zero) { display: none; }
+      .court__zero { margin-top: 10px; font-size: 13.5px; }
+      .court__zero b { font-size: 26px; }
+    }
+    @media (max-width: 640px) { .who { grid-template-columns: 1fr; } .cost__row { grid-template-columns: 84px 1fr auto; } }
 
     /* ---------- COVER: 벤토 ---------- */
     .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 52px; }
@@ -1275,7 +1296,9 @@
         });
       };
       let lenis = null;
-      if (window.Lenis && !REDUCED) {
+      // 카카오톡 안의 인터넷 창은 관성 스크롤이 버벅여서 기본 스크롤을 쓴다
+      const IN_KAKAO = /KAKAOTALK/i.test(navigator.userAgent || '');
+      if (window.Lenis && !REDUCED && !IN_KAKAO) {
         lenis = new window.Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
         lenis.on('scroll', ({ scroll }) => onScroll(scroll));
         const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };

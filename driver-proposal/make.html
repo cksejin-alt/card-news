@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="운전자보험 제안서, 1분 만에 만들어요">
   <meta property="og:description" content="성함·나이·보험료만 넣으면 완성 · 카톡으로 바로 보내는 링크 (컨설턴트 전용)">
-  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/driver-proposal/assets/og-make.png">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/driver-proposal/assets/og-make.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://cksejin-alt.github.io/card-news/driver-proposal/make.html">
@@ -173,6 +173,12 @@
   (() => {
     'use strict';
     const $ = (id) => document.getElementById(id);
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저로 연다 (복사·미리보기가 더 잘 동작)
+    try {
+      if (/KAKAOTALK/i.test(navigator.userAgent || '') && new URLSearchParams(location.search).get('inapp') !== '1') {
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      }
+    } catch (e) { /* 그대로 진행 */ }
     const KEY = 'driver-proposal-consultant';
     const digits = (s) => String(s || '').replace(/[^\d]/g, '');
     const comma = (s) => { const d = digits(s).slice(0, 7); return d ? Number(d).toLocaleString('ko-KR') : ''; };
