@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+    // "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+    (() => {
+      try {
+        if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+        if (new URLSearchParams(location.search).get('inapp') === '1') return;
+        document.documentElement.classList.add('in-kakao');
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+    })();
+  </script>
+  <title>手术费保障说明</title>
+  <meta name="description" content="一次手术能领多少？腰椎·膝盖·肩膀·大肠息肉·子宫肌瘤·白内障，按手术点一点就能看到。">
+  <meta name="theme-color" content="#FFF5F6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="做一次手术能领多少？💗">
+  <meta property="og:description" content="腰椎·膝盖·白内障·大肠息肉… 常见手术的保障，点一点就知道">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/surgery-proposal/assets/og-zh.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/surgery-proposal/zh/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/surg.css?v=2">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- 카톡 안에서 바깥 브라우저로 못 넘어갔을 때만 보이는 안내 -->
+  <div class="kbar" id="kbar">
+    <span>页面不好用的话，请用手机自带浏览器打开</span>
+    <a id="kbarBtn" href="#">用浏览器打开</a>
+  </div>
+
+  <nav class="dock" id="dock" aria-label="章节导航">
+    <a href="#layers" data-dock="layers">三重结构</a>
+    <a href="#silson" data-dock="silson">实损变化</a>
+    <a href="#calc" data-dock="calc">按手术计算</a>
+    <a href="#jong" data-dock="jong">1~5类</a>
+    <a href="#rules" data-dock="rules">注意事项</a>
+    <a href="#ask" data-dock="ask" class="dock__ask">咨询</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <span class="pill" data-reveal><iconify-icon icon="solar:heart-pulse-linear"></iconify-icon>手术费保障说明</span>
+          <h1 class="hero__title" data-reveal style="--i:1"><span class="js-name">尊敬的客户</span>，<br>做一次手术<br>可以领<em>三重</em>保障</h1>
+          <p class="hero__meta" data-reveal style="--i:2">
+            <span class="m-age"><iconify-icon icon="solar:user-linear"></iconify-icon>投保年龄 <span data-v="age"></span></span>
+            <span class="m-con"><iconify-icon icon="solar:user-id-linear"></iconify-icon>负责顾问 <span data-v="consultant"></span></span>
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon><span data-v="term">缴费20年 · 保至100岁</span></span>
+          </p>
+          <p class="lead" data-reveal style="--i:3">基本手术费、按手术种类的手术费（1~5类）、常见131大疾病手术费，<b>一次手术可以同时领取</b>。不管有没有住院，只要做了手术，就按约定金额赔付。</p>
+          <div class="price" data-reveal style="--i:4">
+            <div class="price__top"><span>手术费保障月保费</span><span class="price__day">每天约 <span data-v="day"></span> 韩元</span></div>
+            <p class="price__num num"><span data-count-key="s" data-count="45808">45,808</span><small>韩元</small></p>
+            <p class="price__note">合计疾病·伤害手术费 <span data-v="cnt">25</span> 项保障的保费</p>
+            <p class="price__pdf m-pf"><iconify-icon icon="solar:file-text-linear"></iconify-icon>投保建议书原件（PDF）已通过KakaoTalk一起发给您</p>
+          </div>
+          <div class="hero__btns" data-reveal style="--i:5">
+            <a href="#calc" class="cta cta--main"><span>按我的手术算一算</span><iconify-icon icon="solar:calculator-minimalistic-linear"></iconify-icon></a>
+            <a href="#silson" class="cta cta--ghost"><span>实损保险有哪些变化</span><iconify-icon icon="solar:arrow-down-linear"></iconify-icon></a>
+          </div>
+        </div>
+        <div class="hero__visual" data-reveal style="--i:2">
+          <img class="art" src="../assets/hero.webp" width="900" height="1125" alt="在病床上笑着竖起大拇指的人和小熊护士" decoding="async" fetchpriority="high">
+          <div class="fbadge fbadge--1"><iconify-icon icon="solar:layers-linear"></iconify-icon><div><small>一次手术</small><b>最多三重</b></div></div>
+          <div class="fbadge fbadge--2"><iconify-icon icon="solar:hospital-linear"></iconify-icon><div><small>在大医院手术</small><b>+<span data-amt="dU">100万韩元</span></b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 세 겹 구조 ============ -->
+    <section class="sec" id="layers">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>怎么赔付</span>
+        <h2 class="h2" data-reveal>手术费分<em>三重</em>叠加</h2>
+        <p class="lead" data-reveal>做一次手术，会分别确认下面三项，符合的全部都能领。在上级综合医院（大学医院级）做手术，还会再多一重。</p>
+        <div class="layers">
+          <article class="layer" data-reveal style="--i:1">
+            <span class="layer__no num">1</span>
+            <div class="layer__body">
+              <h3>基本手术费</h3>
+              <p>只要是条款规定的手术，不论什么病都赔付。</p>
+              <div class="chips"><span>疾病 <b data-amt="dB">20万韩元</b></span><span>伤害 <b data-amt="sB">50万韩元</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--2" data-reveal style="--i:2">
+            <span class="layer__no num">2</span>
+            <div class="layer__body">
+              <h3>1~5类手术费</h3>
+              <p>按手术的大小（种类），从1类到5类金额不同。每做一次手术都赔付。</p>
+              <div class="chips"><span>疾病 <b data-range="dJ">20万~1,000万韩元</b></span><span>伤害 <b data-range="sJ">20万~2,000万韩元</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--3" data-reveal style="--i:3">
+            <span class="layer__no num">3</span>
+            <div class="layer__body">
+              <h3>131大疾病手术费</h3>
+              <p>因常见的131种疾病做手术时，按疾病另外再赔一笔。椎间盘突出·子宫肌瘤·息肉等良性肿瘤也包括在内。</p>
+              <div class="chips"><span>特定31大 <b data-amt="c31">500万韩元</b></span><span>高发62大 <b data-amt="c62">200万韩元</b></span><span>心脏 <b data-amt="cHeart">100万韩元</b></span><span>脑血管 <b data-amt="cBrain">100万韩元</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--plus" data-reveal style="--i:4" data-hide0="dU,sU">
+            <span class="layer__no"><iconify-icon icon="solar:add-circle-linear"></iconify-icon></span>
+            <div class="layer__body">
+              <h3>在上级综合医院（상급종합병원）手术</h3>
+              <p>在韩国保健福祉部指定的上级综合医院做手术，额外赔付。</p>
+              <div class="chips"><span>疾病 <b>+<span data-amt="dU">100万韩元</span></b></span><span>伤害 <b>+<span data-amt="sU">50万韩元</span></b></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 실손 변화 ============ -->
+    <section class="sec silson" id="silson">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>最近一定要知道</span>
+        <h2 class="h2" data-reveal>就算住院做手术<br>实损保险也可能按<em>门诊</em>计算</h2>
+        <p class="lead" data-reveal>实损保险（실손보험）现在不只看有没有住院证明，而是看<b>是否真的需要住院</b>。如果不认可住院的必要性，就不按住院医疗费，而只在门诊医疗费限额内赔付。</p>
+
+        <div class="sl-grid">
+          <article class="sl-card" data-reveal style="--i:1">
+            <span class="sl-card__tag">腰部治疗</span>
+            <h3>神经成形术（PEN）</h3>
+            <p>这是韩国金融监督院（금융감독원）作为消费者注意事项公布的案例。治疗后如果没有并发症、也不需要观察，就认为不需要住院，只按门诊限额赔付。</p>
+            <div class="sl-vs">
+              <div><small>认定为住院</small><b class="num">约150万韩元</b></div>
+              <i>vs</i>
+              <div class="is-low"><small>按门诊计算</small><b class="num">约30万韩元</b></div>
+            </div>
+            <p class="sl-src">以治疗费200万韩元为例 · 金融监督院新闻稿（2025.7.16）</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:2">
+            <span class="sl-card__tag">腿部血管</span>
+            <h3>下肢静脉曲张导管治疗</h3>
+            <p>韩国大法院判决认为，用导管做的静脉闭合术·静脉切除术很难说需要特别住院治疗。之后三星火灾·Meritz火灾等保险公司向客户通知了新的审核标准。</p>
+            <p class="sl-src">2026年6月大法院判决 · 2026年9月保险公司审核标准通知（媒体报道）</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:3">
+            <span class="sl-card__tag">眼睛</span>
+            <h3>白内障手术（多焦点晶体）</h3>
+            <p>法院认为，要同时看是否在病房停留6小时以上，以及是否真的需要住院治疗。不被认可必要性的案件没有拿到住院医疗费。</p>
+            <p class="sl-src">大法院 2022다216749、2024다305643 等</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:4">
+            <span class="sl-card__tag">判断方法</span>
+            <h3>判断是否需要住院的标准</h3>
+            <ul class="sl-list">
+              <li>患者状态和治疗内容</li>
+              <li>治疗后是否有并发症·副作用</li>
+              <li>是否需要医护人员持续观察和处置</li>
+              <li>住院期间实际接受了什么治疗</li>
+            </ul>
+            <p class="sl-src">子宫肌瘤海扶（HIFU）治疗也有法院审查住院必要性的案例</p>
+          </article>
+        </div>
+
+        <div class="sl-point" data-reveal>
+          <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+          <div>
+            <b>手术费保障与是否住院无关</b>
+            <p>手术费保障不是报销实际花的医疗费，而是只要做了条款规定的手术，就领取<b>约定的金额</b>。不住院、当天做完手术，也能领对应的手术费。</p>
+          </div>
+        </div>
+        <p class="fine" data-reveal>实损保险的赔付因投保时间、条款和病历而不同。以上内容是把金融监督院的说明和判决报道简单整理的，并不是所有情况都一样适用。</p>
+      </div>
+    </section>
+
+    <!-- ============ 계산기 ============ -->
+    <section class="sec calc" id="calc">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>大家常问的手术</span>
+        <h2 class="h2" data-reveal>这个手术能领<em>多少</em>？</h2>
+        <p class="lead" data-reveal>选择手术，再选方法和医院。按这份方案的保额马上为您计算。</p>
+
+        <div class="calc__box" data-reveal>
+          <div class="cases" id="cases" role="tablist" aria-label="选择手术"></div>
+          <div class="calc__grid">
+            <div class="calc__opts">
+              <p class="opt-title">手术方法</p>
+              <div class="seg seg--col" id="methods" role="group" aria-label="手术方法"></div>
+              <div id="causeWrap" hidden>
+                <p class="opt-title">为什么做手术</p>
+                <div class="seg" id="cause" role="group" aria-label="原因">
+                  <button type="button" class="is-on" data-cause="d">因为生病（疾病）</button>
+                  <button type="button" data-cause="s">因为受伤（伤害）</button>
+                </div>
+              </div>
+              <p class="opt-title">医院</p>
+              <div class="seg" role="group" aria-label="医院">
+                <button type="button" class="is-on" data-hosp="0">普通医院</button>
+                <button type="button" data-hosp="1">上级综合医院</button>
+              </div>
+              <div id="yearWrap">
+                <p class="opt-title">投保时间</p>
+                <div class="seg" role="group" aria-label="投保时间">
+                  <button type="button" class="is-on" data-year="1">满1年后</button>
+                  <button type="button" data-year="0">1年内</button>
+                </div>
+              </div>
+            </div>
+            <div class="calc__out" aria-live="polite">
+              <p class="out__label" id="outLabel"></p>
+              <p class="out__num num"><span id="outNum">0</span><small>万韩元</small></p>
+              <ul class="out__rows" id="outRows"></ul>
+              <p class="out__note" id="outNote"></p>
+            </div>
+          </div>
+        </div>
+        <p class="fine" data-reveal>计算结果是把这份方案的保额加起来的预计金额。手术方法（类别）和诊断疾病代码以手术记录·诊断书为准，实际赔付以条款和保险公司审核为准。</p>
+      </div>
+    </section>
+
+    <!-- ============ 1~5종 ============ -->
+    <section class="sec" id="jong">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>按手术大小的金额</span>
+        <h2 class="h2" data-reveal>1~5类，<em>什么手术</em>算几类</h2>
+        <p class="lead" data-reveal>同样的病，<b>用什么方法做手术</b>，类别也不同。下面是把投保建议书里的主要手术例子简单整理的。</p>
+        <div class="jong">
+          <article class="jong__row" data-reveal style="--i:1">
+            <div class="jong__head"><span class="jong__badge">1类</span><p class="num">疾病 <span data-amt="dJ1" data-short>20万</span> · 伤害 <span data-amt="sJ1" data-short>20万</span></p></div>
+            <p class="jong__list">内窥镜切除大肠息肉 · 白内障 · 痔疮根治手术 · 下肢静脉曲张根治手术 · 扁桃体切除 · 鼻窦炎根治手术 · 疝气 · 剖腹产 · 尿失禁矫正 · 经阴道的子宫·卵巢手术 · 肌腱·韧带·软骨切开手术</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:2">
+            <div class="jong__head"><span class="jong__badge">2类</span><p class="num">疾病 <span data-amt="dJ2" data-short>30万</span> · 伤害 <span data-amt="sJ2" data-short>30万</span></p></div>
+            <p class="jong__list">膝盖·肩膀关节镜手术 · 脊椎内窥镜·经皮手术 · 阑尾切除 · 子宫·卵巢切开手术 · 四肢骨·关节切开手术 · 胆结石胆囊手术 · 视网膜脱离 · 前列腺手术 · 尿路结石体外冲击波碎石</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:3">
+            <div class="jong__head"><span class="jong__badge">3类</span><p class="num">疾病 <span data-amt="dJ3" data-short>100万</span> · 伤害 <span data-amt="sJ3" data-short>100万</span></p></div>
+            <p class="jong__list">腰椎间盘切开手术（脊椎·椎间盘） · 甲状腺切开手术 · 青光眼 · 心脏·脑导管治疗（支架等） · 乳房切除 · 癌症内窥镜·射频手术 · 其他皮肤癌 · 癌症放射根治治疗（5,000Rad以上）</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:4">
+            <div class="jong__head"><span class="jong__badge">4类</span><p class="num">疾病 <span data-amt="dJ4" data-short>500万</span> · 伤害 <span data-amt="sJ4" data-short>1,000万</span></p></div>
+            <p class="jong__list">胃切除 · 肺·胸膜手术（开胸） · 肝·胰腺手术（开腹） · 小肠·大肠手术（开腹） · 肾·膀胱手术（开腹） · 脊髓肿瘤切除</p>
+          </article>
+          <article class="jong__row jong__row--top" data-reveal style="--i:5">
+            <div class="jong__head"><span class="jong__badge">5类</span><p class="num">疾病 <span data-amt="dJ5" data-short>1,000万</span> · 伤害 <span data-amt="sJ5" data-short>2,000万</span></p></div>
+            <p class="jong__list">癌症切开根治手术 · 心脏内手术 · 脑部手术（开颅） · 主动脉·冠状动脉手术 · 肺·心脏·肝·肾·胰腺移植（受者）</p>
+          </article>
+        </div>
+        <div class="tip" data-reveal>
+          <iconify-icon icon="solar:lightbulb-bolt-linear"></iconify-icon>
+          <p><b>同样是甲状腺癌</b>，切开切除是5类（<span data-amt="dJ5">1,000万韩元</span>），用内窥镜·射频是3类（<span data-amt="dJ3">100万韩元</span>）。<b>同样是大肠</b>，内窥镜切除息肉是1类，开腹手术是4类。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 131대 ============ -->
+    <section class="sec sec--soft" id="d131">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>131大疾病手术费</span>
+        <h2 class="h2" data-reveal>哪些病属于<em>131大疾病</em></h2>
+        <div class="d131">
+          <article class="d131__card" data-reveal style="--i:1"><b class="num" data-amt="c31">500万韩元</b><h3>特定31大疾病</h3><p>肝病 · 高血压 · 糖尿病 · 青光眼 · 帕金森病 · 肺炎 · 主动脉瘤 · 胰腺炎 · 肾衰竭等</p></article>
+          <article class="d131__card" data-reveal style="--i:2"><b class="num" data-amt="c62">200万韩元</b><h3>高发62大疾病</h3><p>椎间盘疾病 · 脊椎病 · 甲状腺疾病 · 胆结石 · 疝气 · 鼻窦炎 · 中耳炎 · 黄斑变性 · 子宫·消化系统等良性肿瘤</p></article>
+          <article class="d131__card" data-reveal style="--i:3" data-hide0="cHeart,cBrain"><b class="num" id="heartAmt">各100万韩元</b><h3>心脏疾病 · 脑血管疾病</h3><p>心绞痛 · 心律失常 · 心力衰竭 · 心肌梗死 · 脑出血 · 脑梗死等</p></article>
+          <article class="d131__card" data-reveal style="--i:4" data-hide0="c29,cCat,cArth,cNose,cPiles,cBreast,cTonsil"><b class="num" id="smallAmt">20万~50万韩元</b><h3>常见手术</h3><p id="smallList">乳房疾病·扁桃体炎 50万 · 白内障·关节炎/生殖器疾病·嗅觉特定疾病 30万 · 特定高发29大疾病·痔疮 20万</p></article>
+        </div>
+        <p class="fine" data-reveal>疾病名称是把投保建议书里的131大疾病分类表简化整理的。具体对象以诊断疾病代码为准。</p>
+      </div>
+    </section>
+
+    <!-- ============ 꼭 알아둘 점 ============ -->
+    <section class="sec" id="rules">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>一定要知道的条件</span>
+        <h2 class="h2" data-reveal>这些情况<em>这样</em>赔付</h2>
+        <div class="rules">
+          <div class="rule" data-reveal style="--i:1"><iconify-icon icon="solar:calendar-minimalistic-linear"></iconify-icon><div><b>投保1年内，131大疾病赔50%</b><p>从合同生效日起未满1年做手术的，131大疾病手术费按保额的一半赔付。</p></div></div>
+          <div class="rule" data-reveal style="--i:2"><iconify-icon icon="solar:repeat-linear"></iconify-icon><div><b>同一种病，基本手术费只赔一次</b><p>因同一疾病（伤害）做多次手术，基本手术费只赔一次。</p></div></div>
+          <div class="rule" data-reveal style="--i:3"><iconify-icon icon="solar:ranking-linear"></iconify-icon><div><b>1~5类每次手术都赔</b><p>同时做多项手术时，按其中最高的一类赔付。</p></div></div>
+          <div class="rule" data-reveal style="--i:4"><iconify-icon icon="solar:calendar-date-linear"></iconify-icon><div><b>131大疾病同一天手术只赔一次</b><p>同一天做的手术，即使有两种疾病，也只赔一次手术费。</p></div></div>
+          <div class="rule" data-reveal style="--i:5"><iconify-icon icon="solar:document-text-linear"></iconify-icon><div><b>打针·检查不算手术</b><p>条款里的手术是指为了直接治疗而进行切断·切除等操作。只打药物注射或只做活检的，不属于手术费赔付对象。</p></div></div>
+          <div class="rule" data-reveal style="--i:6"><iconify-icon icon="solar:clipboard-check-linear"></iconify-icon><div><b>理赔时要准备的材料</b><p>准备好诊断书（疾病代码）、手术确认书、手术记录，就能很快确认手术类别和是否属于131大疾病。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 진행 ============ -->
+    <section class="sec sec--soft" id="steps">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>办理流程</span>
+        <h2 class="h2" data-reveal>投保只需四步</h2>
+        <ol class="steps">
+          <li data-reveal style="--i:1"><span class="num">1</span><b>随时提问</b><p>想了解的手术或金额，请用KakaoTalk发给我。金额也可以一起调整。</p></li>
+          <li data-reveal style="--i:2"><span class="num">2</span><b>告知健康状况</b><p>最近的就诊·住院·手术记录需要如实告知。</p></li>
+          <li data-reveal style="--i:3"><span class="num">3</span><b>确定方案 · 签名</b><p>再按条款确认一次保障内容和赔付条件，然后电子签名。</p></li>
+          <li data-reveal style="--i:4"><span class="num">4</span><b>保障开始</b><p>缴纳首期保费后保障开始。131大疾病满1年后按100%赔付。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 문의 ============ -->
+    <section class="sec ask" id="ask">
+      <div class="wrap ask__grid">
+        <div>
+          <span class="eyebrow" data-reveal>有任何疑问</span>
+          <h2 class="h2" data-reveal>请随时问我</h2>
+          <p class="lead" data-reveal>点按钮会复制一句话。粘贴到KakaoTalk对话框发送，<span class="m-con"><b><span data-v="consultant"></span>顾问</b></span>会马上回复您。</p>
+        </div>
+        <div class="ask__btns" data-reveal style="--i:2">
+          <button type="button" class="cta cta--main" data-copy-key="calc"><span>请帮我算一下我的手术</span><iconify-icon icon="solar:copy-linear"></iconify-icon></button>
+          <button type="button" class="cta cta--ghost" data-copy-key="check"><span>请帮我确认现在保险的手术费</span><iconify-icon icon="solar:document-add-linear"></iconify-icon></button>
+          <a class="cta cta--ghost m-phone" id="callBtn" href="#ask"><span>打电话咨询</span><iconify-icon icon="solar:phone-calling-linear"></iconify-icon></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot__brand">Meritz火灾 · <span data-v="product">(무) 메리츠 The건강한 5.10.5 보장보험2610 (해약환급금미지급형(납입후50%))(납입면제 2형)(건강고지형(10년))</span><span class="m-con"> · 负责顾问 <span data-v="consultant"></span></span></p>
+      <p>本说明只把投保建议书（<span data-v="pdate">2026年11月29日</span>设计，<span data-v="term">缴费20年 · 保至100岁</span>，月缴）中的手术费保障简单整理。这是核保前的内容，确定后可能会有变化，请务必确认投保书和产品说明书。<span class="m-nrf">这是不退还解约金型，缴费期间解约不会退还任何金额。</span></p>
+      <p>保险金在符合条款规定的赔付事由时支付，手术类别和是否属于相应疾病以条款和诊断·手术记录为准。实损保险相关内容整理自韩国金融监督院新闻稿（2025.7.16《通过主要纠纷案例了解消费者注意事项》）和媒体报道的判决。</p>
+      <p>投保人自收到保险单之日起15日内（自投保之日起30日内）可以撤回投保。根据韩国存款人保护法，每人最多保护1亿韩元。客服电话 1566-7711</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/surg.js?v=2"></script>
+</body>
+</html>

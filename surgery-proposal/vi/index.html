@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+    // "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+    (() => {
+      try {
+        if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+        if (new URLSearchParams(location.search).get('inapp') === '1') return;
+        document.documentElement.classList.add('in-kakao');
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+    })();
+  </script>
+  <title>Hướng dẫn quyền lợi tiền phẫu thuật</title>
+  <meta name="description" content="Một lần phẫu thuật nhận được bao nhiêu? Lưng, đầu gối, vai, polyp đại tràng, u xơ tử cung, đục thủy tinh thể — bấm để xem.">
+  <meta name="theme-color" content="#FFF5F6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Phẫu thuật một lần nhận bao nhiêu? 💗">
+  <meta property="og:description" content="Lưng, đầu gối, đục thủy tinh thể, polyp đại tràng… Bấm để xem quyền lợi các ca phẫu thuật thường gặp">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/surgery-proposal/assets/og-vi.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/surgery-proposal/vi/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/surg.css?v=2">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- 카톡 안에서 바깥 브라우저로 못 넘어갔을 때만 보이는 안내 -->
+  <div class="kbar" id="kbar">
+    <span>Nếu khó xem, hãy mở bằng trình duyệt mặc định của điện thoại</span>
+    <a id="kbarBtn" href="#">Mở bằng trình duyệt</a>
+  </div>
+
+  <nav class="dock" id="dock" aria-label="Mục lục">
+    <a href="#layers" data-dock="layers">Ba lớp</a>
+    <a href="#silson" data-dock="silson">Thực chi</a>
+    <a href="#calc" data-dock="calc">Tính tiền</a>
+    <a href="#jong" data-dock="jong">Loại 1–5</a>
+    <a href="#rules" data-dock="rules">Lưu ý</a>
+    <a href="#ask" data-dock="ask" class="dock__ask">Hỏi</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <span class="pill" data-reveal><iconify-icon icon="solar:heart-pulse-linear"></iconify-icon>Quyền lợi tiền phẫu thuật</span>
+          <h1 class="hero__title" data-reveal style="--i:1"><span class="js-name">Quý khách</span>,<br>một lần phẫu thuật<br>nhận <em>ba lớp</em> quyền lợi</h1>
+          <p class="hero__meta" data-reveal style="--i:2">
+            <span class="m-age"><iconify-icon icon="solar:user-linear"></iconify-icon>Tham gia lúc <span data-v="age"></span></span>
+            <span class="m-con"><iconify-icon icon="solar:user-id-linear"></iconify-icon>Tư vấn viên <span data-v="consultant"></span></span>
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon><span data-v="term">đóng phí 20 năm · bảo hiểm đến 100 tuổi</span></span>
+          </p>
+          <p class="lead" data-reveal style="--i:3">Tiền phẫu thuật cơ bản, tiền phẫu thuật theo loại (1–5) và tiền phẫu thuật cho 131 bệnh thường gặp <b>được trả cùng lúc cho một lần phẫu thuật</b>. Dù có nằm viện hay không, chỉ cần phẫu thuật là nhận số tiền đã định.</p>
+          <div class="price" data-reveal style="--i:4">
+            <div class="price__top"><span>Phí hằng tháng cho quyền lợi phẫu thuật</span><span class="price__day">khoảng <span data-v="day"></span> won mỗi ngày</span></div>
+            <p class="price__num num"><span data-count-key="s" data-count="45808">45.808</span><small>won</small></p>
+            <p class="price__note">Tổng phí của <span data-v="cnt">25</span> quyền lợi phẫu thuật do bệnh và tai nạn</p>
+            <p class="price__pdf m-pf"><iconify-icon icon="solar:file-text-linear"></iconify-icon>Bản gốc đề xuất bảo hiểm (PDF) đã được gửi kèm qua KakaoTalk</p>
+          </div>
+          <div class="hero__btns" data-reveal style="--i:5">
+            <a href="#calc" class="cta cta--main"><span>Tính theo ca phẫu thuật của tôi</span><iconify-icon icon="solar:calculator-minimalistic-linear"></iconify-icon></a>
+            <a href="#silson" class="cta cta--ghost"><span>Bảo hiểm thực chi thay đổi gì</span><iconify-icon icon="solar:arrow-down-linear"></iconify-icon></a>
+          </div>
+        </div>
+        <div class="hero__visual" data-reveal style="--i:2">
+          <img class="art" src="../assets/hero.webp" width="900" height="1125" alt="Người trên giường bệnh mỉm cười giơ ngón cái cùng y tá gấu" decoding="async" fetchpriority="high">
+          <div class="fbadge fbadge--1"><iconify-icon icon="solar:layers-linear"></iconify-icon><div><small>Một lần phẫu thuật</small><b>tối đa ba lớp</b></div></div>
+          <div class="fbadge fbadge--2"><iconify-icon icon="solar:hospital-linear"></iconify-icon><div><small>Mổ ở bệnh viện lớn</small><b>+<span data-amt="dU">1 triệu won</span></b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 세 겹 구조 ============ -->
+    <section class="sec" id="layers">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Được trả thế nào</span>
+        <h2 class="h2" data-reveal>Tiền phẫu thuật cộng dồn <em>ba lớp</em></h2>
+        <p class="lead" data-reveal>Sau một lần phẫu thuật, từng khoản dưới đây được xem xét riêng và khoản nào phù hợp đều được trả. Nếu mổ ở bệnh viện tuyến cao nhất (cấp bệnh viện đại học), được cộng thêm một lớp nữa.</p>
+        <div class="layers">
+          <article class="layer" data-reveal style="--i:1">
+            <span class="layer__no num">1</span>
+            <div class="layer__body">
+              <h3>Tiền phẫu thuật cơ bản</h3>
+              <p>Chỉ cần là phẫu thuật theo điều khoản thì được trả, không phân biệt bệnh gì.</p>
+              <div class="chips"><span>Bệnh <b data-amt="dB">200 nghìn won</b></span><span>Tai nạn <b data-amt="sB">500 nghìn won</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--2" data-reveal style="--i:2">
+            <span class="layer__no num">2</span>
+            <div class="layer__body">
+              <h3>Tiền phẫu thuật loại 1–5</h3>
+              <p>Số tiền tùy theo mức độ (loại) phẫu thuật, từ loại 1 đến loại 5. Mỗi lần phẫu thuật đều được trả.</p>
+              <div class="chips"><span>Bệnh <b data-range="dJ">200 nghìn – 10 triệu won</b></span><span>Tai nạn <b data-range="sJ">200 nghìn – 20 triệu won</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--3" data-reveal style="--i:3">
+            <span class="layer__no num">3</span>
+            <div class="layer__body">
+              <h3>Tiền phẫu thuật 131 bệnh</h3>
+              <p>Nếu phẫu thuật vì một trong 131 bệnh thường gặp, được trả thêm một khoản riêng theo bệnh. Gồm cả khối u lành tính như thoát vị đĩa đệm, u xơ tử cung, polyp.</p>
+              <div class="chips"><span>31 bệnh đặc định <b data-amt="c31">5 triệu won</b></span><span>62 bệnh thường gặp <b data-amt="c62">2 triệu won</b></span><span>Tim <b data-amt="cHeart">1 triệu won</b></span><span>Mạch máu não <b data-amt="cBrain">1 triệu won</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--plus" data-reveal style="--i:4" data-hide0="dU,sU">
+            <span class="layer__no"><iconify-icon icon="solar:add-circle-linear"></iconify-icon></span>
+            <div class="layer__body">
+              <h3>Mổ ở bệnh viện tuyến cao nhất (상급종합병원)</h3>
+              <p>Nếu mổ ở bệnh viện tuyến cao nhất do Bộ Y tế Phúc lợi Hàn Quốc chỉ định, được trả thêm.</p>
+              <div class="chips"><span>Bệnh <b>+<span data-amt="dU">1 triệu won</span></b></span><span>Tai nạn <b>+<span data-amt="sU">500 nghìn won</span></b></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 실손 변화 ============ -->
+    <section class="sec silson" id="silson">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Điều cần biết hiện nay</span>
+        <h2 class="h2" data-reveal>Dù nằm viện để phẫu thuật<br>bảo hiểm thực chi vẫn có thể tính là <em>ngoại trú</em></h2>
+        <p class="lead" data-reveal>Bảo hiểm thực chi (실손보험) giờ không chỉ xem có giấy xác nhận nằm viện hay không, mà xem <b>có thật sự cần nằm viện không</b>. Nếu không được công nhận là cần nằm viện, sẽ không trả theo chi phí nội trú mà chỉ trả trong hạn mức ngoại trú.</p>
+
+        <div class="sl-grid">
+          <article class="sl-card" data-reveal style="--i:1">
+            <span class="sl-card__tag">Thủ thuật lưng</span>
+            <h3>Tạo hình thần kinh (PEN)</h3>
+            <p>Đây là trường hợp Cơ quan Giám sát Tài chính Hàn Quốc (금융감독원) nêu trong lưu ý cho người tiêu dùng. Nếu sau thủ thuật không có biến chứng và không cần theo dõi, việc nằm viện bị coi là không cần thiết và chỉ được trả theo hạn mức ngoại trú.</p>
+            <div class="sl-vs">
+              <div><small>Công nhận nội trú</small><b class="num">khoảng 1,5 triệu won</b></div>
+              <i>vs</i>
+              <div class="is-low"><small>Tính ngoại trú</small><b class="num">khoảng 300 nghìn won</b></div>
+            </div>
+            <p class="sl-src">Ví dụ với chi phí thủ thuật 2 triệu won · thông cáo báo chí của Cơ quan Giám sát Tài chính (16/7/2025)</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:2">
+            <span class="sl-card__tag">Mạch máu chân</span>
+            <h3>Thủ thuật ống thông giãn tĩnh mạch</h3>
+            <p>Tòa án Tối cao Hàn Quốc nhận định rằng khó coi việc đóng hoặc cắt tĩnh mạch bằng ống thông là cần điều trị nội trú đặc biệt. Sau đó Samsung Fire, Meritz Fire và các công ty khác đã thông báo tiêu chuẩn thẩm định mới cho khách hàng.</p>
+            <p class="sl-src">Phán quyết của Tòa án Tối cao tháng 6/2026 · thông báo của công ty bảo hiểm tháng 9/2026 (theo báo chí)</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:3">
+            <span class="sl-card__tag">Mắt</span>
+            <h3>Mổ đục thủy tinh thể (thấu kính đa tiêu cự)</h3>
+            <p>Tòa án cho rằng phải xem cả việc ở phòng bệnh từ 6 giờ trở lên và việc có thật sự cần điều trị nội trú hay không. Những vụ không được công nhận là cần thiết đã không nhận được chi phí nội trú.</p>
+            <p class="sl-src">Tòa án Tối cao, vụ 2022다216749, 2024다305643 v.v.</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:4">
+            <span class="sl-card__tag">Cách xét</span>
+            <h3>Tiêu chí xét cần nằm viện</h3>
+            <ul class="sl-list">
+              <li>Tình trạng bệnh nhân và nội dung thủ thuật</li>
+              <li>Có biến chứng, tác dụng phụ sau thủ thuật không</li>
+              <li>Có cần bác sĩ theo dõi, xử lý liên tục không</li>
+              <li>Thực tế đã được điều trị gì trong thời gian nằm viện</li>
+            </ul>
+            <p class="sl-src">Thủ thuật HIFU cho u xơ tử cung cũng có vụ tòa án xem xét sự cần thiết nằm viện</p>
+          </article>
+        </div>
+
+        <div class="sl-point" data-reveal>
+          <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+          <div>
+            <b>Tiền phẫu thuật không phụ thuộc việc nằm viện</b>
+            <p>Quyền lợi phẫu thuật không phải hoàn lại tiền viện phí thực tế, mà là nhận <b>số tiền đã định</b> khi có phẫu thuật theo điều khoản. Dù không nằm viện, mổ xong về trong ngày vẫn được trả.</p>
+          </div>
+        </div>
+        <p class="fine" data-reveal>Việc chi trả của bảo hiểm thực chi khác nhau tùy thời điểm tham gia, điều khoản và hồ sơ bệnh án. Nội dung trên được tóm tắt dễ hiểu từ hướng dẫn của Cơ quan Giám sát Tài chính và tin báo về phán quyết, không phải trường hợp nào cũng áp dụng giống nhau.</p>
+      </div>
+    </section>
+
+    <!-- ============ 계산기 ============ -->
+    <section class="sec calc" id="calc">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Ca phẫu thuật hay được hỏi</span>
+        <h2 class="h2" data-reveal>Ca này nhận được <em>bao nhiêu</em>?</h2>
+        <p class="lead" data-reveal>Chọn loại phẫu thuật, rồi chọn cách mổ và bệnh viện. Chúng tôi tính ngay theo số tiền bảo hiểm của đề xuất này.</p>
+
+        <div class="calc__box" data-reveal>
+          <div class="cases" id="cases" role="tablist" aria-label="Chọn phẫu thuật"></div>
+          <div class="calc__grid">
+            <div class="calc__opts">
+              <p class="opt-title">Cách phẫu thuật</p>
+              <div class="seg seg--col" id="methods" role="group" aria-label="Cách phẫu thuật"></div>
+              <div id="causeWrap" hidden>
+                <p class="opt-title">Vì sao phẫu thuật</p>
+                <div class="seg" id="cause" role="group" aria-label="Nguyên nhân">
+                  <button type="button" class="is-on" data-cause="d">Do bệnh</button>
+                  <button type="button" data-cause="s">Do tai nạn</button>
+                </div>
+              </div>
+              <p class="opt-title">Bệnh viện</p>
+              <div class="seg" role="group" aria-label="Bệnh viện">
+                <button type="button" class="is-on" data-hosp="0">Bệnh viện thường</button>
+                <button type="button" data-hosp="1">Tuyến cao nhất</button>
+              </div>
+              <div id="yearWrap">
+                <p class="opt-title">Đã tham gia</p>
+                <div class="seg" role="group" aria-label="Thời gian tham gia">
+                  <button type="button" class="is-on" data-year="1">Sau 1 năm</button>
+                  <button type="button" data-year="0">Trong 1 năm</button>
+                </div>
+              </div>
+            </div>
+            <div class="calc__out" aria-live="polite">
+              <p class="out__label" id="outLabel"></p>
+              <p class="out__num num"><span id="outNum">0</span><small>won</small></p>
+              <ul class="out__rows" id="outRows"></ul>
+              <p class="out__note" id="outNote"></p>
+            </div>
+          </div>
+        </div>
+        <p class="fine" data-reveal>Kết quả là số tiền dự kiến cộng từ các quyền lợi của đề xuất này. Loại phẫu thuật và mã bệnh được xác định theo biên bản phẫu thuật, giấy chẩn đoán; việc chi trả thực tế theo điều khoản và thẩm định của công ty bảo hiểm.</p>
+      </div>
+    </section>
+
+    <!-- ============ 1~5종 ============ -->
+    <section class="sec" id="jong">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Số tiền theo mức độ phẫu thuật</span>
+        <h2 class="h2" data-reveal>Loại 1–5: <em>ca nào</em> thuộc loại mấy</h2>
+        <p class="lead" data-reveal>Cùng một bệnh nhưng loại sẽ khác tùy <b>phẫu thuật bằng cách nào</b>. Dưới đây là các ví dụ chính trong đề xuất, viết lại cho dễ hiểu.</p>
+        <div class="jong">
+          <article class="jong__row" data-reveal style="--i:1">
+            <div class="jong__head"><span class="jong__badge">Loại 1</span><p class="num">Bệnh <span data-amt="dJ1" data-short>200 nghìn</span> · Tai nạn <span data-amt="sJ1" data-short>200 nghìn</span></p></div>
+            <p class="jong__list">Cắt polyp đại tràng qua nội soi · đục thủy tinh thể · mổ triệt để trĩ · mổ triệt để giãn tĩnh mạch chân · cắt amidan · mổ triệt để viêm xoang · thoát vị · mổ lấy thai · chỉnh sửa tiểu không tự chủ · mổ tử cung, buồng trứng qua đường âm đạo · mổ mở gân, dây chằng, sụn</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:2">
+            <div class="jong__head"><span class="jong__badge">Loại 2</span><p class="num">Bệnh <span data-amt="dJ2" data-short>300 nghìn</span> · Tai nạn <span data-amt="sJ2" data-short>300 nghìn</span></p></div>
+            <p class="jong__list">Nội soi khớp gối, vai · mổ cột sống nội soi, qua da · cắt ruột thừa · mổ mở tử cung, buồng trứng · mổ mở xương, khớp tay chân · mổ túi mật do sỏi · bong võng mạc · mổ tuyến tiền liệt · tán sỏi tiết niệu ngoài cơ thể</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:3">
+            <div class="jong__head"><span class="jong__badge">Loại 3</span><p class="num">Bệnh <span data-amt="dJ3" data-short>1 triệu</span> · Tai nạn <span data-amt="sJ3" data-short>1 triệu</span></p></div>
+            <p class="jong__list">Mổ mở thoát vị đĩa đệm (cột sống, đĩa đệm) · mổ mở tuyến giáp · glôcôm · thủ thuật ống thông tim, não (đặt stent v.v.) · cắt bỏ vú · mổ ung thư bằng nội soi, sóng cao tần · ung thư da khác · xạ trị triệt căn ung thư (từ 5.000 Rad)</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:4">
+            <div class="jong__head"><span class="jong__badge">Loại 4</span><p class="num">Bệnh <span data-amt="dJ4" data-short>5 triệu</span> · Tai nạn <span data-amt="sJ4" data-short>10 triệu</span></p></div>
+            <p class="jong__list">Cắt dạ dày · mổ phổi, màng phổi (mở ngực) · mổ gan, tụy (mở bụng) · mổ ruột non, đại tràng (mở bụng) · mổ thận, bàng quang (mở bụng) · cắt u tủy sống</p>
+          </article>
+          <article class="jong__row jong__row--top" data-reveal style="--i:5">
+            <div class="jong__head"><span class="jong__badge">Loại 5</span><p class="num">Bệnh <span data-amt="dJ5" data-short>10 triệu</span> · Tai nạn <span data-amt="sJ5" data-short>20 triệu</span></p></div>
+            <p class="jong__list">Mổ mở triệt căn ung thư · mổ bên trong tim · mổ não (mở hộp sọ) · mổ động mạch chủ, động mạch vành · ghép phổi, tim, gan, thận, tụy (người nhận)</p>
+          </article>
+        </div>
+        <div class="tip" data-reveal>
+          <iconify-icon icon="solar:lightbulb-bolt-linear"></iconify-icon>
+          <p><b>Cùng là ung thư tuyến giáp</b>: mổ mở cắt bỏ là loại 5 (<span data-amt="dJ5">10 triệu won</span>), nội soi hoặc sóng cao tần là loại 3 (<span data-amt="dJ3">1 triệu won</span>). <b>Cùng là đại tràng</b>: cắt polyp qua nội soi là loại 1, mổ mở bụng là loại 4.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 131대 ============ -->
+    <section class="sec sec--soft" id="d131">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Tiền phẫu thuật 131 bệnh</span>
+        <h2 class="h2" data-reveal>Bệnh nào thuộc <em>131 bệnh</em></h2>
+        <div class="d131">
+          <article class="d131__card" data-reveal style="--i:1"><b class="num" data-amt="c31">5 triệu won</b><h3>31 bệnh đặc định</h3><p>Bệnh gan · cao huyết áp · tiểu đường · glôcôm · Parkinson · viêm phổi · phình động mạch chủ · viêm tụy · suy thận v.v.</p></article>
+          <article class="d131__card" data-reveal style="--i:2"><b class="num" data-amt="c62">2 triệu won</b><h3>62 bệnh thường gặp</h3><p>Thoát vị đĩa đệm · bệnh cột sống · bệnh tuyến giáp · sỏi mật · thoát vị · viêm xoang · viêm tai giữa · thoái hóa điểm vàng · u lành tử cung, tiêu hóa v.v.</p></article>
+          <article class="d131__card" data-reveal style="--i:3" data-hide0="cHeart,cBrain"><b class="num" id="heartAmt">mỗi loại 1 triệu won</b><h3>Bệnh tim · mạch máu não</h3><p>Đau thắt ngực · rối loạn nhịp tim · suy tim · nhồi máu cơ tim · xuất huyết não · nhồi máu não v.v.</p></article>
+          <article class="d131__card" data-reveal style="--i:4" data-hide0="c29,cCat,cArth,cNose,cPiles,cBreast,cTonsil"><b class="num" id="smallAmt">200 nghìn – 500 nghìn won</b><h3>Ca mổ thường gặp</h3><p id="smallList">Tuyến vú, viêm amidan 500 nghìn · đục thủy tinh thể, viêm khớp/sinh dục, khứu giác 300 nghìn · 29 bệnh thường gặp đặc định, trĩ 200 nghìn</p></article>
+        </div>
+        <p class="fine" data-reveal>Tên bệnh được rút gọn từ bảng phân loại 131 bệnh trong đề xuất. Đối tượng chính xác được xác định theo mã bệnh chẩn đoán.</p>
+      </div>
+    </section>
+
+    <!-- ============ 꼭 알아둘 점 ============ -->
+    <section class="sec" id="rules">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Điều kiện cần biết</span>
+        <h2 class="h2" data-reveal>Những trường hợp này được trả <em>như sau</em></h2>
+        <div class="rules">
+          <div class="rule" data-reveal style="--i:1"><iconify-icon icon="solar:calendar-minimalistic-linear"></iconify-icon><div><b>131 bệnh trong năm đầu: 50%</b><p>Nếu phẫu thuật trước khi tròn 1 năm kể từ ngày hợp đồng, tiền 131 bệnh được trả một nửa số tiền bảo hiểm.</p></div></div>
+          <div class="rule" data-reveal style="--i:2"><iconify-icon icon="solar:repeat-linear"></iconify-icon><div><b>Tiền cơ bản: một lần cho cùng một bệnh</b><p>Dù mổ nhiều lần vì cùng một bệnh (tai nạn), tiền phẫu thuật cơ bản chỉ trả một lần.</p></div></div>
+          <div class="rule" data-reveal style="--i:3"><iconify-icon icon="solar:ranking-linear"></iconify-icon><div><b>Loại 1–5: trả mỗi lần mổ</b><p>Nếu cùng lúc mổ nhiều ca, được trả theo loại cao nhất trong đó.</p></div></div>
+          <div class="rule" data-reveal style="--i:4"><iconify-icon icon="solar:calendar-date-linear"></iconify-icon><div><b>131 bệnh: mổ cùng ngày trả một lần</b><p>Các ca mổ trong cùng một ngày, dù có hai bệnh, cũng chỉ trả một lần.</p></div></div>
+          <div class="rule" data-reveal style="--i:5"><iconify-icon icon="solar:document-text-linear"></iconify-icon><div><b>Tiêm thuốc, xét nghiệm không phải phẫu thuật</b><p>Phẫu thuật theo điều khoản là thao tác cắt, bỏ… để điều trị trực tiếp. Chỉ tiêm thuốc hoặc chỉ sinh thiết thì không được trả tiền phẫu thuật.</p></div></div>
+          <div class="rule" data-reveal style="--i:6"><iconify-icon icon="solar:clipboard-check-linear"></iconify-icon><div><b>Giấy tờ cần khi yêu cầu bồi thường</b><p>Chuẩn bị giấy chẩn đoán (mã bệnh), giấy xác nhận phẫu thuật và biên bản phẫu thuật để xác định nhanh loại phẫu thuật và có thuộc 131 bệnh hay không.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 진행 ============ -->
+    <section class="sec sec--soft" id="steps">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Các bước</span>
+        <h2 class="h2" data-reveal>Tham gia chỉ với bốn bước</h2>
+        <ol class="steps">
+          <li data-reveal style="--i:1"><span class="num">1</span><b>Cứ hỏi thoải mái</b><p>Gửi qua KakaoTalk ca phẫu thuật hoặc số tiền Quý khách quan tâm. Số tiền cũng có thể điều chỉnh.</p></li>
+          <li data-reveal style="--i:2"><span class="num">2</span><b>Khai báo sức khỏe</b><p>Cần khai đúng sự thật lịch sử khám, nằm viện, phẫu thuật gần đây.</p></li>
+          <li data-reveal style="--i:3"><span class="num">3</span><b>Chốt thiết kế · ký tên</b><p>Kiểm tra lại quyền lợi và điều kiện chi trả theo điều khoản rồi ký điện tử.</p></li>
+          <li data-reveal style="--i:4"><span class="num">4</span><b>Bắt đầu bảo vệ</b><p>Sau khi đóng phí kỳ đầu, quyền lợi bắt đầu. Sau 1 năm, 131 bệnh được trả 100%.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 문의 ============ -->
+    <section class="sec ask" id="ask">
+      <div class="wrap ask__grid">
+        <div>
+          <span class="eyebrow" data-reveal>Nếu có thắc mắc</span>
+          <h2 class="h2" data-reveal>Cứ hỏi thoải mái</h2>
+          <p class="lead" data-reveal>Bấm nút để sao chép câu hỏi. Dán vào KakaoTalk và gửi,<span class="m-con"> <b>tư vấn viên <span data-v="consultant"></span></b></span> sẽ trả lời ngay.</p>
+        </div>
+        <div class="ask__btns" data-reveal style="--i:2">
+          <button type="button" class="cta cta--main" data-copy-key="calc"><span>Tính giúp ca mổ của tôi</span><iconify-icon icon="solar:copy-linear"></iconify-icon></button>
+          <button type="button" class="cta cta--ghost" data-copy-key="check"><span>Kiểm tra bảo hiểm hiện tại giúp tôi</span><iconify-icon icon="solar:document-add-linear"></iconify-icon></button>
+          <a class="cta cta--ghost m-phone" id="callBtn" href="#ask"><span>Gọi điện hỏi</span><iconify-icon icon="solar:phone-calling-linear"></iconify-icon></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot__brand">Meritz Fire · <span data-v="product">(무) 메리츠 The건강한 5.10.5 보장보험2610 (해약환급금미지급형(납입후50%))(납입면제 2형)(건강고지형(10년))</span><span class="m-con"> · tư vấn viên <span data-v="consultant"></span></span></p>
+      <p>Bản hướng dẫn này chỉ tóm tắt dễ hiểu phần quyền lợi phẫu thuật trong đề xuất bảo hiểm (lập ngày <span data-v="pdate">29/11/2026</span>, <span data-v="term">đóng phí 20 năm · bảo hiểm đến 100 tuổi</span>, đóng hằng tháng). Đây là nội dung trước khi thẩm định nên có thể thay đổi sau khi chốt, xin hãy đọc kỹ đơn yêu cầu bảo hiểm và tài liệu mô tả sản phẩm.<span class="m-nrf"> Đây là loại không hoàn tiền khi hủy hợp đồng: nếu hủy trong thời gian đóng phí sẽ không nhận lại tiền.</span></p>
+      <p>Tiền bảo hiểm được trả khi có sự kiện chi trả theo điều khoản; loại phẫu thuật và việc có thuộc bệnh tương ứng hay không được xác định theo điều khoản và hồ sơ chẩn đoán, phẫu thuật. Nội dung về bảo hiểm thực chi được lấy từ thông cáo báo chí của Cơ quan Giám sát Tài chính Hàn Quốc (16/7/2025, «Lưu ý cho người tiêu dùng qua các vụ tranh chấp chính») và tin báo về các phán quyết.</p>
+      <p>Bên mua bảo hiểm có thể rút lại yêu cầu trong vòng 15 ngày kể từ khi nhận hợp đồng (trong vòng 30 ngày kể từ ngày yêu cầu). Theo Luật Bảo vệ Người gửi tiền Hàn Quốc, mỗi người được bảo vệ tối đa 100 triệu won. Tổng đài 1566-7711</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/surg.js?v=2"></script>
+</body>
+</html>

@@ -197,8 +197,8 @@
     const KEY = 'surgery-proposal-consultant';
     const DRAFT_KEY = 'surgery-proposal-draft';
     const DRAFT_DAYS = 3;
-    // 번역이 준비된 언어만 여기에 넣는다 (한국어판 확정 후 zh·ru·vi 추가)
-    const READY_LANGS = [''];
+    // 번역이 준비된 언어만 여기에 넣는다 (zh/ ru/ vi/ 폴더에 고객 화면이 있음)
+    const READY_LANGS = ['', 'zh', 'ru', 'vi'];
     const digits = (s) => String(s || '').replace(/[^\d]/g, '');
     const comma = (s) => { const d = digits(s).slice(0, 7); return d ? Number(d).toLocaleString('ko-KR') : ''; };
     const phoneFmt = (s) => { const d = digits(s).slice(0, 11); return d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}` : d; };
@@ -411,7 +411,12 @@
       return url.toString();
     }
 
+    // 카톡으로 보낼 안내 문장 (고객 언어)
     function greeting(v) {
+      const n0 = v.to; const c0 = v.c;
+      if (v.l === 'zh') return `${n0 ? `${n0}客户` : '尊敬的客户'}您好，${c0 ? `我是${c0}顾问。` : ''}给您发送我们沟通过的手术费保障说明。腰椎·膝盖·白内障·大肠息肉等常见手术能领多少，您可以直接点开看看。里面也写了最近实损保险的变化。请慢慢看，有任何问题随时问我。\n`;
+      if (v.l === 'ru') return `${n0 ? `${n0}, з` : 'З'}дравствуйте! ${c0 ? `Это ваш консультант ${c0}. ` : ''}Отправляю памятку о выплатах за операции, о которой мы говорили. Можно нажать и посмотреть, сколько выплатят за частые операции: спина, колено, катаракта, полип кишки. Там же — что изменилось в медстраховке. Смотрите в удобное время и задавайте любые вопросы.\n`;
+      if (v.l === 'vi') return `Chào ${n0 ? `Quý khách ${n0}` : 'Quý khách'}, ${c0 ? `tôi là tư vấn viên ${c0}. ` : ''}Tôi gửi Quý khách bản hướng dẫn quyền lợi tiền phẫu thuật mà chúng ta đã trao đổi. Quý khách có thể bấm để xem các ca mổ thường gặp như lưng, đầu gối, đục thủy tinh thể, polyp đại tràng nhận được bao nhiêu, kèm những thay đổi gần đây của bảo hiểm thực chi. Cứ xem thoải mái, có thắc mắc gì cứ hỏi tôi nhé.\n`;
       const n = v.to ? `${v.to} 고객님` : '고객님';
       const c = v.c ? `${v.c} 컨설턴트입니다. ` : '';
       return `${n}, 안녕하세요. ${c}말씀 나눈 수술비 보장 안내서를 보내드려요. 허리·무릎·백내장·대장용종처럼 많이 하는 수술별로 얼마 나오는지 직접 눌러보실 수 있어요. 요즘 실손보험에서 달라진 점도 담았어요. 편하게 보시고 궁금한 점은 언제든 물어보세요.\n`;

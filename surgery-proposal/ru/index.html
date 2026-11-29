@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저(크롬·사파리)로 연다.
+    // "카카오톡 안에서 보기"를 고른 경우(inapp=1)에는 그대로 둔다.
+    (() => {
+      try {
+        if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+        if (new URLSearchParams(location.search).get('inapp') === '1') return;
+        document.documentElement.classList.add('in-kakao');
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
+    })();
+  </script>
+  <title>Выплаты за операции: памятка</title>
+  <meta name="description" content="Сколько выплатят за одну операцию? Поясница, колено, плечо, полип кишки, миома матки, катаракта — нажмите и посмотрите.">
+  <meta name="theme-color" content="#FFF5F6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сколько выплатят за операцию? 💗">
+  <meta property="og:description" content="Поясница, колено, катаракта, полип кишки… Нажмите и посмотрите выплаты по частым операциям">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/surgery-proposal/assets/og-ru.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/surgery-proposal/ru/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/surg.css?v=2">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- 카톡 안에서 바깥 브라우저로 못 넘어갔을 때만 보이는 안내 -->
+  <div class="kbar" id="kbar">
+    <span>Если неудобно, откройте в обычном браузере телефона</span>
+    <a id="kbarBtn" href="#">Открыть в браузере</a>
+  </div>
+
+  <nav class="dock" id="dock" aria-label="Разделы">
+    <a href="#layers" data-dock="layers">Три уровня</a>
+    <a href="#silson" data-dock="silson">Медстраховка</a>
+    <a href="#calc" data-dock="calc">Расчёт</a>
+    <a href="#jong" data-dock="jong">1–5 класс</a>
+    <a href="#rules" data-dock="rules">Важно</a>
+    <a href="#ask" data-dock="ask" class="dock__ask">Вопрос</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <span class="pill" data-reveal><iconify-icon icon="solar:heart-pulse-linear"></iconify-icon>Выплаты за операции</span>
+          <h1 class="hero__title" data-reveal style="--i:1"><span class="js-name">Уважаемый клиент</span>,<br>за одну операцию<br>выплата <em>в три слоя</em></h1>
+          <p class="hero__meta" data-reveal style="--i:2">
+            <span class="m-age"><iconify-icon icon="solar:user-linear"></iconify-icon>Возраст при заключении: <span data-v="age"></span></span>
+            <span class="m-con"><iconify-icon icon="solar:user-id-linear"></iconify-icon>Консультант <span data-v="consultant"></span></span>
+            <span><iconify-icon icon="solar:calendar-linear"></iconify-icon><span data-v="term">взносы 20 лет · покрытие до 100 лет</span></span>
+          </p>
+          <p class="lead" data-reveal style="--i:3">Базовая выплата за операцию, выплата по классу операции (1–5) и выплата по 131 частой болезни <b>выплачиваются вместе за одну операцию</b>. Лежали вы в больнице или нет — при операции выплачивается фиксированная сумма.</p>
+          <div class="price" data-reveal style="--i:4">
+            <div class="price__top"><span>Ежемесячный взнос за выплаты при операциях</span><span class="price__day">около <span data-v="day"></span> вон в день</span></div>
+            <p class="price__num num"><span data-count-key="s" data-count="45808">45 808</span><small>вон</small></p>
+            <p class="price__note">Сумма взносов по <span data-v="cnt">25</span> покрытиям за операции при болезни и травме</p>
+            <p class="price__pdf m-pf"><iconify-icon icon="solar:file-text-linear"></iconify-icon>Оригинал предложения (PDF) мы отправили вам в KakaoTalk</p>
+          </div>
+          <div class="hero__btns" data-reveal style="--i:5">
+            <a href="#calc" class="cta cta--main"><span>Рассчитать мою операцию</span><iconify-icon icon="solar:calculator-minimalistic-linear"></iconify-icon></a>
+            <a href="#silson" class="cta cta--ghost"><span>Что изменилось в медстраховке</span><iconify-icon icon="solar:arrow-down-linear"></iconify-icon></a>
+          </div>
+        </div>
+        <div class="hero__visual" data-reveal style="--i:2">
+          <img class="art" src="../assets/hero.webp" width="900" height="1125" alt="Улыбающийся человек на больничной койке с поднятым большим пальцем и медсестра-медвежонок" decoding="async" fetchpriority="high">
+          <div class="fbadge fbadge--1"><iconify-icon icon="solar:layers-linear"></iconify-icon><div><small>За одну операцию</small><b>до трёх слоёв</b></div></div>
+          <div class="fbadge fbadge--2"><iconify-icon icon="solar:hospital-linear"></iconify-icon><div><small>В крупной клинике</small><b>+<span data-amt="dU">1 млн вон</span></b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 세 겹 구조 ============ -->
+    <section class="sec" id="layers">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Как это работает</span>
+        <h2 class="h2" data-reveal>Выплата складывается из <em>трёх слоёв</em></h2>
+        <p class="lead" data-reveal>После операции проверяют каждый из трёх пунктов ниже и выплачивают всё, что подходит. Если операция в клинике высшего уровня (уровня университетской больницы), добавляется ещё один слой.</p>
+        <div class="layers">
+          <article class="layer" data-reveal style="--i:1">
+            <span class="layer__no num">1</span>
+            <div class="layer__body">
+              <h3>Базовая выплата за операцию</h3>
+              <p>Выплачивается за любую операцию из договора, независимо от болезни.</p>
+              <div class="chips"><span>Болезнь <b data-amt="dB">200 тыс. вон</b></span><span>Травма <b data-amt="sB">500 тыс. вон</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--2" data-reveal style="--i:2">
+            <span class="layer__no num">2</span>
+            <div class="layer__body">
+              <h3>Выплата по классу 1–5</h3>
+              <p>Сумма зависит от сложности операции — от 1-го до 5-го класса. Выплачивается за каждую операцию.</p>
+              <div class="chips"><span>Болезнь <b data-range="dJ">200 тыс. – 10 млн вон</b></span><span>Травма <b data-range="sJ">200 тыс. – 20 млн вон</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--3" data-reveal style="--i:3">
+            <span class="layer__no num">3</span>
+            <div class="layer__body">
+              <h3>Выплата по 131 болезни</h3>
+              <p>Если операция из-за одной из 131 частой болезни, дополнительно выплачивается сумма по этой болезни. Сюда входят и доброкачественные опухоли: грыжа диска, миома матки, полипы.</p>
+              <div class="chips"><span>Особые 31 <b data-amt="c31">5 млн вон</b></span><span>Частые 62 <b data-amt="c62">2 млн вон</b></span><span>Сердце <b data-amt="cHeart">1 млн вон</b></span><span>Сосуды мозга <b data-amt="cBrain">1 млн вон</b></span></div>
+            </div>
+          </article>
+          <article class="layer layer--plus" data-reveal style="--i:4" data-hide0="dU,sU">
+            <span class="layer__no"><iconify-icon icon="solar:add-circle-linear"></iconify-icon></span>
+            <div class="layer__body">
+              <h3>Операция в клинике высшего уровня (상급종합병원)</h3>
+              <p>Если операция в клинике высшего уровня, назначенной Министерством здравоохранения Кореи, выплачивается дополнительно.</p>
+              <div class="chips"><span>Болезнь <b>+<span data-amt="dU">1 млн вон</span></b></span><span>Травма <b>+<span data-amt="sU">500 тыс. вон</span></b></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 실손 변화 ============ -->
+    <section class="sec silson" id="silson">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Важно знать сейчас</span>
+        <h2 class="h2" data-reveal>Даже при операции в стационаре<br>медстраховка может посчитать её <em>амбулаторной</em></h2>
+        <p class="lead" data-reveal>Медстраховка реальных расходов (실손보험) теперь смотрит не на справку о госпитализации, а на то, <b>была ли госпитализация действительно нужна</b>. Если необходимость не признают, оплатят не как стационар, а только в пределах лимита амбулаторного лечения.</p>
+
+        <div class="sl-grid">
+          <article class="sl-card" data-reveal style="--i:1">
+            <span class="sl-card__tag">Поясница</span>
+            <h3>Нейропластика (PEN)</h3>
+            <p>Этот случай Служба финансового надзора Кореи (금융감독원) привела как предупреждение для потребителей. Если после процедуры не было осложнений и наблюдение не требовалось, госпитализацию сочли ненужной и оплатили только в амбулаторном лимите.</p>
+            <div class="sl-vs">
+              <div><small>Как стационар</small><b class="num">около 1,5 млн вон</b></div>
+              <i>vs</i>
+              <div class="is-low"><small>Как амбулаторно</small><b class="num">около 300 тыс. вон</b></div>
+            </div>
+            <p class="sl-src">Пример при стоимости процедуры 2 млн вон · пресс-релиз Службы финансового надзора (16.07.2025)</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:2">
+            <span class="sl-card__tag">Сосуды ног</span>
+            <h3>Катетерное лечение варикоза</h3>
+            <p>Верховный суд Кореи решил, что для катетерной облитерации или удаления вен трудно говорить об особой необходимости стационара. После этого Samsung Fire, Meritz Fire и другие страховщики сообщили клиентам о новых правилах проверки.</p>
+            <p class="sl-src">Решение Верховного суда, июнь 2026 · уведомления страховщиков, сентябрь 2026 (по данным СМИ)</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:3">
+            <span class="sl-card__tag">Глаза</span>
+            <h3>Операция на катаракте (мультифокальная линза)</h3>
+            <p>Суд решил, что нужно смотреть и на то, пробыл ли пациент в палате 6 часов и больше, и на то, нужен ли был стационар на самом деле. Там, где необходимость не признали, расходы на стационар не оплатили.</p>
+            <p class="sl-src">Верховный суд, дела 2022다216749, 2024다305643 и др.</p>
+          </article>
+          <article class="sl-card" data-reveal style="--i:4">
+            <span class="sl-card__tag">Как решают</span>
+            <h3>Что учитывают при оценке</h3>
+            <ul class="sl-list">
+              <li>Состояние пациента и вид процедуры</li>
+              <li>Были ли осложнения и побочные эффекты</li>
+              <li>Нужно ли было постоянное наблюдение врачей</li>
+              <li>Какое лечение реально проводили в стационаре</li>
+            </ul>
+            <p class="sl-src">По лечению миомы матки методом HIFU суд тоже оценивал необходимость стационара</p>
+          </article>
+        </div>
+
+        <div class="sl-point" data-reveal>
+          <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+          <div>
+            <b>Выплата за операцию не зависит от госпитализации</b>
+            <p>Это не возмещение реально потраченных денег: если сделана операция из договора, выплачивается <b>фиксированная сумма</b>. Даже при операции в тот же день без стационара выплата положена.</p>
+          </div>
+        </div>
+        <p class="fine" data-reveal>Выплаты по медстраховке зависят от даты договора, условий и медицинских записей. Здесь мы простыми словами пересказали разъяснения Службы финансового надзора и сообщения о судебных решениях; не во всех случаях будет так же.</p>
+      </div>
+    </section>
+
+    <!-- ============ 계산기 ============ -->
+    <section class="sec calc" id="calc">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Частые вопросы</span>
+        <h2 class="h2" data-reveal>Сколько выплатят <em>за эту операцию</em>?</h2>
+        <p class="lead" data-reveal>Выберите операцию, затем способ и клинику. Считаем сразу по суммам этого предложения.</p>
+
+        <div class="calc__box" data-reveal>
+          <div class="cases" id="cases" role="tablist" aria-label="Выбор операции"></div>
+          <div class="calc__grid">
+            <div class="calc__opts">
+              <p class="opt-title">Способ операции</p>
+              <div class="seg seg--col" id="methods" role="group" aria-label="Способ операции"></div>
+              <div id="causeWrap" hidden>
+                <p class="opt-title">Причина операции</p>
+                <div class="seg" id="cause" role="group" aria-label="Причина">
+                  <button type="button" class="is-on" data-cause="d">Болезнь</button>
+                  <button type="button" data-cause="s">Травма</button>
+                </div>
+              </div>
+              <p class="opt-title">Клиника</p>
+              <div class="seg" role="group" aria-label="Клиника">
+                <button type="button" class="is-on" data-hosp="0">Обычная</button>
+                <button type="button" data-hosp="1">Высшего уровня</button>
+              </div>
+              <div id="yearWrap">
+                <p class="opt-title">Срок договора</p>
+                <div class="seg" role="group" aria-label="Срок договора">
+                  <button type="button" class="is-on" data-year="1">Больше года</button>
+                  <button type="button" data-year="0">Меньше года</button>
+                </div>
+              </div>
+            </div>
+            <div class="calc__out" aria-live="polite">
+              <p class="out__label" id="outLabel"></p>
+              <p class="out__num num"><span id="outNum">0</span><small>вон</small></p>
+              <ul class="out__rows" id="outRows"></ul>
+              <p class="out__note" id="outNote"></p>
+            </div>
+          </div>
+        </div>
+        <p class="fine" data-reveal>Это ожидаемая сумма по покрытиям этого предложения. Класс операции и код диагноза определяются по протоколу операции и справке врача, а реальная выплата — по договору и проверке страховщика.</p>
+      </div>
+    </section>
+
+    <!-- ============ 1~5종 ============ -->
+    <section class="sec" id="jong">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Суммы по сложности</span>
+        <h2 class="h2" data-reveal>1–5 класс: <em>какая операция</em> к какому классу</h2>
+        <p class="lead" data-reveal>Даже при одной болезни класс зависит от того, <b>каким способом сделана операция</b>. Ниже — основные примеры из предложения простыми словами.</p>
+        <div class="jong">
+          <article class="jong__row" data-reveal style="--i:1">
+            <div class="jong__head"><span class="jong__badge">1</span><p class="num">Болезнь <span data-amt="dJ1" data-short>200 тыс.</span> · Травма <span data-amt="sJ1" data-short>200 тыс.</span></p></div>
+            <p class="jong__list">Удаление полипа кишки эндоскопом · катаракта · радикальная операция при геморрое · радикальная операция при варикозе · удаление миндалин · радикальная операция при синусите · грыжа · кесарево сечение · коррекция недержания мочи · операции на матке и яичниках через влагалище · операции с разрезом на сухожилиях, связках, хрящах</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:2">
+            <div class="jong__head"><span class="jong__badge">2</span><p class="num">Болезнь <span data-amt="dJ2" data-short>300 тыс.</span> · Травма <span data-amt="sJ2" data-short>300 тыс.</span></p></div>
+            <p class="jong__list">Артроскопия колена и плеча · эндоскопическая и чрескожная операция на позвоночнике · удаление аппендикса · открытые операции на матке и яичниках · открытые операции на костях и суставах рук и ног · удаление желчного пузыря при камнях · отслойка сетчатки · операция на простате · дробление камней почек ударной волной</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:3">
+            <div class="jong__head"><span class="jong__badge">3</span><p class="num">Болезнь <span data-amt="dJ3" data-short>1 млн</span> · Травма <span data-amt="sJ3" data-short>1 млн</span></p></div>
+            <p class="jong__list">Открытая операция при грыже диска (позвоночник, диск) · открытая операция на щитовидной железе · глаукома · катетерные процедуры на сердце и мозге (стент и др.) · удаление молочной железы · эндоскопическая и радиочастотная операция при раке · другие виды рака кожи · радикальная лучевая терапия рака (от 5000 рад)</p>
+          </article>
+          <article class="jong__row" data-reveal style="--i:4">
+            <div class="jong__head"><span class="jong__badge">4</span><p class="num">Болезнь <span data-amt="dJ4" data-short>5 млн</span> · Травма <span data-amt="sJ4" data-short>10 млн</span></p></div>
+            <p class="jong__list">Удаление желудка · операции на лёгких и плевре (со вскрытием грудной клетки) · операции на печени и поджелудочной (со вскрытием живота) · на тонкой и толстой кишке (со вскрытием живота) · на почках и мочевом пузыре (со вскрытием живота) · удаление опухоли спинного мозга</p>
+          </article>
+          <article class="jong__row jong__row--top" data-reveal style="--i:5">
+            <div class="jong__head"><span class="jong__badge">5</span><p class="num">Болезнь <span data-amt="dJ5" data-short>10 млн</span> · Травма <span data-amt="sJ5" data-short>20 млн</span></p></div>
+            <p class="jong__list">Открытая радикальная операция при раке · операции внутри сердца · операции на мозге (со вскрытием черепа) · операции на аорте и коронарных артериях · пересадка лёгких, сердца, печени, почки, поджелудочной (для получателя)</p>
+          </article>
+        </div>
+        <div class="tip" data-reveal>
+          <iconify-icon icon="solar:lightbulb-bolt-linear"></iconify-icon>
+          <p><b>Тот же рак щитовидной железы</b>: открытое удаление — 5-й класс (<span data-amt="dJ5">10 млн вон</span>), эндоскопия или радиочастота — 3-й класс (<span data-amt="dJ3">1 млн вон</span>). <b>Та же кишка</b>: удаление полипа эндоскопом — 1-й класс, операция со вскрытием живота — 4-й.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 131대 ============ -->
+    <section class="sec sec--soft" id="d131">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Выплата по 131 болезни</span>
+        <h2 class="h2" data-reveal>Какие болезни входят в <em>список 131</em></h2>
+        <div class="d131">
+          <article class="d131__card" data-reveal style="--i:1"><b class="num" data-amt="c31">5 млн вон</b><h3>Особые 31 болезнь</h3><p>Болезни печени · гипертония · диабет · глаукома · болезнь Паркинсона · пневмония · аневризма аорты · панкреатит · почечная недостаточность и др.</p></article>
+          <article class="d131__card" data-reveal style="--i:2"><b class="num" data-amt="c62">2 млн вон</b><h3>62 частые болезни</h3><p>Грыжа диска · болезни позвоночника · болезни щитовидной железы · желчные камни · грыжа · синусит · отит · макулярная дегенерация · доброкачественные опухоли матки, ЖКТ и др.</p></article>
+          <article class="d131__card" data-reveal style="--i:3" data-hide0="cHeart,cBrain"><b class="num" id="heartAmt">по 1 млн вон</b><h3>Болезни сердца · сосудов мозга</h3><p>Стенокардия · аритмия · сердечная недостаточность · инфаркт · кровоизлияние в мозг · инсульт и др.</p></article>
+          <article class="d131__card" data-reveal style="--i:4" data-hide0="c29,cCat,cArth,cNose,cPiles,cBreast,cTonsil"><b class="num" id="smallAmt">200 тыс. – 500 тыс. вон</b><h3>Частые операции</h3><p id="smallList">Молочная железа, тонзиллит 500 тыс. · катаракта, артрит/половые органы, обоняние 300 тыс. · особые 29 частых, геморрой 200 тыс.</p></article>
+        </div>
+        <p class="fine" data-reveal>Названия болезней мы сократили по таблице 131 болезни из предложения. Точный список определяется по коду диагноза.</p>
+      </div>
+    </section>
+
+    <!-- ============ 꼭 알아둘 점 ============ -->
+    <section class="sec" id="rules">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Условия, которые важно знать</span>
+        <h2 class="h2" data-reveal>В этих случаях выплата <em>такая</em></h2>
+        <div class="rules">
+          <div class="rule" data-reveal style="--i:1"><iconify-icon icon="solar:calendar-minimalistic-linear"></iconify-icon><div><b>131 болезнь в первый год — 50%</b><p>Если операция до истечения года с начала договора, выплата по 131 болезни — половина суммы.</p></div></div>
+          <div class="rule" data-reveal style="--i:2"><iconify-icon icon="solar:repeat-linear"></iconify-icon><div><b>Базовая выплата — один раз на болезнь</b><p>Даже если по одной болезни (травме) было несколько операций, базовая выплата будет одна.</p></div></div>
+          <div class="rule" data-reveal style="--i:3"><iconify-icon icon="solar:ranking-linear"></iconify-icon><div><b>1–5 класс — за каждую операцию</b><p>Если несколько операций сделали одновременно, платят по самому высокому классу.</p></div></div>
+          <div class="rule" data-reveal style="--i:4"><iconify-icon icon="solar:calendar-date-linear"></iconify-icon><div><b>131 болезнь — один раз в день</b><p>За операции в один день платят один раз, даже если болезней две.</p></div></div>
+          <div class="rule" data-reveal style="--i:5"><iconify-icon icon="solar:document-text-linear"></iconify-icon><div><b>Уколы и анализы — не операция</b><p>Операция по договору — это вмешательство для лечения: разрез, удаление и т. п. Только уколы лекарств или биопсия не дают права на выплату.</p></div></div>
+          <div class="rule" data-reveal style="--i:6"><iconify-icon icon="solar:clipboard-check-linear"></iconify-icon><div><b>Документы для выплаты</b><p>Возьмите справку с кодом диагноза, справку об операции и протокол операции — так быстрее определят класс и подходит ли болезнь под список 131.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 진행 ============ -->
+    <section class="sec sec--soft" id="steps">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Как оформить</span>
+        <h2 class="h2" data-reveal>Всего четыре шага</h2>
+        <ol class="steps">
+          <li data-reveal style="--i:1"><span class="num">1</span><b>Задайте вопрос</b><p>Напишите в KakaoTalk, какая операция или сумма вас интересует. Суммы тоже можно изменить.</p></li>
+          <li data-reveal style="--i:2"><span class="num">2</span><b>Сообщите о здоровье</b><p>Нужно честно указать недавние обращения к врачу, госпитализации и операции.</p></li>
+          <li data-reveal style="--i:3"><span class="num">3</span><b>Утверждение · подпись</b><p>Ещё раз проверяем покрытие и условия выплат по договору и подписываем электронно.</p></li>
+          <li data-reveal style="--i:4"><span class="num">4</span><b>Начало защиты</b><p>Защита начинается после первого взноса. Через год выплата по 131 болезни — 100%.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 문의 ============ -->
+    <section class="sec ask" id="ask">
+      <div class="wrap ask__grid">
+        <div>
+          <span class="eyebrow" data-reveal>Если есть вопросы</span>
+          <h2 class="h2" data-reveal>Спрашивайте в любое время</h2>
+          <p class="lead" data-reveal>Нажмите кнопку — текст скопируется. Вставьте его в чат KakaoTalk и отправьте,<span class="m-con"> <b>консультант <span data-v="consultant"></span></b></span> сразу ответит.</p>
+        </div>
+        <div class="ask__btns" data-reveal style="--i:2">
+          <button type="button" class="cta cta--main" data-copy-key="calc"><span>Рассчитайте мою операцию</span><iconify-icon icon="solar:copy-linear"></iconify-icon></button>
+          <button type="button" class="cta cta--ghost" data-copy-key="check"><span>Проверьте мою нынешнюю страховку</span><iconify-icon icon="solar:document-add-linear"></iconify-icon></button>
+          <a class="cta cta--ghost m-phone" id="callBtn" href="#ask"><span>Позвонить</span><iconify-icon icon="solar:phone-calling-linear"></iconify-icon></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot__brand">Meritz Fire · <span data-v="product">(무) 메리츠 The건강한 5.10.5 보장보험2610 (해약환급금미지급형(납입후50%))(납입면제 2형)(건강고지형(10년))</span><span class="m-con"> · консультант <span data-v="consultant"></span></span></p>
+      <p>Эта памятка простыми словами описывает только покрытия за операции из предложения (составлено <span data-v="pdate">29.11.2026</span>, <span data-v="term">взносы 20 лет · покрытие до 100 лет</span>, ежемесячные взносы). Это данные до андеррайтинга, после проверки они могут измениться — обязательно прочитайте заявление и описание продукта.<span class="m-nrf"> Это тип без выкупной суммы: при расторжении в период уплаты взносов деньги не возвращаются.</span></p>
+      <p>Выплата производится при страховом случае из договора; класс операции и подходит ли болезнь определяются договором и записями о диагнозе и операции. Сведения о медстраховке взяты из пресс-релиза Службы финансового надзора Кореи (16.07.2025, «Предупреждения для потребителей на примерах споров») и сообщений СМИ о судебных решениях.</p>
+      <p>Страхователь может отозвать заявление в течение 15 дней с получения полиса (в течение 30 дней с даты заявления). По закону Кореи о защите вкладчиков защищено до 100 млн вон на человека. Колл-центр 1566-7711</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/surg.js?v=2"></script>
+</body>
+</html>
