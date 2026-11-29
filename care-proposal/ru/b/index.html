@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<!-- 자동 생성 파일: tools/build_variants.py 로 index.html에서 만듦. 직접 고치지 말 것 -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Предложение по страхованию ухода</title>
+  <meta name="description" content="Сиделка от страховой или выплата на сиделку: сравните взносы и покрытие.">
+  <meta name="theme-color" content="#FBF8F2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Страхование ухода: два варианта">
+  <meta property="og:description" content="Если учитывать больницу долгосрочного ухода (요양병원), рекомендуем вариант 1. Сравните покрытие и взносы.">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/care-proposal/assets/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/care-proposal/ru/b/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
+  <link rel="stylesheet" href="../../assets/style.css?v=15">
+  <script src="../../assets/i18n.js?v=14" defer></script>
+  <script src="../../assets/config.js?v=15" defer></script>
+  <script src="../../assets/app.js?v=14" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@600;700&subset=cyrillic&display=swap">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- 인트로 -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <p class="intro__eyebrow">CARE PLAN PROPOSAL</p>
+      <p class="intro__to">Для: <span class="js-name">Уважаемый клиент</span></p>
+      <p class="intro__title">Страхование ухода</p>
+      <span class="intro__line"></span>
+      <p class="intro__from m-con">Ваш консультант <span data-v="consultant"></span></p>
+    </div>
+  </div>
+
+  <!-- 상단 떠 있는 표식 -->
+  <a href="#top" class="brandpill" data-magnetic>
+    <span class="brandpill__dot"></span>
+    <span>Предложение по страхованию ухода</span>
+    <span class="brandpill__no m-con">консультант <span data-v="consultant"></span></span>
+  </a>
+
+  <!-- 하단 섹션 독 -->
+  <nav class="dock" id="dock" aria-label="Разделы">
+    <a href="#pick" data-dock="pick" class="m-a">Главное</a>
+    <a href="#plan-a" data-dock="plan-a" class="m-a"><span class="m-both">Вариант 1</span><span class="m-oa">Сиделка</span></a>
+    <a href="#plan-b" data-dock="plan-b" class="m-b"><span class="m-both">Вариант 2</span><span class="m-ob">Выплата</span></a>
+    <a href="#calc" data-dock="calc" class="m-b">Расчёт</a>
+    <a href="#cost" data-dock="cost">Взнос</a>
+    <a href="#compare" data-dock="compare" class="m-both">Сравнить</a>
+    <a href="#ask" data-dock="ask" class="dock__ask">Вопрос</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero sec-sand" id="hero">
+      <div class="orb orb--a" aria-hidden="true"></div>
+      <div class="orb orb--b" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow eyebrow--dark" data-reveal>
+            <span class="m-both">Страхование ухода · рекомендуем вариант 1</span><span class="m-oa">Страхование ухода · сиделка от страховой</span><span class="m-ob">Страхование ухода · выплата на сиделку</span>
+          </span>
+          <h1 class="hero__title" data-split>
+            <span class="js-name">Уважаемый клиент</span>,<br>
+            сиделка на время<br>лечения в больнице:<br>
+            <span class="m-both"><em>два варианта</em><br>для вас</span><span class="m-oa"><em>сиделку пришлёт</em><br>страховая</span><span class="m-ob"><em>наймите сиделку</em><br>и получите выплату</span>
+          </h1>
+          <p class="hero__meta m-meta" data-reveal style="--i:2">
+            <span class="m-age"><iconify-icon icon="solar:user-linear"></iconify-icon><span data-v="age"></span></span>
+            <span class="m-con"><iconify-icon icon="solar:user-id-linear"></iconify-icon>Консультант <span data-v="consultant"></span></span>
+          </p>
+          <p class="hero__lead" data-reveal style="--i:3">
+            <span class="m-both">Сиделку <strong>по варианту 1 направляет страховая</strong>, а по <strong>варианту 2 вы сами нанимаете сиделку и получаете выплату</strong>. Если учитывать и больницу долгосрочного ухода (요양병원), <strong>мы рекомендуем вариант 1</strong>.</span>
+            <span class="m-oa">При госпитализации страховая <strong>сама направит сиделку</strong>. И в обычной больнице, и в больнице долгосрочного ухода (요양병원) <strong>без доплаты</strong> вы сможете получить уход.</span>
+            <span class="m-ob">Вы можете <strong>сами нанять подходящую сиделку</strong>и подать заявление на <strong>ежедневную выплату</strong>. Через 20 лет она удвоится.</span>
+          </p>
+          <div class="hero__plans" data-reveal style="--i:4">
+            <a href="#pick" class="hplan hplan--a m-a">
+              <span class="hplan__top"><span class="qa__tag tag-a">Вариант 1</span><span class="pick-tag m-both">Советуем</span><iconify-icon class="hplan__go" icon="solar:arrow-right-down-linear"></iconify-icon></span>
+              <b class="hplan__name">Сиделка от страховой</b>
+              <span class="hplan__price"><small>в месяц</small><span class="num" data-v="a">74,508</span><small> вон</small></span>
+              <span class="hplan__sub">продление раз в <span data-v="aR">20년</span> · без доплат</span>
+            </a>
+            <a href="#plan-b" class="hplan hplan--b m-b">
+              <span class="hplan__top"><span class="qa__tag tag-b">Вариант 2</span><iconify-icon class="hplan__go" icon="solar:arrow-right-down-linear"></iconify-icon></span>
+              <b class="hplan__name">Выплата на сиделку<span class="hplan__nm-sub">(растущая)</span></b>
+              <span class="hplan__price"><small>в месяц</small><span class="num" data-v="b">101,350</span><small> вон</small></span>
+              <span class="hplan__sub" data-v="bTerm">20년납 100세만기</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero__visual" data-reveal style="--i:2">
+          <div class="bezel bezel--dark hero__frame" data-parallax="-0.06">
+            <div class="bezel__core hero__img" style="background-image:url('../../assets/hero.webp')"></div>
+          </div>
+          <div class="float-badge float-badge--1 m-a">
+            <iconify-icon icon="solar:user-heart-rounded-linear"></iconify-icon>
+            <div><small><span class="m-both">Вариант 1</span><span class="m-oa">Сиделка от страховой</span></small><b>Доплата 0 вон</b></div>
+          </div>
+          <div class="float-badge float-badge--2 m-a">
+            <iconify-icon icon="solar:hospital-linear"></iconify-icon>
+            <div><small><span class="m-both">Вариант 1 · </span>и в больнице долгосрочного ухода (요양병원)</small><b>Сиделка от страховой</b></div>
+          </div>
+          <div class="float-badge float-badge--1 m-ob">
+            <iconify-icon icon="solar:graph-up-linear"></iconify-icon>
+            <div><small>Выплата на сиделку</small><b>Через 20 лет выплата удвоится</b></div>
+          </div>
+          <div class="float-badge float-badge--2 m-ob">
+            <iconify-icon icon="solar:calendar-linear"></iconify-icon>
+            <div><small class="m-bm">Взносы только <span data-v="bP">20년</span></small><small class="m-br" data-v="bTerm"></small><b class="m-bm">защита до <span data-v="bM">100세</span></b><b class="m-br">Вы выбираете сиделку</b></div>
+          </div>
+        </div>
+      </div>
+      <a href="#why" class="scrollcue" aria-label="Вниз">
+        <span>Прокрутите вниз</span><i></i>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE (내용은 config.js가 모드에 맞게 채움) ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Травма и болезнь</span><i>✦</i><span>Обычная больница · больница долгосрочного ухода (요양병원)</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ WHY ============ -->
+    <section class="why sec-cream" id="why">
+      <div class="wrap why__grid">
+        <div>
+          <span class="eyebrow" data-reveal>Когда нужен уход</span>
+          <h2 class="h2 serif-ko" data-split>Уход связан<br>с двумя вопросами</h2>
+        </div>
+        <div class="why__right">
+          <p class="body" data-reveal>Нужно <b>найти надёжную сиделку</b>и оплачивать <b>ежедневный уход</b>.
+            <span class="m-both">Варианты отличаются тем, какую помощь предоставляет страховая.</span>
+            <span class="m-oa">По варианту «Сиделка от страховой» компания берёт на себя оба вопроса.</span>
+            <span class="m-ob">При выплате на сиделку вы сами выбираете помощника и получаете ежедневную выплату.</span></p>
+          <div class="qa">
+            <div class="qa__card m-a" data-reveal style="--i:1" data-tilt>
+              <span class="qa__tag tag-a">Вариант 1</span>
+              <p class="qa__q"><span class="m-both">найти надёжную сиделку</span><span class="m-oa">Сиделка и расходы</span></p>
+              <p class="qa__a">Страховая <b>сама направит сиделку</b>. Отдельно оплачивать её услуги не нужно.</p>
+            </div>
+            <div class="qa__card m-b" data-reveal style="--i:2" data-tilt>
+              <span class="qa__tag tag-b">Вариант 2</span>
+              <p class="qa__q">ежедневный уход</p>
+              <p class="qa__a">Вы сами нанимаете сиделку и <b>получаете установленную ежедневную выплату по заявлению</b>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PICK: 지원일당의 핵심 (지원일당이 있을 때) ============ -->
+    <section class="pick sec-sand m-a" id="pick">
+      <div class="orb orb--a" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="pick__head">
+          <span class="eyebrow" data-reveal><span class="m-both">Наша рекомендация</span><span class="m-oa">Почему сиделка от страховой</span></span>
+          <h2 class="h2 pick__title" data-split>Если учитывать больницу долгосрочного ухода (요양병원),<br><em class="em-a"><span class="m-both">мы рекомендуем вариант 1</span><span class="m-oa">помощь сиделки может быть особенно полезна</span></em></h2>
+          <p class="body" data-reveal>В больнице долгосрочного ухода (요양병원) обычно лежат намного дольше, чем в обычной больнице. Чем дольше госпитализация, тем дольше нужно платить за уход.
+            <span class="m-both">Главное различие вариантов — кто оплачивает уход.</span><span class="m-oa">Поэтому важно, оплачивает ли уход страховая.</span></p>
+        </div>
+
+        <div class="stay bezel" data-reveal style="--i:1">
+          <div class="bezel__core stay__core">
+            <div class="stay__top">
+              <p class="meter__title"><iconify-icon icon="solar:calendar-linear"></iconify-icon>Средняя продолжительность госпитализации</p>
+              <p class="stay__big"><span class="num"><span data-count="164">164</span>.4 дня</span><small>В больнице долгосрочного ухода (요양병원) лежат<br>более чем в 20 раз дольше, чем в больнице высшего уровня</small></p>
+            </div>
+            <div class="stay__chart" role="img" aria-label="Средняя длительность госпитализации: больница высшего уровня 7,3 дня, многопрофильная 9,3 дня, больница 12,9 дня, больница долгосрочного ухода (요양병원) 164,4 дня">
+              <div class="stay__row"><span class="stay__name">Больница высшего уровня</span><div class="stay__track"><span class="stay__fill" data-grow="0.0444"></span></div><b class="stay__val">7.3 дня</b></div>
+              <div class="stay__row"><span class="stay__name">Многопрофильная больница</span><div class="stay__track"><span class="stay__fill" data-grow="0.0566"></span></div><b class="stay__val">9.3 дня</b></div>
+              <div class="stay__row"><span class="stay__name">Больница</span><div class="stay__track"><span class="stay__fill" data-grow="0.0785"></span></div><b class="stay__val">12.9 дня</b></div>
+              <div class="stay__row stay__row--key"><span class="stay__name">Больница долгосрочного ухода (요양병원)</span><div class="stay__track"><span class="stay__fill" data-grow="1"></span></div><b class="stay__val">164.4 дня</b></div>
+            </div>
+            <p class="meter__note">Источник: 보건복지부·건강보험심사평가원 (Минздрав и служба оценки медицинского страхования) 「2017년 의료서비스 이용 현황」 (средняя длительность по счетам за госпитализацию за 2017 год)</p>
+          </div>
+        </div>
+
+        <div class="meter bezel m-both" data-reveal style="--i:1">
+          <div class="bezel__core meter__core">
+            <p class="meter__title"><iconify-icon icon="solar:hospital-linear"></iconify-icon>Расходы на уход в больнице долгосрочного ухода (요양병원)</p>
+            <div class="meter__row">
+              <div class="meter__label"><span class="qa__tag tag-a">Вариант 1</span><b>Страховая направит сиделку</b></div>
+              <div class="meter__track"><span class="meter__fill meter__fill--a" data-grow="1"></span><em>Доплата <b>0 вон</b></em></div>
+            </div>
+            <div class="meter__row">
+              <div class="meter__label"><span class="qa__tag tag-b">Вариант 2</span><b>50,000 вон в день</b></div>
+              <div class="meter__track meter__track--gap"><span class="meter__fill meter__fill--b" data-grow="0.3"></span><em class="meter__gap">Если уход дороже, разницу оплачиваете вы</em></div>
+            </div>
+            <div class="meter__row">
+              <div class="meter__label"><span class="qa__tag tag-b">Вариант 2</span><b>Через 20 лет — 100,000 вон в день</b></div>
+              <div class="meter__track meter__track--gap"><span class="meter__fill meter__fill--b" data-grow="0.45"></span><em class="meter__gap">Если уход подорожает, выплаты может не хватить</em></div>
+            </div>
+            <p class="meter__note">Длина полос показана для примера. Стоимость ухода зависит от больницы, региона и вида ухода.</p>
+          </div>
+        </div>
+
+        <div class="rise bezel" data-reveal style="--i:1">
+          <div class="bezel__core rise__core">
+            <div class="rise__left">
+              <p class="meter__title"><iconify-icon icon="solar:graph-up-linear"></iconify-icon>Стоимость ухода растёт</p>
+              <div class="rise__nums">
+                <div class="rise__from"><small>Несколько лет назад в день</small><b class="num">70,000~80,000 вон</b></div>
+                <iconify-icon class="rise__arrow" icon="solar:arrow-right-linear"></iconify-icon>
+                <div class="rise__to"><small>Недавно в среднем в день</small><b class="num">120,000~150,000 вон</b></div>
+              </div>
+              <p class="meter__note">Источники: 국민일보 (Кукмин ильбо, 21.08.2022), 여성경제신문 (Женская экономическая газета, 23.05.2023)</p>
+            </div>
+            <div class="rise__right">
+              <p class="rise__q">Что если через 10 или 20 лет уход станет дороже?</p>
+              <div class="rise__row rise__row--a">
+                <span class="qa__tag tag-a">Вариант 1</span>
+                <div><b>Рост расходов оплачивает страховая</b><span>Страховая направляет сиделку, а не выплачивает фиксированную сумму, поэтому ваши расходы не растут вместе со стоимостью ухода.</span></div>
+              </div>
+              <div class="rise__row m-both">
+                <span class="qa__tag tag-b">Вариант 2</span>
+                <div><b>Вы получаете установленную выплату</b><span>Для больницы долгосрочного ухода (요양병원) выплата составляет 50,000 вон в день (через 20 лет — 100,000 вон). Разницу при росте стоимости ухода оплачиваете вы.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reasons">
+          <article class="reason" data-reveal style="--i:1">
+            <span class="reason__no">01</span>
+            <h3>Даже в больнице долгосрочного ухода (요양병원)<br>доплата 0 вон</h3>
+            <p>Сиделка придёт и в обычную больницу, и в больницу долгосрочного ухода (요양병원). Отдельно или заранее платить за уход не нужно.</p>
+          </article>
+          <article class="reason m-both" data-reveal style="--i:2">
+            <span class="reason__no">02</span>
+            <h3>По варианту 2 в больнице долгосрочного ухода (요양병원)<br>50,000 вон в день</h3>
+            <p>Этого может быть намного меньше стоимости ухода, поэтому <b>разницу придётся оплатить самостоятельно</b>. При длительной госпитализации расходы накапливаются. Даже когда через 20 лет выплата достигнет 100,000 вон, её может не хватить, если уход подорожает.</p>
+          </article>
+          <article class="reason m-oa" data-reveal style="--i:2">
+            <span class="reason__no">02</span>
+            <h3>Даже при долгой госпитализации<br>расходы на уход не накапливаются</h3>
+            <p>Даже при длительном лечении в больнице долгосрочного ухода (요양병원) вам не нужно ежедневно платить за сиделку. Рост стоимости берёт на себя компания.</p>
+          </article>
+          <article class="reason reason--money m-both m-cheaper" data-reveal style="--i:3">
+            <span class="reason__no">03</span>
+            <h3>в месяц <span class="num"><span data-count-key="diff" data-count="26842">26,842</span> вон</span><br>меньше</h3>
+            <p><span data-v="a">74,508</span> вон в месяц — на <span data-v="diff">26,842</span> вон меньше, чем по варианту 2. За <span data-v="cmpY">20년</span> разница составит <b><span data-v="diffP">6,442,080</span> вон</b>.</p>
+            <p class="reason__fine">Это продлеваемый договор. Через <span data-v="aR">20년</span> взнос будет пересчитан<span class="m-alater"> (ориентировочно около <span data-v="aLater">15만원</span> в месяц)</span>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAN A ============ -->
+    <section class="plan plan--a sec-paper m-a" id="plan-a">
+      <span class="giant-no m-both" aria-hidden="true" data-parallax="0.08">01</span>
+      <div class="wrap plan__grid">
+        <div class="plan__media">
+          <div class="bezel" data-reveal>
+            <div class="bezel__core plan__img" style="background-image:url('../../assets/plan-a.webp')"></div>
+          </div>
+          <p class="caption" data-reveal style="--i:1">Сиделка приезжает в больницу</p>
+        </div>
+        <div class="plan__body">
+          <span class="eyebrow eyebrow--a" data-reveal><span class="m-both">Рекомендуем · вариант 1 · </span>Сиделка от страховой</span>
+          <h2 class="h2" data-split>Сиделку<br><em class="em-a">сама направит сиделку</em></h2>
+          <p class="body" data-reveal>При госпитализации из-за травмы или болезни страховая направит сиделку при соблюдении условий договора. Искать сиделку и платить заранее не нужно.</p>
+
+          <div class="bento">
+            <div class="bento__item bento__item--wide" data-reveal style="--i:1">
+              <iconify-icon icon="solar:shield-plus-linear"></iconify-icon>
+              <div><b>Травма и болезнь</b><span>Помощь при госпитализации из-за травмы или болезни</span></div>
+            </div>
+            <div class="bento__item" data-reveal style="--i:2">
+              <iconify-icon icon="solar:calendar-linear"></iconify-icon>
+              <div><b>1–180 дней</b><span>+ покрытие с 181-го дня</span></div>
+            </div>
+            <div class="bento__item" data-reveal style="--i:3">
+              <iconify-icon icon="solar:hospital-linear"></iconify-icon>
+              <div><b>Обычная больница · больница долгосрочного ухода (요양병원)</b><span>Помощь доступна в обеих</span></div>
+            </div>
+            <div class="bento__item bento__item--zero" data-reveal style="--i:4">
+              <span class="zero"><span data-count="0">0</span> вон</span>
+              <div><b>Доплата</b><span>Отдельно платить за уход не нужно</span></div>
+            </div>
+          </div>
+
+          <div class="price bezel" data-reveal style="--i:2">
+            <div class="bezel__core price__core">
+              <div class="price__row">
+                <span class="price__label">Взнос в месяц · продление раз в <span data-v="aR">20년</span><span class="m-age"> · <span data-v="age"></span> на момент оформления</span></span>
+                <span class="price__num num"><span data-count-key="a" data-count="74508">74,508</span><small> вон</small></span>
+              </div>
+              <div class="renew m-alater">
+                <div class="renew__bar"><span class="renew__fill renew__fill--a" data-grow="0.5"></span></div>
+                <div class="renew__labels">
+                  <span>Сейчас <b><span data-v="a">74,508</span> вон</b></span>
+                  <span>Через <span data-v="aR">20년</span><span class="m-age"> (<span data-v="aAge"></span>)</span> после продления <b>≈ <span data-v="aLater">15만원</span> в месяц</b></span>
+                </div>
+              </div>
+              <p class="note">Первые <span data-v="aR">20년</span> взнос не меняется, а через <span data-v="aR">20년</span> при продлении он будет пересчитан.<span class="m-alater"> <span data-v="aLater">15만원</span> — это прогноз.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAN B ============ -->
+    <section class="plan plan--b sec-sand m-b" id="plan-b">
+      <div class="orb orb--c" aria-hidden="true"></div>
+      <span class="giant-no giant-no--dark m-both" aria-hidden="true" data-parallax="0.08">02</span>
+      <div class="wrap plan__grid plan__grid--rev">
+        <div class="plan__body">
+          <span class="eyebrow eyebrow--b" data-reveal><span class="m-both">Вариант 2 · </span>Выплата на сиделку (растущая)</span>
+          <h2 class="h2" data-split>Наймите сиделку<br><em class="em-b">и получите выплату по заявлению</em></h2>
+          <p class="body body--dark" data-reveal>Вы сами нанимаете подходящую сиделку и при соблюдении условий договора получаете установленную ежедневную выплату. Через 20 лет она станет <b>вдвое больше первоначальной</b>.</p>
+
+          <div class="grow">
+            <div class="grow__row" data-reveal style="--i:1">
+              <div class="grow__head"><b>Обычная больница</b><span>в день</span></div>
+              <div class="grow__bars">
+                <div class="gbar"><span class="gbar__fill" data-grow="0.5"></span><em>В начале <b>150,000 вон</b></em></div>
+                <div class="gbar gbar--late"><span class="gbar__fill" data-grow="1"></span><em>Через 20 лет <b>300,000 вон</b></em></div>
+              </div>
+            </div>
+            <div class="grow__row" data-reveal style="--i:2">
+              <div class="grow__head"><b>Больница долгосрочного ухода (요양병원)</b><span>в день</span></div>
+              <div class="grow__bars">
+                <div class="gbar"><span class="gbar__fill" data-grow="0.1667"></span><em>В начале <b>50,000 вон</b></em></div>
+                <div class="gbar gbar--late"><span class="gbar__fill" data-grow="0.3333"></span><em>Через 20 лет <b>100,000 вон</b></em></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="price bezel bezel--dark" data-reveal style="--i:2">
+            <div class="bezel__core price__core price__core--dark">
+              <div class="price__row">
+                <span class="price__label">Взнос в месяц · <span data-v="bTerm">20년납 100세만기</span><span class="m-age"> · <span data-v="age"></span> на момент оформления</span></span>
+                <span class="price__num num"><span data-count-key="b" data-count="101350">101,350</span><small> вон</small></span>
+              </div>
+              <p class="note note--dark"><span class="m-bm">Взносы платите <span data-v="bP">20년</span>, а защита действует до <span data-v="bM">100세</span>.</span><span class="m-br">Договор продлевается каждые <span data-v="bP">20년</span>. При продлении взнос может измениться.</span></p>
+            </div>
+          </div>
+
+          <div class="caution" data-reveal style="--i:3">
+            <iconify-icon icon="solar:info-circle-linear"></iconify-icon>
+            <div>
+              <b>Что важно знать</b>
+              <p class="m-both">В больнице долгосрочного ухода (요양병원) выплата составляет <b>50,000 вон в день (через 20 лет — 100,000 вон)</b>, поэтому разницу между ней и стоимостью ухода, возможно, придётся оплатить самостоятельно.</p>
+              <p>Сиделку нужно найти и нанять самостоятельно. Могут возникнуть дополнительные расходы, например <b>оплата еженедельного выходного и праздничные премии</b> .</p>
+            </div>
+          </div>
+        </div>
+        <div class="plan__media">
+          <div class="bezel bezel--dark" data-reveal>
+            <div class="bezel__core plan__img" style="background-image:url('../../assets/plan-b.webp')"></div>
+          </div>
+          <p class="caption caption--dark" data-reveal style="--i:1">Подайте заявление с квитанцией для выплаты</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALCULATOR (사용일당이 있을 때) ============ -->
+    <section class="calc sec-cream m-b" id="calc">
+      <div class="wrap calc__grid">
+        <div>
+          <span class="eyebrow" data-reveal>Попробуйте рассчитать</span>
+          <h2 class="h2" data-split>Если госпитализация затянется,<br>что изменится?</h2>
+          <p class="body" data-reveal><span class="m-both">Выберите число дней и больницу, чтобы увидеть помощь по обоим вариантам.</span><span class="m-ob">Выберите число дней и больницу, чтобы рассчитать ежедневную выплату.</span></p>
+          <p class="fine" data-reveal>Это пример расчёта. Фактические лимиты и условия выплаты проверяются по договору.</p>
+        </div>
+
+        <div class="bezel calc__panel" data-reveal style="--i:1">
+          <div class="bezel__core calc__core">
+            <div class="ctl">
+              <div class="ctl__head"><span>Дни в больнице</span><b class="num"><span id="dayOut">30</span> дней</b></div>
+              <input type="range" id="days" min="1" max="90" value="30" aria-label="Дни в больнице">
+            </div>
+            <div class="ctl ctl--split">
+              <div class="seg" role="group" aria-label="Тип больницы">
+                <button type="button" data-hosp="general">Обычная больница</button>
+                <button type="button" class="is-on" data-hosp="care">Больница долгосрочного ухода (요양병원)</button>
+              </div>
+              <div class="seg" role="group" aria-label="Период">
+                <button type="button" class="is-on" data-when="now">В начале</button>
+                <button type="button" data-when="later">Через 20 лет</button>
+              </div>
+            </div>
+
+            <div class="result">
+              <div class="result__card result__card--a m-a">
+                <span class="qa__tag tag-a">Вариант 1</span>
+                <p class="result__big">Направление сиделки</p>
+                <p class="result__sub"><span id="aWhere">요양병원</span>: сиделка приедет лично · доплата <b>0 вон</b></p>
+              </div>
+              <div class="result__card result__card--b">
+                <span class="qa__tag tag-b">Вариант 2</span>
+                <p class="result__big num"><span id="bOut">1,500,000</span> вон</p>
+                <p class="result__sub">в день <b id="bDaily">5만원</b> × <b id="bDays">30</b> дней (пример при соблюдении всех условий выплаты)</p>
+                <p class="result__warn m-both" id="bWarn">요양병원 간병비를 채우기엔 부족할 수 있어요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COST ============ -->
+    <section class="cost sec-paper" id="cost">
+      <div class="wrap">
+        <div class="cost__head">
+          <div>
+            <span class="eyebrow" data-reveal>Взносы со временем</span>
+            <h2 class="h2" data-split>Со временем<br>взносы меняются</h2>
+          </div>
+          <p class="body" data-reveal>
+            <span class="m-both"><span class="m-cheaper">Первые <span data-v="cmpY">20년</span> по варианту 1 вы платите на <b><span data-v="diff">26,842</span> вон в месяц</b> меньше. </span>По варианту 1 на <span data-v="aNext">21년째</span> взнос пересчитывается<span class="m-alater">(ориентировочно около <span data-v="aLater">15만원</span> в месяц, сумма может измениться при продлении)</span>; по варианту 2 <span class="m-bm">взносы заканчиваются через <span data-v="bP">20년</span>.</span><span class="m-br">на <span data-v="bNext">21년째</span> договор продлевается.</span></span>
+            <span class="m-oa">Первые <span data-v="aR">20년</span> взнос не меняется: <b><span data-v="a">74,508</span> вон</b> в месяц. На <span data-v="aNext">21년째</span> при продлении взнос будет пересчитан<span class="m-alater">(ориентировочно около <span data-v="aLater">15만원</span> в месяц)</span>.</span>
+            <span class="m-ob"><span class="m-bm">Платите <b><span data-v="b">101,350</span> вон</b> в месяц <span data-v="bP">20년</span>, затем защита действует до <span data-v="bM">100세</span> без новых взносов.</span><span class="m-br">Первые <span data-v="bP">20년</span> взнос не меняется: <b><span data-v="b">101,350</span> вон</b> в месяц. На <span data-v="bNext">21년째</span> при продлении взнос будет пересчитан.</span></span>
+          </p>
+        </div>
+
+        <div class="bezel chartcard" data-reveal style="--i:1">
+          <div class="bezel__core chartcard__core">
+            <div class="chart__legend">
+              <span class="m-a"><i class="sw sw--a"></i><span class="m-both">Вариант 1 </span>Сиделка от страховой</span>
+              <span class="m-b"><i class="sw sw--b"></i><span class="m-both">Вариант 2 </span>Выплата на сиделку</span>
+              <span class="chart__unit">Взнос в месяц · год договора</span>
+            </div>
+            <div class="chart" id="chart" role="img" aria-label="Взносы по годам договора"></div>
+            <details class="chart__table">
+              <summary>Показать таблицу</summary>
+              <table>
+                <thead><tr><th>Продукт</th><th>Первые</th><th>Затем</th></tr></thead>
+                <tbody>
+                  <tr class="m-a"><td><span class="m-both">Вариант 1 </span>Сиделка от страховой</td><td>первые <span data-v="aR">20년</span>: <span data-v="a">74,508</span> вон в месяц</td><td><span data-v="aNext">21년째</span>: продление · <span class="m-alater">прогноз около <span data-v="aLater">15만원</span> в месяц (не окончательно)</span><span class="m-noalater">взнос пересчитывается</span></td></tr>
+                  <tr class="m-b"><td><span class="m-both">Вариант 2 </span>Выплата на сиделку</td><td>первые <span data-v="bP">20년</span>: <span data-v="b">101,350</span> вон в месяц</td><td><span class="m-bm">0 вон (взносы уплачены, покрытие до возраста <span data-v="bM">100세</span>)</span><span class="m-br"><span data-v="bNext">21년째</span>: продление, взнос пересчитывается</span></td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile m-a" data-reveal style="--i:1">
+            <span class="qa__tag tag-a">Вариант 1</span>
+            <p class="tile__label">Сумма взносов за первые <span data-v="aR">20년</span></p>
+            <p class="tile__num num"><span data-count-key="aTotal" data-count="17881920">17,881,920</span> вон</p>
+            <p class="tile__sub"><span data-v="a">74,508</span> вон × <span data-v="aMonths">240개월</span><span class="m-both m-cheaper"> · за первые <span data-v="cmpY">20년</span> по сравнению с вариантом 2 на <b><span data-v="diffP">6,442,080</span> вон</b> меньше</span></p>
+          </div>
+          <div class="tile m-b" data-reveal style="--i:2">
+            <span class="qa__tag tag-b">Вариант 2</span>
+            <p class="tile__label">Сумма взносов за <span data-v="bP">20년</span></p>
+            <p class="tile__num num"><span data-count-key="bTotal" data-count="24324000">24,324,000</span> вон</p>
+            <p class="tile__sub"><span data-v="b">101,350</span> вон × <span data-v="bMonths">240개월</span><span class="m-bm"> · затем защита до <span data-v="bM">100세</span> без взносов</span><span class="m-br"> · затем пересчёт при продлении</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE (두 안 모두 있을 때) ============ -->
+    <section class="compare sec-sand m-both" id="compare">
+      <div class="wrap">
+        <span class="eyebrow eyebrow--dark" data-reveal>Сравнение</span>
+        <h2 class="h2" data-split>Сравним оба варианта</h2>
+        <div class="ctable" role="table" aria-label="Сравнение вариантов 1 и 2">
+          <div class="ctable__row ctable__row--head" role="row">
+            <span role="columnheader"></span>
+            <span role="columnheader" class="c-a">Вариант 1 · Сиделка <span class="pick-tag">Советуем</span></span>
+            <span role="columnheader" class="c-b">Вариант 2 · Выплата (растущая)</span>
+          </div>
+          <div class="ctable__row" role="row" data-reveal style="--i:1"><span role="rowheader">Как получить помощь</span><span>Страховая направляет сиделку</span><span>Самостоятельный найм и заявление на выплату</span></div>
+          <div class="ctable__row" role="row" data-reveal style="--i:2"><span role="rowheader">Поиск сиделки</span><span>Организует страховая</span><span>Нужно искать самостоятельно</span></div>
+          <div class="ctable__row" role="row" data-reveal style="--i:3"><span role="rowheader">Обычная больница</span><span>Сиделка от страховой</span><span>150,000 вон в день</span></div>
+          <div class="ctable__row ctable__row--key" role="row" data-reveal style="--i:3"><span role="rowheader">Больница долгосрочного ухода (요양병원)</span><span><b>Сиделка от страховой · доплата 0 вон</b></span><span>50,000 вон в день · разницу оплачиваете вы</span></div>
+          <div class="ctable__row" role="row" data-reveal style="--i:4"><span role="rowheader">Со временем</span><span>Страховая направляет сиделку</span><span>Через 20 лет: обычная больница 300,000 вон / долгосрочный уход 100,000 вон</span></div>
+          <div class="ctable__row ctable__row--key" role="row" data-reveal style="--i:4"><span role="rowheader">Если уход дорожает</span><span><b>Рост расходов оплачивает страховая</b></span><span>Фиксированная выплата · разницу оплачиваете вы</span></div>
+          <div class="ctable__row" role="row" data-reveal style="--i:5"><span role="rowheader">Ваши расходы</span><span>Без доплаты</span><span>Возможны доплаты за еженедельный выходной и праздничные премии</span></div>
+          <div class="ctable__row" role="row" data-reveal style="--i:6"><span role="rowheader">Взнос</span><span><b>в месяц <span data-v="a">74,508</span> вон</b><br><small>продление раз в <span data-v="aR">20년</span><span class="m-alater"> · после продления прогноз около <span data-v="aLater">15만원</span> в месяц</span></small></span><span><b>в месяц <span data-v="b">101,350</span> вон</b><br><small data-v="bTerm">20년납 100세만기</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIT ============ -->
+    <section class="fit sec-cream" id="fit">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Помощь в выборе</span>
+        <h2 class="h2" data-split>Кому подойдёт</h2>
+        <div class="fit__grid">
+          <article class="fit__card fit__card--a m-a" data-reveal style="--i:1" data-tilt>
+            <span class="fit__no m-both">01</span>
+            <h3><span class="m-both">Вариант 1 подойдёт тем, кто <span class="pick-tag">Советуем</span></span><span class="m-oa">Сиделка от страховой подойдёт тем, кто</span></h3>
+            <ul>
+              <li><iconify-icon icon="solar:check-circle-linear"></iconify-icon>хочет подготовиться и к госпитализации в больницу долгосрочного ухода (요양병원)</li>
+              <li><iconify-icon icon="solar:check-circle-linear"></iconify-icon>не хочет увеличения расходов при росте стоимости ухода</li>
+              <li><iconify-icon icon="solar:check-circle-linear"></iconify-icon>хочет избежать поиска сиделки, предоплаты и подачи заявления</li>
+            </ul>
+          </article>
+          <article class="fit__card fit__card--b m-b" data-reveal style="--i:2" data-tilt>
+            <span class="fit__no m-both">02</span>
+            <h3><span class="m-both">Вариант 2 подойдёт тем, кто</span><span class="m-ob">Выплата на сиделку подойдёт тем, кто</span></h3>
+            <ul>
+              <li><iconify-icon icon="solar:check-circle-linear"></iconify-icon>хочет выбрать сиделку самостоятельно</li>
+              <li class="m-bm"><iconify-icon icon="solar:check-circle-linear"></iconify-icon>хочет выплатить все взносы за <span data-v="bP">20년</span></li>
+              <li><iconify-icon icon="solar:check-circle-linear"></iconify-icon>хочет, чтобы ежедневная выплата со временем росла</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="steps sec-paper" id="steps">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Как оформить</span>
+        <h2 class="h2" data-split>Четыре шага к оформлению</h2>
+        <ol class="steps__list">
+          <li data-reveal style="--i:1"><span class="steps__dot">1</span><b>Задайте вопросы</b><p>Отправьте вопросы в KakaoTalk.<span class="m-both"> Вместе обсудим выбор между вариантами 1 и 2.</span></p></li>
+          <li data-reveal style="--i:2"><span class="steps__dot">2</span><b>Состояние здоровья</b><p>Правдиво укажите сведения о здоровье и лечении, о которых спрашивают в заявлении. Если не помните точно, мы поможем проверить.</p></li>
+          <li data-reveal style="--i:3"><span class="steps__dot">3</span><b>Условия и подпись</b><p>Ещё раз проверьте покрытие и условия выплаты в договоре и подпишите его электронной подписью.</p></li>
+          <li data-reveal style="--i:4"><span class="steps__dot">4</span><b>Начало покрытия</b><p>Мы отдельно сообщим дату начала покрытия и порядок подачи заявления на выплату.</p></li>
+        </ol>
+        <p class="fine" data-reveal>Подготовьте удостоверение личности и сведения о больницах и датах недавнего лечения. Полезно заранее проверить медицинские записи.</p>
+      </div>
+    </section>
+
+    <!-- ============ ASK ============ -->
+    <section class="ask sec-sand" id="ask">
+      <div class="orb orb--a" aria-hidden="true"></div>
+      <div class="wrap ask__inner">
+        <span class="eyebrow eyebrow--dark" data-reveal>Если остались вопросы</span>
+        <h2 class="ask__title serif-ko" data-split>Спрашивайте</h2>
+        <p class="body body--dark ask__lead" data-reveal>Нажмите кнопку ниже, чтобы скопировать сообщение.<br>Вставьте его в чат KakaoTalk и отправьте.<br class="m-con"><span class="m-con nowrap">Ваш консультант: <b><span data-v="consultant"></span></b>.</span> Мы быстро ответим.</p>
+        <div class="ask__btns" data-reveal style="--i:2">
+          <button type="button" class="cta cta--a m-a" data-magnetic data-copy-key="a" data-copy="Хотелось бы подробнее узнать о варианте 1 (сиделка от страховой).">
+            <span><span class="m-both">Вариант 1</span><span class="m-oa">Сиделка от страховой</span> Подробнее</span><span class="cta__ic"><iconify-icon icon="solar:copy-linear"></iconify-icon></span>
+          </button>
+          <button type="button" class="cta cta--b m-b" data-magnetic data-copy-key="b" data-copy="Хотелось бы подробнее узнать о варианте 2 (выплата на сиделку, растущая).">
+            <span><span class="m-both">Вариант 2</span><span class="m-ob">Выплата на сиделку</span> Подробнее</span><span class="cta__ic"><iconify-icon icon="solar:copy-linear"></iconify-icon></span>
+          </button>
+          <button type="button" class="cta cta--ghost m-both" data-magnetic data-copy-key="both" data-copy="Пожалуйста, сравните варианты 1 и 2 страхования ухода.">
+            <span>Сравнить варианты</span><span class="cta__ic"><iconify-icon icon="solar:chat-round-dots-linear"></iconify-icon></span>
+          </button>
+        </div>
+        <button type="button" class="pdfbtn" id="pdfBtn" data-reveal style="--i:3">
+          <iconify-icon icon="solar:file-download-linear"></iconify-icon> Сохранить в PDF
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="m-con">Ваш консультант: <span data-v="consultant"></span></p>
+      <p>Покрытие и условия выплат зависят от продукта и условий договора.<span class="m-a m-alater"> Для продукта «Сиделка от страховой» взнос через <span data-v="aR">20년</span>  (около <span data-v="aLater">15만원</span> в месяц) является прогнозом на момент продления и может отличаться от фактического.</span></p>
+      <p class="m-a">Источник данных о средней длительности госпитализации: 보건복지부·건강보험심사평가원 (Минздрав и служба оценки медицинского страхования) 「2017년 의료서비스 이용 현황」 (<a href="http://www.medisobizanews.com/news/articleView.html?idxno=60912" target="_blank" rel="noopener">메디소비자뉴스 (Новости медицинских потребителей), 05.07.2019</a>)</p>
+      <p class="m-a">Источники о росте стоимости ухода: <a href="https://www.kmib.co.kr/article/view.asp?arcid=0017392945" target="_blank" rel="noopener">국민일보 (Кукмин ильбо) 「'엄마, 미안해요' 하루 14만원… 치솟은 간병비에 눈물」(2022.8.21)</a>, <a href="https://www.womaneconomy.co.kr/news/articleView.html?idxno=217099" target="_blank" rel="noopener">여성경제신문 (Женская экономическая газета) 「간병비 1년 새 12% 상승」(2023.5.23)</a></p>
+      <p class="m-b">Суммы в калькуляторе приведены для примера. Фактический лимит дней и условия выплаты определяются договором.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

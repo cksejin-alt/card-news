@@ -579,3 +579,27 @@ html, body { overflow-x: clip; }
 .renew__labels b, .tile__sub b, .hplan__price, .price__num { white-space: nowrap; }
 .renew__labels > span:last-child { text-align: right; }
 .brandpill.is-hidden { transform: translateY(-160%); opacity: 0; pointer-events: none; transition: transform .6s var(--ease), opacity .4s var(--ease); }
+
+/* ---------- 외국어 페이지 글꼴 (각 언어 index.html에서 Noto 글꼴을 불러옴) ---------- */
+html[lang^="zh"] {
+  --sans: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --serif-ko: 'Noto Serif SC', 'Noto Sans SC', serif;
+  --serif: 'Fraunces', 'Noto Serif SC', serif;
+}
+html[lang="ru"], html[lang="vi"] {
+  --sans: 'Noto Sans', 'Segoe UI', Roboto, sans-serif;
+  --serif-ko: 'Noto Serif', Georgia, serif;
+  --serif: 'Fraunces', 'Noto Serif', serif;
+}
+html:not([lang="ko"]) body { word-break: normal; overflow-wrap: anywhere; }
+html[lang^="zh"] body { word-break: normal; line-break: strict; }
+html[lang="ru"] .hero__title, html[lang="vi"] .hero__title { font-size: clamp(30px, 4.2vw, 54px); hyphens: auto; }
+html[lang="ru"] .h2, html[lang="vi"] .h2 { hyphens: auto; }
+html[lang="ru"] .dock a, html[lang="vi"] .dock a { font-size: 12px; padding: 9px 9px; }
+.qa__tag, .pick-tag, .eyebrow, .dock a, .seg button, .chip { white-space: nowrap; }
+html:not([lang="ko"]) .hplan__top { flex-wrap: wrap; }
+html:not([lang="ko"]) .eyebrow { white-space: normal; }
+html:not([lang="ko"]) .dock { max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; }
+html:not([lang="ko"]) .dock::-webkit-scrollbar { display: none; }
+html:not([lang="ko"]) .hplan__price { white-space: normal; flex-wrap: wrap; row-gap: 0; }
+html:not([lang="ko"]) .hplan__price small:first-child { flex-basis: 100%; }

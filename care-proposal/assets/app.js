@@ -2,6 +2,8 @@
 (() => {
   'use strict';
 
+  // 언어별 문구 (i18n.js가 먼저 로드됨)
+  const I = window.CARE_I18N;
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
   const won = (n) => Math.round(n).toLocaleString('ko-KR');
@@ -191,13 +193,13 @@
       range.style.setProperty('--p', `${((days - range.min) / (range.max - range.min)) * 100}%`);
       out.day.textContent = days;
       out.days.textContent = days;
-      out.daily.textContent = `${daily / 10000}만원`;
+      out.daily.textContent = I.money(daily);
       out.total.textContent = won(daily * days);
-      out.where.textContent = state.hosp === 'care' ? '요양병원' : '일반병원';
+      out.where.textContent = I.hosp[state.hosp];
       out.warn.hidden = state.hosp !== 'care';
       out.warn.textContent = state.when === 'now'
-        ? '실제 간병비가 일당보다 많으면 차액은 직접 부담하셔야 해요.'
-        : '그사이 간병비가 오르면 여전히 부족하게 느끼실 수 있어요.';
+        ? I.warnNow
+        : I.warnLater;
       const card = out.total.closest('.result__card');
       card.classList.remove('bump'); void card.offsetWidth; card.classList.add('bump');
     };
@@ -219,8 +221,8 @@
     const both = cfg.mode === 'both';
     const list = [];
     // switch: 보험료가 바뀌는 연차(지원일당 갱신, 사용일당 납입 끝 또는 갱신). late: null이면 갱신 시 다시 정해짐
-    if (cfg.a) list.push({ key: 'a', name: both ? '1안' : '지원일당', early: cfg.a, late: cfg.aLater || null, switch: cfg.aRenew || 20, color: 'var(--amber-d)' });
-    if (cfg.b) list.push({ key: 'b', name: both ? '2안' : '사용일당', early: cfg.b, late: cfg.bType === 'r' ? null : 0, switch: cfg.bYears || 20, color: 'var(--blue)' });
+    if (cfg.a) list.push({ key: 'a', name: both ? I.plan.a : I.plan.aOnly, early: cfg.a, late: cfg.aLater || null, switch: cfg.aRenew || 20, color: 'var(--amber-d)' });
+    if (cfg.b) list.push({ key: 'b', name: both ? I.plan.b : I.plan.bOnly, early: cfg.b, late: cfg.bType === 'r' ? null : 0, switch: cfg.bYears || 20, color: 'var(--blue)' });
     return list;
   };
   const premiumAt = (plan, year) => (year <= plan.switch ? plan.early : plan.late);
@@ -267,19 +269,19 @@
 
       el('rect', { class: 'zone', x: x(SWITCH), y: m.t, width: x(YEARS) - x(SWITCH), height: ih, rx: 8 }, svg);
       const zl = el('text', { class: 'dlabel dlabel--sub', x: x(SWITCH) + 8, y: m.t + 18 }, svg);
-      zl.textContent = narrow ? `${SWITCH + 1}년째~` : `${SWITCH + 1}년째부터`;
+      zl.textContent = narrow ? I.chart.zoneShort(SWITCH + 1) : I.chart.zoneLong(SWITCH + 1);
 
       const grid = el('g', { class: 'grid' }, svg);
       const axis = el('g', { class: 'axis' }, svg);
       for (let v = 0; v <= yMax; v += step) {
         el('line', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v) }, grid);
         const t = el('text', { x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end' }, axis);
-        t.textContent = v === 0 ? '0' : `${v / 10000}만`;
+        t.textContent = v === 0 ? '0' : I.moneyShort(v);
       }
       const tickStep = YEARS <= 40 ? 5 : 10;
       [1, ...Array.from({ length: YEARS / tickStep }, (_, i) => (i + 1) * tickStep)].forEach((yr) => {
         const t = el('text', { x: x(yr), y: H - 10, 'text-anchor': 'middle' }, axis);
-        t.textContent = `${yr}년`;
+        t.textContent = I.chart.tick(yr);
       });
 
       const clipId = 'chartClip';
@@ -298,7 +300,7 @@
         }
         const above = plans.length === 1 || p.early >= topEarly;
         const s = el('text', { class: 'dlabel dlabel--sub', x: x(1), y: y(p.early) + (above ? -10 : 20) }, svg);
-        s.textContent = `${p.name} ${won(p.early)}원`;
+        s.textContent = `${p.name} ${I.money(p.early)}`;
         if (!narrow) {
           const paidOff = p.late === 0;
           const endY = paidOff ? y(0) : y(p.late || p.early);
@@ -306,14 +308,14 @@
           const e1 = el('text', { class: 'dlabel', x: endX, y: endY + (paidOff ? -4 : 4) }, svg);
           const e2 = el('text', { class: 'dlabel dlabel--sub', x: endX, y: endY + (paidOff ? 12 : 20) }, svg);
           if (paidOff) {
-            e1.textContent = `${p.name} 0원`;
-            e2.textContent = '납입 완료';
+            e1.textContent = `${p.name} ${I.chart.zero}`;
+            e2.textContent = I.chart.paidOff;
           } else if (p.late) {
-            e1.textContent = `${p.name} 약 ${p.late % 10000 === 0 ? `${p.late / 10000}만원` : `${won(p.late)}원`}`;
-            e2.textContent = '갱신 예상';
+            e1.textContent = `${p.name} ${I.chart.approx(I.money(p.late))}`;
+            e2.textContent = I.chart.renewEst;
           } else {
             e1.textContent = p.name;
-            e2.textContent = '갱신 시 다시 정해짐';
+            e2.textContent = I.chart.renewAgain;
           }
         }
       });
@@ -330,13 +332,13 @@
         const rows = plans.map((p, i) => {
           const sw = `<i style="background:${p.color}"></i>`;
           const v = premiumAt(p, yr);
-          if (v === null) { dots[i].setAttribute('cx', -20); return `${sw}${p.name} 갱신 시 다시 정해짐`; }
+          if (v === null) { dots[i].setAttribute('cx', -20); return `${sw}${p.name} ${I.chart.renewAgain}`; }
           dots[i].setAttribute('cx', x(yr)); dots[i].setAttribute('cy', y(v));
           top = Math.min(top, y(v));
-          if (v === 0) return `${sw}${p.name} 0원 · 납입 완료`;
-          return `${sw}${p.name} ${won(v)}원${yr > p.switch ? ' (예상)' : ''}`;
+          if (v === 0) return `${sw}${p.name} ${I.chart.zeroPaid}`;
+          return `${sw}${p.name} ${I.money(v)}${yr > p.switch ? I.chart.est : ''}`;
         });
-        tip.innerHTML = `<b>${yr}년차 월 보험료</b><br>${rows.join('<br>')}`;
+        tip.innerHTML = `<b>${I.chart.tipTitle(yr)}</b><br>${rows.join('<br>')}`;
         tip.style.left = `${Math.min(Math.max(x(yr), 90), W - 90)}px`;
         tip.style.top = `${(top === Infinity ? y(plans[0].early) : top) - 6}px`;
         tip.classList.add('is-on');
@@ -402,7 +404,7 @@
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const ok = await copy(btn.dataset.copy);
-        say(ok ? '복사됐어요. 카톡 대화창에 붙여넣어 보내주세요' : '복사가 안 됐어요. 카톡으로 편하게 말씀 주세요');
+        say(ok ? I.toastOk : I.toastFail);
       });
     });
     const pdf = document.getElementById('pdfBtn');

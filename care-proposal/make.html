@@ -67,6 +67,9 @@
     .field.has-unit input[maxlength="3"] { padding-right: 52px; }
     .seg { display: flex; padding: 4px; border-radius: 999px; background: rgba(29,27,25,.06); margin-bottom: 12px; }
     .seg button { flex: 1; min-height: 42px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--text2); cursor: pointer; transition: all .5s var(--ease); }
+    .lang-pick { margin-top: 12px; }
+    .seg--lang { margin: 0; }
+    .seg--lang button.is-on { color: var(--amber-d); }
     .seg button.is-on { background: #fff; color: var(--blue); box-shadow: 0 6px 16px -8px rgba(29,27,25,.35); }
     .mode { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: var(--ink); color: var(--cream); transition: background .5s var(--ease); }
     .mode iconify-icon { font-size: 22px; color: var(--amber); flex: none; }
@@ -113,8 +116,17 @@
           <div class="group">
             <p class="sec-title"><iconify-icon icon="solar:user-id-linear"></iconify-icon>누가, 누구에게</p>
             <div class="row">
-              <label><span class="lab">컨설턴트 이름</span><div class="field"><input id="c" maxlength="12" placeholder="예) 홍길동"></div></label>
-              <label><span class="lab">고객 성함</span><div class="field"><input id="to" maxlength="12" placeholder="예) 박재철"></div></label>
+              <label><span class="lab">컨설턴트 이름</span><div class="field"><input id="c" maxlength="24" placeholder="예) 홍길동"></div></label>
+              <label><span class="lab">고객 성함</span><div class="field"><input id="to" maxlength="24" placeholder="예) 박재철"></div></label>
+            </div>
+            <div class="lang-pick">
+              <span class="lab">고객 언어 <small>제안서·카톡 문장이 이 언어로 나가요</small></span>
+              <div class="seg seg--lang" role="group" aria-label="고객 언어">
+                <button type="button" class="is-on" data-lang="">한국어</button>
+                <button type="button" data-lang="zh">中文</button>
+                <button type="button" data-lang="ru">Русский</button>
+                <button type="button" data-lang="vi">Tiếng Việt</button>
+              </div>
             </div>
             <label class="age"><span class="lab">고객 나이 <small>가입 나이</small></span><div class="field has-unit"><input id="age" inputmode="numeric" maxlength="3" placeholder="58"><span class="unit">세</span></div></label>
             <p class="err" id="ageErr"></p>
@@ -189,6 +201,16 @@
       $(id).addEventListener('input', (e) => { e.target.value = digits(e.target.value).slice(0, 3); });
     });
 
+    // 고객 언어 ('' = 한국어, zh/ru/vi)
+    let lang = '';
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lang = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('is-on', x === btn));
+        render();
+      });
+    });
+
     let bType = 'm';
     document.querySelectorAll('[data-bt]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -206,6 +228,7 @@
         a: digits($('a').value), a20: digits($('a20').value), b: digits($('b').value),
         ar: digits($('ar').value) || '20', bt: bType,
         bp: digits(bType === 'r' ? $('br').value : $('bp').value) || '20', bm: digits($('bm').value) || '100',
+        l: lang,
       };
       v.mode = v.a && v.b ? 'both' : v.a ? 'a' : v.b ? 'b' : '';
       return v;
@@ -231,6 +254,15 @@
       return share.toString();
     }
 
+    // 카톡으로 보낼 안내 문장 (고객 언어)
+    function greeting(v) {
+      const n = v.to; const c = v.c;
+      if (v.l === 'zh') return `${n ? `${n}客户` : '尊敬的客户'}您好，${c ? `我是${c}顾问。` : ''}给您发送我们沟通过的护工保险方案，请您慢慢查看，有任何问题随时问我。\n`;
+      if (v.l === 'ru') return `${n ? `${n}, з` : 'З'}дравствуйте! ${c ? `Это ваш консультант ${c}. ` : ''}Отправляю предложение по страхованию сиделки, о котором мы говорили. Посмотрите в удобное время и задавайте любые вопросы.\n`;
+      if (v.l === 'vi') return `Chào ${n ? `Quý khách ${n}` : 'Quý khách'}, ${c ? `tôi là tư vấn viên ${c}. ` : ''}Tôi gửi Quý khách bản đề xuất bảo hiểm chăm bệnh mà chúng ta đã trao đổi. Quý khách cứ xem thoải mái, có thắc mắc gì cứ hỏi tôi nhé.\n`;
+      return `${n ? `${n} 고객님` : '고객님'}, 안녕하세요. ${c ? `${c} 컨설턴트입니다. ` : ''}말씀 나눈 간병인보험 안내서를 보내드려요. 편하게 보시고 궁금한 점은 언제든 물어보세요.\n`;
+    }
+
     // 짧은 링크(…/p/코드): Worker에 링크 값을 맡기고 코드를 받는다. 실패하면 긴 링크를 그대로 쓴다
     const NEW_URL = `${SHARE_BASE}new`;
     const shortPending = new Map(); // 긴 링크 → Promise<짧은 링크>
@@ -253,8 +285,9 @@
     // 미리보기 창용: GitHub Pages 제안서 주소
     function buildDirect(v) {
       if (!v.mode) return '';
-      const url = new URL(v.mode === 'both' ? './' : `./${v.mode}/`, location.href);
+      const url = new URL(`./${v.l ? `${v.l}/` : ''}${v.mode === 'both' ? '' : `${v.mode}/`}`, location.href);
       const q = new URLSearchParams();
+      if (v.l) q.set('l', v.l);
       if (v.c) q.set('c', v.c);
       if (v.to) q.set('to', v.to);
       if (v.age) q.set('age', v.age);
@@ -370,9 +403,7 @@
     });
     $('copyMsg').addEventListener('click', async () => {
       const v = state();
-      const who = v.to ? `${v.to} 고객님` : '고객님';
-      const from = v.c ? `${v.c} 컨설턴트입니다. ` : '';
-      const head = `${who}, 안녕하세요. ${from}말씀 나눈 간병인보험 안내서를 보내드려요. 편하게 보시고 궁금한 점은 언제든 물어보세요.\n`;
+      const head = greeting(v);
       const ok = await copyLater(shortLink(v).then((s) => head + s));
       if (ok) logMade(v);
       toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');

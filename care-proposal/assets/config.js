@@ -13,7 +13,12 @@
     const n = Number(String(s || '').replace(/[^\d]/g, ''));
     return Number.isFinite(n) && n > 0 && n < 100000000 ? n : 0;
   };
-  const manwon = (n) => (n % 10000 === 0 ? `${n / 10000}만원` : `${won(n)}원`);
+  // 언어별 표현 (i18n.js). 없으면 한국어
+  const I = window.CARE_I18N || {
+    name: (n) => (/님$/.test(n) ? n : `${n} 고객님`), noName: '고객님', years: (n) => `${n}년`, age: (n) => `${n}세`, nth: (n) => `${n}년째`,
+    months: (n) => `${n}개월`, money: (n) => (n % 10000 === 0 ? `${n / 10000}만원` : `${won(n)}원`),
+    bTerm: (t, p, m) => (t === 'r' ? `${p}년 갱신형` : `${p}년납 ${m}세만기`), plan: { aOnly: '지원일당', bOnly: '사용일당' }, title: '간병인보험 제안서',
+  };
 
   function pathMode() {
     const p = location.pathname;
@@ -34,7 +39,7 @@
     }
     const ageNum = Number(q.get('age'));
     const age = Number.isInteger(ageNum) && ageNum > 0 && ageNum < 120 ? ageNum : 0;
-    const rawName = clean(q.get('to'), 12);
+    const rawName = clean(q.get('to'), 24);
     // 기간: 지원일당 갱신 주기(ar), 사용일당 형태(bt: r=갱신형, m=세만기) · 기간(bp) · 만기 나이(bm)
     const years = (s, def, min, max) => {
       const n = Number(s);
@@ -42,8 +47,8 @@
     };
     const bType = q.get('bt') === 'r' ? 'r' : 'm';
     return {
-      consultant: clean(q.get('c'), 12),
-      name: rawName ? (/님$/.test(rawName) ? rawName : `${rawName} 고객님`) : '고객님',
+      consultant: clean(q.get('c'), 24),
+      name: rawName ? I.name(rawName) : I.noName,
       hasName: Boolean(rawName),
       age,
       a, b, aLater: a ? aLater : 0,
@@ -59,18 +64,18 @@
     const aMonths = cfg.aRenew * 12;
     const bMonths = cfg.bYears * 12;
     const cmpYears = Math.min(cfg.aRenew, cfg.bYears);
-    const bTerm = cfg.bType === 'r' ? `${cfg.bYears}년 갱신형` : `${cfg.bYears}년납 ${cfg.bMature}세만기`;
+    const bTerm = I.bTerm(cfg.bType, cfg.bYears, cfg.bMature);
     const v = {
       consultant: cfg.consultant,
       name: cfg.name,
-      age: cfg.age ? `${cfg.age}세` : '',
-      aAge: cfg.age ? `${cfg.age + cfg.aRenew}세` : '',
+      age: cfg.age ? I.age(cfg.age) : '',
+      aAge: cfg.age ? I.age(cfg.age + cfg.aRenew) : '',
       a: won(cfg.a), b: won(cfg.b),
       aTotal: won(cfg.a * aMonths), bTotal: won(cfg.b * bMonths),
-      aLater: cfg.aLater ? manwon(cfg.aLater) : '',
-      aR: `${cfg.aRenew}년`, aNext: `${cfg.aRenew + 1}년째`, aMonths: `${aMonths}개월`,
-      bP: `${cfg.bYears}년`, bNext: `${cfg.bYears + 1}년째`, bMonths: `${bMonths}개월`, bM: `${cfg.bMature}세`,
-      bTerm, cmpY: `${cmpYears}년`,
+      aLater: cfg.aLater ? I.money(cfg.aLater) : '',
+      aR: I.years(cfg.aRenew), aNext: I.nth(cfg.aRenew + 1), aMonths: I.months(aMonths),
+      bP: I.years(cfg.bYears), bNext: I.nth(cfg.bYears + 1), bMonths: I.months(bMonths), bM: I.age(cfg.bMature),
+      bTerm, cmpY: I.years(cmpYears),
     };
     const diff = cfg.b - cfg.a;
     v.diff = won(diff);
@@ -98,8 +103,8 @@
 
     // 1안·2안 표시는 비교 모드에서만, 한 가지만 볼 때는 상품 이름으로
     if (cfg.mode !== 'both') {
-      document.querySelectorAll('.qa__tag.tag-a').forEach((el) => { el.textContent = '지원일당'; });
-      document.querySelectorAll('.qa__tag.tag-b').forEach((el) => { el.textContent = '사용일당'; });
+      document.querySelectorAll('.qa__tag.tag-a').forEach((el) => { el.textContent = I.plan.aOnly; });
+      document.querySelectorAll('.qa__tag.tag-b').forEach((el) => { el.textContent = I.plan.bOnly; });
     }
 
     // 지원일당 갱신 막대: 지금 보험료 / 20년 뒤 예상
@@ -110,7 +115,7 @@
     buildCopyTexts(cfg);
 
     const who = cfg.hasName ? cfg.name : '';
-    document.title = `${who ? `${who} · ` : ''}간병인보험 제안서`;
+    document.title = `${who ? `${who} · ` : ''}${I.title}`;
     window.CARE_CFG = cfg;
   }
 
@@ -122,7 +127,7 @@
   function buildMarquee(mode, text) {
     const track = document.querySelector('.marquee__track');
     if (!track) return;
-    const items = MARQUEE[mode](text);
+    const items = (I.marquee || MARQUEE)[mode](text);
     track.textContent = '';
     for (let round = 0; round < 2; round += 1) {
       items.forEach((label) => {
@@ -136,12 +141,14 @@
   }
 
   function buildCopyTexts(cfg) {
-    const to = cfg.consultant ? `${cfg.consultant} 컨설턴트님, ` : '';
-    const msgs = {
-      a: cfg.mode === 'both' ? '1안(간병인 지원일당) 조금 더 자세히 알고 싶어요.' : '간병인 지원일당 조금 더 자세히 알고 싶어요.',
-      b: cfg.mode === 'both' ? '2안(간병인 사용일당 체증형) 조금 더 자세히 알고 싶어요.' : '간병인 사용일당 조금 더 자세히 알고 싶어요.',
+    const C = I.copy || {
+      aBoth: '1안(간병인 지원일당) 조금 더 자세히 알고 싶어요.', aOnly: '간병인 지원일당 조금 더 자세히 알고 싶어요.',
+      bBoth: '2안(간병인 사용일당 체증형) 조금 더 자세히 알고 싶어요.', bOnly: '간병인 사용일당 조금 더 자세히 알고 싶어요.',
       both: '간병인보험 1안, 2안 비교해서 설명 부탁드려요.',
     };
+    const to = cfg.consultant ? (I.copyTo ? I.copyTo(cfg.consultant) : `${cfg.consultant} 컨설턴트님, `) : '';
+    const both = cfg.mode === 'both';
+    const msgs = { a: both ? C.aBoth : C.aOnly, b: both ? C.bBoth : C.bOnly, both: C.both };
     document.querySelectorAll('[data-copy-key]').forEach((btn) => {
       btn.dataset.copy = to + msgs[btn.dataset.copyKey];
     });
