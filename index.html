@@ -261,6 +261,14 @@
 
     var lang = 'ko';
 
+    /* 카카오톡 안의 인터넷 창이면 카드를 바깥 브라우저(크롬·사파리)로 엽니다 */
+    var IN_KAKAO = /KAKAOTALK/i.test(navigator.userAgent);
+    function openOutside(url) {
+      if (!IN_KAKAO) return false;
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+      return true;
+    }
+
     function store(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* 저장 불가 환경은 기억만 생략 */ } }
     function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
@@ -344,7 +352,10 @@
         if (el) el.classList.add('is-recent');
       }
       box.querySelectorAll('a[data-tool]').forEach(function (a) {
-        a.addEventListener('click', function () { store(RECENT_KEY, a.getAttribute('data-tool')); });
+        a.addEventListener('click', function (e) {
+          store(RECENT_KEY, a.getAttribute('data-tool'));
+          if (openOutside(a.href)) e.preventDefault();
+        });
       });
     }
 
@@ -386,7 +397,7 @@
       var link = document.querySelector('a[data-tool="' + e.key + '"]');
       if (!link) return;
       store(RECENT_KEY, e.key);
-      window.open(link.href, '_blank', 'noopener');
+      if (!openOutside(link.href)) window.open(link.href, '_blank', 'noopener');
     });
 
     applyLang(initialLang(), false);
