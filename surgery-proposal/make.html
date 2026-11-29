@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>수술비 제안서 만들기</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFF7F8">
+  <meta name="description" content="고객 성함·나이·보험료만 넣으면 수술비 제안서 링크가 바로 만들어져요. 컨설턴트 전용 페이지예요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="수술비 제안서, 1분 만에 만들어요">
+  <meta property="og:description" content="성함·나이·보험료만 넣으면 완성 · 카톡으로 바로 보내는 링크 (컨설턴트 전용)">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/surgery-proposal/assets/og-make.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/surgery-proposal/make.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <style>
+    :root {
+      --ink: #2A1A1D; --paper: #FFF8F9; --sand: #FDEEF1;
+      --text: #1F1416; --text2: #3E2D31; --line: rgba(150,20,40,.12);
+      --red: #E5262F; --red-d: #C8141E; --pink: #F2788C;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; color: var(--text); word-break: keep-all; font-size: 16px;
+      background: radial-gradient(80% 60% at 90% 0%, #FFFAFB, rgba(255,250,251,0) 60%), radial-gradient(60% 50% at 0% 100%, rgba(242,120,140,.22), rgba(242,120,140,0) 65%), var(--sand);
+      min-height: 100dvh; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 64px; }
+    header { margin-bottom: 26px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--red-d); background: rgba(229,38,47,.14); box-shadow: inset 0 0 0 1px rgba(180,18,27,.22); }
+    h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -.035em; margin: 14px 0 6px; line-height: 1.25; }
+    .sub { margin: 0; color: var(--text2); font-size: 17px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; align-items: start; }
+    .bezel { padding: 6px; border-radius: 30px; background: rgba(120,20,40,.04); box-shadow: inset 0 0 0 1px rgba(120,20,40,.07); }
+    .core { border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -30px rgba(150,30,50,.25); padding: clamp(20px, 3vw, 32px); }
+    .sec-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--text2); margin: 0 0 12px; }
+    .sec-title iconify-icon { color: var(--red-d); font-size: 19px; }
+    .sec-title small { font-weight: 500; font-size: 14px; }
+    .group + .group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; }
+    .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+    .lab small { font-weight: 500; color: var(--text2); font-size: 14px; }
+    .field { position: relative; }
+    input { width: 100%; height: 54px; border: 0; border-radius: 14px; padding: 0 16px; font: inherit; font-size: 18px; font-weight: 600; color: var(--text);
+      background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .4s var(--ease), background .4s var(--ease); }
+    input:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px var(--red-d), 0 8px 24px -12px rgba(180,18,27,.4); }
+    .field .unit { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text2); font-weight: 600; pointer-events: none; }
+    .field.has-unit input { padding-right: 44px; text-align: right; font-family: 'Geist', 'Pretendard Variable', sans-serif; font-size: 20px; }
+    .plan { padding: 16px; border-radius: 18px; background: rgba(229,38,47,.08); box-shadow: inset 0 0 0 2px rgba(180,18,27,.3); }
+    .plan__head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tag { font-size: 14px; font-weight: 700; color: #fff; padding: 3px 11px; border-radius: 999px; background: var(--red-d); }
+    .plan__head b { font-size: 17px; }
+    .plan input { background: #fff; }
+    .plan__hint { margin: 10px 0 0; font-size: 14.5px; color: var(--text2); line-height: 1.65; }
+    .seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 999px; background: rgba(120,20,40,.06); }
+    .seg button { min-height: 46px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text2); cursor: pointer; transition: all .5s var(--ease); }
+    .seg button.is-on { background: #fff; color: var(--red-d); box-shadow: 0 6px 16px -8px rgba(120,20,40,.35); }
+    .seg button.is-soon { opacity: .5; }
+    .lang-pick { margin-top: 14px; }
+    .out { margin-top: 22px; }
+    .linkbox { display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 14px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+    .linkbox code { flex: 1; min-width: 0; font-size: 14px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; color: inherit;
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease), opacity .3s; }
+    .btn:active { transform: scale(.97); }
+    .btn[disabled], .btn.is-off { opacity: .4; pointer-events: none; }
+    .btn--main { grid-column: 1 / -1; background: var(--red); color: #fff; box-shadow: 0 14px 30px -14px rgba(180,18,27,.7); }
+    .btn--kakao { grid-column: 1 / -1; background: #FEE500; color: #191600; box-shadow: 0 14px 30px -14px rgba(120,100,0,.5); }
+    .btn--line { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+    .btn--pdf { grid-column: 1 / -1; background: #fff; color: #191600; box-shadow: inset 0 0 0 2px #FEE500; }
+    .drop { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 16px; border-radius: 18px; text-align: center; cursor: pointer;
+      background: var(--paper); box-shadow: inset 0 0 0 2px rgba(180,18,27,.22); border: 0; transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+    .drop iconify-icon { font-size: 30px; color: var(--red); }
+    .drop b { font-size: 17px; }
+    .drop span { font-size: 14px; color: var(--text2); line-height: 1.6; }
+    .drop.is-over, .drop:hover { background: #fff; box-shadow: inset 0 0 0 2px var(--red-d); }
+    .drop.is-done { background: rgba(229,38,47,.07); }
+    .found { margin-top: 12px; padding: 16px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .found__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .found__head b { font-size: 16px; }
+    .linkbtn { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--red-d); cursor: pointer; text-decoration: underline; }
+    .found__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .found__list li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--paper); font-size: 15px; }
+    .found__list li b { flex: none; font-family: 'Geist', 'Pretendard Variable', sans-serif; }
+    .found__list li.is-total { background: rgba(229,38,47,.1); font-weight: 700; }
+    .found__note { margin: 10px 0 0; font-size: 14px; color: var(--text2); }
+    .btn--copy { flex: none; min-height: 42px; padding: 0 14px; font-size: 14px; background: var(--ink); color: #F4EEE3; }
+    .hint { font-size: 14.5px; color: var(--text2); margin: 12px 0 0; line-height: 1.7; }
+    .err { color: #B3261E; font-size: 14.5px; margin: 6px 0 0; }
+    .preview { position: sticky; top: 24px; }
+    .phone { position: relative; width: 100%; aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 12px; background: var(--ink); box-shadow: 0 40px 80px -30px rgba(22,20,15,.55), inset 0 0 0 2px #2A2620; }
+    .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 34px; background: var(--paper); }
+    .phone__notch { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; border-radius: 999px; background: var(--ink); z-index: 2; }
+    .preview__cap { text-align: center; font-size: 15px; color: var(--text2); margin: 14px 0 0; }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; padding: 13px 20px; border-radius: 999px; background: var(--ink); color: #F4EEE3; font-size: 15px; font-weight: 600; transition: all .6s var(--ease); pointer-events: none; z-index: 10; max-width: calc(100vw - 32px); text-align: center; }
+    .toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .preview { position: static; max-width: 360px; width: 100%; margin: 0 auto; } }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } .btns { grid-template-columns: 1fr; } .seg { grid-template-columns: 1fr 1fr; border-radius: 22px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="pill"><iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>컨설턴트 전용</span>
+      <h1>수술비 제안서 만들기</h1>
+      <p class="sub">입력하면 고객님께 보낼 제안서 링크가 바로 만들어져요. 옆 화면에서 고객님이 보실 모습을 미리 확인하세요.</p>
+    </header>
+
+    <div class="grid">
+      <div class="bezel"><div class="core">
+        <form id="form" autocomplete="off" novalidate>
+          <div class="group">
+            <p class="sec-title"><iconify-icon icon="solar:user-id-linear"></iconify-icon>누가, 누구에게</p>
+            <div class="row">
+              <label><span class="lab">컨설턴트 이름</span><div class="field"><input id="c" maxlength="12" placeholder="예) 홍길동"></div></label>
+              <label><span class="lab">고객 성함</span><div class="field"><input id="to" maxlength="24" placeholder="예) 김하늘"></div></label>
+            </div>
+            <div class="lang-pick">
+              <span class="lab">고객 언어 <small>제안서·카톡 문장이 이 언어로 나가요</small></span>
+              <div class="seg" role="group" aria-label="고객 언어">
+                <button type="button" class="is-on" data-lang="">한국어</button>
+                <button type="button" data-lang="zh">中文</button>
+                <button type="button" data-lang="ru">Русский</button>
+                <button type="button" data-lang="vi">Tiếng Việt</button>
+              </div>
+            </div>
+            <div class="row" style="margin-top:14px">
+              <label><span class="lab">고객 나이 <small>가입 나이</small></span><div class="field has-unit"><input id="age" inputmode="numeric" maxlength="3" placeholder="42"><span class="unit">세</span></div></label>
+              <label><span class="lab">내 전화번호 <small>선택 · 전화 버튼</small></span><div class="field"><input id="p" inputmode="tel" maxlength="13" placeholder="010-0000-0000"></div></label>
+            </div>
+            <p class="err" id="ageErr"></p>
+          </div>
+
+          <div class="group">
+            <p class="sec-title"><iconify-icon icon="solar:file-text-linear"></iconify-icon>가입제안서 PDF <small>· 넣으면 금액이 자동으로 채워져요</small></p>
+            <label class="drop" id="drop">
+              <input type="file" id="pdf" accept="application/pdf,.pdf" hidden>
+              <iconify-icon icon="solar:upload-minimalistic-linear"></iconify-icon>
+              <b id="dropTitle">가입제안서 PDF 넣기</b>
+              <span id="dropSub">누르거나 파일을 끌어다 놓으세요 · PDF는 이 기기 안에서만 읽고 어디에도 올리지 않아요</span>
+            </label>
+            <div class="found" id="found" hidden>
+              <div class="found__head"><b id="foundTitle">읽은 수술비 담보</b><button type="button" class="linkbtn" id="clearPdf">PDF 빼기</button></div>
+              <ul class="found__list" id="foundList"></ul>
+              <p class="err" id="foundWarn"></p>
+              <p class="found__note">위 금액으로 제안서와 계산기가 만들어져요. 가입제안서와 다르면 PDF를 다시 넣어주세요.</p>
+            </div>
+          </div>
+
+          <div class="group">
+            <p class="sec-title"><iconify-icon icon="solar:wallet-money-linear"></iconify-icon>월 보험료 <small>· 수술비 담보만 더한 금액</small></p>
+            <div class="plan">
+              <div class="plan__head"><span class="tag">수술비</span><b>수술비 보장 월 보험료</b></div>
+              <label><div class="field has-unit"><input id="s" inputmode="numeric" placeholder="45,808"><span class="unit">원</span></div></label>
+              <p class="plan__hint" id="sHint">가입제안서 PDF를 넣으면 수술비 담보 보험료를 더해서 자동으로 채워요. PDF 없이 쓰면 첫 설계안 금액(45,808원)과 보장으로 보여요.</p>
+            </div>
+          </div>
+
+          <div class="out">
+            <div class="linkbox"><code id="link">—</code><button type="button" class="btn btn--copy" id="copyLink">링크 복사</button></div>
+            <div class="btns">
+              <button type="button" class="btn btn--kakao" id="share" hidden><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon>카톡으로 보내기</button>
+              <button type="button" class="btn btn--pdf" id="sharePdf" hidden><iconify-icon icon="solar:file-send-linear"></iconify-icon>가입제안서 PDF도 카톡으로 보내기</button>
+              <button type="button" class="btn btn--main" id="copyMsg"><iconify-icon icon="solar:chat-round-line-linear"></iconify-icon><span>카톡 보낼 문장 + 링크 복사</span></button>
+              <a class="btn btn--line" id="open" href="#" target="_blank" rel="noopener"><iconify-icon icon="solar:square-top-down-linear"></iconify-icon>새 창에서 보기</a>
+              <button type="button" class="btn btn--line" id="reset"><iconify-icon icon="solar:restart-linear"></iconify-icon>고객 정보 지우기</button>
+            </div>
+            <p class="hint" id="pdfHint" hidden>PDF 원본은 인터넷에 올리지 않아요. 휴대폰에서는 위 "PDF도 카톡으로 보내기"로 같은 대화방에 보내고, PC에서는 카톡 PC 대화창에 PDF 파일을 끌어다 놓아 보내주세요.</p>
+            <p class="hint">쓰던 내용은 이 기기에만 기억돼서, 뒤로 갔다 오거나 다시 열어도 이어서 쓸 수 있어요(PDF 파일은 다시 넣어야 해요). 고객 정보는 3일이 지나면 자동으로 지워지고, "고객 정보 지우기"를 누르면 바로 지워져요.</p>
+          </div>
+        </form>
+      </div></div>
+
+      <aside class="preview">
+        <div class="phone"><span class="phone__notch"></span><iframe id="frame" title="제안서 미리보기"></iframe></div>
+        <p class="preview__cap">고객님 휴대폰에서 이렇게 보여요</p>
+      </aside>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저로 연다 (복사·공유·미리보기가 더 잘 동작)
+    try {
+      if (/KAKAOTALK/i.test(navigator.userAgent || '') && new URLSearchParams(location.search).get('inapp') !== '1') {
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      }
+    } catch (e) { /* 그대로 진행 */ }
+    const KEY = 'surgery-proposal-consultant';
+    const DRAFT_KEY = 'surgery-proposal-draft';
+    const DRAFT_DAYS = 3;
+    // 번역이 준비된 언어만 여기에 넣는다 (한국어판 확정 후 zh·ru·vi 추가)
+    const READY_LANGS = [''];
+    const digits = (s) => String(s || '').replace(/[^\d]/g, '');
+    const comma = (s) => { const d = digits(s).slice(0, 7); return d ? Number(d).toLocaleString('ko-KR') : ''; };
+    const phoneFmt = (s) => { const d = digits(s).slice(0, 11); return d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}` : d; };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      if (saved.c) $('c').value = saved.c;
+      if (saved.p) $('p').value = saved.p;
+    } catch (e) { /* 저장 불가 환경 */ }
+
+    $('s').addEventListener('input', (e) => {
+      const el = e.target;
+      const fromEnd = el.value.length - (el.selectionStart ?? el.value.length);
+      el.value = comma(el.value);
+      const pos = Math.max(0, el.value.length - fromEnd);
+      try { el.setSelectionRange(pos, pos); } catch (err) { /* 일부 입력기 */ }
+    });
+    $('age').addEventListener('input', (e) => { e.target.value = digits(e.target.value).slice(0, 3); });
+    $('p').addEventListener('change', (e) => { e.target.value = phoneFmt(e.target.value); });
+
+    let lang = '';
+    function setChoice(attr, value) {
+      document.querySelectorAll(`[${attr}]`).forEach((x) => x.classList.toggle('is-on', x.getAttribute(attr) === value));
+    }
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      if (!READY_LANGS.includes(btn.dataset.lang)) btn.classList.add('is-soon');
+      btn.addEventListener('click', () => {
+        if (!READY_LANGS.includes(btn.dataset.lang)) { toast('중국어·러시아어·베트남어는 한국어판을 확정한 뒤 열려요'); return; }
+        lang = btn.dataset.lang; setChoice('data-lang', lang); render();
+      });
+    });
+
+    // ---------- 가입제안서 PDF 읽기 (이 기기 안에서만) ----------
+    // 링크의 m 값 순서 (index.html의 surg.js SURG_KEYS와 같아야 함)
+    const KEYS = ['dB', 'sB', 'dU', 'sU', 'dJ1', 'dJ2', 'dJ3', 'dJ4', 'dJ5', 'sJ1', 'sJ2', 'sJ3', 'sJ4', 'sJ5',
+      'cHeart', 'cBrain', 'c31', 'c62', 'c29', 'cCat', 'cArth', 'cNose', 'cPiles', 'cBreast', 'cTonsil'];
+    const LABEL = { dB: '질병수술비', sB: '상해수술비', dU: '상급종합병원 질병수술비', sU: '상급종합병원 상해수술비',
+      cHeart: '131대 심장질환', cBrain: '131대 뇌혈관질환', c31: '131대 특정31대질병', c62: '131대 다빈도62대질병', c29: '131대 특정다빈도29대질병',
+      cCat: '131대 백내장', cArth: '131대 관절염·생식기질환', cNose: '131대 후각특정질환', cPiles: '131대 치핵', cBreast: '131대 유방의장애', cTonsil: '131대 편도염' };
+    [1, 2, 3, 4, 5].forEach((j) => { LABEL[`dJ${j}`] = `질병 ${j}종 수술비`; LABEL[`sJ${j}`] = `상해 ${j}종 수술비`; });
+    const MAP131 = { '심장질환': 'cHeart', '뇌혈관질환': 'cBrain', '특정31대질병': 'c31', '다빈도62대질병': 'c62', '특정다빈도29대질병': 'c29',
+      '백내장': 'cCat', '관절염,생식기질환': 'cArth', '후각특정질환': 'cNose', '치핵': 'cPiles', '유방의장애': 'cBreast', '편도염': 'cTonsil' };
+    const DEFAULT_PRODUCT = '(무) 메리츠 The건강한 5.10.5 보장보험2610 (해약환급금미지급형(납입후50%))(납입면제 2형)(건강고지형(10년))';
+    const man = (n) => (n >= 10000 && n % 10000 === 0 ? `${n / 10000}억원` : `${n.toLocaleString('ko-KR')}만원`);
+
+    // "1백만원" → 100, "2천만원" → 2000, "1억5천만원" → 15000 (만원 단위)
+    function parseMan(s) {
+      let t = String(s).replace(/원$/, '');
+      let total = 0;
+      const eok = t.match(/^(\d+)억(.*)$/);
+      if (eok) { total += Number(eok[1]) * 10000; t = eok[2]; }
+      t = t.replace(/만$/, '');
+      [['천', 1000], ['백', 100], ['십', 10]].forEach(([u, k]) => { const m = t.match(new RegExp(`(\\d+)${u}`)); if (m) total += Number(m[1]) * k; });
+      const rest = t.replace(/\d+[천백십]/g, '');
+      if (/^\d+$/.test(rest)) total += Number(rest);
+      return total;
+    }
+
+    function parseProposal(text) {
+      const T = text.replace(/\s+/g, ' ');
+      const amt = {}; const prem = {}; const other = new Set(); const warn = [];
+      // 담보 줄: … 담보명 가입금액 보험료 납기/만기 (예: "334 질병수술비(건강가입) 20만원 3,182 20년 / 100세")
+      const re = /(\d[\d억천백십]*만?원)\s+([\d,]+)\s+(\d+[년세]\s*\/\s*\d+[년세])/g;
+      let prev = 0; let m;
+      while ((m = re.exec(T))) {
+        const chunk = T.slice(prev, m.index); prev = re.lastIndex;
+        const codes = [...chunk.matchAll(/(?:^|\s)\d{1,4}\s+(?=[^\d\s])/g)];
+        const name = (codes.length ? chunk.slice(codes[codes.length - 1].index + codes[codes.length - 1][0].length) : chunk).trim();
+        if (!name.includes('수술')) continue;
+        let k = null; let x;
+        if ((x = name.match(/1-5종\)?\s*\[?\s*(상해|질병)\s*([1-5])종/))) k = `${x[1] === '질병' ? 'd' : 's'}J${x[2]}`;
+        else if ((x = name.match(/131대\s*질병수술비\s*\(([^)]+)\)/))) k = MAP131[x[1].replace(/\s/g, '')] || null;
+        else if ((x = name.match(/상급종합병원\s*(질병|상해)수술비/))) k = x[1] === '질병' ? 'dU' : 'sU';
+        else if ((x = name.match(/(?:^|\s)(질병|상해)수술비\s*\(/))) k = x[1] === '질병' ? 'dB' : 'sB';
+        if (/1-7종|130대/.test(name)) warn.push('1-7종·130대 수술비는 이 안내서 계산 기준(1-5종·131대)과 달라서 빠졌어요');
+        if (!k) { other.add(name.replace(/\(건강가입\)|\(간편가입\)/g, '').slice(0, 30)); continue; }
+        if (k in amt) continue; // 앞쪽 요약표 값을 쓴다
+        amt[k] = parseMan(m[1]);
+        prem[k] = Number(m[2].replace(/,/g, ''));
+      }
+      const found = Object.keys(amt).length;
+      const premium = Object.values(prem).reduce((a, b) => a + b, 0);
+      const pm = T.match(/(\(무\)\s*메리츠.+?)\s+(?:계약자|계약사항)/);
+      const tm = T.match(/계약사항\s*:\s*([^|]+?)\s*\|/);
+      const dm = T.match(/발행정보\s*(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+      const nm = T.match(/피보험자\s*\|\s*연령\s*([가-힣A-Za-z]{2,12})\s*\([^)]*\)\s*\|\s*(\d{1,3})\s*세/);
+      if (other.size) warn.push(`계산에 안 쓰는 수술 담보: ${[...other].slice(0, 4).join(', ')}`);
+      return {
+        found, premium, warn: [...new Set(warn)],
+        m: KEYS.map((key) => amt[key] || 0),
+        product: pm ? pm[1].replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim().slice(0, 140) : '',
+        term: tm ? tm[1].trim().slice(0, 30) : '',
+        date: dm ? `${dm[1]}년 ${Number(dm[2])}월 ${Number(dm[3])}일` : '',
+        name: nm ? nm[1] : '', age: nm ? nm[2] : '',
+      };
+    }
+
+    let pdfjsReady = null;
+    function loadPdfjs() {
+      if (pdfjsReady) return pdfjsReady;
+      pdfjsReady = new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        };
+        sc.onerror = () => { pdfjsReady = null; reject(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      });
+      return pdfjsReady;
+    }
+    async function pdfText(buf) {
+      const lib = await loadPdfjs();
+      const doc = await lib.getDocument({ data: buf }).promise;
+      const pages = [];
+      for (let i = 1; i <= doc.numPages; i += 1) {
+        const tc = await (await doc.getPage(i)).getTextContent();
+        pages.push(tc.items.map((it) => it.str + (it.hasEOL ? '\n' : ' ')).join(''));
+      }
+      return pages.join('\n');
+    }
+    window.SURG_PARSE = parseProposal; // 점검용
+
+    let parsed = null;   // PDF에서 읽은 값
+    let pdfFile = null;  // 카톡으로 보낼 PDF (기억하지 않음)
+
+    function showFound() {
+      const box = $('found');
+      $('drop').classList.toggle('is-done', Boolean(parsed));
+      $('dropTitle').textContent = parsed ? (pdfFile ? pdfFile.name : '가입제안서를 읽었어요') : '가입제안서 PDF 넣기';
+      $('dropSub').textContent = parsed ? '다른 가입제안서로 바꾸려면 다시 누르세요' : '누르거나 파일을 끌어다 놓으세요 · PDF는 이 기기 안에서만 읽고 어디에도 올리지 않아요';
+      box.hidden = !parsed;
+      $('pdfHint').hidden = !pdfFile;
+      $('sharePdf').hidden = !(pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] }));
+      $('sHint').textContent = parsed ? `가입제안서의 수술비 담보 ${parsed.found}개 보험료를 더한 금액이에요. 필요하면 고쳐도 돼요.`
+        : '가입제안서 PDF를 넣으면 수술비 담보 보험료를 더해서 자동으로 채워요. PDF 없이 쓰면 첫 설계안 금액(45,808원)과 보장으로 보여요.';
+      if (!parsed) return;
+      const list = $('foundList'); list.textContent = '';
+      KEYS.forEach((k, i) => {
+        if (!parsed.m[i]) return;
+        const li = document.createElement('li');
+        const a = document.createElement('span'); a.textContent = LABEL[k];
+        const b = document.createElement('b'); b.textContent = man(parsed.m[i]);
+        li.append(a, b); list.appendChild(li);
+      });
+      const tot = document.createElement('li'); tot.className = 'is-total';
+      const ta = document.createElement('span'); ta.textContent = `수술비 담보 ${parsed.found}개 월 보험료`;
+      const tb = document.createElement('b'); tb.textContent = `${parsed.premium.toLocaleString('ko-KR')}원`;
+      tot.append(ta, tb); list.appendChild(tot);
+      $('foundTitle').textContent = parsed.product ? `읽은 수술비 담보 · ${parsed.term || ''}` : '읽은 수술비 담보';
+      $('foundWarn').textContent = parsed.warn.join(' / ');
+    }
+
+    async function takePdf(file) {
+      if (!file) return;
+      if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { toast('PDF 파일만 넣을 수 있어요'); return; }
+      $('dropTitle').textContent = '가입제안서를 읽는 중이에요…';
+      try {
+        const text = await pdfText(await file.arrayBuffer());
+        const r = parseProposal(text);
+        if (!r.found) { toast('수술비 담보를 찾지 못했어요. 메리츠 가입제안서 PDF인지 확인해 주세요'); parsed = null; pdfFile = null; showFound(); return; }
+        parsed = r; pdfFile = file;
+        if (!$('to').value.trim() && r.name) $('to').value = r.name;
+        if (!$('age').value.trim() && r.age) $('age').value = r.age;
+        $('s').value = comma(String(r.premium));
+        showFound(); render();
+        toast(`수술비 담보 ${r.found}개를 읽었어요`);
+      } catch (err) {
+        parsed = null; pdfFile = null; showFound();
+        toast('PDF를 읽지 못했어요. 인터넷 연결을 확인하고 다시 넣어주세요');
+      }
+    }
+    $('pdf').addEventListener('change', (e) => { takePdf(e.target.files[0]); e.target.value = ''; });
+    const drop = $('drop');
+    ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
+    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('is-over'); }));
+    drop.addEventListener('drop', (e) => takePdf(e.dataTransfer && e.dataTransfer.files[0]));
+    $('clearPdf').addEventListener('click', () => { parsed = null; pdfFile = null; $('s').value = ''; showFound(); render(); });
+    $('sharePdf').addEventListener('click', async () => {
+      if (!pdfFile) return;
+      try { await navigator.share({ files: [pdfFile] }); } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        toast('PDF 공유가 안 됐어요. 카톡 대화창에서 파일로 보내주세요');
+      }
+    });
+
+    function state() {
+      return { c: $('c').value.trim(), to: $('to').value.trim(), age: digits($('age').value), p: digits($('p').value), s: digits($('s').value), l: lang };
+    }
+
+    function buildLink(v) {
+      const url = new URL(`./${v.l ? `${v.l}/` : ''}`, location.href);
+      const q = new URLSearchParams();
+      if (v.l) q.set('l', v.l);
+      if (v.c) q.set('c', v.c);
+      if (v.to) q.set('to', v.to);
+      if (v.age) q.set('age', v.age);
+      if (v.s) q.set('s', v.s);
+      if (v.p && v.p.length >= 9) q.set('p', v.p);
+      if (parsed) {
+        q.set('m', parsed.m.join('.'));
+        q.set('n', String(parsed.found));
+        if (parsed.product && parsed.product !== DEFAULT_PRODUCT) q.set('pn', parsed.product);
+        if (parsed.term) q.set('pt', parsed.term);
+        if (parsed.date) q.set('pd', parsed.date);
+      }
+      if (pdfFile) q.set('pf', '1');
+      url.search = q.toString();
+      return url.toString();
+    }
+
+    function greeting(v) {
+      const n = v.to ? `${v.to} 고객님` : '고객님';
+      const c = v.c ? `${v.c} 컨설턴트입니다. ` : '';
+      return `${n}, 안녕하세요. ${c}말씀 나눈 수술비 보장 안내서를 보내드려요. 허리·무릎·백내장·대장용종처럼 많이 하는 수술별로 얼마 나오는지 직접 눌러보실 수 있어요. 요즘 실손보험에서 달라진 점도 담았어요. 편하게 보시고 궁금한 점은 언제든 물어보세요.\n`;
+    }
+
+    let timer = null;
+    let lastLink = '';
+    function render() {
+      const v = state();
+      const ageBad = Boolean(v.age) && (Number(v.age) < 1 || Number(v.age) > 119);
+      $('ageErr').textContent = ageBad ? '나이를 다시 확인해 주세요' : '';
+      const link = ageBad ? '' : buildLink(v);
+      $('link').textContent = link || '—';
+      $('copyLink').disabled = !link;
+      $('copyMsg').disabled = !link;
+      $('share').disabled = !link;
+      $('open').classList.toggle('is-off', !link);
+      $('open').href = link || '#';
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (link && link !== lastLink) { lastLink = link; $('frame').src = link; } }, 700);
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ c: v.c, p: $('p').value.trim() }));
+        if (v.to || v.age || v.s || parsed) localStorage.setItem(DRAFT_KEY, JSON.stringify({ to: v.to, age: v.age, s: v.s, l: v.l, parsed, t: Date.now() }));
+        else localStorage.removeItem(DRAFT_KEY);
+      } catch (e) { /* 저장 불가 환경 */ }
+    }
+
+    function toast(msg) {
+      const t = $('toast'); t.textContent = msg; t.classList.add('is-on');
+      clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('is-on'), 2600);
+    }
+    async function copy(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (err) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove(); return ok;
+      }
+    }
+
+    ['c', 'to', 'age', 'p', 's'].forEach((id) => $(id).addEventListener('input', render));
+    $('copyLink').addEventListener('click', async () => {
+      const ok = await copy(buildLink(state()));
+      toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요');
+    });
+    $('copyMsg').addEventListener('click', async () => {
+      const v = state();
+      const ok = await copy(greeting(v) + buildLink(v));
+      toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');
+    });
+    // 카톡으로 보내기: 휴대폰 공유 창 → 카카오톡 → 고객 선택 (공유 창이 있는 기기에서만 보임)
+    if (typeof navigator.share === 'function') {
+      $('share').hidden = false;
+      $('copyMsg').classList.replace('btn--main', 'btn--line');
+      $('copyMsg').querySelector('span').textContent = '문장 + 링크 복사';
+    }
+    $('share').addEventListener('click', async () => {
+      const v = state();
+      const text = greeting(v) + buildLink(v);
+      try { await navigator.share({ text }); } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        const ok = await copy(text);
+        toast(ok ? '공유 창이 안 열려서 문장과 링크를 복사했어요' : '공유가 안 됐어요. 복사 버튼을 써주세요');
+      }
+    });
+    $('reset').addEventListener('click', () => {
+      ['to', 'age', 's'].forEach((id) => { $(id).value = ''; });
+      parsed = null; pdfFile = null; showFound();
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* 저장 불가 환경 */ }
+      lang = ''; setChoice('data-lang', '');
+      render(); $('to').focus();
+    });
+
+    // 쓰던 내용 이어서 쓰기: 뒤로 갔다 오거나 다시 열어도 그대로 (이 기기에만, 3일 뒤 자동 삭제)
+    function restoreDraft() {
+      try {
+        const dr = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+        if (!dr) return;
+        if (!dr.t || Date.now() - dr.t > DRAFT_DAYS * 86400000) { localStorage.removeItem(DRAFT_KEY); return; }
+        $('to').value = dr.to || '';
+        $('age').value = dr.age || '';
+        $('s').value = comma(dr.s);
+        if (dr.parsed && Array.isArray(dr.parsed.m) && dr.parsed.m.length === KEYS.length) { parsed = dr.parsed; showFound(); }
+        if (READY_LANGS.includes(dr.l)) { lang = dr.l; setChoice('data-lang', lang); }
+        if (dr.to || dr.s) toast('쓰던 내용을 불러왔어요. 새로 쓰려면 "고객 정보 지우기"를 누르세요');
+      } catch (e) { /* 저장 불가 환경 */ }
+    }
+    restoreDraft();
+    render();
+    // 뒤로 가기로 돌아왔을 때(페이지가 그대로 복원된 경우)도 미리보기·링크를 다시 맞춘다
+    window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
+  })();
+  </script>
+</body>
+</html>
