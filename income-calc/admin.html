@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#090d15">
+<title>소득계산기 관리자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap">
+<style>
+/* 관리자 페이지: 설계사용 계산기(index.html)와 같은 색. 계산·이미지는 index.html을 그대로 불러와서 씁니다. */
+:root{
+  --bg:#090d15; --surface:#121a27; --surface-2:#182233; --raise:#1d2a3f;
+  --line:rgba(170,195,235,.10); --line-2:rgba(170,195,235,.18);
+  --fg:#eef2f8; --muted:#8e9bb1; --faint:#5d6a80;
+  --gold:#f0bf4c; --gold-ink:#1b1405; --gold-soft:rgba(240,191,76,.12);
+  --sky:#7db6ff; --minus:#ff7a68; --plus:#4fd69c; --plus-soft:rgba(79,214,156,.13);
+  --display:"Outfit","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 16px 80px}
+h1{font:800 24px/1.3 var(--body);margin:0 0 4px}
+h2{font:800 18px/1.3 var(--body);margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--gold);color:var(--gold-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer}
+.btn.ghost{background:var(--surface-2);color:var(--fg);border:1px solid var(--line-2);font-weight:700}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:default}
+select,input[type=text],input[type=password],input[type=search]{background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{color:var(--muted);font-size:13px}
+.warn{color:var(--minus)}
+.ok{color:var(--plus)}
+b.gold{color:var(--gold)}
+/* 잠금 */
+#lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+#lock .card{max-width:420px;width:100%}
+#lock form{display:flex;gap:8px;margin-top:12px}
+#lock input{flex:1;min-width:0}
+/* 올리기 */
+.drop{display:block;border:2px dashed var(--line-2);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;transition:.2s}
+.drop.on,.drop:hover{border-color:var(--gold);background:var(--gold-soft)}
+.drop b{display:block;font-size:17px;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.stat .k{color:var(--muted);font-size:12px;display:block}
+.stat b{font:800 20px var(--display)}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.settings label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.prog{height:6px;background:var(--surface-2);border-radius:6px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+/* 탭 */
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+/* 표 */
+.tblWrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--raise);font-weight:700;color:var(--muted);cursor:pointer;z-index:1}
+th.n,td.n{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+td.dim{color:var(--faint)}
+td select{padding:4px 6px;font-size:12px;border-radius:6px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);margin-left:4px}
+.tag.x{background:rgba(255,122,104,.15);color:var(--minus)}
+.tag.ag{background:rgba(125,182,255,.14);color:var(--sky)}
+.opp em{font-style:normal;color:var(--gold);font-weight:800}
+.opp b{color:var(--plus)}
+/* 독려 */
+.grp{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.grp>summary{list-style:none;cursor:pointer;padding:14px 16px;background:var(--surface-2);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary .t{font-weight:800;font-size:15px}
+.grp>summary .c{color:var(--muted);font-size:13px}
+.grp>summary .c b{color:var(--gold)}
+.grp table{font-size:13px}
+/* 이미지 */
+.brList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.br{background:var(--surface-2);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.br .nm{font-weight:700}
+.br .cnt{color:var(--muted);font-size:12px}
+#preview{position:fixed;inset:0;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:16px;z-index:9}
+#preview[hidden]{display:none}
+#preview .box{background:var(--surface);border-radius:16px;padding:14px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+#preview img{width:100%;border-radius:10px;display:block}
+#engine{position:fixed;left:-10000px;top:0;width:420px;height:800px;border:0;visibility:hidden}
+@media (max-width:640px){ .wrap{padding:16px 16px 60px} h1{font-size:20px} }
+</style>
+</head><body>
+
+<!-- 잠금: 보안이 아니라 '문' 수준입니다 (아래 설명 참고) -->
+<div id="lock">
+  <div class="card">
+    <h1>소득계산기 관리자</h1>
+    <p class="note">관리자 비밀번호를 넣어 주세요.</p>
+    <form id="lockForm"><input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button class="btn" type="submit">열기</button></form>
+    <p id="lockMsg" class="note warn" role="alert"></p>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <h1>수정P 일괄 계산 <span class="note" style="font-weight:500">· 관리자</span></h1>
+  <p class="sub">'팀 실적현황 (일보)' 엑셀을 올리면 설계사 전원의 이번 달 수정P·예상 수수료·시책·독려 명단·결과 이미지를 한 번에 만듭니다. <b>엑셀은 이 브라우저 안에서만 읽고 어디로도 보내지 않습니다.</b></p>
+
+  <section class="card">
+    <h2>1. 엑셀 올리기</h2>
+    <label class="drop" id="drop" tabindex="0">
+      <b>여기를 눌러 엑셀을 고르거나 끌어다 놓으세요</b>
+      <span class="note">여러 파일을 한 번에 올려도 됩니다 (예: 천안본부 계열 + 다솔본부). 같은 코드는 한 번만 셉니다.</span>
+      <input type="file" id="file" accept=".xlsx,.xls" multiple hidden>
+    </label>
+    <p id="fileMsg" class="note" role="status"></p>
+    <div class="stats" id="stats" hidden></div>
+    <div class="settings" id="settings" hidden>
+      <label>차월 12 이하 설계사의 기본 수수료 유형
+        <select id="newType"></select>
+        <span class="note">13차월 이상은 TA S형으로 계산합니다. 표에서 사람마다 바꾸면 이 컴퓨터에 기억됩니다.</span>
+      </label>
+      <label>엑셀에 없는 세부 실적 (조기가동 기간·전략상품·48시간 등)
+        <select id="detail"><option value="zero">0원으로 계산 (보수적 · 추천)</option><option value="same">주차 실적과 같다고 보기 (최대치)</option></select>
+        <span class="note">주차별 실적은 엑셀의 '월납보험료 보장성' 열을 시책인정 실적으로 씁니다.</span>
+      </label>
+    </div>
+    <div class="prog" id="prog" hidden><i></i></div>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="tTable">사람별 결과</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tPush">독려 명단</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tImg">결과 이미지</button>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <select id="fBranch" aria-label="지점"><option value="">전체 지점</option></select>
+      <input type="search" id="fName" placeholder="이름·코드 찾기" aria-label="이름 찾기">
+      <span class="note" id="baseNote"></span>
+    </div>
+
+    <div id="tTable">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <span class="note">제목을 누르면 정렬됩니다. 금액은 세전 예상치입니다.</span>
+        <button class="btn ghost sm" type="button" id="csv">표를 엑셀(CSV)로 저장</button>
+      </div>
+      <div class="tblWrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    </div>
+
+    <div id="tPush" hidden>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <span class="note">지금 진행 중인 주차 기준, 한 구간만 더 하면 시책이 올라가는 사람입니다. 부족한 금액이 작은 순.</span>
+        <div class="row">
+          <label class="note">부족액 <select id="maxGap"><option value="50000">5만 원 이내</option><option value="100000" selected>10만 원 이내</option><option value="200000">20만 원 이내</option><option value="0">전체</option></select></label>
+          <button class="btn sm" type="button" id="copyPush">카톡용으로 복사</button>
+        </div>
+      </div>
+      <p id="pushMsg" class="note ok" role="status"></p>
+      <div id="pushList"></div>
+    </div>
+
+    <div id="tImg" hidden>
+      <p class="note">설계사용 계산기와 똑같은 디자인·응원 멘트로 한 사람씩 이미지를 만들어 지점별 압축파일(zip)로 내려받습니다. 한 사람에 0.3초쯤 걸립니다.</p>
+      <div class="row" style="margin:10px 0 14px">
+        <label class="note"><input type="checkbox" id="incZero"> 이번 달 수정P가 0원인 사람도 만들기</label>
+        <button class="btn" type="button" id="zipAll">전체 지점 한 번에 (지점별 폴더)</button>
+      </div>
+      <div class="prog" id="zprog" hidden><i></i></div>
+      <p id="zipMsg" class="note" role="status"></p>
+      <div class="brList" id="brList"></div>
+    </div>
+  </section>
+
+  <section class="card note">
+    <b>알아 두실 점</b>
+    <ul style="margin:8px 0 0;padding-left:18px">
+      <li>계산은 설계사용 계산기(같은 폴더의 index.html)를 그대로 불러와서 합니다. 매주 시책 기준을 바꾸면 이 페이지에도 자동으로 반영됩니다.</li>
+      <li>엑셀에는 수수료 지급 유형이 없어서 13차월 이상은 TA S형, 12차월 이하는 위에서 고른 유형으로 계산합니다. 사람별로 다르면 표에서 바꿔 주세요.</li>
+      <li>코드가 5로 시작하면 대리점(공제 없음, 25일 지급)으로, 채널이 '교차'면 시책을 빼고 계산합니다. 소속 본부는 지점 이름으로 정합니다(천안2본부·3본부처럼 목록에 없는 본부는 본부 조건 시책 제외).</li>
+      <li>주차별 시책인정 실적은 엑셀의 월납 보장성 실적으로 추정합니다. 본인계약·승환 제외 여부, 엑셀 기준일에 따라 실제와 다를 수 있으니 <b>예상치</b>로 안내해 주세요.</li>
+      <li>비밀번호 잠금은 '문' 수준입니다. 이 페이지 주소를 아는 사람이 막히도록 한 것일 뿐, 개인정보는 애초에 서버에 올라가지 않으니(엑셀은 이 컴퓨터 안에서만 처리) 걱정하지 않으셔도 됩니다.</li>
+    </ul>
+  </section>
+</div>
+
+<div id="preview" hidden role="dialog" aria-modal="true" aria-label="결과 이미지 미리보기">
+  <div class="box">
+    <img id="pvImg" alt="결과 이미지">
+    <div class="row" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn ghost" type="button" id="pvNew">응원 멘트 바꾸기</button>
+      <button class="btn" type="button" id="pvSave">저장</button>
+      <button class="btn ghost" type="button" id="pvClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<iframe id="engine" title="계산 엔진" aria-hidden="true" tabindex="-1"></iframe>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const won = n => Math.round(n||0).toLocaleString('ko-KR');
+const manR = n => { const v=(n||0)/10000; return (Math.abs(v)>=100 ? Math.round(v) : Math.round(v*10)/10).toLocaleString('ko-KR')+'만'; };
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = { get(k,d){ try { const v=localStorage.getItem('icAdmin.'+k); return v==null?d:JSON.parse(v); } catch(e){ return d; } },
+             set(k,v){ try { localStorage.setItem('icAdmin.'+k, JSON.stringify(v)); } catch(e){} } };
+
+// ===== 1) 잠금 ('문' 수준. 비밀번호를 바꾸려면 아래 해시를 바꿉니다) =====
+const PW_HASH = '8d206c3f151e5671712305c84cb0b1157a999f6e35c609603e290825159aea3e';
+async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function unlock(){ $('lock').hidden = true; $('lock').style.display='none'; $('app').hidden = false; loadEngine(); }
+$('lockForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if (await sha($('pw').value.trim()) === PW_HASH) { try { sessionStorage.setItem('icAdmin.ok', PW_HASH); } catch(e){} unlock(); }
+  else { $('lockMsg').textContent = '비밀번호가 맞지 않습니다.'; $('pw').select(); }
+});
+
+// ===== 2) 계산 엔진: 설계사용 index.html을 숨은 창에 그대로 띄우고 그 안의 함수를 씁니다 =====
+// 숨은 창에서는 저장소(localStorage)를 메모리로 바꿔, 관리자 컴퓨터의 계산기 기록을 건드리지 않습니다.
+const SHIM = `<script>(function(){var m={};var S={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};
+try{Object.defineProperty(window,'localStorage',{value:S,configurable:true});Object.defineProperty(window,'sessionStorage',{value:S,configurable:true});}catch(e){}
+var mm=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){}}:mm.call(window,q)};window.__ADMIN_EMBED=1;})();<\/script>`;
+// 계산기 안에서 실행되는 도우미 (계산기 코드의 이름들을 그대로 씀)
+const HELPER = `<script>
+window.__admin = {
+  info: function(){ return {meta: PMETA, types: TYPES.filter(function(t){return t.s}).map(function(t){return {id:t.id,name:t.name}}), newTypes: NEW_TYPES}; },
+  run: function(p){
+    $('tAg').checked = !!p.ag; $('tCo').checked = !p.ag; $('step2').hidden = false;
+    $('ft').value = p.typeId; showCalc(true);
+    var S = function(id,v){ $(id).value = Math.round(v).toLocaleString('ko-KR'); };
+    S('p', p.P); $('self').value='0'; S('prod', p.prod); $('ip').value=''; $('cm').value=String(p.cm); $('m').value='0'; $('c').value='0'; S('sp', p.sp);
+    $('fpName').value = p.name;
+    document.querySelectorAll('input[name=hq]').forEach(function(r){ r.checked = (r.value===p.hq); });
+    Object.keys(PV).forEach(function(k){ delete PV[k]; }); Object.assign(PV, p.pv);
+    prTab = PMETA.current; prInputsKey = '';
+    $('promoSec').hidden = false;
+    render();
+    var o = opts(), list = promoFor(o), PT = p.cross ? {next:0,y2:0} : promoTotals(o);
+    var ops = p.cross ? [] : opportunities(list).map(function(x){ return {key:x.key, label:keyLabel(x.key), d:x.d, gain:x.gain, target:prVal(x.key)+x.d, hit:x.hit.map(function(h){return h.short||h.title}), hitIds:x.hit.map(function(h){return h.id})}; });
+    if (p.cross) $('promoSec').hidden = true;   // 교차FP: 시책 제외 → 이미지에서도 시책 칸을 뺌
+    var pd = window.__payday || {};
+    return {gross: num($('gross').textContent), net: num($('net').textContent), pay: pd.total||0, payNet: pd.net||0, next: PT.next, y2: PT.y2, ops: ops, type: o.t.name};
+  },
+  card: function(){ return makeCard(true); }
+};
+<\/script>`;
+let ENG = null, engReady = null;
+function loadEngine(){
+  if (engReady) return engReady;
+  engReady = (async ()=>{
+    $('fileMsg').textContent = '계산기를 불러오는 중…';
+    const res = await fetch('index.html?admin=' + Date.now(), {cache:'no-store'});
+    if (!res.ok) throw new Error('계산기(index.html)를 불러오지 못했습니다.');
+    let html = await res.text();
+    html = html.replace(/<head>/i, '<head>' + SHIM).replace(/<\/body>/i, HELPER + '</body>');
+    const fr = $('engine');
+    await new Promise(r => { fr.onload = r; fr.srcdoc = html; });
+    const w = fr.contentWindow;
+    if (!w.__admin) throw new Error('계산기 도우미를 붙이지 못했습니다.');
+    try { await w.document.fonts.ready; } catch(e){}
+    ENG = w; const info = w.__admin.info();
+    INFO = info;
+    $('newType').innerHTML = info.types.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+    $('newType').value = LS.get('newType', 'NPM'); if (!$('newType').value) $('newType').value = 'S';
+    $('detail').value = LS.get('detail', 'zero');
+    $('fileMsg').textContent = `계산기 준비 완료 · 시책 기준: ${info.meta ? info.meta.title + ' (' + (info.meta.updated||'') + ' 갱신, 진행 중: ' + curWeekLabel() + ')' : '없음'}`;
+    return w;
+  })().catch(err => { $('fileMsg').innerHTML = `<span class="warn">${esc(err.message)}</span> 인터넷 연결을 확인하고 새로고침해 주세요.`; engReady = null; throw err; });
+  return engReady;
+}
+let INFO = null;
+const curWeekLabel = () => { const m = INFO && INFO.meta; const w = m && (m.weeks||[]).find(x=>x.id===m.current); return w ? `${w.label} ${w.period}` : '-'; };
+
+// ===== 3) 엑셀 읽기 =====
+// '팀 실적현황 (일보)': 헤더 5행, 6행부터 사람. 소계·합계 행은 뺌.
+const COL = { name:0, code:1, branch:2, team:3, cm:4, days:5, ch:6, pos:7,
+  pBo:[10,12,14,16], pSav:[11,13,15,17], pAnn:18, P:20,               // 초회정산 수정P: 주차별 보장/저축, 연금, 수정P(당월)
+  wk:[24,26,28,30], monthly:33 };                                     // 월납보험료 보장성 1~4주, 실적
+let PEOPLE = [], BASE = '';
+const n0 = v => { const x = typeof v==='number' ? v : parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,'')); return isFinite(x) ? x : 0; };
+const hdr = (rows, r, c) => String((rows[r]||[])[c]==null?'':rows[r][c]).replace(/\s+/g,'');
+function parseSheet(rows, fname){
+  const okHead = hdr(rows,0,0)==='영업가족명' && hdr(rows,0,1)==='코드' && hdr(rows,3,COL.P)==='수정P' && hdr(rows,3,COL.wk[0])==='1주' && hdr(rows,4,COL.wk[0])==='보장성';
+  if (!okHead) throw new Error(`${fname}: '팀 실적현황 (일보)' 양식이 아닌 것 같습니다 (A1 영업가족명, U4 수정P, Y4 1주/Y5 보장성 위치를 확인해 주세요).`);
+  const out = []; let skipped = 0;
+  for (let i=5;i<rows.length;i++){
+    const r = rows[i]||[]; const name = String(r[COL.name]==null?'':r[COL.name]).trim(), code = String(r[COL.code]==null?'':r[COL.code]).trim();
+    const f = String(r[COL.days]==null?'':r[COL.days]).trim();
+    if (!name || !code || f==='소계' || /합계|소계/.test(name)) { if (r.some(v=>v!=null&&v!=='')) skipped++; continue; }
+    out.push({ name, code, branch: String(r[COL.branch]||'').trim() || '(지점 없음)', team: String(r[COL.team]||'').trim(),
+      cm: Math.max(1, Math.round(n0(r[COL.cm]))||1), days: n0(r[COL.days]), ch: String(r[COL.ch]||'').trim(), pos: String(r[COL.pos]||'').trim(),
+      P: n0(r[COL.P]), sav: COL.pSav.reduce((a,c)=>a+n0(r[c]),0) + n0(r[COL.pAnn]),
+      wk: COL.wk.map(c=>n0(r[c])), monthly: n0(r[COL.monthly]) });
+  }
+  return {out, skipped};
+}
+async function readFiles(files){
+  files = [...files].filter(f=>/\.xlsx?$/i.test(f.name)); if (!files.length) return;
+  try { await loadEngine(); } catch(e){ return; }
+  if (typeof XLSX === 'undefined') { $('fileMsg').innerHTML = '<span class="warn">엑셀 읽기 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.</span>'; return; }
+  const seen = new Map(); let skipped = 0, dates = []; const errs = [];
+  for (const f of files){
+    try {
+      const wb = XLSX.read(await f.arrayBuffer(), {type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:null, raw:true, blankrows:true});
+      const {out, skipped:s} = parseSheet(rows, f.name); skipped += s;
+      out.forEach(p=>{ if (!seen.has(p.code)) seen.set(p.code, p); });
+      const m = f.name.match(/(?:^|[^\d])(\d{2})(\d{2})(\d{2})(?:[^\d]|$)/); if (m) dates.push(`20${m[1]}.${m[2]}.${m[3]}`);
+    } catch(e){ errs.push(e.message || String(e)); }
+  }
+  if (!seen.size) { $('fileMsg').innerHTML = `<span class="warn">${esc(errs.join(' / ') || '사람 행을 찾지 못했습니다.')}</span>`; return; }
+  BASE = [...new Set(dates)].join(', ');
+  PEOPLE = [...seen.values()];
+  PEOPLE.forEach(enrich);
+  $('fileMsg').innerHTML = `${files.length}개 파일에서 ${PEOPLE.length}명을 읽었습니다 (소계·합계 등 ${skipped}줄 제외).${errs.length?` <span class="warn">${esc(errs.join(' / '))}</span>`:''}`;
+  $('settings').hidden = false;
+  await computeAll();
+}
+
+// 사람 정보 → 계산 입력
+const HQ_RE = /^(천안(?:다솔|탑|가람)?본부)/;
+function enrich(p){
+  p.ag = /^5/.test(p.code);
+  p.cross = p.ch === '교차';
+  const m = p.branch.match(HQ_RE); const hqs = (INFO.meta && INFO.meta.hqs) || [];
+  p.hq = m && hqs.includes(m[1]) ? m[1] : '';
+}
+const typeOf = p => { const ov = LS.get('override', {}); return ov[p.code] || (p.cm<=12 ? $('newType').value : 'S'); };
+function pvOf(p){
+  const meta = INFO.meta || {}; const pv = {};
+  if (p.cross) return pv;
+  const weeks = (meta.weeks||[]).filter(w=>w.id!=='month');
+  weeks.forEach((w,i)=>{ if (i < p.wk.length) pv[w.id+'.ins'] = String(Math.max(0, Math.round(p.wk[i]))); });
+  if ($('detail').value === 'zero') (meta.inputs||[]).forEach(d=>{ if (d.defaultFrom) pv[d.key] = '0'; });
+  return pv;
+}
+function inputOf(p){
+  const P = Math.max(0, p.P);
+  return { name:p.name, typeId:typeOf(p), ag:p.ag, hq:p.hq, cm:p.cm, P, prod: Math.min(Math.max(0,p.sav), P), sp: P, pv: pvOf(p), cross:p.cross };
+}
+function runOne(p){ p.typeId = typeOf(p); p.r = ENG.__admin.run(inputOf(p)); return p.r; }
+
+const tick = () => new Promise(r=>setTimeout(r,0));
+async function computeAll(){
+  const bar = $('prog'); bar.hidden = false; const fill = bar.firstElementChild;
+  for (let i=0;i<PEOPLE.length;i++){ runOne(PEOPLE[i]); if (i%8===7){ fill.style.width = ((i+1)/PEOPLE.length*100)+'%'; await tick(); } }
+  fill.style.width = '100%'; setTimeout(()=>{ bar.hidden = true; fill.style.width='0'; }, 400);
+  renderStats(); fillBranches(); $('results').hidden = false; renderAll();
+}
+['newType','detail'].forEach(id=>$(id).addEventListener('change', ()=>{ LS.set(id, $(id).value); if (PEOPLE.length) computeAll(); }));
+
+// ===== 4) 화면 =====
+function renderStats(){
+  const s = PEOPLE.reduce((a,p)=>{ a.P+=Math.max(0,p.P); a.next+=p.r.next; a.y2+=p.r.y2; if (p.P>0) a.act++; if (p.cross) a.cross++; if (p.ag) a.ag++; return a; }, {P:0,next:0,y2:0,act:0,cross:0,ag:0});
+  const br = new Set(PEOPLE.map(p=>p.branch)).size;
+  $('stats').hidden = false;
+  $('stats').innerHTML = [
+    ['기준일', BASE || '파일명에 날짜 없음'], ['설계사', PEOPLE.length+'명 · '+br+'개 지점'], ['이번 달 실적 있는 사람', s.act+'명'],
+    ['수정P 합계', manR(s.P)+'원'], ['익월 시책 합계 (예상)', manR(s.next)+'원'], ['2차년도 시책 합계 (예상)', manR(s.y2)+'원'],
+    ['교차FP (시책 제외)', s.cross+'명'], ['대리점 코드', s.ag+'명']
+  ].map(([k,v])=>`<div class="stat"><span class="k">${k}</span><b>${esc(v)}</b></div>`).join('');
+  $('baseNote').textContent = `시책 기준: ${INFO.meta ? INFO.meta.title : ''} · 진행 중 ${curWeekLabel()}`;
+}
+function fillBranches(){
+  const cur = $('fBranch').value; const brs = [...new Set(PEOPLE.map(p=>p.branch))].sort((a,b)=>a.localeCompare(b,'ko'));
+  $('fBranch').innerHTML = '<option value="">전체 지점</option>' + brs.map(b=>`<option>${esc(b)}</option>`).join('');
+  if (brs.includes(cur)) $('fBranch').value = cur;
+}
+const filtered = () => { const b = $('fBranch').value, q = $('fName').value.trim(); return PEOPLE.filter(p=>(!b||p.branch===b) && (!q || p.name.includes(q) || p.code.includes(q))); };
+let TAB = 'tTable';
+function renderAll(){ if (TAB==='tTable') renderTable(); else if (TAB==='tPush') renderPush(); else renderImg(); }
+document.querySelector('.tabs').addEventListener('click', e=>{ const b = e.target.closest('button[data-tab]'); if (!b) return;
+  TAB = b.dataset.tab; document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected', String(x===b)));
+  ['tTable','tPush','tImg'].forEach(id=>$(id).hidden = id!==TAB); renderAll(); });
+$('fBranch').addEventListener('change', renderAll); $('fName').addEventListener('input', renderAll);
+
+// 사람별 결과 표
+const WKL = () => ((INFO.meta&&INFO.meta.weeks)||[]).filter(w=>w.id!=='month').slice(0,4).map(w=>w.label);
+const COLS = [
+  {k:'branch', h:'지점', v:p=>p.branch},
+  {k:'team', h:'팀', v:p=>p.team},
+  {k:'name', h:'이름', v:p=>p.name, html:p=>`${esc(p.name)}${p.cross?'<span class="tag x">교차</span>':''}${p.ag?'<span class="tag ag">대리점</span>':''}`},
+  {k:'cm', h:'차월', v:p=>p.cm, n:1},
+  {k:'type', h:'수수료 유형', v:p=>p.r.type, html:p=>`<select data-code="${esc(p.code)}" aria-label="${esc(p.name)} 수수료 유형">${INFO.types.map(t=>`<option value="${t.id}"${t.id===p.typeId?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`},
+  {k:'P', h:'이번 달 수정P', v:p=>p.P, n:1},
+  {k:'w', h:'주차별 시책인정 (보장성 월납)', v:p=>p.wk.reduce((a,b)=>a+b,0), n:1, html:p=>p.cross?'<span class="note">시책 제외</span>':p.wk.map(won).join(' / ')},
+  {k:'gross', h:'예상 수수료 (세전)', v:p=>p.r.gross, n:1},
+  {k:'next', h:'익월 시책', v:p=>p.r.next, n:1},
+  {k:'y2', h:'2차년도 시책', v:p=>p.r.y2, n:1},
+  {k:'pay', h:'다음 달 총 지급 (세전)', v:p=>p.r.pay, n:1},
+  {k:'opp', h:'더 하면 오르는 시책 1순위', v:p=>p.r.ops.length?p.r.ops[0].d:Infinity, n:1, html:p=>{ const o=p.r.ops[0]; return o?`<span class="opp"><em>${manR(o.d)}</em> 더 하면 <b>+${manR(o.gain)}</b> <span class="note">${esc(o.hit.join(', '))}</span></span>`:'<span class="note">-</span>'; }},
+  {k:'img', h:'', v:()=>0, html:p=>`<button class="btn ghost sm" type="button" data-img="${esc(p.code)}">이미지</button>`, nosort:1}
+];
+let SORT = {k:'branch', dir:1};
+function renderTable(){
+  const t = $('tbl');
+  t.tHead.innerHTML = '<tr>' + COLS.map(c=>`<th class="${c.n?'n':''}" data-k="${c.k}">${c.h}${SORT.k===c.k?(SORT.dir>0?' ▲':' ▼'):''}</th>`).join('') + '</tr>';
+  const c = COLS.find(x=>x.k===SORT.k);
+  const list = filtered().slice().sort((a,b)=>{ const x=c.v(a), y=c.v(b); const r = (typeof x==='number'&&typeof y==='number') ? x-y : String(x).localeCompare(String(y),'ko'); return (r || a.branch.localeCompare(b.branch,'ko') || a.team.localeCompare(b.team,'ko') || a.name.localeCompare(b.name,'ko')) * (r?SORT.dir:1); });
+  t.tBodies[0].innerHTML = list.map(p=>'<tr>' + COLS.map(c=>{ const v = c.html ? c.html(p) : (c.n ? won(c.v(p)) : esc(c.v(p))); return `<td class="${c.n&&!c.html?'n':''}${c.n&&c.html&&c.k!=='opp'&&c.k!=='w'?' n':''}${!c.html&&c.n&&!c.v(p)?' dim':''}">${v}</td>`; }).join('') + '</tr>').join('')
+    || `<tr><td colspan="${COLS.length}" class="note">해당하는 사람이 없습니다.</td></tr>`;
+}
+$('tbl').addEventListener('click', e=>{
+  const th = e.target.closest('th[data-k]'); if (th) { const c = COLS.find(x=>x.k===th.dataset.k); if (c.nosort) return; SORT = {k:c.k, dir: SORT.k===c.k ? -SORT.dir : (c.n?-1:1)}; renderTable(); return; }
+  const b = e.target.closest('[data-img]'); if (b) preview(PEOPLE.find(p=>p.code===b.dataset.img));
+});
+$('tbl').addEventListener('change', e=>{
+  const s = e.target.closest('select[data-code]'); if (!s) return;
+  const p = PEOPLE.find(x=>x.code===s.dataset.code); const ov = LS.get('override', {});
+  const def = p.cm<=12 ? $('newType').value : 'S';
+  if (s.value===def) delete ov[p.code]; else ov[p.code] = s.value;
+  LS.set('override', ov); runOne(p); renderStats(); renderTable();
+});
+$('csv').addEventListener('click', ()=>{
+  const H = ['지점','팀','이름','코드','차월','채널','수수료 유형','이번 달 수정P', ...WKL().map(l=>l+' 시책인정'),'예상 수수료(세전)','익월 시책','2차년도 시책','다음 달 총 지급(세전)','1순위 부족액','1순위 늘어나는 시책','1순위 시책'];
+  const rows = filtered().map(p=>{ const o=p.r.ops[0]; return [p.branch,p.team,p.name,p.code,p.cm,p.ch,p.r.type,Math.round(p.P),...p.wk.map(Math.round),p.r.gross,p.r.next,p.r.y2,p.r.pay,o?Math.round(o.d):'',o?Math.round(o.gain):'',o?o.hit.join(' / '):'']; });
+  const csv = '﻿' + [H, ...rows].map(r=>r.map(v=>{ const s=String(v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(',')).join('\r\n');
+  download(new Blob([csv], {type:'text/csv;charset=utf-8'}), `수정P_일괄계산_${stamp()}.csv`);
+});
+
+// 독려 명단: 시책 구간별로 묶음
+function pushGroups(){
+  const max = +$('maxGap').value, g = new Map();
+  filtered().forEach(p=>p.r.ops.forEach(o=>{
+    if (max && o.d > max) return;
+    const key = o.hitIds.join(',') + '|' + o.key + '|' + o.target;
+    if (!g.has(key)) g.set(key, {title: o.hit.join(' + '), label: o.label, target: o.target, list: []});
+    g.get(key).list.push({p, d:o.d, gain:o.gain});
+  }));
+  return [...g.values()].map(x=>{ x.list.sort((a,b)=>a.d-b.d); x.sum = x.list.reduce((a,b)=>a+b.gain,0); return x; }).sort((a,b)=>b.list.length-a.list.length || b.sum-a.sum);
+}
+function renderPush(){
+  const gs = pushGroups();
+  $('pushList').innerHTML = gs.length ? gs.map((x,i)=>`<details class="grp"${i<3?' open':''}><summary><span class="t">${esc(x.label)} ${manR(x.target)} 달성 → ${esc(x.title)}</span><span class="c"><b>${x.list.length}명</b> · 다 올라가면 시책 합계 <b>+${manR(x.sum)}원</b></span></summary>
+    <table><thead><tr><th>지점</th><th>팀</th><th>이름</th><th class="n">지금</th><th class="n">부족액</th><th class="n">늘어나는 시책</th></tr></thead><tbody>${x.list.map(({p,d,gain})=>`<tr><td>${esc(p.branch)}</td><td>${esc(p.team)}</td><td>${esc(p.name)}</td><td class="n">${won(x.target-d)}</td><td class="n" style="color:var(--gold)">${won(d)}</td><td class="n" style="color:var(--plus)">+${won(gain)}</td></tr>`).join('')}</tbody></table></details>`).join('')
+    : '<p class="note">조건에 맞는 사람이 없습니다. 부족액 범위를 넓혀 보세요.</p>';
+}
+$('maxGap').addEventListener('change', renderPush);
+$('copyPush').addEventListener('click', async ()=>{
+  const gs = pushGroups(); const b = $('fBranch').value;
+  const lines = [`[${b||'전체 지점'}] 시책 한 구간만 더! (${BASE||stamp()} 기준 예상)`];
+  gs.forEach(x=>{ lines.push('', `■ ${x.label} ${manR(x.target)} 달성 → ${x.title} (${x.list.length}명)`); x.list.forEach(({p,d,gain})=>lines.push(`- ${p.name}${b?'':' ('+p.branch+')'}: ${manR(d)}원 더 하면 +${manR(gain)}원`)); });
+  const text = lines.join('\n');
+  try { await navigator.clipboard.writeText(text); $('pushMsg').textContent = '복사했습니다. 카톡에 붙여넣기 하세요.'; }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); $('pushMsg').textContent = '복사했습니다.'; }
+  setTimeout(()=>$('pushMsg').textContent='', 3000);
+});
+
+// ===== 5) 결과 이미지 =====
+const stamp = () => { const m = (BASE||'').match(/(\d{4})\.(\d{2})\.(\d{2})/); if (m) return m[1]+m[2]+m[3]; const d=new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`; };
+const safe = s => String(s).replace(/[\\/:*?"<>|]/g,'_').trim();
+function download(blob, name){ const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 5000); }
+const toBlob = (cv, type, q) => new Promise(r=>cv.toBlob(r, type, q));
+async function cardOf(p){ runOne(p); return ENG.__admin.card(); }
+const imgTargets = list => list.filter(p=>$('incZero').checked || p.P>0);
+function renderImg(){
+  const b = $('fBranch').value;
+  const by = new Map(); PEOPLE.forEach(p=>{ if (b && p.branch!==b) return; if (!by.has(p.branch)) by.set(p.branch, []); by.get(p.branch).push(p); });
+  $('brList').innerHTML = [...by.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ko')).map(([br,l])=>{ const n = imgTargets(l).length;
+    return `<div class="br"><span><span class="nm">${esc(br)}</span><br><span class="cnt">${n}명 이미지${l.length!==n?` (실적 0원 ${l.length-n}명 제외)`:''}</span></span><button class="btn sm" type="button" data-zip="${esc(br)}"${n?'':' disabled'}>zip 받기</button></div>`; }).join('');
+}
+$('incZero').addEventListener('change', renderImg);
+let busy = false;
+async function makeZip(branches){
+  if (busy) return; busy = true; document.querySelectorAll('[data-zip],#zipAll').forEach(x=>x.disabled=true);
+  const bar = $('zprog'), fill = bar.firstElementChild; bar.hidden = false;
+  try {
+    if (typeof JSZip === 'undefined') throw new Error('압축 도구를 불러오지 못했습니다. 새로고침해 주세요.');
+    const zip = new JSZip(); const multi = branches.length > 1;
+    const list = branches.flatMap(br => imgTargets(PEOPLE.filter(p=>p.branch===br)).sort((a,b)=>a.team.localeCompare(b.team,'ko')||a.name.localeCompare(b.name,'ko')));
+    for (let i=0;i<list.length;i++){
+      const p = list[i]; $('zipMsg').textContent = `${i+1} / ${list.length} · ${p.branch} ${p.name}`;
+      const cv = await cardOf(p); const blob = await toBlob(cv, 'image/jpeg', 0.9);
+      zip.file(`${multi?safe(p.branch)+'/':''}${safe(p.name)}_${safe(p.code)}.jpg`, blob);
+      fill.style.width = ((i+1)/list.length*100)+'%'; if (i%3===2) await tick();
+    }
+    $('zipMsg').textContent = '압축하는 중…';
+    const out = await zip.generateAsync({type:'blob', compression:'STORE'});
+    download(out, `소득계산_${multi?'전체지점':safe(branches[0])}_${stamp()}.zip`);
+    $('zipMsg').innerHTML = `<span class="ok">${list.length}명 이미지를 내려받았습니다.</span>`;
+  } catch(e){ $('zipMsg').innerHTML = `<span class="warn">${esc(e.message||e)}</span>`; }
+  finally { busy = false; setTimeout(()=>{ bar.hidden = true; fill.style.width='0'; }, 600); renderImg(); $('zipAll').disabled = false; }
+}
+$('brList').addEventListener('click', e=>{ const b = e.target.closest('[data-zip]'); if (b) makeZip([b.dataset.zip]); });
+$('zipAll').addEventListener('click', ()=>{ const b = $('fBranch').value; const brs = [...new Set(PEOPLE.filter(p=>!b||p.branch===b).map(p=>p.branch))].sort((a,b)=>a.localeCompare(b,'ko')); makeZip(brs); });
+
+let PVP = null, PVC = null;
+async function preview(p){ if (!p) return; PVP = p; $('preview').hidden = false; $('pvImg').removeAttribute('src'); PVC = await cardOf(p); $('pvImg').src = PVC.toDataURL('image/png'); $('pvClose').focus(); }
+$('pvNew').addEventListener('click', ()=>preview(PVP));
+$('pvClose').addEventListener('click', ()=>{ $('preview').hidden = true; });
+$('preview').addEventListener('click', e=>{ if (e.target.id==='preview') $('preview').hidden = true; });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') $('preview').hidden = true; });
+$('pvSave').addEventListener('click', async ()=>{ if (PVC) download(await toBlob(PVC,'image/png'), `${safe(PVP.name)}_소득계산_${stamp()}.png`); });
+
+// 파일 올리기
+const drop = $('drop');
+drop.addEventListener('keydown', e=>{ if (e.key==='Enter'||e.key===' ') { e.preventDefault(); $('file').click(); } });
+$('file').addEventListener('change', e=>{ readFiles(e.target.files); e.target.value=''; });
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t, e=>{ e.preventDefault(); drop.classList.add('on'); }));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t, e=>{ e.preventDefault(); drop.classList.remove('on'); }));
+drop.addEventListener('drop', e=>readFiles(e.dataTransfer.files));
+
+// 같은 탭에서 이미 열었으면 바로 열기 (모든 코드가 준비된 뒤에)
+let wasOk = false; try { wasOk = sessionStorage.getItem('icAdmin.ok')===PW_HASH; } catch(e){}
+if (wasOk) unlock(); else $('pw').focus();
+})();
+</script>
+</body></html>
