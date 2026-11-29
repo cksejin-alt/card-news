@@ -145,7 +145,7 @@
               <a class="btn btn--line" id="open" href="#" target="_blank" rel="noopener"><iconify-icon icon="solar:square-top-down-linear"></iconify-icon>새 창에서 보기</a>
               <button type="button" class="btn btn--line" id="reset"><iconify-icon icon="solar:restart-linear"></iconify-icon>고객 정보 지우기</button>
             </div>
-            <p class="hint">카톡 미리보기 제목에 고객 성함이 들어가요. 컨설턴트 이름만 이 기기에 기억되고, 고객 정보는 저장되지 않고 링크 안에만 담겨요.<br>20년 뒤 예상 보험료를 비워두면 그 문구와 그래프 점선은 나오지 않아요.</p>
+            <p class="hint">카톡 미리보기 제목에 고객 성함이 들어가요. 컨설턴트 이름만 이 기기에 기억되고, 고객 정보는 저장되지 않고 링크 안에만 담겨요. 링크를 복사하면 컨설턴트 이름으로 사용 횟수가 집계돼요.<br>20년 뒤 예상 보험료를 비워두면 그 문구와 그래프 점선은 나오지 않아요.</p>
           </div>
         </form>
       </div></div>
@@ -300,15 +300,35 @@
     }
 
     ['c', 'to', 'age', 'a', 'a20', 'b', 'ar', 'bp', 'bm', 'br'].forEach((id) => $(id).addEventListener('input', render));
+    // 사용 통계: 링크를 복사하면 "링크 만듦" 1회 기록 (같은 링크는 한 번만). 고객 정보는 보내지 않음
+    const LOG_URL = `${SHARE_BASE}log`;
+    const logged = new Set();
+    function logMade(v) {
+      const link = buildLink(v);
+      if (!link || logged.has(link)) return;
+      logged.add(link);
+      const body = JSON.stringify({ c: v.c, mode: v.mode });
+      try {
+        if (!(navigator.sendBeacon && navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })))) {
+          fetch(LOG_URL, { method: 'POST', body, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(() => {});
+        }
+      } catch (e) { /* 기록 실패는 무시: 링크 복사에는 영향 없음 */ }
+    }
+
     $('copyLink').addEventListener('click', async () => {
-      toast(await copy(buildLink(state())) ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요');
+      const v = state();
+      const ok = await copy(buildLink(v));
+      if (ok) logMade(v);
+      toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요');
     });
     $('copyMsg').addEventListener('click', async () => {
       const v = state();
       const who = v.to ? `${v.to} 고객님` : '고객님';
       const from = v.c ? `${v.c} 컨설턴트입니다. ` : '';
       const msg = `${who}, 안녕하세요. ${from}말씀 나눈 간병인보험 안내서를 보내드려요. 편하게 보시고 궁금한 점은 언제든 물어보세요.\n${buildLink(v)}`;
-      toast(await copy(msg) ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');
+      const ok = await copy(msg);
+      if (ok) logMade(v);
+      toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');
     });
     $('reset').addEventListener('click', () => {
       ['to', 'age', 'a', 'a20', 'b'].forEach((id) => { $(id).value = ''; });
