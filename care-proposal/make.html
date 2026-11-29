@@ -360,6 +360,36 @@
         }
       }, 700);
       try { if (v.c) localStorage.setItem(KEY, v.c); } catch (e) { /* 저장 불가 환경 */ }
+      saveDraft();
+    }
+
+    // ---------- 쓰던 내용 이어쓰기: 이 기기 브라우저에만 3일 보관 ----------
+    const DRAFT_KEY = 'care-proposal-draft';
+    const DRAFT_DAYS = 3;
+    const DRAFT_FIELDS = ['to', 'age', 'a', 'a20', 'ar', 'b', 'bp', 'bm', 'br'];
+    function saveDraft() {
+      try {
+        const v = {};
+        DRAFT_FIELDS.forEach((id) => { v[id] = $(id).value; });
+        v.lang = lang; v.bt = bType;
+        const empty = DRAFT_FIELDS.every((id) => !v[id] || ['ar', 'bp', 'br'].includes(id) || id === 'bm');
+        if (empty && !v.to && !v.a && !v.b) localStorage.removeItem(DRAFT_KEY);
+        else localStorage.setItem(DRAFT_KEY, JSON.stringify({ v, at: Date.now() }));
+      } catch (e) { /* 저장 불가 환경 */ }
+    }
+    function restoreDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return false;
+        const { v, at } = JSON.parse(raw);
+        if (!v || Date.now() - at > DRAFT_DAYS * 86400000) { localStorage.removeItem(DRAFT_KEY); return false; }
+        DRAFT_FIELDS.forEach((id) => { if (typeof v[id] === 'string') $(id).value = v[id].slice(0, 24); });
+        const langBtn = document.querySelector(`[data-lang="${v.lang || ''}"]`);
+        if (langBtn) langBtn.click();
+        const btBtn = document.querySelector(`[data-bt="${v.bt === 'r' ? 'r' : 'm'}"]`);
+        if (btBtn) btBtn.click();
+        return Boolean(v.to || v.a || v.b);
+      } catch (e) { return false; }
     }
 
     const toast = (msg) => {
@@ -417,10 +447,13 @@
     });
     $('reset').addEventListener('click', () => {
       ['to', 'age', 'a', 'a20', 'b'].forEach((id) => { $(id).value = ''; });
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* 저장 불가 환경 */ }
       render();
       $('to').focus();
     });
+    const restored = restoreDraft();
     render();
+    if (restored) toast('쓰던 내용을 불러왔어요. 새로 쓰려면 "고객 정보 지우기"를 눌러 주세요');
   })();
   </script>
 </body>
