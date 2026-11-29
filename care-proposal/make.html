@@ -223,6 +223,25 @@
       return share.toString();
     }
 
+    // 짧은 링크(…/p/코드): Worker에 링크 값을 맡기고 코드를 받는다. 실패하면 긴 링크를 그대로 쓴다
+    const NEW_URL = `${SHARE_BASE}new`;
+    const shortPending = new Map(); // 긴 링크 → Promise<짧은 링크>
+    const shortReady = new Map();   // 긴 링크 → 짧은 링크
+    function shortLink(v) {
+      const long = buildLink(v);
+      if (!long) return Promise.resolve('');
+      if (shortReady.has(long)) return Promise.resolve(shortReady.get(long));
+      if (!shortPending.has(long)) {
+        const p = fetch(NEW_URL, { method: 'POST', body: new URL(long).search.slice(1), headers: { 'content-type': 'text/plain' } })
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+          .then((j) => { const s = j.url || long; shortReady.set(long, s); return s; })
+          .catch(() => long)
+          .finally(() => shortPending.delete(long));
+        shortPending.set(long, p);
+      }
+      return shortPending.get(long);
+    }
+
     // 미리보기 창용: GitHub Pages 제안서 주소
     function buildDirect(v) {
       if (!v.mode) return '';
@@ -269,11 +288,12 @@
         ? '지원일당 보험료가 더 높아서 "매달 더 가볍게" 문구는 빠져요' : t2;
 
       const link = ageBad ? '' : buildLink(v);
-      $('link').textContent = link || '—';
+      const cached = link ? shortReady.get(link) : '';
+      $('link').textContent = link ? (cached || '짧은 링크 만드는 중…') : '—';
       $('copyLink').disabled = !link;
       $('copyMsg').disabled = !link;
       $('open').classList.toggle('is-off', !link);
-      $('open').href = link || '#';
+      $('open').href = cached || link || '#';
 
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -282,7 +302,15 @@
           lastLink = direct;
           $('frame').src = direct;
         }
-      }, 450);
+        // 입력이 멈추면 짧은 링크를 미리 만들어 둔다
+        if (link && !cached) {
+          shortLink(v).then((s) => {
+            if (buildLink(state()) !== link) return;
+            $('link').textContent = s;
+            $('open').href = s;
+          });
+        }
+      }, 700);
       try { if (v.c) localStorage.setItem(KEY, v.c); } catch (e) { /* 저장 불가 환경 */ }
     }
 
@@ -315,9 +343,20 @@
       } catch (e) { /* 기록 실패는 무시: 링크 복사에는 영향 없음 */ }
     }
 
+    // 짧은 링크가 아직 준비 중이어도 버튼을 누른 순간의 복사 권한이 유지되도록 ClipboardItem(약속된 내용) 사용
+    async function copyLater(textPromise) {
+      try {
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          await navigator.clipboard.write([new ClipboardItem({ 'text/plain': textPromise.then((t) => new Blob([t], { type: 'text/plain' })) })]);
+          return true;
+        }
+      } catch (e) { /* 아래 방법으로 다시 시도 */ }
+      return copy(await textPromise);
+    }
+
     $('copyLink').addEventListener('click', async () => {
       const v = state();
-      const ok = await copy(buildLink(v));
+      const ok = await copyLater(shortLink(v));
       if (ok) logMade(v);
       toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요');
     });
@@ -325,8 +364,8 @@
       const v = state();
       const who = v.to ? `${v.to} 고객님` : '고객님';
       const from = v.c ? `${v.c} 컨설턴트입니다. ` : '';
-      const msg = `${who}, 안녕하세요. ${from}말씀 나눈 간병인보험 안내서를 보내드려요. 편하게 보시고 궁금한 점은 언제든 물어보세요.\n${buildLink(v)}`;
-      const ok = await copy(msg);
+      const head = `${who}, 안녕하세요. ${from}말씀 나눈 간병인보험 안내서를 보내드려요. 편하게 보시고 궁금한 점은 언제든 물어보세요.\n`;
+      const ok = await copyLater(shortLink(v).then((s) => head + s));
       if (ok) logMade(v);
       toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');
     });
