@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL</title>
 <meta name="description" content="메리츠화재 영업가족을 위한 스마트 영업TOOL 스영툴!">
+<!-- 카카오톡·SNS 링크 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스영툴">
+<meta property="og:url" content="https://cksejin-alt.github.io/card-news/">
+<meta property="og:title" content="스영툴! 메리츠화재 영업가족을 위한 스마트 영업TOOL">
+<meta property="og:description" content="보장 제안서 · 돈되는 정보 · 간병인 제안서 · 수수료 계산기 · 미팅 장소, 매일 아침 한 곳에서 여세요.">
+<meta property="og:image" content="https://cksejin-alt.github.io/card-news/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="스영툴 - 메리츠화재 영업가족을 위한 스마트 영업TOOL">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f6f4">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -380,6 +391,48 @@
 
     applyLang(initialLang(), false);
     setInterval(renderTime, 30000);
+  })();
+</script>
+
+<!-- 통계 (GoatCounter): 방문 수·시간대·카드 클릭 수. 개인정보(이름·IP 등)는 모으지 않습니다. -->
+<script>
+  (function () {
+    var GOATCOUNTER_CODE = 'moneyweekly'; /* 돈되는 정보와 같은 계정. 스영툴 기록은 'sytool-' / '스영툴 ·' 로 구분 */
+    if (!GOATCOUNTER_CODE) return;
+
+    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천' };
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count');
+    document.head.appendChild(s);
+
+    function track(path, title) {
+      try {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: path, title: title, event: true });
+        }
+      } catch (e) { /* 통계 실패는 화면 사용에 영향 없음 */ }
+    }
+
+    /* 카드 클릭(마우스·터치) */
+    document.addEventListener('click', function (e) {
+      var card = e.target.closest && e.target.closest('a[data-tool]');
+      if (card) {
+        var id = card.getAttribute('data-tool');
+        track('sytool-click-' + id, '스영툴 · 카드 클릭: ' + TOOL_NAMES[id]);
+        return;
+      }
+      var langBtn = e.target.closest && e.target.closest('.lang button');
+      if (langBtn) track('sytool-lang-' + langBtn.getAttribute('data-lang'), '스영툴 · 언어 선택: ' + langBtn.getAttribute('data-lang'));
+    }, true);
+
+    /* 숫자 키로 연 경우 */
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (TOOL_NAMES[e.key]) track('sytool-click-' + e.key, '스영툴 · 카드 클릭: ' + TOOL_NAMES[e.key]);
+    });
   })();
 </script>
 </body>
