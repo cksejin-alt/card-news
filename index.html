@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL</title>
+<meta name="description" content="메리츠화재 영업가족을 위한 스마트 영업TOOL 스영툴!">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f6f4">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Pretendard', 'system-ui', 'sans-serif'],
+          display: ['Outfit', 'Pretendard', 'sans-serif'],
+        },
+        colors: {
+          rose: { DEFAULT: '#e11d38', tint: '#fdecef' },
+        },
+      },
+    },
+  }
+</script>
+<style>
+  :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #f6f6f4; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+
+  /* 배경: 아주 옅은 빛 번짐 + 종이결 */
+  .mesh { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .orb { position: absolute; border-radius: 9999px; filter: blur(90px); animation: float 10s ease-in-out infinite; }
+  .orb.a { width: 560px; height: 560px; left: -200px; top: -220px; background: radial-gradient(circle, rgba(225,29,56,.10), transparent 70%); }
+  .orb.b { width: 520px; height: 520px; right: -180px; top: 35%; background: radial-gradient(circle, rgba(255,184,120,.14), transparent 70%); animation-delay: -5s; }
+  .grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+  /* 등장 효과 */
+  .reveal { opacity: 0; transform: translateY(1.5rem); filter: blur(4px);
+    animation: fadeInUp .9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes fadeInUp { to { opacity: 1; transform: none; filter: blur(0); } }
+  .swap { animation: swapIn .45s var(--ease) both; }
+  @keyframes swapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* 언어 선택 */
+  .lang { position: relative; display: inline-flex; padding: 4px; gap: 2px; border-radius: 9999px;
+    background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(20,20,30,.07), 0 8px 24px -14px rgba(20,20,30,.18);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .lang button { position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer; white-space: nowrap;
+    font: inherit; font-size: 13px; font-weight: 600; color: #71717a; padding: 7px 12px; border-radius: 9999px;
+    transition: color .4s var(--ease), background .4s var(--ease), transform .4s var(--ease); }
+  .lang button:hover { color: #18181b; }
+  .lang button:active { transform: scale(.95); }
+  .lang button:focus-visible { outline: 2px solid #e11d38; outline-offset: 1px; }
+  .lang button[aria-pressed="true"] { color: #fff; background: #e11d38; box-shadow: 0 6px 16px -8px rgba(225,29,56,.8); }
+  @media (max-width: 639px) { .lang button { font-size: 12px; padding: 6px 10px; } }
+
+  /* 이중 테두리 카드 — 다섯 장 모두 같은 크기 */
+  .shell { display: block; height: 100%; padding: 5px; border-radius: 1.75rem; background: rgba(20,20,30,.03);
+    box-shadow: inset 0 0 0 1px rgba(20,20,30,.06);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .5s var(--ease); }
+  .core { height: 100%; border-radius: calc(1.75rem - 5px); background: #fff;
+    box-shadow: 0 1px 2px rgba(20,20,30,.04), 0 20px 50px -24px rgba(20,20,30,.10), inset 0 1px 0 #fff; }
+  .shell:hover, .shell:focus-visible { transform: translateY(-5px); background: rgba(225,29,56,.06);
+    box-shadow: inset 0 0 0 1px rgba(225,29,56,.30), 0 30px 60px -30px rgba(225,29,56,.30); outline: none; }
+  .shell:active { transform: translateY(-1px) scale(.98); }
+
+  .icon-tile { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center;
+    transition: transform .5s var(--ease); }
+  .shell:hover .icon-tile { transform: rotate(-6deg) scale(1.06); }
+
+  .arrow-dot { transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
+  .shell:hover .arrow-dot { transform: translateX(3px); background: #e11d38; color: #fff; }
+
+  .kbd { font-family: Outfit, sans-serif; font-size: 11px; font-weight: 600; line-height: 1; padding: 4px 7px; border-radius: 7px;
+    color: #8a8a93; background: #f3f3f1; box-shadow: inset 0 0 0 1px rgba(20,20,30,.08), inset 0 -1px 0 rgba(20,20,30,.06); }
+
+  .recent-tag { display: none; }
+  .is-recent .recent-tag { display: inline-flex; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .swap { animation: none; opacity: 1; transform: none; filter: none; }
+    .orb { animation: none; }
+  }
+</style>
+</head>
+<body class="min-h-[100dvh] font-sans text-zinc-900 antialiased">
+  <div class="mesh" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="relative z-10 mx-auto flex min-h-[100dvh] max-w-7xl flex-col px-4 py-6 sm:px-6 md:py-10 lg:px-8">
+
+    <!-- 상단 바: 로고 + 언어 선택 -->
+    <nav class="reveal flex items-center justify-between gap-3">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-rose text-white shadow-[0_8px_20px_-10px_rgba(225,29,56,.8)]">
+          <iconify-icon icon="solar:case-minimalistic-bold" width="18"></iconify-icon>
+        </span>
+        <span class="flex min-w-0 flex-col leading-tight">
+          <span class="text-[11px] font-semibold text-zinc-500 sm:text-xs" data-i18n="brandSub">메리츠화재 영업가족을 위한</span>
+          <span class="text-[16px] font-bold tracking-tight sm:text-lg">
+            <span data-i18n="brandMain">스마트 영업TOOL</span>
+            <span class="text-rose">스영툴!</span>
+          </span>
+        </span>
+      </div>
+      <!-- PC·태블릿: 언어 선택은 상단 오른쪽 -->
+      <div class="hidden sm:block">
+        <div class="lang" role="group" aria-label="언어 선택 / Language">
+          <button type="button" data-lang="ko" lang="ko">한국어</button>
+          <button type="button" data-lang="zh" lang="zh">中文</button>
+          <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+          <button type="button" data-lang="ru" lang="ru">Русский</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 인사 -->
+    <header class="mb-5 mt-6 flex flex-col gap-3 md:mb-10 md:mt-14 md:flex-row md:items-end md:justify-between">
+      <div>
+        <div class="reveal flex items-center justify-between gap-2" style="--i:1">
+          <span class="inline-flex min-w-0 items-center gap-2 rounded-full bg-rose-tint px-3 py-1 text-[12px] font-bold text-rose">
+            <span class="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-rose"></span>
+            <span id="dateLabel" class="truncate"></span>
+            <span class="text-rose/40">·</span>
+            <span id="clock" class="font-display tabular-nums">--:--</span>
+          </span>
+          <!-- 휴대폰: 언어 선택은 날짜 줄 오른쪽 -->
+          <div class="shrink-0 sm:hidden">
+            <div class="lang" role="group" aria-label="언어 선택 / Language">
+              <button type="button" data-lang="ko" lang="ko">한</button>
+              <button type="button" data-lang="zh" lang="zh">中</button>
+              <button type="button" data-lang="vi" lang="vi">VI</button>
+              <button type="button" data-lang="ru" lang="ru">RU</button>
+            </div>
+          </div>
+        </div>
+        <h1 class="reveal mt-3 text-3xl font-bold leading-snug tracking-tight md:text-5xl" style="--i:2">
+          <span id="greet"></span>
+          <span class="text-zinc-400" data-i18n="ask"></span>
+        </h1>
+      </div>
+      <p class="reveal hidden text-sm text-zinc-500 md:block" style="--i:3" id="hint"></p>
+    </header>
+
+    <!-- 도구 5개: 모두 같은 크기 -->
+    <section class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5" aria-label="tools" id="tools"></section>
+
+    <footer class="reveal mt-auto flex items-center justify-center gap-2 pt-10 text-center text-sm text-zinc-400" style="--i:10">
+      <iconify-icon icon="solar:star-linear" width="16"></iconify-icon>
+      <span data-i18n="footer"></span>
+    </footer>
+  </main>
+
+<script>
+  (function () {
+    var LANG_KEY = 'toolkit.lang';
+    var RECENT_KEY = 'toolkit.recent';
+    var SUPPORTED = ['ko', 'zh', 'vi', 'ru'];
+
+    /* 도구 주소·아이콘 (언어와 무관) */
+    var TOOLS = [
+      { key: '1', url: 'https://cksejin-alt.github.io/plan-tool/', icon: 'solar:shield-check-bold-duotone', tone: 'bg-rose-tint text-rose', first: true },
+      { key: '2', url: 'https://cksejin-alt.github.io/card-news/money-weekly/', icon: 'solar:wallet-money-bold-duotone', tone: 'bg-amber-50 text-amber-600' },
+      { key: '3', url: 'https://cksejin-alt.github.io/card-news/care-proposal/make.html', icon: 'solar:hand-heart-bold-duotone', tone: 'bg-emerald-50 text-emerald-600' },
+      { key: '4', url: 'https://claude.ai/artifact/3wMAGyAXHau9x8udtQeEtm', icon: 'solar:calculator-minimalistic-bold-duotone', tone: 'bg-sky-50 text-sky-600' },
+      { key: '5', url: 'https://cksejin-alt.github.io/meetpoint-cheonan/#cheonan', icon: 'solar:map-point-wave-bold-duotone', tone: 'bg-violet-50 text-violet-600' }
+    ];
+
+    /* 화면 문구 4개 언어 */
+    var T = {
+      ko: {
+        title: '스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL', brandSub: '메리츠화재 영업가족을 위한', brandMain: '스마트 영업TOOL', ask: '무엇부터 할까요?',
+        aboutTitle: '매일 아침, 여기서 시작하세요',
+        aboutText: '상담에 쓰는 도구 5가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
+        greet: ['늦은 시간까지 수고 많으세요.', '좋은 아침이에요.', '오후도 힘내세요.', '오늘도 수고 많으셨어요.'],
+        hint: '숫자 키 {1}~{5}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
+        open: '열기', first: '매일 첫 도구', recent: '최근 사용',
+        tools: [
+          ['보장 제안서', '가입한 보험을 분석해 필요한 보장을 보여 줘요.'],
+          ['돈되는 정보', '이번 주 지원금·절세 소식 카드뉴스.'],
+          ['간병인보험 제안서', '성함·나이·보험료만 넣으면 링크 완성.'],
+          ['수수료 계산기', '수정P로 다음 달 지급액을 계산해요.'],
+          ['미팅 장소 추천', '카페·회식 장소를 주차·로드뷰까지 확인.']
+        ],
+        date: function (d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'.charAt(d.getDay()) + '요일'; }
+      },
+      zh: {
+        title: '스영툴 · 为Meritz火灾销售家人打造的智能销售TOOL', brandSub: '为Meritz火灾销售家人打造', brandMain: '智能销售TOOL', ask: '先从哪个开始？',
+        aboutTitle: '每天早上，从这里开始',
+        aboutText: '汇集了咨询时常用的5个工具。点击即在新窗口打开。',
+        greet: ['这么晚还在忙，辛苦了。', '早上好。', '下午也加油。', '今天辛苦了。'],
+        hint: '按数字键 {1}~{5} 即可直接打开', footer: '加入收藏，每天早上打开',
+        open: '打开', first: '每日首选', recent: '最近使用',
+        tools: [
+          ['保障方案书', '分析已投保的保险，显示所需保障。'],
+          ['省钱资讯', '本周补贴·节税资讯卡片新闻。'],
+          ['护工保险方案书', '输入姓名·年龄·保费即可生成链接。'],
+          ['佣金计算器', '按修正保费计算下月发放金额。'],
+          ['会面地点推荐', '咖啡厅·聚餐地点，停车·街景一并确认。']
+        ],
+        date: function (d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + '日一二三四五六'.charAt(d.getDay()); }
+      },
+      vi: {
+        title: '스영툴 · Smart Sales TOOL cho gia đình kinh doanh Meritz Fire', brandSub: 'Dành cho gia đình kinh doanh Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'Bắt đầu với công cụ nào?',
+        aboutTitle: 'Mỗi sáng, hãy bắt đầu từ đây',
+        aboutText: '5 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
+        greet: ['Muộn rồi, bạn vất vả quá.', 'Chào buổi sáng.', 'Chúc buổi chiều tốt lành.', 'Hôm nay bạn đã vất vả rồi.'],
+        hint: 'Nhấn phím số {1}~{5} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
+        open: 'Mở', first: 'Dùng đầu tiên', recent: 'Dùng gần đây',
+        tools: [
+          ['Đề xuất bảo hiểm', 'Phân tích bảo hiểm đã tham gia, chỉ ra quyền lợi cần thiết.'],
+          ['Thông tin tiết kiệm', 'Tin trợ cấp·tiết kiệm thuế trong tuần.'],
+          ['Đề xuất BH người chăm bệnh', 'Nhập tên·tuổi·phí là có ngay đường link.'],
+          ['Máy tính hoa hồng', 'Tính khoản nhận tháng sau theo phí quy đổi.'],
+          ['Gợi ý địa điểm gặp', 'Quán cà phê·nhà hàng, kèm bãi đỗ xe và ảnh đường phố.']
+        ],
+        date: function (d) {
+          var days = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+          return days[d.getDay()] + ', ' + d.getDate() + ' tháng ' + (d.getMonth() + 1);
+        }
+      },
+      ru: {
+        title: '스영툴 · Smart Sales TOOL для команды продаж Meritz Fire', brandSub: 'Для команды продаж Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'С чего начнём?',
+        aboutTitle: 'Каждое утро начинайте здесь',
+        aboutText: '5 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
+        greet: ['Уже поздно — спасибо за работу.', 'Доброе утро.', 'Хорошего дня.', 'Спасибо за работу сегодня.'],
+        hint: 'Нажмите цифру {1}–{5}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
+        open: 'Открыть', first: 'Первый за день', recent: 'Недавно',
+        tools: [
+          ['Страховое предложение', 'Анализ действующих полисов и нужной защиты.'],
+          ['Полезно о деньгах', 'Пособия и налоговые льготы недели.'],
+          ['Страхование сиделки', 'Имя, возраст и взнос — и ссылка готова.'],
+          ['Калькулятор комиссии', 'Расчёт выплаты следующего месяца.'],
+          ['Места для встреч', 'Кафе и рестораны с парковкой и панорамой улиц.']
+        ],
+        date: function (d) {
+          var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+          var months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+          return d.getDate() + ' ' + months[d.getMonth()] + ', ' + days[d.getDay()];
+        }
+      }
+    };
+
+    var lang = 'ko';
+
+    function store(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* 저장 불가 환경은 기억만 생략 */ } }
+    function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+    function initialLang() {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q && SUPPORTED.indexOf(q) > -1) return q;
+      var saved = load(LANG_KEY);
+      if (saved && SUPPORTED.indexOf(saved) > -1) return saved;
+      return 'ko';
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    }
+
+    function cardHtml(t, i, txt) {
+      var name = txt.tools[i];
+      var badge = t.first
+        ? '<span class="rounded-full bg-rose px-2 py-0.5 text-[10px] font-bold text-white">' + esc(txt.first) + '</span>'
+        : '<span class="recent-tag rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">' + esc(txt.recent) + '</span>';
+      return '' +
+        '<a class="shell" data-tool="' + t.key + '" href="' + t.url + '" target="_blank" rel="noopener">' +
+          '<div class="core flex min-h-[128px] flex-col p-4 sm:min-h-[220px] sm:p-6 lg:min-h-[260px]">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="icon-tile ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="26"></iconify-icon></div>' +
+              '<span class="kbd hidden md:inline">' + t.key + '</span>' +
+              '<span class="arrow-dot grid h-8 w-8 place-items-center rounded-full bg-zinc-100 text-zinc-600 sm:hidden">' +
+                '<iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon>' +
+              '</span>' +
+            '</div>' +
+            '<div class="mt-auto pt-3 sm:pt-5">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">0' + t.key + '</span>' + badge +
+              '</div>' +
+              '<h2 class="mt-1.5 text-[16px] font-bold leading-snug tracking-tight sm:text-xl">' + esc(name[0]) + '</h2>' +
+              '<p class="mt-1 line-clamp-2 text-[12px] leading-snug text-zinc-500 sm:text-sm sm:leading-relaxed">' + esc(name[1]) + '</p>' +
+            '</div>' +
+            '<div class="mt-4 hidden items-center justify-between sm:flex">' +
+              '<span class="text-[13px] font-semibold text-zinc-400">' + esc(txt.open) + '</span>' +
+              '<span class="arrow-dot grid h-9 w-9 place-items-center rounded-full bg-zinc-100 text-zinc-600">' +
+                '<iconify-icon icon="solar:arrow-right-up-linear" width="17"></iconify-icon>' +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+        '</a>';
+    }
+
+    /* 요약 카드: 휴대폰·태블릿은 5번 옆 빈칸, PC는 카드 아래 가로 띠 */
+    function aboutHtml(txt) {
+      return '' +
+        '<div class="about lg:col-span-5">' +
+          '<div class="flex h-full min-h-[128px] flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-5 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:min-h-[220px] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-6">' +
+            '<iconify-icon icon="solar:sun-2-bold-duotone" width="28" class="shrink-0 text-white/90 lg:hidden"></iconify-icon>' +
+            '<span class="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/15 lg:grid"><iconify-icon icon="solar:sun-2-bold-duotone" width="28"></iconify-icon></span>' +
+            '<div class="pt-3 lg:pt-0">' +
+              '<p class="text-[15px] font-bold leading-snug sm:text-lg">' + esc(txt.aboutTitle) + '</p>' +
+              '<p class="mt-1.5 text-[12px] leading-snug text-white/80 sm:text-sm sm:leading-relaxed">' + esc(txt.aboutText) + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function greetIndex(h) { return h < 5 ? 0 : h < 12 ? 1 : h < 18 ? 2 : 3; }
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function renderTime() {
+      var d = new Date();
+      var txt = T[lang];
+      document.getElementById('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+      document.getElementById('dateLabel').textContent = txt.date(d);
+      document.getElementById('greet').textContent = txt.greet[greetIndex(d.getHours())];
+    }
+
+    function renderTools() {
+      var txt = T[lang];
+      var box = document.getElementById('tools');
+      box.innerHTML = TOOLS.map(function (t, i) { return cardHtml(t, i, txt); }).join('') + aboutHtml(txt);
+      var recent = load(RECENT_KEY);
+      if (recent) {
+        var el = box.querySelector('a[data-tool="' + recent + '"]');
+        if (el) el.classList.add('is-recent');
+      }
+      box.querySelectorAll('a[data-tool]').forEach(function (a) {
+        a.addEventListener('click', function () { store(RECENT_KEY, a.getAttribute('data-tool')); });
+      });
+    }
+
+    function applyLang(next, animate) {
+      lang = next;
+      var txt = T[lang];
+      document.documentElement.lang = lang;
+      document.title = txt.title;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = txt[el.getAttribute('data-i18n')]; });
+      document.getElementById('hint').innerHTML = esc(txt.hint)
+        .replace('{1}', '<span class="kbd">1</span>').replace('{5}', '<span class="kbd">5</span>');
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+      });
+      renderTime();
+      renderTools();
+      if (animate) {
+        document.querySelectorAll('h1, #tools, #dateLabel, footer').forEach(function (el) {
+          el.classList.remove('reveal', 'swap'); void el.offsetWidth; el.classList.add('swap');
+        });
+      } else {
+        document.querySelectorAll('#tools > *').forEach(function (el, i) {
+          el.classList.add('reveal'); el.style.setProperty('--i', i + 4);
+        });
+      }
+    }
+
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = b.getAttribute('data-lang');
+        if (next === lang) return;
+        store(LANG_KEY, next);
+        applyLang(next, true);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var link = document.querySelector('a[data-tool="' + e.key + '"]');
+      if (!link) return;
+      store(RECENT_KEY, e.key);
+      window.open(link.href, '_blank', 'noopener');
+    });
+
+    applyLang(initialLang(), false);
+    setInterval(renderTime, 30000);
+  })();
+</script>
+</body>
+</html>
