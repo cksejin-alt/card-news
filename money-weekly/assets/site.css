@@ -551,3 +551,12 @@ section { position: relative; }
 .lightbox img { max-width: min(92vw, 720px); max-height: 86dvh; border-radius: 20px; transform: scale(.92); transition: transform .6s var(--spring); }
 .lightbox.on img { transform: scale(1); }
 .lightbox button { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 24px; display: grid; place-items: center; }
+
+/* lang-switch: 자료 페이지 언어 바꾸기 칩 (번역판이 있는 자료에만 표시) */
+.langs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 16px; }
+.langs .g { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--ink-2); font-size: 17px; }
+.langs a { font-size: 13.5px; font-weight: 700; line-height: 1; padding: 8px 13px; border-radius: 999px; color: var(--ink-2); background: rgba(27, 42, 74, .06); border: 1px solid rgba(27, 42, 74, .08); transition: background .4s var(--spring), color .4s var(--spring); white-space: nowrap; word-break: keep-all; }
+.langs a:hover { background: rgba(27, 42, 74, .12); color: var(--ink); }
+.langs a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media print { .langs { display: none; } }
+@media (max-width: 420px) { .langs { gap: 5px; } .langs .g { display: none; } .langs a { font-size: 13px; padding: 8px 10px; } }
