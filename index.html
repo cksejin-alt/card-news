@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="스영툴">
 <meta property="og:url" content="https://cksejin-alt.github.io/card-news/">
 <meta property="og:title" content="스영툴! 메리츠화재 영업가족을 위한 스마트 영업TOOL">
-<meta property="og:description" content="보장 제안서 · 돈되는 정보 · 간병인·운전자·수술비 제안서 · 수수료 계산기 · 미팅 장소 · 모임 코스, 매일 아침 한 곳에서 여세요.">
+<meta property="og:description" content="보장 제안서 · 돈되는 정보 · 간병인·운전자·수술비 제안서 · 수수료 계산기 · 미팅 장소 · 모임 코스 · 이달의 전략, 매일 아침 한 곳에서 여세요.">
 <meta property="og:image" content="https://cksejin-alt.github.io/card-news/og.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -140,7 +140,7 @@
 
   .icon-tile { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center;
     transition: transform .5s var(--ease); }
-  @media (max-width: 639px) { .icon-tile { width: 40px; height: 40px; border-radius: 13px; } }
+  @media (max-width: 639px) { .icon-tile { width: 36px; height: 36px; border-radius: 12px; } }
   .shell:hover .icon-tile { transform: rotate(-6deg) scale(1.06); }
 
   .arrow-dot { transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
@@ -162,7 +162,7 @@
   <div class="mesh" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <main class="relative z-10 mx-auto flex min-h-[100dvh] max-w-7xl flex-col px-4 py-6 sm:px-6 md:py-10 lg:px-8">
+  <main class="relative z-10 mx-auto flex min-h-[100dvh] max-w-7xl flex-col px-4 pb-6 pt-4 sm:px-6 sm:py-6 md:py-10 lg:px-8">
 
     <!-- 상단 바: 로고 + 언어 선택 -->
     <nav class="reveal flex items-center justify-between gap-3">
@@ -190,7 +190,7 @@
     </nav>
 
     <!-- 인사 -->
-    <header class="mb-5 mt-6 flex flex-col gap-3 md:mb-10 md:mt-14 md:flex-row md:items-end md:justify-between">
+    <header class="mb-3 mt-3 flex flex-col gap-3 md:mb-10 md:mt-14 md:flex-row md:items-end md:justify-between">
       <div>
         <div class="reveal flex items-center justify-between gap-2" style="--i:1">
           <span class="inline-flex min-w-0 items-center gap-2 rounded-full bg-rose-tint px-3 py-1 text-[12px] font-bold text-rose">
@@ -209,7 +209,7 @@
             </div>
           </div>
         </div>
-        <h1 class="reveal mt-3 text-3xl font-bold leading-snug tracking-tight md:text-5xl" style="--i:2">
+        <h1 class="reveal mt-2 text-[27px] font-bold sm:mt-3 sm:text-3xl leading-snug tracking-tight md:text-5xl" style="--i:2">
           <span id="greet"></span>
           <span class="text-zinc-400" data-i18n="ask"></span>
         </h1>
@@ -217,7 +217,7 @@
       <p class="reveal hidden text-sm text-zinc-500 md:block" style="--i:3" id="hint"></p>
     </header>
 
-    <!-- 도구 5개: 모두 같은 크기 -->
+    <!-- 도구 9개: 같은 크기 (휴대폰에서 9번만 가로 두 칸) -->
     <section class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-4" aria-label="tools" id="tools"></section>
 
     <footer class="reveal mt-auto flex items-center justify-center gap-2 pt-10 text-center text-sm text-zinc-400" style="--i:10">
@@ -241,7 +241,8 @@
       { key: '5', url: 'https://cksejin-alt.github.io/meetpoint-cheonan/#cheonan', icon: 'solar:map-point-wave-bold-duotone', tone: 'bg-violet-50 text-violet-600' },
       { key: '6', url: 'https://cksejin-alt.github.io/card-news/driver-proposal/make.html', icon: 'solar:wheel-bold-duotone', tone: 'bg-slate-100 text-slate-700' },
       { key: '7', url: 'https://cksejin-alt.github.io/card-news/surgery-proposal/make.html', icon: 'solar:health-bold-duotone', tone: 'bg-teal-50 text-teal-600' },
-      { key: '8', url: 'https://cksejin-alt.github.io/chachacha/#plan', icon: 'solar:confetti-minimalistic-bold-duotone', tone: 'bg-orange-50 text-orange-600' }
+      { key: '8', url: 'https://cksejin-alt.github.io/chachacha/#plan', icon: 'solar:confetti-minimalistic-bold-duotone', tone: 'bg-orange-50 text-orange-600' },
+      { key: '9', url: 'https://cksejin-alt.github.io/card-news/strategy/make.html', icon: 'solar:lightbulb-bolt-bold-duotone', tone: 'bg-indigo-50 text-indigo-600', wide: true }
     ];
 
     /* 화면 문구 4개 언어 */
@@ -249,9 +250,9 @@
       ko: {
         title: '스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL', brandSub: '메리츠화재 영업가족을 위한', brandMain: '스마트 영업TOOL', ask: '무엇부터 할까요?',
         aboutTitle: '매일 아침, 여기서 시작하세요',
-        aboutText: '상담에 쓰는 도구 8가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
+        aboutText: '상담에 쓰는 도구 9가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
         greet: ['늦은 시간까지 수고 많으세요.', '좋은 아침이에요.', '오후도 힘내세요.', '오늘도 수고 많으셨어요.'],
-        hint: '숫자 키 {1}~{8}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
+        hint: '숫자 키 {1}~{9}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
         open: '열기', first: '매일 첫 도구', recent: '최근 사용',
         tools: [
           ['보장 제안서', '가입한 보험을 분석해 필요한 보장을 보여 줘요.'],
@@ -261,16 +262,17 @@
           ['미팅 장소 추천', '카페·회식 장소를 주차·로드뷰까지 확인.'],
           ['운전자보험 제안서', '성함·나이·보험료로 운전자(+화재) 제안 링크.'],
           ['수술비 제안서', '많이 하는 수술별 보장을 고객이 직접 눌러 봐요.'],
-          ['모임 코스 짜기', '인원·분위기·예산만 고르면 1차부터 3차까지.']
+          ['모임 코스 짜기', '인원·분위기·예산만 고르면 1차부터 3차까지.'],
+          ['이달의 전략 제안', '매월 새 보장 전략을 인포그래픽 링크로 바로 보내요.']
         ],
         date: function (d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'.charAt(d.getDay()) + '요일'; }
       },
       zh: {
         title: '스영툴 · 为Meritz火灾销售家人打造的智能销售TOOL', brandSub: '为Meritz火灾销售家人打造', brandMain: '智能销售TOOL', ask: '先从哪个开始？',
         aboutTitle: '每天早上，从这里开始',
-        aboutText: '汇集了咨询时常用的8个工具。点击即在新窗口打开。',
+        aboutText: '汇集了咨询时常用的9个工具。点击即在新窗口打开。',
         greet: ['这么晚还在忙，辛苦了。', '早上好。', '下午也加油。', '今天辛苦了。'],
-        hint: '按数字键 {1}~{8} 即可直接打开', footer: '加入收藏，每天早上打开',
+        hint: '按数字键 {1}~{9} 即可直接打开', footer: '加入收藏，每天早上打开',
         open: '打开', first: '每日首选', recent: '最近使用',
         tools: [
           ['保障方案书', '分析已投保的保险，显示所需保障。'],
@@ -280,16 +282,17 @@
           ['会面地点推荐', '咖啡厅·聚餐地点，停车·街景一并确认。'],
           ['驾驶人保险方案书', '输入姓名·年龄·保费即可生成驾驶人(+火灾)方案链接。'],
           ['手术费方案书', '常见手术的保障，客户可亲自点开查看。'],
-          ['聚会行程规划', '选好人数·氛围·预算，安排第1~3场。']
+          ['聚会行程规划', '选好人数·氛围·预算，安排第1~3场。'],
+          ['本月策略推荐', '每月新保障策略，以信息图链接直接发送。']
         ],
         date: function (d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + '日一二三四五六'.charAt(d.getDay()); }
       },
       vi: {
         title: '스영툴 · Smart Sales TOOL cho gia đình kinh doanh Meritz Fire', brandSub: 'Dành cho gia đình kinh doanh Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'Bắt đầu với công cụ nào?',
         aboutTitle: 'Mỗi sáng, hãy bắt đầu từ đây',
-        aboutText: '8 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
+        aboutText: '9 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
         greet: ['Muộn rồi, bạn vất vả quá.', 'Chào buổi sáng.', 'Chúc buổi chiều tốt lành.', 'Hôm nay bạn đã vất vả rồi.'],
-        hint: 'Nhấn phím số {1}~{8} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
+        hint: 'Nhấn phím số {1}~{9} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
         open: 'Mở', first: 'Dùng đầu tiên', recent: 'Dùng gần đây',
         tools: [
           ['Đề xuất bảo hiểm', 'Phân tích bảo hiểm đã tham gia, chỉ ra quyền lợi cần thiết.'],
@@ -299,7 +302,8 @@
           ['Gợi ý địa điểm gặp', 'Quán cà phê·nhà hàng, kèm bãi đỗ xe và ảnh đường phố.'],
           ['Đề xuất BH lái xe', 'Nhập tên·tuổi·phí là có link đề xuất BH lái xe (+cháy nổ).'],
           ['Đề xuất BH phẫu thuật', 'Khách tự nhấn xem quyền lợi theo từng ca phẫu thuật phổ biến.'],
-          ['Lên lịch buổi gặp mặt', 'Chọn số người·không khí·ngân sách, có ngay lịch từ tăng 1 đến tăng 3.']
+          ['Lên lịch buổi gặp mặt', 'Chọn số người·không khí·ngân sách, có ngay lịch từ tăng 1 đến tăng 3.'],
+          ['Chiến lược tháng này', 'Gửi ngay chiến lược bảo hiểm mới mỗi tháng bằng link infographic.']
         ],
         date: function (d) {
           var days = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
@@ -309,9 +313,9 @@
       ru: {
         title: '스영툴 · Smart Sales TOOL для команды продаж Meritz Fire', brandSub: 'Для команды продаж Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'С чего начнём?',
         aboutTitle: 'Каждое утро начинайте здесь',
-        aboutText: '8 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
+        aboutText: '9 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
         greet: ['Уже поздно — спасибо за работу.', 'Доброе утро.', 'Хорошего дня.', 'Спасибо за работу сегодня.'],
-        hint: 'Нажмите цифру {1}–{8}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
+        hint: 'Нажмите цифру {1}–{9}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
         open: 'Открыть', first: 'Первый за день', recent: 'Недавно',
         tools: [
           ['Страховое предложение', 'Анализ действующих полисов и нужной защиты.'],
@@ -321,7 +325,8 @@
           ['Места для встреч', 'Кафе и рестораны с парковкой и панорамой улиц.'],
           ['Страхование водителя', 'Имя, возраст и взнос — ссылка на страховку водителя (+пожар).'],
           ['Расходы на операции', 'Клиент сам смотрит выплаты по частым операциям.'],
-          ['План встречи', 'Число гостей, настроение и бюджет — маршрут из 1–3 мест.']
+          ['План встречи', 'Число гостей, настроение и бюджет — маршрут из 1–3 мест.'],
+          ['Стратегия месяца', 'Новые стратегии защиты каждый месяц — ссылкой с инфографикой.']
         ],
         date: function (d) {
           var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
@@ -375,14 +380,30 @@
       return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
     }
 
+    /* 휴대폰에서 가로 두 칸을 쓰는 카드: 아이콘 · 이름 · 화살표 한 줄 (한 화면에 9개가 다 들어가게) */
+    function wideRow(t, name) {
+      return '' +
+        '<div class="flex items-center gap-3 sm:hidden">' +
+          '<div class="icon-tile shrink-0 ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="24"></iconify-icon></div>' +
+          '<div class="min-w-0 flex-1">' +
+            '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">0' + t.key + '</span>' +
+            '<h2 class="truncate text-[16px] font-bold leading-snug tracking-tight">' + esc(name[0]) + '</h2>' +
+          '</div>' +
+          '<span class="arrow-dot grid h-8 w-8 shrink-0 place-items-center rounded-full bg-zinc-100 text-zinc-600">' +
+            '<iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon>' +
+          '</span>' +
+        '</div>';
+    }
+
     function cardHtml(t, i, txt) {
       var name = txt.tools[i];
       var badge = t.first
         ? '<span class="rounded-full bg-rose px-2 py-0.5 text-[10px] font-bold text-white">' + esc(txt.first) + '</span>'
         : '<span class="recent-tag rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">' + esc(txt.recent) + '</span>';
       return '' +
-        '<a class="shell" data-tool="' + t.key + '" href="' + t.url + '" target="_blank" rel="noopener">' +
-          '<div class="core flex min-h-[120px] flex-col p-3.5 sm:min-h-[220px] sm:p-6 lg:min-h-[260px]">' +
+        '<a class="shell' + (t.wide ? ' col-span-2 sm:col-span-1' : '') + '" data-tool="' + t.key + '" href="' + t.url + '" target="_blank" rel="noopener">' +
+          '<div class="core flex ' + (t.wide ? '' : 'min-h-[108px] ') + 'flex-col p-3 sm:min-h-[220px] sm:p-6 lg:min-h-[260px]">' +
+            (t.wide ? wideRow(t, name) + '<div class="hidden flex-1 flex-col sm:flex">' : '') +
             '<div class="flex items-start justify-between gap-2">' +
               '<div class="icon-tile ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="26"></iconify-icon></div>' +
               '<span class="kbd hidden md:inline">' + t.key + '</span>' +
@@ -390,11 +411,11 @@
                 '<iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon>' +
               '</span>' +
             '</div>' +
-            '<div class="mt-auto pt-2 sm:pt-5">' +
+            '<div class="mt-auto pt-1.5 sm:pt-5">' +
               '<div class="flex flex-wrap items-center gap-1.5">' +
                 '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">0' + t.key + '</span>' + badge +
               '</div>' +
-              '<h2 class="mt-1.5 text-[16px] font-bold leading-snug tracking-tight sm:text-xl">' + esc(name[0]) + '</h2>' +
+              '<h2 class="mt-0.5 text-[16px] font-bold sm:mt-1.5 leading-snug tracking-tight sm:text-xl">' + esc(name[0]) + '</h2>' +
               '<p class="mt-1 hidden line-clamp-2 text-[12px] leading-snug text-zinc-500 sm:block sm:text-sm sm:leading-relaxed">' + esc(name[1]) + '</p>' +
             '</div>' +
             '<div class="mt-4 hidden items-center justify-between sm:flex">' +
@@ -403,6 +424,7 @@
                 '<iconify-icon icon="solar:arrow-right-up-linear" width="17"></iconify-icon>' +
               '</span>' +
             '</div>' +
+            (t.wide ? '</div>' : '') +
           '</div>' +
         '</a>';
     }
@@ -410,10 +432,10 @@
     /* 요약 카드: 휴대폰은 숨김(카드 8개로 꽉 참), 태블릿은 9번째 칸, PC는 카드 아래 가로 띠 */
     function aboutHtml(txt) {
       return '' +
-        '<div class="about hidden sm:block lg:col-span-4">' +
-          '<div class="flex h-full min-h-[120px] flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:min-h-[220px] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-5">' +
+        '<div class="about hidden sm:block sm:col-span-3">' +
+          '<div class="flex h-full flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:flex-row sm:items-center sm:justify-start sm:gap-5 sm:px-8 sm:py-5">' +
             '<span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/15 sm:h-12 sm:w-12"><iconify-icon icon="solar:sun-2-bold-duotone" width="28"></iconify-icon></span>' +
-            '<div class="pt-3 lg:pt-0">' +
+            '<div>' +
               '<p class="text-[15px] font-bold leading-snug sm:text-lg">' + esc(txt.aboutTitle) + '</p>' +
               '<p class="mt-1.5 hidden text-[12px] leading-snug text-white/80 sm:block sm:text-sm sm:leading-relaxed">' + esc(txt.aboutText) + '</p>' +
             '</div>' +
@@ -501,7 +523,7 @@
     var GOATCOUNTER_CODE = 'moneyweekly'; /* 돈되는 정보와 같은 계정. 스영툴 기록은 'sytool-' / '스영툴 ·' 로 구분 */
     if (!GOATCOUNTER_CODE) return;
 
-    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기' };
+    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기', '9': '이달의 전략 제안' };
 
     var s = document.createElement('script');
     s.async = true;
