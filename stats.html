@@ -223,7 +223,7 @@
   });
 
   var src = new URLSearchParams(location.search).get('src') || SRC; /* ?src= 로 시험용 요약 파일을 볼 수 있음 */
-  fetch(src + (src.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+  fetch(/^data:/.test(src) ? src : src + (src.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     D = data;
     document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated + ' · 기록 시작 ' + (D.since || '-') + ' · 1시간마다 갱신';
     document.getElementById('note').textContent = '숫자는 사람 수가 아니라 화면 열기·버튼 누름 건수입니다. 쓴 사람은 같은 기기 기준 대략값입니다. 고객 이름·나이·금액 같은 입력 내용은 기록하지 않고 누른 버튼 이름만 남깁니다. 원본 기록(CSV)은 GitHub card-news 저장소 stats 브랜치의 raw 폴더에 월별로 쌓입니다.';
