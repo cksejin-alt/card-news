@@ -44,8 +44,7 @@ def api(method, path, body=None, raw=False):
             if e.code == 429 and attempt < 5:  # 너무 자주 부르면 잠깐 쉬었다가
                 time.sleep(int(e.headers.get("X-Rate-Limit-Reset", "5")) + 1)
                 continue
-            body = e.read()[:400].decode("utf-8", "replace").replace("
-", " ")
+            body = " ".join(e.read()[:400].decode("utf-8", "replace").split())
             raise SystemExit(f"::error::GoatCounter API 오류 {e.code} {method} {path}: {body}")
 
 
