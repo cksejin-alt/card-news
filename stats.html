@@ -62,7 +62,7 @@
     <div class="card kpi hi"><span>도구 안에서 누른 횟수</span><b id="k-act">–</b></div>
     <div class="card kpi"><span>도구 화면 열기</span><b id="k-open">–</b></div>
     <div class="card kpi"><span>스영툴 첫 화면 방문</span><b id="k-visit">–</b></div>
-    <div class="card kpi"><span>쓴 사람 (기기 기준 대략)</span><b id="k-ppl">–</b></div>
+    <div class="card kpi"><span>첫 화면에서 누른 카드</span><b id="k-ppl">–</b></div>
   </div>
 
   <div class="grid"><div class="card"><h2>하루 사용 흐름</h2><div class="sub">도구 안에서 누른 횟수 · 날짜별</div><div id="c-days"></div></div></div>
@@ -187,11 +187,11 @@
 
   function render() {
     var days = D.days.filter(function (d) { return inRange(d.d); });
-    var tot = days.reduce(function (a, d) { a.actions += d.actions; a.opens += d.opens; a.visits += d.hub_visits; return a; }, { actions: 0, opens: 0, visits: 0 });
+    var tot = days.reduce(function (a, d) { a.actions += d.actions; a.opens += d.opens; a.visits += d.hub_visits; a.cards += d.hub_clicks; return a; }, { actions: 0, opens: 0, visits: 0, cards: 0 });
     document.getElementById('k-act').textContent = fmt(tot.actions);
     document.getElementById('k-open').textContent = fmt(tot.opens);
     document.getElementById('k-visit').textContent = fmt(tot.visits);
-    document.getElementById('k-ppl').textContent = fmt(D.totals.people);
+    document.getElementById('k-ppl').textContent = fmt(tot.cards);
     line(document.getElementById('c-days'), days);
 
     var tools = Object.keys(D.tools).map(function (k) {
@@ -211,8 +211,8 @@
       Object.keys(D.roles).map(function (r) { return { name: (ROLE[r] || r) + ' 화면 (열기+누름)', n: D.roles[r], soft: true }; })
         .concat(Object.keys(acts).map(function (a) { return { name: ACT[a] || a, n: acts[a] }; }).sort(function (a, b) { return b.n - a.n; })));
 
-    document.getElementById('t-tools').innerHTML = '<table><tr><th>도구</th><th class="r">열기</th><th class="r">누름</th><th class="r">설계사</th><th class="r">고객</th><th class="r">쓴 사람(대략)</th></tr>' +
-      Object.keys(D.tools).map(function (k) { var T = D.tools[k]; return '<tr><td>' + k + ' ' + T.name + '</td><td class="r">' + fmt(T.opens) + '</td><td class="r">' + fmt(T.actions) + '</td><td class="r">' + fmt(T.roles.fc) + '</td><td class="r">' + fmt(T.roles.cust) + '</td><td class="r">' + fmt(T.people) + '</td></tr>'; }).join('') + '</table>';
+    document.getElementById('t-tools').innerHTML = '<table><tr><th>도구</th><th class="r">열기</th><th class="r">누름</th><th class="r">설계사</th><th class="r">고객</th></tr>' +
+      Object.keys(D.tools).map(function (k) { var T = D.tools[k]; return '<tr><td>' + k + ' ' + T.name + '</td><td class="r">' + fmt(T.opens) + '</td><td class="r">' + fmt(T.actions) + '</td><td class="r">' + fmt(T.roles.fc) + '</td><td class="r">' + fmt(T.roles.cust) + '</td></tr>'; }).join('') + '</table>';
   }
 
   document.querySelectorAll('#range button').forEach(function (b) {
@@ -226,7 +226,7 @@
   fetch(/^data:/.test(src) ? src : src + (src.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     D = data;
     document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated + ' · 기록 시작 ' + (D.since || '-') + ' · 1시간마다 갱신';
-    document.getElementById('note').textContent = '숫자는 사람 수가 아니라 화면 열기·버튼 누름 건수입니다. 쓴 사람은 같은 기기 기준 대략값입니다. 고객 이름·나이·금액 같은 입력 내용은 기록하지 않고 누른 버튼 이름만 남깁니다. 원본 기록(CSV)은 GitHub card-news 저장소 stats 브랜치의 raw 폴더에 월별로 쌓입니다.';
+    document.getElementById('note').textContent = '숫자는 사람 수가 아니라 화면 열기·버튼 누름 건수입니다. 시간대는 GoatCounter 계정 시간대 기준입니다. 고객 이름·나이·금액 같은 입력 내용은 기록하지 않고 누른 버튼 이름만 남깁니다. 원본 기록(CSV)은 GitHub card-news 저장소 stats 브랜치의 raw 폴더에 월별로 쌓입니다.';
     render();
   }).catch(function () {
     document.getElementById('upd').textContent = '아직 첫 집계 전이에요 · 통계 열쇠를 넣으면 1시간 안에 채워집니다';

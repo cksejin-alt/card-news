@@ -1,51 +1,52 @@
 """스영툴 사용 기록 수집기 (GitHub Actions 가 1시간마다 실행)
 
-1) GoatCounter 내보내기(export) API 로 지난번 이후 새 기록을 받는다
-2) 한 줄 한 줄을 정해진 칸으로 풀어 raw/YYYY-MM.csv 에 덧붙인다 (원본 보관 → 나중에 어떤 분석이든 다시 할 수 있게)
+GoatCounter 는 모든 기록을 '경로(path) × 날짜 × 시간대' 합계로 항상 보관한다.
+(한 건 한 건 원본 내보내기는 계정 설정 '개별 기록 저장'이 꺼져 있으면 비어 있어서 쓰지 않는다)
+
+1) stats/hits API 로 최근 며칠(처음엔 2026-11-01부터)의 경로별·시간대별 횟수를 받는다
+2) raw/YYYY-MM.csv 에 '날짜·시각·도구·화면·언어·동작·대상·횟수' 한 줄씩으로 풀어 저장한다
+   (받은 날짜의 줄은 새 값으로 바꿔 쓴다 — 늦게 들어온 기록까지 반영)
 3) raw 전체로 대시보드용 summary.json 을 새로 만든다
 
-필요한 것: 환경변수 GOATCOUNTER_TOKEN (GoatCounter API 토큰: 통계 읽기 + 내보내기 권한)
+필요한 것: 환경변수 GOATCOUNTER_TOKEN (GoatCounter API 토큰: Read statistics)
 실행: python collect.py <데이터 폴더>
 """
 import csv
-import gzip
-import io
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 SITE = "https://moneyweekly.goatcounter.com"
 KST = timezone(timedelta(hours=9))
+FIRST_DAY = date(2026, 11, 1)   # 처음 실행 때 여기서부터 받음
+REFETCH_DAYS = 3                # 매번 최근 며칠은 다시 받아 바꿔 씀
 TOOL_NAMES = {"0": "스영툴 첫 화면", "1": "보장 제안서", "2": "돈되는 정보", "3": "간병인보험 제안서", "4": "수수료 계산기",
               "5": "미팅 장소 추천", "6": "운전자보험 제안서", "7": "수술비 제안서", "8": "모임 코스 짜기"}
-# 원본 보관 칸 (순서 고정 — 바꾸지 말고 필요하면 뒤에만 덧붙일 것)
-COLUMNS = ["time_kst", "date", "hour", "weekday", "kind", "tool", "role", "lang", "act", "label",
-           "path", "title", "session", "first_visit", "browser", "system", "screen", "location", "referrer"]
+# raw 칸 (순서 고정 — 바꾸지 말고 필요하면 뒤에만 덧붙일 것). 시각은 GoatCounter 계정 시간대 기준
+COLUMNS = ["date", "hour", "weekday", "kind", "tool", "role", "lang", "act", "label", "count", "path", "title"]
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 
 
-def api(method, path, body=None, raw=False):
-    req = urllib.request.Request(SITE + "/api/v0" + path, method=method,
-                                 data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Authorization": "Bearer " + os.environ["GOATCOUNTER_TOKEN"],
-                                          "Content-Type": "application/json"})
+def api(path, params):
+    url = SITE + "/api/v0" + path + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GOATCOUNTER_TOKEN"],
+                                               "Content-Type": "application/json"})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                data = r.read()
-                return data if raw else json.loads(data or b"{}")
+                return json.loads(r.read() or b"{}")
         except urllib.error.HTTPError as e:
             if e.code == 429 and attempt < 5:  # 너무 자주 부르면 잠깐 쉬었다가
                 time.sleep(int(e.headers.get("X-Rate-Limit-Reset", "5")) + 1)
                 continue
             body = " ".join(e.read()[:400].decode("utf-8", "replace").split())
-            raise SystemExit(f"::error::GoatCounter API 오류 {e.code} {method} {path}: {body}")
+            raise SystemExit(f"::error::GoatCounter API 오류 {e.code} {path}: {body}")
 
 
 def classify(path, event):
@@ -67,61 +68,61 @@ def classify(path, event):
     return "pageview", "", "", "", "visit", p
 
 
-def to_row(rec):
-    path, title, event = rec["Path"], rec.get("Title", ""), str(rec.get("Event", "")).lower() in ("true", "1")
-    when = datetime.fromisoformat(rec["Date"].replace("Z", "+00:00")).astimezone(KST)
-    kind, tool, role, lang, act, label = classify(path, event)
-    return {"time_kst": when.strftime("%Y-%m-%d %H:%M:%S"), "date": when.strftime("%Y-%m-%d"),
-            "hour": when.hour, "weekday": WEEKDAYS[when.weekday()], "kind": kind, "tool": tool, "role": role,
-            "lang": lang, "act": act, "label": label, "path": path, "title": title, "session": rec.get("Session", ""),
-            "first_visit": rec.get("FirstVisit", ""), "browser": rec.get("Browser", ""), "system": rec.get("System", ""),
-            "screen": rec.get("Screen size", ""), "location": rec.get("Location", ""), "referrer": rec.get("Referrer", "")}
-
-
-def fetch_new(state):
-    start = state.get("last_hit_id", 0) + 1
-    job = api("POST", "/export", {"format": "csv", "start_from_hit_id": start})
-    for _ in range(60):
-        info = api("GET", f"/export/{job['id']}")
-        if info.get("finished_at"):
+def fetch(start, end):
+    """start~end(포함) 날짜의 경로별·시간대별 횟수 → raw 줄 목록"""
+    rows, seen, pages = [], [], 0
+    while True:
+        params = {"start": start.isoformat(), "end": end.isoformat(), "limit": 100}
+        if seen:
+            params["exclude_paths"] = ",".join(str(i) for i in seen)
+        d = api("/stats/hits", params)
+        hits = d.get("hits") or []
+        for h in hits:
+            seen.append(h.get("path_id"))
+            path, event, title = h.get("path", ""), bool(h.get("event")), h.get("title", "")
+            kind, tool, role, lang, act, label = classify(path, event)
+            if kind == "pageview" and tool == "" or kind == "other_event":
+                continue  # 스영툴과 상관없는 다른 페이지(돈되는 정보 각 호 등)는 보관하지 않음
+            for st in h.get("stats") or []:
+                day = st.get("day")
+                hourly = st.get("hourly") or []
+                wd = WEEKDAYS[date.fromisoformat(day).weekday()]
+                if hourly:
+                    for hr, n in enumerate(hourly):
+                        if n:
+                            rows.append({"date": day, "hour": hr, "weekday": wd, "kind": kind, "tool": tool, "role": role, "lang": lang,
+                                         "act": act, "label": label, "count": n, "path": path, "title": title})
+                elif st.get("daily"):
+                    rows.append({"date": day, "hour": "", "weekday": wd, "kind": kind, "tool": tool, "role": role, "lang": lang,
+                                 "act": act, "label": label, "count": st["daily"], "path": path, "title": title})
+        pages += 1
+        if not d.get("more") or not hits or pages > 50:
             break
-        time.sleep(5)
-    else:
-        raise SystemExit("내보내기가 5분 안에 끝나지 않음")
-    print("::notice::내보내기 결과: " + json.dumps({k: info.get(k) for k in ("id", "start_from_hit_id", "last_hit_id", "num_rows", "size", "error", "finished_at")}), flush=True)
-    if info.get("error"):
-        raise SystemExit("::error::내보내기 오류: " + str(info["error"]))
-    last = int(info.get("last_hit_id") or state.get("last_hit_id", 0))
-    if not info.get("num_rows"):
-        return [], last
-    blob = api("GET", f"/export/{job['id']}/download", raw=True)
-    text = gzip.decompress(blob).decode("utf-8") if blob[:2] == b"\x1f\x8b" else blob.decode("utf-8")
-    reader = csv.reader(io.StringIO(text))
-    header = next(reader)
-    header[0] = re.sub(r"^\d+,?", "", header[0]) or "Path"  # 첫 칸 앞에 붙은 형식 번호(예: 2Path) 떼기
-    print("::notice::내보내기 칸: " + ",".join(header), flush=True)
-    rows = []
-    for vals in reader:
-        rec = dict(zip(header, vals))
-        if not rec.get("Path") or (rec.get("Bot") or "0") not in ("0", ""):
-            continue  # 빈 줄·로봇 방문 제외
-        rows.append(to_row(rec))
-    return rows, last
+    return rows
 
 
-def append_raw(folder, rows):
-    by_month = defaultdict(list)
+def write_raw(folder, rows, start, end):
+    """start~end 날짜 줄은 새로 받은 값으로 바꾸고, 다른 날짜 줄은 그대로 둔다"""
+    months = set()
+    d = start
+    while d <= end:
+        months.add(d.isoformat()[:7])
+        d += timedelta(days=1)
+    fresh = defaultdict(list)
     for r in rows:
-        by_month[r["date"][:7]].append(r)
-    for month, items in by_month.items():
+        fresh[r["date"][:7]].append(r)
+    for month in sorted(months):
         path = os.path.join(folder, "raw", month + ".csv")
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        new = not os.path.exists(path)
-        with open(path, "a", encoding="utf-8", newline="") as f:
+        keep = []
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                keep = [r for r in csv.DictReader(f) if not (start.isoformat() <= r["date"] <= end.isoformat())]
+        allrows = sorted(keep + fresh[month], key=lambda r: (r["date"], str(r["hour"]).zfill(2), r["path"]))
+        with open(path, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
-            if new:
-                w.writeheader()
-            w.writerows(items)
+            w.writeheader()
+            w.writerows(allrows)
 
 
 def load_raw(folder):
@@ -136,50 +137,43 @@ def load_raw(folder):
 def summarize(rows):
     days = defaultdict(Counter)
     hours, weekdays, months, langs, roles, hub_cards = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
-    tools = {k: {"opens": 0, "actions": 0, "roles": Counter(), "acts": Counter(), "top": Counter(), "days": Counter(), "people": set()}
-             for k in TOOL_NAMES}
-    people = set()
+    tools = {k: {"opens": 0, "actions": 0, "roles": Counter(), "acts": Counter(), "top": Counter(), "days": Counter()} for k in TOOL_NAMES}
     for r in rows:
-        k, t, d = r["kind"], r["tool"], r["date"]
+        k, t, d, n = r["kind"], r["tool"], r["date"], int(r.get("count") or 1)
         if k == "pageview" and t == "0":
-            days[d]["hub_visits"] += 1
-            if r["session"]:
-                people.add(r["session"])
+            days[d]["hub_visits"] += n
             continue
         if k == "hub_click":
-            hub_cards[r["label"]] += 1
-            days[d]["hub_clicks"] += 1
+            hub_cards[r["label"]] += n
+            days[d]["hub_clicks"] += n
             continue
         if k not in ("open", "action") or t not in tools:
             continue
         T = tools[t]
-        if r["session"]:
-            T["people"].add(r["session"])
-            people.add(r["session"])
         if k == "open":
-            T["opens"] += 1
-            days[d]["opens"] += 1
+            T["opens"] += n
+            days[d]["opens"] += n
         else:
-            T["actions"] += 1
-            T["acts"][r["act"]] += 1
-            T["top"][(r["role"], r["act"], r["label"])] += 1
-            days[d]["actions"] += 1
-            hours[int(r["hour"])] += 1
-            weekdays[r["weekday"]] += 1
-            months[d[:7]] += 1
-        T["roles"][r["role"]] += 1
-        T["days"][d] += 1
-        roles[r["role"]] += 1
+            T["actions"] += n
+            T["acts"][r["act"]] += n
+            T["top"][(r["role"], r["act"], r["label"])] += n
+            days[d]["actions"] += n
+            if str(r["hour"]) != "":
+                hours[int(r["hour"])] += n
+            weekdays[r["weekday"]] += n
+            months[d[:7]] += n
+        T["roles"][r["role"]] += n
+        T["days"][d] += n
+        roles[r["role"]] += n
         if r["lang"]:
-            langs[r["lang"]] += 1
+            langs[r["lang"]] += n
     all_days = sorted(days)
     return {
         "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
         "since": all_days[0] if all_days else None,
-        "note": "숫자는 사람 수가 아니라 화면 열기·버튼 누름 건수. people 은 GoatCounter 세션 수(같은 기기 기준 대략값)",
+        "note": "숫자는 사람 수가 아니라 화면 열기·버튼 누름 건수",
         "totals": {"opens": sum(T["opens"] for T in tools.values()), "actions": sum(T["actions"] for T in tools.values()),
-                   "hub_visits": sum(days[d]["hub_visits"] for d in days), "hub_clicks": sum(hub_cards.values()),
-                   "people": len(people)},
+                   "hub_visits": sum(days[d]["hub_visits"] for d in days), "hub_clicks": sum(hub_cards.values())},
         "days": [{"d": d, **{k: days[d][k] for k in ("opens", "actions", "hub_visits", "hub_clicks")}} for d in all_days],
         "hours": [hours[h] for h in range(24)],
         "weekdays": [weekdays[w] for w in WEEKDAYS],
@@ -187,7 +181,7 @@ def summarize(rows):
         "langs": dict(langs.most_common()),
         "roles": dict(roles),
         "hub_cards": dict(hub_cards.most_common()),
-        "tools": {k: {"name": TOOL_NAMES[k], "opens": T["opens"], "actions": T["actions"], "people": len(T["people"]),
+        "tools": {k: {"name": TOOL_NAMES[k], "opens": T["opens"], "actions": T["actions"],
                       "roles": dict(T["roles"]), "acts": dict(T["acts"].most_common()),
                       "top": [[role, act, label, n] for (role, act, label), n in T["top"].most_common(40)],
                       "days": dict(sorted(T["days"].items()))} for k, T in tools.items() if k != "0"},
@@ -198,19 +192,24 @@ def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else "."
     state_path = os.path.join(folder, "state.json")
     state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
+    rows = []
     if os.environ.get("GOATCOUNTER_TOKEN"):
-        rows, last = fetch_new(state)
-        if rows:
-            append_raw(folder, rows)
-        state["last_hit_id"] = max(last, state.get("last_hit_id", 0))
-        state["last_run"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+        today = datetime.now(KST).date()
+        if state.get("synced_until"):
+            start = max(FIRST_DAY, date.fromisoformat(state["synced_until"]) - timedelta(days=REFETCH_DAYS))
+        else:
+            start = FIRST_DAY
+        rows = fetch(start, today)
+        write_raw(folder, rows, start, today)
+        state = {"method": "stats/hits (경로×날짜×시간대 합계)", "synced_until": today.isoformat(),
+                 "last_run": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "last_window": [start.isoformat(), today.isoformat()]}
         json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"::notice::{start}~{today} 받은 줄 {len(rows)}", flush=True)
     else:
-        rows = []
         print("GOATCOUNTER_TOKEN 없음 → 새 기록은 받지 않고 요약만 다시 만듦")
     summary = summarize(load_raw(folder))
     json.dump(summary, open(os.path.join(folder, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    print(f"새 기록 {len(rows)}줄 · 화면 열기 {summary['totals']['opens']} · 누름 {summary['totals']['actions']}")
+    print(f"::notice::요약 · 화면 열기 {summary['totals']['opens']} · 누름 {summary['totals']['actions']} · 첫 화면 방문 {summary['totals']['hub_visits']} · 카드 클릭 {summary['totals']['hub_clicks']}", flush=True)
 
 
 if __name__ == "__main__":
