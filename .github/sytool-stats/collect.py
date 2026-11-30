@@ -44,7 +44,9 @@ def api(method, path, body=None, raw=False):
             if e.code == 429 and attempt < 5:  # 너무 자주 부르면 잠깐 쉬었다가
                 time.sleep(int(e.headers.get("X-Rate-Limit-Reset", "5")) + 1)
                 continue
-            raise SystemExit(f"GoatCounter API 오류 {e.code}: {e.read()[:300]!r}")
+            body = e.read()[:400].decode("utf-8", "replace").replace("
+", " ")
+            raise SystemExit(f"::error::GoatCounter API 오류 {e.code} {method} {path}: {body}")
 
 
 def classify(path, event):
@@ -95,6 +97,7 @@ def fetch_new(state):
     reader = csv.reader(io.StringIO(text))
     header = next(reader)
     header[0] = re.sub(r"^\d+,?", "", header[0]) or "Path"  # 첫 칸 앞에 붙은 형식 번호(예: 2Path) 떼기
+    print("::notice::내보내기 칸: " + ",".join(header), flush=True)
     rows = []
     for vals in reader:
         rec = dict(zip(header, vals))
@@ -209,4 +212,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit as e:
+        if e.code not in (0, None):
+            print(e.code if str(e.code).startswith("::error::") else f"::error::{e.code}", flush=True)
+        raise
+    except Exception as e:  # 실패 이유를 Actions 화면 표시(annotation)로 남김 — 로그인 없이도 보임
+        import traceback
+        tb = traceback.format_exc().strip().splitlines()
+        print(f"::error::{type(e).__name__}: {e} | {' / '.join(l.strip() for l in tb[-4:])}", flush=True)
+        raise SystemExit(1)

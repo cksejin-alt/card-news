@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: "17 * * * *"   # 매시 17분
   workflow_dispatch:        # Actions 화면에서 바로 돌리기
+  push:                     # 수집기를 고치면 바로 한 번 돌려 보기
+    branches: [main]
+    paths: [".github/sytool-stats/**", ".github/workflows/sytool-stats.yml"]
 
 permissions:
   contents: write
