@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d0826" id="themeColor">
+<title>오늘의 운세</title>
+<script src="js/ie-check.js"></script>
+<link rel="stylesheet" href="css/unse.css">
+</head>
+<body class="v-gate">
+<div class="ie-box">
+  <h2 class="ie-n">엣지에서 열어 주세요</h2>
+  <h2 class="ie-l">크롬이나 엣지에서 열어 주세요</h2>
+  <p class="ie-n">인터넷 익스플로러에서는 오늘의 운세가 동작하지 않아요.<br>잠시 뒤 엣지로 자동으로 넘어가요. 넘어가지 않으면 아래 버튼을 눌러 주세요.</p>
+  <p class="ie-l">회사 설정 때문에 엣지에서도 옛 방식(IE 모드)으로 열렸어요.<br>아래 주소를 복사해 <b>크롬</b> 주소창에 붙여 넣어 주세요.<br>자주 쓰신다면 IT 담당자에게 이 주소를 <b>IE 모드 목록에서 빼 달라고</b> 요청하세요.</p>
+  <a id="ie-go" class="ie-n" href="#">엣지로 열기</a>
+  <input id="ie-url" type="text" readonly aria-label="이 페이지 주소">
+  <button id="ie-copy" type="button">주소 복사 (크롬에 붙여 넣기)</button>
+  <small>파일로 받으셨다면: 파일 오른쪽 클릭 → 연결 프로그램 → Microsoft Edge 또는 Chrome</small>
+</div>
+
+<noscript><div class="noscript"><b>이 화면은 미리보기에서 열려 있어 동작하지 않아요.</b><br>카카오톡에서 받으셨다면 오른쪽 위 메뉴(⋯ 또는 공유) → <b>Safari로 열기</b> 또는 <b>다른 앱으로 열기 → Safari</b>를 눌러 주세요.</div></noscript>
+
+<!-- 그림 조각 모음 (여러 화면이 함께 씀) -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="pkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a86"/><stop offset="1" stop-color="#1a1048"/></linearGradient>
+    <linearGradient id="pkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1e6a"/><stop offset="1" stop-color="#140c3a"/></linearGradient>
+    <radialGradient id="sunG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#ff7a52"/><stop offset=".7" stop-color="#d9442f"/><stop offset="1" stop-color="#a92a1e"/></radialGradient>
+    <radialGradient id="moonG" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9dcb8"/></radialGradient>
+    <symbol id="iwo" viewBox="0 0 360 132">
+      <!-- 일월오봉: 왼쪽 달 · 오른쪽 해 · 다섯 봉우리 · 물결 -->
+      <circle cx="58" cy="40" r="23" fill="none" stroke="#e8c77a" stroke-width=".6" opacity=".45"/>
+      <circle cx="58" cy="40" r="15" fill="url(#moonG)"/>
+      <circle cx="302" cy="40" r="23" fill="none" stroke="#e8c77a" stroke-width=".6" opacity=".55"/>
+      <circle cx="302" cy="40" r="15" fill="url(#sunG)"/>
+      <g stroke="#e8c77a" stroke-width=".8" stroke-linejoin="round">
+        <path d="M-4 108 Q16 94 30 80 Q48 60 66 80 Q80 94 100 108Z" fill="url(#pkB)"/>
+        <path d="M260 108 Q280 94 294 80 Q312 60 330 80 Q344 94 364 108Z" fill="url(#pkB)"/>
+        <path d="M52 108 Q78 82 94 60 Q112 38 130 60 Q146 82 166 108Z" fill="url(#pkB)"/>
+        <path d="M194 108 Q214 82 230 60 Q248 38 266 60 Q282 82 308 108Z" fill="url(#pkB)"/>
+        <path d="M110 108 Q136 74 154 44 Q168 20 180 14 Q192 20 206 44 Q224 74 250 108Z" fill="url(#pkG)"/>
+      </g>
+      <g fill="none" stroke="#e8c77a" stroke-width=".55" opacity=".55" stroke-linecap="round">
+        <path d="M180 22 Q174 46 170 70 M180 22 Q186 46 190 70 M164 58 Q160 76 156 92 M196 58 Q200 76 204 92"/>
+        <path d="M112 48 Q106 66 102 84 M248 48 Q254 66 258 84 M48 72 Q44 84 40 96 M312 72 Q316 84 320 96"/>
+      </g>
+      <g stroke="#f6ecd0" stroke-width=".9" opacity=".5"><path d="M139 70V104 M221 70V104"/></g>
+      <rect x="-4" y="106" width="368" height="30" fill="#120a32"/>
+      <g fill="none" stroke="#e8c77a" stroke-width=".8" stroke-linecap="round" opacity=".85">
+        <path d="M-4 114 q9 -7 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"/>
+        <path d="M5 124 q9 -7 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" opacity=".6"/>
+      </g>
+      <path d="M-4 106.5H364" stroke="#e8c77a" stroke-width=".8"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12l-1.4-4.6L0 6l4.6-1.4z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 대문 ============ -->
+<section class="view" id="gate" aria-labelledby="gateTitle">
+  <div class="stars-bg"></div>
+  <div class="g-in">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 140 140">
+        <defs><mask id="emM"><rect width="140" height="140" fill="#fff"/><circle cx="86" cy="58" r="33" fill="#000"/></mask>
+          <radialGradient id="emGlow" r="50%"><stop offset="0" stop-color="#f6ecd0" stop-opacity=".35"/><stop offset="1" stop-color="#f6ecd0" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="70" cy="70" r="70" fill="url(#emGlow)"/>
+        <circle cx="70" cy="70" r="64" fill="none" stroke="#e8c77a" stroke-width=".8" opacity=".55"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#e8c77a" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round" opacity=".9"/>
+        <g stroke="#e8c77a" stroke-width=".9" stroke-linecap="round" opacity=".7">
+          <path d="M70 1v7M70 132v7M1 70h7M132 70h7M21 21l5 5M114 114l5 5M21 119l5-5M114 26l5-5"/>
+        </g>
+        <circle cx="70" cy="70" r="40" fill="url(#moonG)" mask="url(#emM)"/>
+        <g fill="#f8e7b4"><use href="#spark" x="88" y="74" width="16" height="16"/><use href="#spark" x="104" y="52" width="9" height="9"/><use href="#spark" x="96" y="98" width="7" height="7"/></g>
+      </svg>
+    </div>
+    <p class="kick">MeAI · TODAY'S FORTUNE</p>
+    <h1 id="gateTitle">오늘의 운세</h1>
+    <p class="g-sub">어떤 방법으로 오늘을 볼까요?</p>
+    <div class="g-today" id="gToday">오늘</div>
+    <div class="orn g-orn" aria-hidden="true"><svg><use href="#spark"/></svg></div>
+    <div class="g-doors">
+      <button type="button" class="door door-saju" data-go="saju">
+        <span class="d-art" aria-hidden="true"><svg class="iwo" viewBox="0 0 360 132"><use href="#iwo"/></svg></span><span class="seal" aria-hidden="true"><i>四</i><i>柱</i><i>八</i><i>字</i></span>
+        <span class="d-body">
+          <span class="d-tt">사주팔자<small>SAJU</small></span>
+          <span class="d-ds">생년월일로 타고난 기운과 오늘의 운세, 대운까지 봐요</span>
+          <span class="d-go">사주 보러 가기 <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+      <button type="button" class="door door-tarot" data-go="tarot">
+        <span class="d-art" aria-hidden="true"><span class="d-fan" id="gFan"></span></span>
+        <span class="d-body">
+          <span class="d-tt">타로점<small>TAROT</small></span>
+          <span class="d-ds">78장 카드 중 4장을 직접 골라 오늘의 메시지를 들어요</span>
+          <span class="d-go">카드 뽑으러 가기 <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+      <button type="button" class="door door-tti" data-go="tti">
+        <span class="d-zodiac" aria-hidden="true"><i>🐭</i><i>🐮</i><i>🐯</i><i>🐰</i><i>🐲</i><i>🐍</i><i>🐴</i><i>🐑</i><i>🐵</i><i>🐔</i><i>🐶</i><i>🐷</i></span>
+        <span class="d-body">
+          <span class="d-tt">띠별 운세<small>ZODIAC</small></span>
+          <span class="d-ds">태어난 해의 띠로 매일 바뀌는 오늘의 운세를 봐요</span>
+          <span class="d-go">내 띠 운세 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+    </div>
+    <p class="g-foot">재미로 보는 운세예요 · 이름 · 생년월일 · 전화번호는 저장 · 전송되지 않아요 · 어떤 메뉴를 눌렀는지만 익명 통계로 남겨요</p>
+  </div>
+</section>
+
+<!-- ============ 띠별 운세 ============ -->
+<section class="view" id="tti">
+<div class="stars-bg"></div>
+<div class="wrap">
+  <button type="button" class="back" data-go="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>처음으로</button>
+  <header class="z-hero">
+    <div class="kick">MeAI · ZODIAC</div>
+    <h1>띠별 오늘의 운세</h1>
+    <p class="z-day" id="zDay">오늘</p>
+  </header>
+  <section class="z-find" data-no-track>
+    <label class="lbl" for="zy">태어난 해</label>
+    <div class="z-row">
+      <input class="inp" id="zy" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" maxlength="4" placeholder="예: 1984">
+      <span class="z-me" id="zMe" aria-live="polite"></span>
+    </div>
+    <p class="z-note">띠는 입춘(2월 4일 무렵) 기준이에요. 1월 ~ 2월 초에 태어났다면 앞 띠도 함께 보세요.</p>
+  </section>
+  <nav class="z-chips" id="zChips" aria-label="띠 바로가기"></nav>
+  <div class="z-list" id="zList"></div>
+  <p class="z-foot">재미로 보는 띠별 운세예요 · 결정의 근거로 쓰지 마세요<br>오늘 일진의 띠와 내 띠의 궁합(합 · 충 등)으로 풀이하며, 매일 자정(한국 시간)에 바뀌어요</p>
+</div>
+</section>
+
+<!-- ============ 사주 ============ -->
+<section class="view" id="saju">
+<div class="wrap">
+  <button type="button" class="back" data-go="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>처음으로</button>
+  <header class="hero">
+    <div class="stars-bg"></div>
+    <div class="topline"><span class="kick">MeAI · SAJU</span></div>
+    <h1>오늘의 사주</h1>
+    <p>이름과 생년월일을 넣으면 사주팔자와 오늘의 운세가 바로 나와요</p>
+    <div class="today" id="today">오늘</div>
+    <svg class="iwo" viewBox="0 0 360 132" aria-hidden="true"><use href="#iwo"/></svg>
+  </header>
+
+  <section class="card" id="form" data-no-track>
+    <div class="field"><label for="nm">이름</label><input class="inp" id="nm" type="text" placeholder="예: 정재민" autocomplete="off" enterkeyhint="next" maxlength="20"></div>
+    <div class="field"><span class="lbl" id="gLbl">성별</span><div class="seg" id="gender" role="group" aria-labelledby="gLbl"><button type="button" data-v="M" class="on" aria-pressed="true">남</button><button type="button" data-v="F" aria-pressed="false">여</button></div></div>
+    <div class="field"><label for="bd">생년월일 <small>(양력 숫자 8자리 · 1936~2046년, 출산 예정일도 돼요)</small></label><div class="dwrap"><input class="inp" id="bd" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="10" placeholder="예: 19900928"><span class="dpick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="bdPick" min="1936-01-01" max="2046-12-31" tabindex="-1" aria-label="달력에서 고르기"></span></div></div>
+    <p class="hint">생년월일 숫자 8자리를 넣으면 바로 결과가 나와요 (달력 아이콘으로 골라도 돼요) · 이름 · 생년월일 · 전화번호는 저장 · 전송되지 않아요 · 어떤 메뉴를 눌렀는지만 익명 통계로 남겨요</p>
+  </section>
+
+  <section id="result" aria-live="polite">
+    <div class="card">
+      <div class="who" id="who"></div>
+      <div class="sec"><h3>사주팔자 <span class="tg">년·월·일 여섯 글자</span></h3><div class="pls" id="pls"></div><div id="warn"></div></div>
+      <div class="sec"><h3>오행 분포 <span class="tg">상생 순서</span></h3><div class="oh-wrap" id="ohs"></div><div class="me-desc" id="meDesc"></div></div>
+    </div>
+    <div class="card">
+      <div class="sec first"><h3><span id="fTitle">오늘의 운세</span> <span class="tg" id="tgDay"></span></h3>
+        <div id="fortuneBox">
+          <div class="score"><div class="ring"><svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d891"/><stop offset=".55" stop-color="#d0a24a"/><stop offset="1" stop-color="#4b2fb0"/></linearGradient></defs><circle class="bg" cx="54" cy="54" r="46"/><circle class="fg" id="ringFg" cx="54" cy="54" r="46"/></svg><div class="n"><b id="scoreN">0</b><span>점</span></div></div>
+            <div><div class="stars" id="stars"></div><p class="head" id="head"></p><div class="keys" id="keys"></div></div></div>
+          <ul class="lines" id="lines"></ul>
+          <div class="meters" id="meters"></div>
+          <div class="lucky" id="lucky"></div>
+        </div>
+        <div class="unborn" id="unborn"></div>
+      </div>
+      <div class="sec"><h3>대운 <span class="tg" id="tgDu"></span></h3><div class="du" id="du"></div></div>
+    </div>
+    <div class="card send no-print">
+      <div class="sec first"><h3>저장 · 보내기</h3>
+        <div class="phone" data-no-track><input class="inp" id="ph" type="tel" inputmode="numeric" placeholder="받는 분 휴대폰 번호 (선택)" maxlength="13" autocomplete="off" aria-label="받는 분 휴대폰 번호"></div>
+        <div class="btns">
+          <button type="button" class="btn kakao" id="bKakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡으로 보내기</button>
+          <button type="button" class="btn pdf" id="bPdf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg>PDF로 저장</button>
+          <button type="button" class="btn sms" id="bSms">문자로 보내기</button>
+          <button type="button" class="btn copy" id="bImg">이미지로 저장</button>
+        </div>
+        <p class="hint">카톡으로 보내기 → 공유 창에서 <b>카카오톡</b>을 고르고 받는 분을 선택하세요. 번호를 넣으면 문자로 바로 보낼 수 있어요.<br>보내거나 저장한 내용에는 <b>이름 · 생년월일</b>이 담겨요. 상담용 휴대폰보다 <b>손님 휴대폰</b>에서 저장해 주세요.</p>
+      </div>
+    </div>
+    <button type="button" class="cross no-print" data-go="tarot"><span class="ic" aria-hidden="true"><i class="cback"></i><i class="cback"></i><i class="cback"></i></span><span><b>타로점도 볼까요?</b><small>같은 생년월일로 카드 4장을 뽑아 봐요</small></span><span class="ar" aria-hidden="true">→</span></button>
+    <p class="foot">재미로 보는 사주예요 · 결정의 근거로 쓰지 마세요<br>양력 생년월일 · 한국 표준시 기준 · 년주는 입춘, 월주는 절기 기준 · 시간 없이 정오 출생으로 계산</p>
+  </section>
+</div>
+</section>
+
+<!-- ============ 타로 ============ -->
+<section class="view" id="tarot">
+<div class="stars-bg"></div>
+<div class="wrap">
+  <button type="button" class="back" data-go="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>처음으로</button>
+  <header class="t-hero">
+    <div class="emb" aria-hidden="true"><svg viewBox="0 0 60 60"><defs><mask id="emT"><rect width="60" height="60" fill="#fff"/><circle cx="37" cy="25" r="14" fill="#000"/></mask></defs><circle cx="30" cy="30" r="27" fill="none" stroke="#e8c77a" stroke-width=".8" opacity=".6"/><circle cx="30" cy="30" r="17" fill="url(#moonG)" mask="url(#emT)"/><g fill="#f8e7b4"><use href="#spark" x="36" y="32" width="9" height="9"/><use href="#spark" x="44" y="20" width="5" height="5"/></g></svg></div>
+    <div class="kick">MeAI · TAROT</div>
+    <h1>오늘의 타로</h1>
+    <p>78장 카드 중 마음이 가는 4장을 골라 보세요</p>
+  </header>
+  <section class="t-form" data-no-track>
+    <div class="row">
+      <div><label for="tnm">이름</label><input class="inp" id="tnm" type="text" placeholder="예: 정재민" autocomplete="off" maxlength="20"></div>
+      <div><label for="tbd">생년월일</label><div class="dwrap"><input class="inp" id="tbd" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="10" placeholder="19900928"><span class="dpick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="tbdPick" min="1936-01-01" max="2046-12-31" tabindex="-1" aria-label="달력에서 고르기"></span></div></div>
+    </div>
+    <div class="t-birth" id="tBirth"></div>
+    <button type="button" class="t-go" id="tGo" disabled>생년월일을 넣어 주세요</button>
+  </section>
+
+  <div class="t-stage" id="stage" tabindex="0" role="group" aria-label="카드 펼치는 자리 · Enter 키로 카드를 섞거나 한 장씩 뽑아요"></div>
+  <div class="t-reads" id="reads" aria-live="polite"></div>
+  <section class="t-sum" id="tsum"></section>
+  <button type="button" class="cross" data-go="saju"><span class="ic" aria-hidden="true"><span class="seal"><i>四</i><i>柱</i><i>八</i><i>字</i></span></span><span><b>사주팔자도 볼까요?</b><small>같은 생년월일로 타고난 기운을 봐요</small></span><span class="ar" aria-hidden="true">→</span></button>
+  <p class="t-foot">재미로 보는 타로예요 · 카드는 뽑을 때마다 새로 섞여요<br>메이저 아르카나 22장 + 마이너 아르카나 56장 · 정방향·역방향 반반 확률<br>카드 그림 : 라이더-웨이트-스미스 타로(1909, 파멜라 콜먼 스미스 그림 · 공개 저작물)</p>
+</div>
+</section>
+
+<!-- 카드 크게 보기 -->
+<div class="cv" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbNm">
+  <div class="lb-in" id="lbIn"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/fortune-text.js"></script>
+<script src="js/saju-engine.js"></script>
+<script src="js/tarot-data.js"></script>
+<script src="js/tti-fortune.js"></script>
+<script src="js/tarot-img.js"></script>
+<script src="js/app.js"></script>
+<script src="../track/sytrack.js" data-tool="10" data-role="auto" defer></script>
+</body>
+</html>

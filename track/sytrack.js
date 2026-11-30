@@ -1,7 +1,7 @@
 /* 스영툴 사용 기록 (도구 공통) — 나중에 데이터 분석에 쓰도록 한 줄 한 줄 같은 모양으로 남긴다
  *
  * 쓰는 법: <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="7" data-role="fc" defer></script>
- *   data-tool : 스영툴 도구 번호 1~9
+ *   data-tool : 스영툴 도구 번호 1~10
  *   data-role : fc(설계사 화면) · cust(고객이 받아 보는 화면) · auto(한 화면을 같이 쓰면 페이지가 판단)
  *
  * 기록 한 줄의 모양 (GoatCounter 의 path)
@@ -23,7 +23,7 @@
   }
   var CODE = 'moneyweekly'; /* 스영툴 첫 화면과 같은 GoatCounter 계정 */
   var MAX = 24;
-  var NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기', '9': '이달의 전략 제안' };
+  var NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기', '9': '이달의 전략 제안', '10': '오늘의 운세' };
   var ROLE_KO = { fc: '설계사', cust: '고객' };
 
   function lang() { return ((document.documentElement.lang || 'ko').slice(0, 2).toLowerCase()) || 'ko'; }

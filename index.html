@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="스영툴">
 <meta property="og:url" content="https://cksejin-alt.github.io/card-news/">
 <meta property="og:title" content="스영툴! 메리츠화재 영업가족을 위한 스마트 영업TOOL">
-<meta property="og:description" content="보장 제안서 · 돈되는 정보 · 간병인·운전자·수술비 제안서 · 수수료 계산기 · 미팅 장소 · 모임 코스 · 이달의 전략, 매일 아침 한 곳에서 여세요.">
+<meta property="og:description" content="보장 제안서 · 돈되는 정보 · 간병인·운전자·수술비 제안서 · 수수료 계산기 · 미팅 장소 · 모임 코스 · 이달의 전략 · 오늘의 운세, 매일 아침 한 곳에서 여세요.">
 <meta property="og:image" content="https://cksejin-alt.github.io/card-news/og.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -340,7 +340,8 @@
       { key: '6', url: 'https://cksejin-alt.github.io/card-news/driver-proposal/make.html', icon: 'solar:wheel-bold-duotone', tone: 'bg-slate-100 text-slate-700' },
       { key: '7', url: 'https://cksejin-alt.github.io/card-news/surgery-proposal/make.html', icon: 'solar:health-bold-duotone', tone: 'bg-teal-50 text-teal-600' },
       { key: '8', url: 'https://cksejin-alt.github.io/chachacha/#plan', icon: 'solar:confetti-minimalistic-bold-duotone', tone: 'bg-orange-50 text-orange-600' },
-      { key: '9', url: 'https://cksejin-alt.github.io/card-news/strategy/make.html', icon: 'solar:lightbulb-bolt-bold-duotone', tone: 'bg-indigo-50 text-indigo-600', banner: true }
+      { key: '9', url: 'https://cksejin-alt.github.io/card-news/strategy/make.html', icon: 'solar:lightbulb-bolt-bold-duotone', tone: 'bg-indigo-50 text-indigo-600', banner: true },
+      { key: '10', url: 'https://cksejin-alt.github.io/card-news/unse/', icon: 'solar:moon-stars-bold-duotone', tone: 'bg-purple-50 text-purple-600', wide: true }
     ];
 
     /* 화면 문구 4개 언어 */
@@ -348,7 +349,7 @@
       ko: {
         title: '스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL', brandSub: '메리츠화재 영업가족을 위한', brandMain: '스마트 영업TOOL', ask: '무엇부터 할까요?',
         aboutTitle: '매일 아침, 여기서 시작하세요',
-        aboutText: '상담에 쓰는 도구 9가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
+        aboutText: '상담에 쓰는 도구 10가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
         greet: ['늦은 시간까지 수고 많으세요.', '좋은 아침이에요.', '오후도 힘내세요.', '오늘도 수고 많으셨어요.'],
         hint: '숫자 키 {1}~{9}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
         featEye: '12월 · 새 전략 12가지', featCta: '골라서 보내기',
@@ -366,14 +367,15 @@
           ['운전자보험 제안서', '성함·나이·보험료로 운전자(+화재) 제안 링크.'],
           ['수술비 제안서', '많이 하는 수술별 보장을 고객이 직접 눌러 봐요.'],
           ['모임 코스 짜기', '인원·분위기·예산만 고르면 1차부터 3차까지.'],
-          ['이달의 전략 제안', '매월 새 보장 전략을 인포그래픽 링크로 바로 보내요.']
+          ['이달의 전략 제안', '매월 새 보장 전략을 인포그래픽 링크로 바로 보내요.'],
+          ['오늘의 운세', '사주 · 타로 · 띠별 운세로 가볍게 대화를 열어요.']
         ],
         date: function (d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'.charAt(d.getDay()) + '요일'; }
       },
       zh: {
         title: '스영툴 · 为Meritz火灾销售家人打造的智能销售TOOL', brandSub: '为Meritz火灾销售家人打造', brandMain: '智能销售TOOL', ask: '先从哪个开始？',
         aboutTitle: '每天早上，从这里开始',
-        aboutText: '汇集了咨询时常用的9个工具。点击即在新窗口打开。',
+        aboutText: '汇集了咨询时常用的10个工具。点击即在新窗口打开。',
         greet: ['这么晚还在忙，辛苦了。', '早上好。', '下午也加油。', '今天辛苦了。'],
         hint: '按数字键 {1}~{9} 即可直接打开', footer: '加入收藏，每天早上打开',
         featEye: '12月 · 12个新策略', featCta: '选择并发送',
@@ -391,14 +393,15 @@
           ['驾驶人保险方案书', '输入姓名·年龄·保费即可生成驾驶人(+火灾)方案链接。'],
           ['手术费方案书', '常见手术的保障，客户可亲自点开查看。'],
           ['聚会行程规划', '选好人数·氛围·预算，安排第1~3场。'],
-          ['本月策略推荐', '每月新保障策略，以信息图链接直接发送。']
+          ['本月策略推荐', '每月新保障策略，以信息图链接直接发送。'],
+          ['今日运势', '四柱 · 塔罗 · 生肖运势，轻松开启话题。']
         ],
         date: function (d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + '日一二三四五六'.charAt(d.getDay()); }
       },
       vi: {
         title: '스영툴 · Smart Sales TOOL cho gia đình kinh doanh Meritz Fire', brandSub: 'Dành cho gia đình kinh doanh Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'Bắt đầu với công cụ nào?',
         aboutTitle: 'Mỗi sáng, hãy bắt đầu từ đây',
-        aboutText: '9 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
+        aboutText: '10 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
         greet: ['Muộn rồi, bạn vất vả quá.', 'Chào buổi sáng.', 'Chúc buổi chiều tốt lành.', 'Hôm nay bạn đã vất vả rồi.'],
         hint: 'Nhấn phím số {1}~{9} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
         featEye: 'Tháng 12 · 12 chiến lược mới', featCta: 'Chọn và gửi',
@@ -416,7 +419,8 @@
           ['Đề xuất BH lái xe', 'Nhập tên·tuổi·phí là có link đề xuất BH lái xe (+cháy nổ).'],
           ['Đề xuất BH phẫu thuật', 'Khách tự nhấn xem quyền lợi theo từng ca phẫu thuật phổ biến.'],
           ['Lên lịch buổi gặp mặt', 'Chọn số người·không khí·ngân sách, có ngay lịch từ tăng 1 đến tăng 3.'],
-          ['Chiến lược tháng này', 'Gửi ngay chiến lược bảo hiểm mới mỗi tháng bằng link infographic.']
+          ['Chiến lược tháng này', 'Gửi ngay chiến lược bảo hiểm mới mỗi tháng bằng link infographic.'],
+          ['Vận may hôm nay', 'Tứ trụ · Tarot · vận theo con giáp để mở đầu câu chuyện.']
         ],
         date: function (d) {
           var days = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
@@ -426,7 +430,7 @@
       ru: {
         title: '스영툴 · Smart Sales TOOL для команды продаж Meritz Fire', brandSub: 'Для команды продаж Meritz Fire', brandMain: 'Smart Sales TOOL', ask: 'С чего начнём?',
         aboutTitle: 'Каждое утро начинайте здесь',
-        aboutText: '9 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
+        aboutText: '10 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
         greet: ['Уже поздно — спасибо за работу.', 'Доброе утро.', 'Хорошего дня.', 'Спасибо за работу сегодня.'],
         hint: 'Нажмите цифру {1}–{9}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
         featEye: 'Декабрь · 12 новых стратегий', featCta: 'Выбрать и отправить',
@@ -444,7 +448,8 @@
           ['Страхование водителя', 'Имя, возраст и взнос — ссылка на страховку водителя (+пожар).'],
           ['Расходы на операции', 'Клиент сам смотрит выплаты по частым операциям.'],
           ['План встречи', 'Число гостей, настроение и бюджет — маршрут из 1–3 мест.'],
-          ['Стратегия месяца', 'Новые стратегии защиты каждый месяц — ссылкой с инфографикой.']
+          ['Стратегия месяца', 'Новые стратегии защиты каждый месяц — ссылкой с инфографикой.'],
+          ['Гороскоп на сегодня', 'Саджу, таро и гороскоп по году — лёгкий повод начать разговор.']
         ],
         date: function (d) {
           var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
@@ -504,7 +509,7 @@
         '<div class="flex items-center gap-3 sm:hidden">' +
           '<div class="icon-tile shrink-0 ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="24"></iconify-icon></div>' +
           '<div class="min-w-0 flex-1">' +
-            '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">0' + t.key + '</span>' +
+            '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">' + (t.key.length < 2 ? '0' : '') + t.key + '</span>' +
             '<h2 class="truncate text-[16px] font-bold leading-snug tracking-tight">' + esc(name[0]) + '</h2>' +
           '</div>' +
           '<span class="arrow-dot grid h-8 w-8 shrink-0 place-items-center rounded-full bg-zinc-100 text-zinc-600">' +
@@ -531,7 +536,7 @@
             '</div>' +
             '<div class="mt-auto pt-1.5 sm:pt-5">' +
               '<div class="flex flex-wrap items-center gap-1.5">' +
-                '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">0' + t.key + '</span>' + badge +
+                '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">' + (t.key.length < 2 ? '0' : '') + t.key + '</span>' + badge +
               '</div>' +
               '<h2 class="mt-0.5 text-[16px] font-bold sm:mt-1.5 leading-snug tracking-tight sm:text-xl">' + esc(name[0]) + '</h2>' +
               '<p class="mt-1 hidden line-clamp-2 text-[12px] leading-snug text-zinc-500 sm:block sm:text-sm sm:leading-relaxed">' + esc(name[1]) + '</p>' +
@@ -547,10 +552,10 @@
         '</a>';
     }
 
-    /* 요약 카드: 휴대폰은 숨김, 태블릿은 카드 8개 뒤 9번째 칸, PC는 카드 아래 가로 띠 */
+    /* 요약 카드: 휴대폰 · 태블릿은 숨김(카드 9개로 3줄이 꽉 참), PC는 10번 카드 옆 가로 띠 */
     function aboutHtml(txt) {
       return '' +
-        '<div class="about hidden sm:block lg:col-span-4">' +
+        '<div class="about hidden lg:block lg:col-span-3">' +
           '<div class="flex h-full flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:min-h-[220px] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-5">' +
             '<span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/15 sm:h-12 sm:w-12"><iconify-icon icon="solar:sun-2-bold-duotone" width="28"></iconify-icon></span>' +
             '<div class="pt-3 lg:pt-0">' +
@@ -716,7 +721,7 @@
     var GOATCOUNTER_CODE = 'moneyweekly'; /* 돈되는 정보와 같은 계정. 스영툴 기록은 'sytool-' / '스영툴 ·' 로 구분 */
     if (!GOATCOUNTER_CODE) return;
 
-    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기', '9': '이달의 전략 제안' };
+    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기', '9': '이달의 전략 제안', '10': '오늘의 운세' };
 
     var s = document.createElement('script');
     s.async = true;
