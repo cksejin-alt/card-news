@@ -88,6 +88,9 @@ def fetch_new(state):
         time.sleep(5)
     else:
         raise SystemExit("내보내기가 5분 안에 끝나지 않음")
+    print("::notice::내보내기 결과: " + json.dumps({k: info.get(k) for k in ("id", "start_from_hit_id", "last_hit_id", "num_rows", "size", "error", "finished_at")}), flush=True)
+    if info.get("error"):
+        raise SystemExit("::error::내보내기 오류: " + str(info["error"]))
     last = int(info.get("last_hit_id") or state.get("last_hit_id", 0))
     if not info.get("num_rows"):
         return [], last
