@@ -71,7 +71,11 @@
     input { width: 100%; height: 54px; border: 0; border-radius: 14px; padding: 0 16px; font: inherit; font-size: 18px; font-weight: 600; color: var(--ink);
       background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .4s var(--ease), background .4s var(--ease); }
     input:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px var(--red-d), 0 8px 24px -12px rgba(180,18,27,.4); }
-    .seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 999px; background: rgba(120,20,40,.06); margin-top: 14px; }
+    .seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 999px; background: rgba(120,20,40,.06); }
+    .lang-top { max-width: 640px; margin: 14px 0 16px; }
+    .lang-top__lab { display: block; font-size: 15px; font-weight: 700; color: var(--text2); margin-bottom: 8px; }
+    .lang-top__lab small { font-weight: 500; font-size: 14px; margin-left: 4px; }
+    .lang-top .seg { background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px rgba(120,20,40,.08); }
     .seg button { min-height: 46px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text2); cursor: pointer; transition: all .5s var(--ease); }
     .seg button.is-on { background: #fff; color: var(--red-d); box-shadow: 0 6px 16px -8px rgba(120,20,40,.35); }
     .seg button.is-soon { opacity: .45; }
@@ -100,7 +104,7 @@
     .preview__cap { text-align: center; font-size: 15px; color: var(--text2); margin: 14px 0 0; }
     .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; padding: 13px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; transition: all .6s var(--ease); pointer-events: none; z-index: 10; max-width: calc(100vw - 32px); text-align: center; }
     .toast.is-on { transform: translate(-50%, 0); opacity: 1; }
-    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .preview { position: static; max-width: 360px; width: 100%; margin: 0 auto; } }
+    @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } .preview { position: static; max-width: 360px; width: 100%; margin: 0 auto; } }
     @media (max-width: 520px) { .row, .btns { grid-template-columns: 1fr; } .seg { grid-template-columns: 1fr 1fr; border-radius: 22px; } .cards { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -109,6 +113,15 @@
     <header>
       <span class="pill"><iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>컨설턴트 전용</span>
       <h1>이달의 전략 제안하기</h1>
+      <div class="lang-top">
+        <span class="lang-top__lab">고객 언어 <small>안내서와 카톡 문장이 이 언어로 나가요</small></span>
+        <div class="seg" role="group" aria-label="고객 언어">
+          <button type="button" class="is-on" data-lang="">한국어</button>
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="ru">Русский</button>
+          <button type="button" data-lang="vi">Tiếng Việt</button>
+        </div>
+      </div>
       <p class="sub">담보를 고르면 고객님께 보낼 인포그래픽 안내 링크가 바로 만들어져요. 보험료나 가입제안서는 넣지 않아도 돼요.</p>
     </header>
 
@@ -129,12 +142,6 @@
           </div>
           <div class="row" style="margin-top:14px">
             <label><span class="lab">내 전화번호 <small>넣으면 고객 화면에 전화하기 버튼</small></span><input id="p" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off"></label>
-          </div>
-          <div class="seg" role="group" aria-label="고객 언어">
-            <button type="button" class="is-on" data-lang="">한국어</button>
-            <button type="button" data-lang="zh">中文</button>
-            <button type="button" data-lang="ru">Русский</button>
-            <button type="button" data-lang="vi">Tiếng Việt</button>
           </div>
         </div>
 
