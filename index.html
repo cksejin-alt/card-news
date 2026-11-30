@@ -18,6 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f6f4">
+<!-- 앱으로 설치 (바탕화면·홈 화면 아이콘) -->
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="app/favicon-32.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="스영툴">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <!-- 카카오톡 안에서 열면 곧바로 바깥 브라우저(크롬·사파리)로 넘기고, 카톡 창은 닫습니다 -->
 <style>
   #kakaoJump { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -152,6 +160,30 @@
   .recent-tag { display: none; }
   .is-recent .recent-tag { display: inline-flex; }
 
+  /* 앱으로 설치 버튼 + 안내 창 */
+  .install { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 800;
+    color: #fff; background: #18181b; padding: 8px 14px 8px 10px; border-radius: 9999px; white-space: nowrap;
+    box-shadow: 0 10px 24px -12px rgba(20,20,30,.6); transition: transform .5s var(--ease), background .5s var(--ease); }
+  .install:hover { transform: translateY(-2px); background: #e11d38; }
+  .install:active { transform: scale(.96); }
+  .install:focus-visible { outline: 2px solid #e11d38; outline-offset: 2px; }
+  .install img { width: 20px; height: 20px; border-radius: 6px; }
+  @media (max-width: 639px) { .install { font-size: 12px; padding: 6px 11px 6px 7px; } .install img { width: 18px; height: 18px; } }
+  .is-app .install { display: none !important; }
+  .guide { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-end; justify-content: center; padding: 16px;
+    background: rgba(15,15,20,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .guide.on { display: flex; }
+  @media (min-width: 640px) { .guide { align-items: center; } }
+  .guide .box { width: 100%; max-width: 420px; background: #fff; border-radius: 26px; padding: 22px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.4);
+    animation: swapIn .45s var(--ease) both; }
+  .guide ol { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
+  .guide li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.5; }
+  .guide li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9999px;
+    background: #e11d38; color: #fff; font-size: 13px; font-weight: 800; }
+  .guide li b { color: #e11d38; }
+  .guide .close { margin-top: 18px; width: 100%; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-weight: 800; font-size: 15px;
+    background: #18181b; color: #fff; cursor: pointer; }
+
   /* 이달의 전략 — 인사말 아래 강조 배너 (번호와 상관없이 맨 위) */
   .feat { position: relative; display: block; overflow: hidden; isolation: isolate; border-radius: 1.75rem; color: #fff;
     background: radial-gradient(120% 140% at 0% 0%, #5b1024 0%, #2a0a14 45%, #13070b 100%);
@@ -228,6 +260,9 @@
           </span>
         </span>
       </div>
+      <div class="flex shrink-0 items-center gap-2">
+      <!-- 앱으로 설치: 바탕화면·홈 화면에 스영툴 아이콘 (이미 앱으로 열었으면 숨김) -->
+      <button type="button" class="install" id="installBtn"><img src="app/icon-192.png" alt=""><span data-i18n="install">앱으로 설치</span></button>
       <!-- PC·태블릿: 언어 선택은 상단 오른쪽 -->
       <div class="hidden sm:block">
         <div class="lang" role="group" aria-label="언어 선택 / Language">
@@ -237,7 +272,17 @@
           <button type="button" data-lang="ru" lang="ru">Русский</button>
         </div>
       </div>
+      </div>
     </nav>
+
+    <!-- 설치 안내 창 (아이폰·자동 설치가 안 되는 브라우저) -->
+    <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="box">
+        <div class="flex items-center gap-3"><img src="app/icon-192.png" alt="" class="h-11 w-11 rounded-xl"><div><p class="text-[13px] font-semibold text-zinc-500" data-i18n="guideEye"></p><p class="text-lg font-bold" id="guideTitle"></p></div></div>
+        <ol id="guideSteps"></ol>
+        <button type="button" class="close" id="guideClose" data-i18n="guideClose"></button>
+      </div>
+    </div>
 
     <!-- 인사 -->
     <header class="mb-3 mt-3 flex flex-col gap-3 md:mb-10 md:mt-14 md:flex-row md:items-end md:justify-between">
@@ -308,6 +353,9 @@
         hint: '숫자 키 {1}~{9}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
         featEye: '12월 · 새 전략 12가지', featCta: '골라서 보내기',
         featChips: [['최대 5번', '뇌·심장 진단비'], ['매년 1억 3천', '순환계 치료비'], ['최대 1억 2천', '암 진단 + 치료비'], ['하루 15만원', '간병인 사용일당'], ['본인부담 0원', '간병인 지원일당'], ['월 1만원', '겨울철 누수·동파']],
+        install: '앱으로 설치', guideEye: '바탕화면·홈 화면에 스영툴 아이콘', guideClose: '알겠어요',
+        guideIos: ['아이폰은 사파리에서 직접 추가해요', ['화면 아래 <b>공유 버튼</b>(네모에 위쪽 화살표)을 눌러요', '목록을 올려 <b>홈 화면에 추가</b>를 눌러요', '오른쪽 위 <b>추가</b>를 누르면 끝! 홈 화면에 스영툴이 생겨요']],
+        guideOther: ['이 브라우저에서는 메뉴로 설치해요', ['<b>크롬·엣지(PC)</b>: 주소창 오른쪽 <b>설치</b> 아이콘, 또는 메뉴(⋮) → <b>앱 설치</b>', '<b>삼성 인터넷</b>: 메뉴(≡) → <b>현재 페이지 추가</b> → <b>홈 화면</b>', '<b>카톡 안</b>이면 먼저 크롬이나 사파리로 열어 주세요']],
         open: '열기', first: '매일 첫 도구', recent: '최근 사용',
         tools: [
           ['보장 제안서', '가입한 보험을 분석해 필요한 보장을 보여 줘요.'],
@@ -330,6 +378,9 @@
         hint: '按数字键 {1}~{9} 即可直接打开', footer: '加入收藏，每天早上打开',
         featEye: '12月 · 12个新策略', featCta: '选择并发送',
         featChips: [['最多5次', '脑·心脏诊断金'], ['每年1.3亿韩元', '循环系统治疗费'], ['最高1.2亿韩元', '癌症诊断+治疗费'], ['每天15万韩元', '护工使用日津贴'], ['自付0元', '护工支援日津贴'], ['每月1万韩元', '冬季漏水·冻裂']],
+        install: '安装应用', guideEye: '把“스영툴”图标放到桌面·主屏幕', guideClose: '知道了',
+        guideIos: ['iPhone 请在 Safari 中添加', ['点击屏幕下方的<b>分享按钮</b>（方框加向上箭头）', '向上滑动，点击<b>添加到主屏幕</b>', '点击右上角<b>添加</b>即可，主屏幕会出现图标']],
+        guideOther: ['此浏览器请通过菜单安装', ['<b>Chrome·Edge（电脑）</b>：地址栏右侧<b>安装</b>图标，或菜单(⋮) → <b>安装应用</b>', '<b>三星浏览器</b>：菜单(≡) → <b>添加页面至</b> → <b>主屏幕</b>', '在 <b>KakaoTalk 内</b>请先用 Chrome 或 Safari 打开']],
         open: '打开', first: '每日首选', recent: '最近使用',
         tools: [
           ['保障方案书', '分析已投保的保险，显示所需保障。'],
@@ -352,6 +403,9 @@
         hint: 'Nhấn phím số {1}~{9} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
         featEye: 'Tháng 12 · 12 chiến lược mới', featCta: 'Chọn và gửi',
         featChips: [['Tối đa 5 lần', 'Chẩn đoán não·tim'], ['130 triệu/năm', 'Điều trị tuần hoàn'], ['Tối đa 120 triệu', 'Chẩn đoán + điều trị ung thư'], ['150.000 won/ngày', 'Trợ cấp thuê hộ lý'], ['Tự trả 0 won', 'Hỗ trợ hộ lý'], ['10.000 won/tháng', 'Rò rỉ·đóng băng mùa đông']],
+        install: 'Cài ứng dụng', guideEye: 'Đặt biểu tượng 스영툴 ra màn hình chính', guideClose: 'Đã hiểu',
+        guideIos: ['Trên iPhone, hãy thêm bằng Safari', ['Nhấn <b>nút Chia sẻ</b> ở dưới (ô vuông có mũi tên lên)', 'Kéo lên và chọn <b>Thêm vào MH chính</b>', 'Nhấn <b>Thêm</b> ở góc trên bên phải là xong']],
+        guideOther: ['Trình duyệt này cài qua menu', ['<b>Chrome·Edge (PC)</b>: biểu tượng <b>Cài đặt</b> bên phải thanh địa chỉ, hoặc menu (⋮) → <b>Cài đặt ứng dụng</b>', '<b>Samsung Internet</b>: menu (≡) → <b>Thêm trang vào</b> → <b>Màn hình chờ</b>', 'Nếu đang ở <b>trong KakaoTalk</b>, hãy mở bằng Chrome hoặc Safari trước']],
         open: 'Mở', first: 'Dùng đầu tiên', recent: 'Dùng gần đây',
         tools: [
           ['Đề xuất bảo hiểm', 'Phân tích bảo hiểm đã tham gia, chỉ ra quyền lợi cần thiết.'],
@@ -377,6 +431,9 @@
         hint: 'Нажмите цифру {1}–{9}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
         featEye: 'Декабрь · 12 новых стратегий', featCta: 'Выбрать и отправить',
         featChips: [['До 5 раз', 'Диагноз: мозг·сердце'], ['130 млн/год', 'Лечение кровообращения'], ['До 120 млн', 'Рак: диагноз + лечение'], ['150 тыс./день', 'Сиделка (оплата)'], ['0 вон доплаты', 'Сиделка (направление)'], ['10 тыс./мес.', 'Зимой: протечки·мороз']],
+        install: 'Установить', guideEye: 'Значок 스영툴 на рабочий стол / экран', guideClose: 'Понятно',
+        guideIos: ['На iPhone добавьте через Safari', ['Нажмите внизу <b>«Поделиться»</b> (квадрат со стрелкой вверх)', 'Прокрутите и выберите <b>«На экран „Домой“»</b>', 'Нажмите <b>«Добавить»</b> справа вверху — готово']],
+        guideOther: ['В этом браузере — через меню', ['<b>Chrome·Edge (ПК)</b>: значок <b>«Установить»</b> справа в адресной строке или меню (⋮) → <b>«Установить приложение»</b>', '<b>Samsung Internet</b>: меню (≡) → <b>«Добавить страницу»</b> → <b>«Главный экран»</b>', 'Если вы <b>в KakaoTalk</b>, сначала откройте в Chrome или Safari']],
         open: 'Открыть', first: 'Первый за день', recent: 'Недавно',
         tools: [
           ['Страховое предложение', 'Анализ действующих полисов и нужной защиты.'],
@@ -609,6 +666,44 @@
       store(RECENT_KEY, e.key);
       if (!openOutside(link.href)) window.open(link.href, '_blank', 'noopener');
     });
+
+    /* 앱으로 설치: 안드로이드·PC 크롬/엣지는 설치 창 바로, 아이폰·그 밖은 안내 창 */
+    var IS_APP = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (IS_APP) document.documentElement.classList.add('is-app');
+    var IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var deferred = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    window.addEventListener('appinstalled', function () {
+      deferred = null;
+      document.documentElement.classList.add('is-app');
+      gcEvent('sytool-install-done', '스영툴 · 앱 설치 완료');
+    });
+    function gcEvent(path, title) {
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) { /* 통계 실패는 무시 */ }
+    }
+    function showGuide(kind) {
+      var txt = T[lang], g = kind === 'ios' ? txt.guideIos : txt.guideOther;
+      document.getElementById('guideTitle').textContent = g[0];
+      document.getElementById('guideSteps').innerHTML = g[1].map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('');
+      document.getElementById('guide').classList.add('on');
+      document.getElementById('guideClose').focus();
+    }
+    function hideGuide() { document.getElementById('guide').classList.remove('on'); }
+    document.getElementById('guideClose').addEventListener('click', hideGuide);
+    document.getElementById('guide').addEventListener('click', function (e) { if (e.target.id === 'guide') hideGuide(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideGuide(); });
+    document.getElementById('installBtn').addEventListener('click', function () {
+      gcEvent('sytool-install-click', '스영툴 · 앱 설치 버튼');
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function (r) { if (r && r.outcome === 'accepted') gcEvent('sytool-install-accept', '스영툴 · 앱 설치 수락'); deferred = null; });
+        return;
+      }
+      showGuide(IS_IOS ? 'ios' : 'other');
+    });
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('/card-news/sw.js', { scope: '/card-news/' }).catch(function () { /* 설치 장치 실패해도 화면은 그대로 */ });
+    }
 
     applyLang(initialLang(), false);
     setInterval(renderTime, 30000);
