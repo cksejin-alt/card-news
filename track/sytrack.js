@@ -88,7 +88,15 @@
       var lab = el.labels && el.labels[0];
       return lab ? lab.textContent : el.value;
     }
-    return el.getAttribute('aria-label') || el.textContent || el.getAttribute('title') || el.value;
+    var aria = el.getAttribute('aria-label');
+    if (aria) return aria;
+    /* 여러 줄짜리 카드 버튼은 첫 번째 제목 줄만 (번호·화살표만 있는 줄은 건너뜀) */
+    var lines = String(el.innerText || el.textContent || '').split(/\n+/);
+    for (var i = 0; i < lines.length; i++) {
+      var c = clean(lines[i]);
+      if (c && c.replace(/[#\s·.,:]/g, '').length >= 2) return lines[i];
+    }
+    return el.getAttribute('title') || el.value || '';
   }
 
   document.addEventListener('click', function (e) {
