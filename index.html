@@ -152,9 +152,59 @@
   .recent-tag { display: none; }
   .is-recent .recent-tag { display: inline-flex; }
 
+  /* 이달의 전략 — 인사말 아래 강조 배너 (번호와 상관없이 맨 위) */
+  .feat { position: relative; display: block; overflow: hidden; isolation: isolate; border-radius: 1.75rem; color: #fff;
+    background: radial-gradient(120% 140% at 0% 0%, #5b1024 0%, #2a0a14 45%, #13070b 100%);
+    box-shadow: 0 30px 60px -30px rgba(225,29,56,.55), inset 0 0 0 1px rgba(255,255,255,.08);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .feat:hover, .feat:focus-visible { transform: translateY(-4px); outline: none;
+    box-shadow: 0 40px 70px -30px rgba(225,29,56,.7), inset 0 0 0 1px rgba(255,255,255,.16); }
+  .feat:active { transform: translateY(-1px) scale(.99); }
+  /* 빛줄기가 지나가는 효과 */
+  .feat::before { content: ""; position: absolute; inset: -40% auto -40% -30%; width: 28%; z-index: 1; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-18deg);
+    animation: featShine 4.2s var(--ease) infinite; }
+  @keyframes featShine { 0% { left: -40%; } 55%, 100% { left: 130%; } }
+  /* 은은하게 숨 쉬는 붉은 빛 */
+  .feat .glow { position: absolute; right: -10%; top: -60%; width: 60%; height: 220%; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,70,100,.45), transparent 60%); animation: featGlow 3.2s ease-in-out infinite; }
+  @keyframes featGlow { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+  /* 반짝이는 별 */
+  .spark { position: absolute; z-index: 2; width: 14px; height: 14px; pointer-events: none; color: #ffd6de;
+    animation: twinkle 2.4s ease-in-out infinite; }
+  .spark svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 6px rgba(255,190,205,.9)); }
+  @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4) rotate(0); } 45%,55% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  .feat .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 4px 10px; font-size: 11px; font-weight: 800;
+    letter-spacing: .04em; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+  .feat .badge i { width: 6px; height: 6px; border-radius: 9999px; background: #ff4d6d; box-shadow: 0 0 0 0 rgba(255,77,109,.8); animation: ping 1.6s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,77,109,.8); } 100% { box-shadow: 0 0 0 9px rgba(255,77,109,0); } }
+  .feat .cta { align-items: center; gap: 10px; border-radius: 9999px; background: #fff; color: #18181b; font-weight: 800;
+    padding: 6px 6px 6px 18px; font-size: 14px; transition: transform .5s var(--ease); }
+  .feat .cta span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; background: #e11d38; color: #fff;
+    transition: transform .5s var(--ease); }
+  .feat:hover .cta span { transform: translateX(3px); }
+  /* 인포그래픽: 숫자 칩이 차례로 번쩍 */
+  .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .chip { position: relative; border-radius: 18px; padding: 12px 14px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
+    animation: chipFlash 6s ease-in-out infinite; animation-delay: calc(var(--k) * 1s); }
+  .chip b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; }
+  .chip small { display: block; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @keyframes chipFlash {
+    0%, 22%, 100% { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); transform: none; }
+    8% { background: rgba(255,77,109,.28); box-shadow: inset 0 0 0 1px rgba(255,160,180,.7), 0 0 26px rgba(255,77,109,.55); transform: translateY(-2px); } }
+  .chip .ic { position: absolute; right: 10px; top: 10px; color: rgba(255,255,255,.35); }
+  /* 휴대폰: 숫자가 옆으로 흐르는 띠 */
+  .ticker { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .ticker .run { display: inline-flex; gap: 8px; white-space: nowrap; animation: tick 16s linear infinite; }
+  .ticker .run em { font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 9999px; background: rgba(255,255,255,.10); }
+  .ticker .run em b { color: #ffb3c1; margin-left: 4px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
   @media (prefers-reduced-motion: reduce) {
     .reveal, .swap { animation: none; opacity: 1; transform: none; filter: none; }
     .orb { animation: none; }
+    .feat::before, .feat .glow, .spark, .chip, .ticker .run, .feat .badge i { animation: none; }
+    .spark { opacity: .8; }
   }
 </style>
 </head>
@@ -217,7 +267,10 @@
       <p class="reveal hidden text-sm text-zinc-500 md:block" style="--i:3" id="hint"></p>
     </header>
 
-    <!-- 도구 9개: 같은 크기 (휴대폰에서 9번만 가로 두 칸) -->
+    <!-- 이달의 전략: 번호와 상관없이 맨 위 강조 배너 -->
+    <section class="reveal mb-2.5 sm:mb-4" style="--i:3" id="feature" aria-label="feature"></section>
+
+    <!-- 도구 1~8: 같은 크기 (9번은 위 배너) -->
     <section class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-4" aria-label="tools" id="tools"></section>
 
     <footer class="reveal mt-auto flex items-center justify-center gap-2 pt-10 text-center text-sm text-zinc-400" style="--i:10">
@@ -242,7 +295,7 @@
       { key: '6', url: 'https://cksejin-alt.github.io/card-news/driver-proposal/make.html', icon: 'solar:wheel-bold-duotone', tone: 'bg-slate-100 text-slate-700' },
       { key: '7', url: 'https://cksejin-alt.github.io/card-news/surgery-proposal/make.html', icon: 'solar:health-bold-duotone', tone: 'bg-teal-50 text-teal-600' },
       { key: '8', url: 'https://cksejin-alt.github.io/chachacha/#plan', icon: 'solar:confetti-minimalistic-bold-duotone', tone: 'bg-orange-50 text-orange-600' },
-      { key: '9', url: 'https://cksejin-alt.github.io/card-news/strategy/make.html', icon: 'solar:lightbulb-bolt-bold-duotone', tone: 'bg-indigo-50 text-indigo-600', wide: true }
+      { key: '9', url: 'https://cksejin-alt.github.io/card-news/strategy/make.html', icon: 'solar:lightbulb-bolt-bold-duotone', tone: 'bg-indigo-50 text-indigo-600', banner: true }
     ];
 
     /* 화면 문구 4개 언어 */
@@ -253,6 +306,8 @@
         aboutText: '상담에 쓰는 도구 9가지를 한곳에 모았어요. 누르면 새 창으로 열려요.',
         greet: ['늦은 시간까지 수고 많으세요.', '좋은 아침이에요.', '오후도 힘내세요.', '오늘도 수고 많으셨어요.'],
         hint: '숫자 키 {1}~{9}로 바로 열 수 있어요', footer: '즐겨찾기에 추가하고 매일 아침 여세요',
+        featEye: '12월 · 새 전략 12가지', featCta: '골라서 보내기',
+        featChips: [['최대 5번', '뇌·심장 진단비'], ['매년 1억 3천', '순환계 치료비'], ['최대 1억 2천', '암 진단 + 치료비'], ['하루 15만원', '간병인 사용일당'], ['본인부담 0원', '간병인 지원일당'], ['월 1만원', '겨울철 누수·동파']],
         open: '열기', first: '매일 첫 도구', recent: '최근 사용',
         tools: [
           ['보장 제안서', '가입한 보험을 분석해 필요한 보장을 보여 줘요.'],
@@ -273,6 +328,8 @@
         aboutText: '汇集了咨询时常用的9个工具。点击即在新窗口打开。',
         greet: ['这么晚还在忙，辛苦了。', '早上好。', '下午也加油。', '今天辛苦了。'],
         hint: '按数字键 {1}~{9} 即可直接打开', footer: '加入收藏，每天早上打开',
+        featEye: '12月 · 12个新策略', featCta: '选择并发送',
+        featChips: [['最多5次', '脑·心脏诊断金'], ['每年1.3亿韩元', '循环系统治疗费'], ['最高1.2亿韩元', '癌症诊断+治疗费'], ['每天15万韩元', '护工使用日津贴'], ['自付0元', '护工支援日津贴'], ['每月1万韩元', '冬季漏水·冻裂']],
         open: '打开', first: '每日首选', recent: '最近使用',
         tools: [
           ['保障方案书', '分析已投保的保险，显示所需保障。'],
@@ -293,6 +350,8 @@
         aboutText: '9 công cụ dùng khi tư vấn được gom về một chỗ. Nhấn để mở trong cửa sổ mới.',
         greet: ['Muộn rồi, bạn vất vả quá.', 'Chào buổi sáng.', 'Chúc buổi chiều tốt lành.', 'Hôm nay bạn đã vất vả rồi.'],
         hint: 'Nhấn phím số {1}~{9} để mở ngay', footer: 'Thêm vào dấu trang và mở mỗi sáng',
+        featEye: 'Tháng 12 · 12 chiến lược mới', featCta: 'Chọn và gửi',
+        featChips: [['Tối đa 5 lần', 'Chẩn đoán não·tim'], ['130 triệu/năm', 'Điều trị tuần hoàn'], ['Tối đa 120 triệu', 'Chẩn đoán + điều trị ung thư'], ['150.000 won/ngày', 'Trợ cấp thuê hộ lý'], ['Tự trả 0 won', 'Hỗ trợ hộ lý'], ['10.000 won/tháng', 'Rò rỉ·đóng băng mùa đông']],
         open: 'Mở', first: 'Dùng đầu tiên', recent: 'Dùng gần đây',
         tools: [
           ['Đề xuất bảo hiểm', 'Phân tích bảo hiểm đã tham gia, chỉ ra quyền lợi cần thiết.'],
@@ -316,6 +375,8 @@
         aboutText: '9 инструментов для консультаций в одном месте. Нажмите — откроется в новом окне.',
         greet: ['Уже поздно — спасибо за работу.', 'Доброе утро.', 'Хорошего дня.', 'Спасибо за работу сегодня.'],
         hint: 'Нажмите цифру {1}–{9}, чтобы открыть сразу', footer: 'Добавьте в закладки и открывайте каждое утро',
+        featEye: 'Декабрь · 12 новых стратегий', featCta: 'Выбрать и отправить',
+        featChips: [['До 5 раз', 'Диагноз: мозг·сердце'], ['130 млн/год', 'Лечение кровообращения'], ['До 120 млн', 'Рак: диагноз + лечение'], ['150 тыс./день', 'Сиделка (оплата)'], ['0 вон доплаты', 'Сиделка (направление)'], ['10 тыс./мес.', 'Зимой: протечки·мороз']],
         open: 'Открыть', first: 'Первый за день', recent: 'Недавно',
         tools: [
           ['Страховое предложение', 'Анализ действующих полисов и нужной защиты.'],
@@ -429,18 +490,53 @@
         '</a>';
     }
 
-    /* 요약 카드: 휴대폰은 숨김(카드 8개로 꽉 참), 태블릿은 9번째 칸, PC는 카드 아래 가로 띠 */
+    /* 요약 카드: 휴대폰은 숨김, 태블릿은 카드 8개 뒤 9번째 칸, PC는 카드 아래 가로 띠 */
     function aboutHtml(txt) {
       return '' +
-        '<div class="about hidden sm:block sm:col-span-3">' +
-          '<div class="flex h-full flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:flex-row sm:items-center sm:justify-start sm:gap-5 sm:px-8 sm:py-5">' +
+        '<div class="about hidden sm:block lg:col-span-4">' +
+          '<div class="flex h-full flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:min-h-[220px] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-5">' +
             '<span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/15 sm:h-12 sm:w-12"><iconify-icon icon="solar:sun-2-bold-duotone" width="28"></iconify-icon></span>' +
-            '<div>' +
+            '<div class="pt-3 lg:pt-0">' +
               '<p class="text-[15px] font-bold leading-snug sm:text-lg">' + esc(txt.aboutTitle) + '</p>' +
               '<p class="mt-1.5 hidden text-[12px] leading-snug text-white/80 sm:block sm:text-sm sm:leading-relaxed">' + esc(txt.aboutText) + '</p>' +
             '</div>' +
           '</div>' +
         '</div>';
+    }
+
+    /* 이달의 전략 배너: 왼쪽 글 + 오른쪽 숫자 인포그래픽(차례로 번쩍), 휴대폰은 숫자 띠 */
+    var STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>';
+    var CHIP_ICONS = ['solar:heart-pulse-bold-duotone', 'solar:pulse-2-bold-duotone', 'solar:shield-plus-bold-duotone', 'solar:user-hands-bold-duotone', 'solar:hand-heart-bold-duotone', 'solar:snowflake-bold-duotone'];
+    function featureHtml(txt) {
+      var t = TOOLS.filter(function (x) { return x.banner; })[0];
+      if (!t) return '';
+      var name = txt.tools[TOOLS.indexOf(t)];
+      var sparks = [[6, 18, 0], [38, 78, .7], [61, 12, 1.4], [84, 70, .35], [93, 22, 1.9]].map(function (p) {
+        return '<span class="spark" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's">' + STAR + '</span>';
+      }).join('');
+      var chips = txt.featChips.map(function (c, k) {
+        return '<div class="chip" style="--k:' + k + '"><iconify-icon class="ic" icon="' + CHIP_ICONS[k] + '" width="18"></iconify-icon><b>' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small></div>';
+      }).join('');
+      var run = txt.featChips.map(function (c) { return '<em>' + esc(c[1]) + '<b>' + esc(c[0]) + '</b></em>'; }).join('');
+      return '' +
+        '<a class="feat" data-tool="' + t.key + '" href="' + t.url + '" target="_blank" rel="noopener">' +
+          '<span class="glow"></span>' + sparks +
+          '<div class="relative z-[2] grid items-center gap-3 p-4 sm:gap-6 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-8 lg:p-7">' +
+            '<div class="flex items-center gap-3 sm:gap-5">' +
+              '<div class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#ffd6de] shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)] sm:h-16 sm:w-16"><iconify-icon icon="' + t.icon + '" width="30"></iconify-icon></div>' +
+              '<div class="min-w-0 flex-1">' +
+                '<span class="badge"><i></i>' + esc(txt.featEye) + '</span>' +
+                '<h2 class="mt-1 truncate text-[18px] font-bold leading-snug tracking-tight sm:mt-2 sm:text-3xl">' + esc(name[0]) + '</h2>' +
+                '<p class="mt-1 hidden text-sm leading-relaxed text-white/70 sm:block">' + esc(name[1]) + '</p>' +
+              '</div>' +
+              '<span class="kbd hidden shrink-0 self-start md:inline">' + t.key + '</span>' +
+              '<span class="cta hidden shrink-0 sm:inline-flex lg:hidden">' + esc(txt.featCta) + '<span><iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon></span></span>' +
+            '</div>' +
+            '<div class="ticker sm:hidden"><div class="run">' + run + run + '</div></div>' +
+            '<div class="hidden lg:block"><div class="chips">' + chips + '</div>' +
+              '<div class="mt-3 flex justify-end"><span class="cta inline-flex">' + esc(txt.featCta) + '<span><iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon></span></span></div></div>' +
+          '</div>' +
+        '</a>';
     }
 
     function greetIndex(h) { return h < 5 ? 0 : h < 12 ? 1 : h < 18 ? 2 : 3; }
@@ -457,13 +553,15 @@
     function renderTools() {
       var txt = T[lang];
       var box = document.getElementById('tools');
-      box.innerHTML = TOOLS.map(function (t, i) { return cardHtml(t, i, txt); }).join('') + aboutHtml(txt);
+      box.innerHTML = TOOLS.map(function (t, i) { return t.banner ? '' : cardHtml(t, i, txt); }).join('') + aboutHtml(txt);
+      var feat = document.getElementById('feature');
+      feat.innerHTML = featureHtml(txt);
       var recent = load(RECENT_KEY);
       if (recent) {
         var el = box.querySelector('a[data-tool="' + recent + '"]');
         if (el) el.classList.add('is-recent');
       }
-      box.querySelectorAll('a[data-tool]').forEach(function (a) {
+      document.querySelectorAll('#tools a[data-tool], #feature a[data-tool]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           store(RECENT_KEY, a.getAttribute('data-tool'));
           if (openOutside(a.href)) e.preventDefault();
@@ -485,7 +583,7 @@
       renderTime();
       renderTools();
       if (animate) {
-        document.querySelectorAll('h1, #tools, #dateLabel, footer').forEach(function (el) {
+        document.querySelectorAll('h1, #feature, #tools, #dateLabel, footer').forEach(function (el) {
           el.classList.remove('reveal', 'swap'); void el.offsetWidth; el.classList.add('swap');
         });
       } else {
