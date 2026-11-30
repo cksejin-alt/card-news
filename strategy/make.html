@@ -132,9 +132,9 @@
           </div>
           <div class="seg" role="group" aria-label="고객 언어">
             <button type="button" class="is-on" data-lang="">한국어</button>
-            <button type="button" class="is-soon" data-lang="zh">中文</button>
-            <button type="button" class="is-soon" data-lang="ru">Русский</button>
-            <button type="button" class="is-soon" data-lang="vi">Tiếng Việt</button>
+            <button type="button" data-lang="zh">中文</button>
+            <button type="button" data-lang="ru">Русский</button>
+            <button type="button" data-lang="vi">Tiếng Việt</button>
           </div>
         </div>
 
@@ -160,6 +160,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/strategies.js?v=8"></script>
+  <script src="assets/short.js?v=1"></script>
   <script>
   (() => {
     'use strict';
@@ -236,22 +237,23 @@
       });
     }
 
-    function state() { return { c: $('c').value.trim(), to: $('to').value.trim(), p: digits($('p').value) }; }
+    let lang = '';
+    function state() { return { c: $('c').value.trim(), to: $('to').value.trim(), p: digits($('p').value), l: lang }; }
 
+    // 고객에게 보내는 짧은 링크: card-news/s/?{담보}.{컨설턴트}.{고객}.{전화}.{언어} (assets/short.js)
     function buildLink(v) {
       if (!picked.length) return '';
       // PC에서 파일로 열어 확인할 때(file://)는 폴더 대신 index.html 을 연다
-      const url = new URL(location.protocol === 'file:' ? 'index.html' : './', location.href);
-      const q = new URLSearchParams();
-      q.set('s', picked.join(','));
-      if (v.c) q.set('c', v.c);
-      if (v.to) q.set('to', v.to);
-      if (v.p && v.p.length >= 9) q.set('p', v.p);
-      url.search = q.toString();
-      return url.toString();
+      const url = new URL(location.protocol === 'file:' ? '../s/index.html' : '../s/', location.href);
+      return `${url.toString()}?${window.SY_SHORT.encode({ ids: picked, c: v.c, to: v.to, p: v.p, l: v.l })}`;
     }
 
+    // 카톡으로 보낼 안내 문장 (고객 언어)
     function greeting(v) {
+      const k = picked.length;
+      if (v.l === 'zh') return `${v.to ? `${v.to}客户` : '尊敬的客户'}您好，${v.c ? `我是${v.c}顾问。` : ''}给您发送本月新保障的图解说明${k > 1 ? `（共${k}项）` : ''}，一看就懂。请慢慢看，有任何问题随时问我。\n`;
+      if (v.l === 'ru') return `${v.to ? `${v.to}, з` : 'З'}дравствуйте! ${v.c ? `Это ваш консультант ${v.c}. ` : ''}Отправляю наглядную памятку о новой страховой защите этого месяца${k > 1 ? ` (${k} темы)` : ''}. Смотрите в удобное время и задавайте любые вопросы.\n`;
+      if (v.l === 'vi') return `Chào ${v.to ? `Quý khách ${v.to}` : 'Quý khách'}, ${v.c ? `tôi là tư vấn viên ${v.c}. ` : ''}Tôi gửi Quý khách hướng dẫn bằng hình ảnh về quyền lợi bảo hiểm mới trong tháng này${k > 1 ? ` (${k} nội dung)` : ''}. Cứ xem thoải mái, có thắc mắc gì cứ hỏi tôi nhé.\n`;
       const n = v.to ? `${v.to} 고객님` : '고객님';
       const c = v.c ? `${v.c} 컨설턴트입니다. ` : '';
       const lines = picked.map((id) => DATA.ITEMS[id].msg);
@@ -290,7 +292,9 @@
     ['c', 'to', 'p'].forEach((id) => $(id).addEventListener('input', render));
     $('p').addEventListener('change', (e) => { e.target.value = phoneFmt(e.target.value); render(); });
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
-      if (b.dataset.lang) toast('중국어·러시아어·베트남어는 한국어판을 확정한 뒤 열려요');
+      lang = b.dataset.lang;
+      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('is-on', x === b));
+      render();
     }));
     $('copyLink').addEventListener('click', async () => { const ok = await copy(buildLink(state())); toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요'); });
     $('copyMsg').addEventListener('click', async () => { const v = state(); const ok = await copy(greeting(v) + buildLink(v)); toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요'); });
@@ -306,7 +310,11 @@
         const ok = await copy(text); toast(ok ? '공유 창이 안 열려서 문장과 링크를 복사했어요' : '공유가 안 됐어요. 복사 버튼을 써주세요');
       }
     });
-    $('reset').addEventListener('click', () => { $('to').value = ''; picked = []; drawCards(); render(); });
+    $('reset').addEventListener('click', () => {
+      $('to').value = ''; picked = []; lang = '';
+      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('is-on', !x.dataset.lang));
+      drawCards(); render();
+    });
 
     drawMonths(); drawCards(); render();
     window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });

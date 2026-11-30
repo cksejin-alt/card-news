@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>보장 안내서</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FBF1F2">
+  <!-- 짧은 고객 링크(card-news/s/?토큰)를 풀어서 이달의 전략 안내서로 보낸다. 카톡 미리보기는 이 페이지의 og 를 쓴다 -->
+  <meta name="description" content="이달에 새로 나온 보장을 그림으로 쉽게 정리했어요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="이달의 보장 안내서가 도착했어요">
+  <meta property="og:description" content="새로 나온 보장, 그림으로 1분이면 이해돼요 · 눌러서 보세요">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/strategy/assets/og.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/s/">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #FBF1F2; font-family: system-ui, sans-serif; color: #5A4549; }
+    .spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #F6C9CE; border-top-color: #E5262F; animation: s .8s linear infinite; }
+    @keyframes s { to { transform: rotate(360deg); } }
+    a { color: #C8141E; }
+  </style>
+  <script src="../strategy/assets/short.js?v=1"></script>
+  <script src="../strategy/assets/kakao.js?v=1"></script>
+  <script>
+    (function () {
+      var raw = location.search.replace(/^\?/, '');
+      var v = window.SY_SHORT ? window.SY_SHORT.decode(decodeURIComponent(raw)) : { ids: [] };
+      var q = new URLSearchParams();
+      if (v.ids.length) q.set('s', v.ids.join(','));
+      if (v.c) q.set('c', v.c);
+      if (v.to) q.set('to', v.to);
+      if (v.p) q.set('p', v.p);
+      if (v.l) q.set('l', v.l);
+      /* PC에서 파일로 열어 확인할 때는 폴더 대신 index.html */
+      var dest = (location.protocol === 'file:' ? '../strategy/index.html' : '../strategy/') + (q.toString() ? '?' + q.toString() : '');
+      /* 카톡 안이면 안내서를 바로 휴대폰 인터넷 창으로 연다. 아니면(또는 '카톡에서 그냥 볼게요') 여기서 연다 */
+      var go = function () { location.replace(dest); };
+      if (!(window.SY_KAKAO_OUT && window.SY_KAKAO_OUT(dest, v.l || 'ko', go))) go();
+    })();
+  </script>
+</head>
+<body>
+  <div class="spin" aria-label="여는 중"></div>
+  <noscript><p><a href="../strategy/">안내서 열기</a></p></noscript>
+</body>
+</html>
