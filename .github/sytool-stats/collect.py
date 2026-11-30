@@ -80,7 +80,7 @@ def to_row(rec):
 
 def fetch_new(state):
     start = state.get("last_hit_id", 0) + 1
-    job = api("POST", "/export", {"start_from_hit_id": start})
+    job = api("POST", "/export", {"format": "csv", "start_from_hit_id": start})
     for _ in range(60):
         info = api("GET", f"/export/{job['id']}")
         if info.get("finished_at"):
