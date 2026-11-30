@@ -1,0 +1,50 @@
+# 스영툴 사용 기록을 1시간마다 GoatCounter 에서 받아 stats 브랜치에 쌓는다
+#  - 원본: stats 브랜치 raw/YYYY-MM.csv (칸 설명은 .github/sytool-stats/collect.py)
+#  - 대시보드용 요약: stats 브랜치 summary.json → card-news/stats.html 이 읽음
+#  - 필요한 비밀값: 저장소 Settings → Secrets and variables → Actions → GOATCOUNTER_TOKEN
+name: sytool-stats
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # 매시 17분
+  workflow_dispatch:        # Actions 화면에서 바로 돌리기
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sytool-stats
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 수집기 코드 받기
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/sytool-stats
+
+      - name: stats 브랜치 받기 (없으면 새로 만들기)
+        run: |
+          git config --global user.name "sytool-stats-bot"
+          git config --global user.email "sytool-stats-bot@users.noreply.github.com"
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$REPO" stats >/dev/null 2>&1; then
+            git clone --depth 1 --branch stats "$REPO" stats-data
+          else
+            mkdir stats-data && cd stats-data && git init -q -b stats && git remote add origin "$REPO"
+            printf '스영툴 사용 기록 (자동 생성). raw/ = 원본, summary.json = 대시보드용 요약\n' > README.md
+          fi
+
+      - name: 새 기록 받기 · 요약 만들기
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 .github/sytool-stats/collect.py stats-data
+
+      - name: stats 브랜치에 저장
+        run: |
+          cd stats-data
+          git add -A
+          git diff --cached --quiet || git commit -q -m "stats: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git push -q origin stats

@@ -288,3 +288,13 @@
     });
   }
 })();
+
+/* 스영툴 공통 사용 기록 (도구 2 · 고객 화면) — 기록 규칙은 /card-news/track/sytrack.js 머리말 참고 */
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://cksejin-alt.github.io/card-news/track/sytrack.js';
+  s.setAttribute('data-tool', '2');
+  s.setAttribute('data-role', 'cust');
+  s.defer = true;
+  (document.body || document.head).appendChild(s);
+})();
