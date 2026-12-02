@@ -1,0 +1,17 @@
+{
+  "id": "/card-news/guinness/",
+  "name": "천안FR 기네스 · 내 12월 실적",
+  "short_name": "기네스",
+  "description": "이름만 넣으면 내 리그·순위·남은 금액이 바로 나와요",
+  "lang": "ko",
+  "start_url": "/card-news/guinness/?app=1",
+  "scope": "/card-news/guinness/",
+  "display": "standalone",
+  "background_color": "#07050A",
+  "theme_color": "#07050A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -12,6 +12,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://cksejin-alt.github.io/card-news/guinness/">
 <meta name="theme-color" content="#07050A">
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="app/favicon-32.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="기네스">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 #kakaoJump{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
   background:#07050A;color:#F6EFE6;font-family:"Gothic A1",system-ui,sans-serif;text-align:center;padding:24px}
@@ -130,6 +137,39 @@ h1{margin:14px 0 0;font-size:clamp(34px,9vw,46px);font-weight:900;line-height:1.
 .rules{margin-top:28px;font-size:13.5px;color:var(--mute);line-height:1.8}
 .rules b{color:var(--ink)}
 .foot{margin-top:26px;text-align:center;font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(--faint)}
+/* 앱 설치 버튼: 금색 빛이 흐르고, 바깥 고리가 퍼지며 깜박여 눈에 띄게 */
+.install{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:18px;padding:12px 12px 12px 14px;border:0;border-radius:20px;cursor:pointer;
+  text-align:left;color:var(--dark-on-accent);font-family:var(--f-body);overflow:hidden;
+  background:linear-gradient(180deg,var(--gold1),var(--gold2) 55%,#C99A3A);
+  box-shadow:0 0 0 0 rgba(233,196,106,.7),0 14px 40px -14px rgba(233,196,106,.8);animation:ring 1.8s cubic-bezier(0.16,1,0.3,1) infinite}
+.install::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 2.4s ease-in-out infinite}
+.install img{flex:none;width:44px;height:44px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.install .tx{flex:1;min-width:0}
+.install b{display:block;font-size:17px;font-weight:900;letter-spacing:-.01em}
+.install small{display:block;font-size:12.5px;font-weight:700;opacity:.72;margin-top:2px}
+.install .ar{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(20,10,13,.12);font-weight:900;animation:nudge 1.8s ease-in-out infinite}
+.install:active{transform:scale(.98)}
+.install:focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(233,196,106,.75),0 14px 40px -14px rgba(233,196,106,.8)}
+  70%{box-shadow:0 0 0 14px rgba(233,196,106,0),0 14px 40px -14px rgba(233,196,106,.8)}
+  100%{box-shadow:0 0 0 0 rgba(233,196,106,0),0 14px 40px -14px rgba(233,196,106,.8)}}
+@keyframes shine{0%,35%{left:-60%}75%,100%{left:130%}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.is-app .install{display:none}
+.guide{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);
+  padding:16px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.guide.on{display:flex}
+.guide .gbox{width:100%;max-width:440px;border-radius:26px;padding:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  box-shadow:inset 0 0 0 1px rgba(233,196,106,.25),0 30px 80px -20px rgba(0,0,0,.8);animation:up .5s var(--ease) both}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.guide h3{margin:0;font-size:19px;font-weight:900}
+.guide ol{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.guide li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.55}
+.guide li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  font-weight:900;font-size:13px;color:var(--dark-on-accent);background:var(--gold2)}
+.guide li b{color:var(--gold1)}
+.guide .close{margin-top:18px;width:100%;border:0;border-radius:14px;padding:13px;font:800 15px var(--f-body);color:var(--dark-on-accent);background:var(--gold2);cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -139,6 +179,12 @@ h1{margin:14px 0 0;font-size:clamp(34px,9vw,46px);font-weight:900;line-height:1.
   <span class="eyebrow"><i></i>DECEMBER 2026 · CHEONAN FR</span>
   <h1>기네스 시책<br><span class="gold">내 12월 실적</span></h1>
   <div class="asof" id="asof"></div>
+
+  <button type="button" class="install" id="installBtn">
+    <img src="app/icon-192.png" alt="">
+    <span class="tx"><b>앱으로 설치하기</b><small>홈 화면에서 매일 바로 내 순위 확인</small></span>
+    <span class="ar" aria-hidden="true">→</span>
+  </button>
 
   <div class="search">
     <label for="q">이름으로 찾기</label>
@@ -164,6 +210,14 @@ h1{margin:14px 0 0;font-size:clamp(34px,9vw,46px);font-weight:900;line-height:1.
     · 같은 금액이면 같은 순위로 표시합니다 (최종 동점은 12월 계약 건수로 가립니다)
   </div>
   <div class="foot">CHEONAN FR · GUINNESS LEAGUE 2026</div>
+</div>
+
+<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="gbox">
+    <h3 id="guideTitle"></h3>
+    <ol id="guideSteps"></ol>
+    <button type="button" class="close" id="guideClose">알겠어요</button>
+  </div>
 </div>
 
 <script>
@@ -295,6 +349,36 @@ var EMB = {"champion": "data:image/webp;base64,UklGRsweAABXRUJQVlA4IMAeAAAQbQCdA
   $('q').addEventListener('input', function(e){ clearTimeout(timer); var v=e.target.value; timer=setTimeout(function(){ search(v); }, 120); });
   $('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); search(e.target.value); } });
   $('clear').addEventListener('click', function(){ $('q').value=''; current=null; store('guinness-me', null); search(''); renderMe(); renderBoard(); $('q').focus(); });
+
+  /* ---------- 앱으로 설치 ---------- */
+  var root = document.documentElement;
+  var IS_APP = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (IS_APP) root.classList.add('is-app');
+  var IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', function(){ deferred = null; root.classList.add('is-app'); });
+  var GUIDE = {
+    ios: ['아이폰은 사파리에서 홈 화면에 추가해요', ['화면 아래 <b>공유 버튼</b>(네모에 위쪽 화살표)을 눌러요', '목록을 올려 <b>홈 화면에 추가</b>를 눌러요', '오른쪽 위 <b>추가</b>를 누르면 끝! 홈 화면에 트로피 아이콘이 생겨요']],
+    other: ['이 브라우저에서는 메뉴로 설치해요', ['<b>크롬</b>: 오른쪽 위 메뉴(⋮) → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>', '<b>삼성 인터넷</b>: 아래 메뉴(≡) → <b>현재 페이지 추가</b> → <b>홈 화면</b>', '<b>카카오톡 안</b>이면 먼저 오른쪽 위 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요']]
+  };
+  function showGuide(kind){
+    var g = GUIDE[kind];
+    $('guideTitle').textContent = g[0];
+    $('guideSteps').innerHTML = g[1].map(function(s){ return '<li><span>' + s + '</span></li>'; }).join('');
+    $('guide').classList.add('on'); $('guideClose').focus();
+  }
+  function hideGuide(){ $('guide').classList.remove('on'); }
+  $('guideClose').addEventListener('click', hideGuide);
+  $('guide').addEventListener('click', function(e){ if(e.target.id === 'guide') hideGuide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') hideGuide(); });
+  $('installBtn').addEventListener('click', function(){
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; }); return; }
+    showGuide(IS_IOS ? 'ios' : 'other');
+  });
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && location.pathname.indexOf('/card-news/guinness/') === 0) {
+    navigator.serviceWorker.register('/card-news/guinness/sw.js', { scope: '/card-news/guinness/' }).catch(function(){ /* 실패해도 화면은 그대로 */ });
+  }
 
   renderTabs(); renderBoard();
   var saved = load('guinness-me');
