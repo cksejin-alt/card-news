@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>천안FR 기네스 · 내 12월 실적</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="이름만 넣으면 내 리그·순위·최소 기준까지 남은 금액이 바로 나와요.">
+<!-- 카카오톡 미리보기: 주소는 모두 절대 주소여야 그림이 뜹니다 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="🏆 천안FR 기네스 · 내 12월 순위 지금 확인!">
+<meta property="og:description" content="이름만 넣으면 내 리그·순위·남은 금액이 바로 나와요">
+<meta property="og:image" content="https://cksejin-alt.github.io/card-news/guinness/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://cksejin-alt.github.io/card-news/guinness/">
+<meta name="theme-color" content="#07050A">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#F6EFE6;--mute:rgba(246,239,230,.66);--gold1:#FFF1C9;--gold2:#E9C46A;--gold3:#B8862F;--ease:cubic-bezier(0.16,1,0.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{display:flex;align-items:center;justify-content:center;min-height:100dvh;background:#07050A;color:var(--ink);
+  font-family:Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;text-align:center;
+  padding:24px max(20px,env(safe-area-inset-right)) 24px max(20px,env(safe-area-inset-left));
+  background-image:radial-gradient(ellipse 90% 50% at 0% 0%,rgba(200,16,46,.26),transparent 70%),radial-gradient(ellipse 80% 40% at 100% 100%,rgba(233,196,106,.10),transparent 70%)}
+.box{max-width:420px;width:100%;animation:rise .9s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.cup{width:92px;height:92px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#FFF1C9,#E9C46A 45%,#8a6420);box-shadow:0 0 60px -6px rgba(233,196,106,.6);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.eb{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--gold2)}
+h1{margin-top:10px;font-size:32px;font-weight:900;line-height:1.25;letter-spacing:-.03em}
+.gold{background:linear-gradient(180deg,var(--gold1),var(--gold2) 50%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st{margin-top:16px;font-size:16px;color:var(--mute);line-height:1.6;min-height:26px}
+.bar{margin:22px auto 0;width:180px;height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--gold3),var(--gold1));animation:slide 1.1s var(--ease) infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.go{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:14px 14px 14px 26px;border-radius:999px;text-decoration:none;
+  font-size:18px;font-weight:800;color:#140a0d;background:linear-gradient(180deg,var(--gold1),var(--gold2) 55%,#C99A3A);
+  box-shadow:0 0 40px -10px rgba(233,196,106,.7);transition:transform .5s var(--ease)}
+.go:active{transform:scale(.98)}
+.go span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,10,13,.12)}
+.stay{display:block;margin:18px auto 0;border:0;background:none;color:var(--mute);font:600 14px Pretendard,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="cup" aria-hidden="true">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z" fill="#140a0d" opacity=".85"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.2M17 6h2.5a2.5 2.5 0 0 1-2.6 3.2M12 13v4m-3.5 3h7l-.8-3H9.3l-.8 3Z" stroke="#140a0d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>
+  </div>
+  <div class="eb">DECEMBER 2026 · CHEONAN FR</div>
+  <h1>천안FR 기네스<br><span class="gold">내 12월 실적</span></h1>
+  <p class="st" id="st">내 실적 화면으로 이동하고 있어요</p>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <a class="go" id="go" href="#">바로 보기 <span>→</span></a>
+  <button class="stay" id="stay" type="button" hidden>카카오톡에서 그냥 볼게요</button>
+</div>
+<script>
+(function () {
+  /* 실제 조회 페이지(claude.ai). 매일 숫자가 바뀌어도 이 주소는 그대로입니다 */
+  var TARGET = 'https://claude.ai/artifact/UmcfrmRbs2YiZ3EFgss7EZ';
+  var ua = navigator.userAgent;
+  var inKakao = /KAKAOTALK/i.test(ua);
+  var go = document.getElementById('go'), st = document.getElementById('st'), stay = document.getElementById('stay');
+  go.href = TARGET;
+
+  if (!inKakao) {
+    /* 일반 브라우저: 잠깐 보여 주고 부드럽게 넘어가기 */
+    setTimeout(function () { location.replace(TARGET); }, 900);
+    return;
+  }
+
+  /* 카카오톡 안: 바깥 브라우저(크롬·사파리)로 열고, 카톡 창은 닫기 */
+  st.textContent = '인터넷 창으로 여는 중이에요';
+  var tried = false;
+  try { tried = sessionStorage.getItem('guinness.jumped') === '1'; } catch (e) { /* 기록 불가 */ }
+  stay.hidden = false;
+  stay.addEventListener('click', function () { location.href = TARGET; });
+  go.addEventListener('click', function (e) {
+    e.preventDefault();
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(TARGET);
+  });
+  if (tried) { st.textContent = '아래 버튼을 눌러 주세요'; return; }
+  try { sessionStorage.setItem('guinness.jumped', '1'); } catch (e) { /* 기록 불가 */ }
+  location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(TARGET);
+  setTimeout(function () {
+    location.href = /iPad|iPhone|iPod/i.test(ua) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
+  }, 900);
+})();
+</script>
+</body>
+</html>
