@@ -284,7 +284,10 @@ const curWeekLabel = () => { const m = INFO && INFO.meta; const w = m && (m.week
 const COL = { name:0, code:1, branch:2, team:3, cm:4, days:5, ch:6, pos:7,
   pBo:[10,12,14,16], pSav:[11,13,15,17], pAnn:18, P:20,               // 초회정산 수정P: 주차별 보장/저축, 연금, 수정P(당월)
   wk:[24,26,28,30], monthly:33 };                                     // 월납보험료 보장성 1~4주, 실적
-let PEOPLE = [], BASE = '';
+let PEOPLE = [], BASE = '', CUR_MONTH = '', HIST = null;
+const thisMonth = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; };
+const prevMonthOf = mk => { const [y,m] = mk.split('-').map(Number); const d = new Date(y, m-2, 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; };
+const prevWeekVal = (p, n) => { const h = (HIST||LS.get('hist',{}))[prevMonthOf(CUR_MONTH||thisMonth())]; const v = h && h[p.code]; return v ? Math.max(0, v[n-1]||0) : null; };
 const n0 = v => { const x = typeof v==='number' ? v : parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,'')); return isFinite(x) ? x : 0; };
 const hdr = (rows, r, c) => String((rows[r]||[])[c]==null?'':rows[r][c]).replace(/\s+/g,'');
 function parseSheet(rows, fname){
@@ -306,22 +309,31 @@ async function readFiles(files){
   files = [...files].filter(f=>/\.xlsx?$/i.test(f.name)); if (!files.length) return;
   try { await loadEngine(); } catch(e){ return; }
   if (typeof XLSX === 'undefined') { $('fileMsg').innerHTML = '<span class="warn">엑셀 읽기 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.</span>'; return; }
-  const seen = new Map(); let skipped = 0, dates = []; const errs = [];
+  let skipped = 0; const errs = [], parsed = [];
   for (const f of files){
     try {
       const wb = XLSX.read(await f.arrayBuffer(), {type:'array'});
       const ws = wb.Sheets[wb.SheetNames[0]];
       const rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:null, raw:true, blankrows:true});
       const {out, skipped:s} = parseSheet(rows, f.name); skipped += s;
-      out.forEach(p=>{ if (!seen.has(p.code)) seen.set(p.code, p); });
-      const m = f.name.match(/(?:^|[^\d])(\d{2})(\d{2})(\d{2})(?:[^\d]|$)/); if (m) dates.push(`20${m[1]}.${m[2]}.${m[3]}`);
+      const m = f.name.match(/(?:^|[^\d])(\d{2})(\d{2})(\d{2})(?:[^\d]|$)/);
+      parsed.push({out, date: m ? `20${m[1]}.${m[2]}.${m[3]}` : '', month: m ? `20${m[1]}-${m[2]}` : ''});
     } catch(e){ errs.push(e.message || String(e)); }
   }
+  // 파일 날짜로 달을 나눔: 가장 최근 달 = 이번 달 계산, 그 전 달 파일 = 지난달 기록(연속가동 시책용)으로만 저장
+  const months = parsed.map(x=>x.month).filter(Boolean).sort();
+  CUR_MONTH = months.length ? months[months.length-1] : thisMonth();
+  const cur = parsed.filter(x=>!x.month || x.month===CUR_MONTH), old = parsed.filter(x=>x.month && x.month!==CUR_MONTH);
+  const hist = LS.get('hist', {});
+  [...old, ...cur].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(x=>{ const mk = x.month || CUR_MONTH; const h = hist[mk] = hist[mk] || {}; x.out.forEach(p=>{ h[p.code] = p.wk.map(Math.round); }); });
+  Object.keys(hist).sort().slice(0, -3).forEach(k=>delete hist[k]); LS.set('hist', hist); HIST = hist;
+  const seen = new Map(); cur.forEach(x=>x.out.forEach(p=>{ if (!seen.has(p.code)) seen.set(p.code, p); }));
   if (!seen.size) { $('fileMsg').innerHTML = `<span class="warn">${esc(errs.join(' / ') || '사람 행을 찾지 못했습니다.')}</span>`; return; }
-  BASE = [...new Set(dates)].join(', ');
+  BASE = [...new Set(cur.map(x=>x.date).filter(Boolean))].join(', ');
   PEOPLE = [...seen.values()];
   PEOPLE.forEach(enrich);
-  $('fileMsg').innerHTML = `${files.length}개 파일에서 ${PEOPLE.length}명을 읽었습니다 (소계·합계 등 ${skipped}줄 제외).${errs.length?` <span class="warn">${esc(errs.join(' / '))}</span>`:''}`;
+  const oldN = old.reduce((a,x)=>a+x.out.length,0);
+  $('fileMsg').innerHTML = `${cur.length}개 파일에서 ${PEOPLE.length}명을 읽었습니다 (소계·합계 등 ${skipped}줄 제외).${old.length?` 지난달 파일 ${old.length}개(${oldN}명)는 연속가동 시책 계산용으로 기억했습니다.`:''}${errs.length?` <span class="warn">${esc(errs.join(' / '))}</span>`:''}`;
   $('settings').hidden = false;
   await computeAll();
 }
@@ -341,6 +353,8 @@ function pvOf(p){
   const weeks = (meta.weeks||[]).filter(w=>w.id!=='month');
   weeks.forEach((w,i)=>{ if (i < p.wk.length) pv[w.id+'.ins'] = String(Math.max(0, Math.round(p.wk[i]))); });
   if ($('detail').value === 'zero') (meta.inputs||[]).forEach(d=>{ if (d.defaultFrom) pv[d.key] = '0'; });
+  // 지난달 주차 실적이 필요한 입력 (예: 11~12월 연속가동의 11/23~30) → 지난달 일보에서 기억한 값
+  (meta.inputs||[]).forEach(d=>{ if (d.prevMonthWeek) { const v = prevWeekVal(p, d.prevMonthWeek); if (v!=null) pv[d.key] = String(v); } });
   return pv;
 }
 function inputOf(p){
@@ -359,6 +373,11 @@ async function computeAll(){
 ['newType','detail'].forEach(id=>$(id).addEventListener('change', ()=>{ LS.set(id, $(id).value); if (PEOPLE.length) computeAll(); }));
 
 // ===== 4) 화면 =====
+function prevStat(){
+  const d = ((INFO.meta&&INFO.meta.inputs)||[]).find(x=>x.prevMonthWeek); if (!d) return [];
+  const n = PEOPLE.filter(p=>prevWeekVal(p, d.prevMonthWeek)!=null).length;
+  return [[d.label.replace(/ 인보험 보험료$/,'')+' 실적 (지난달 일보)', n ? `${n}명 기억됨` : '없음 · 지난달 마지막 일보도 같이 올려 주세요']];
+}
 function renderStats(){
   const s = PEOPLE.reduce((a,p)=>{ a.P+=Math.max(0,p.P); a.next+=p.r.next; a.y2+=p.r.y2; if (p.P>0) a.act++; if (p.cross) a.cross++; if (p.ag) a.ag++; return a; }, {P:0,next:0,y2:0,act:0,cross:0,ag:0});
   const br = new Set(PEOPLE.map(p=>p.branch)).size;
@@ -366,7 +385,7 @@ function renderStats(){
   $('stats').innerHTML = [
     ['기준일', BASE || '파일명에 날짜 없음'], ['설계사', PEOPLE.length+'명 · '+br+'개 지점'], ['이번 달 실적 있는 사람', s.act+'명'],
     ['수정P 합계', manR(s.P)+'원'], ['익월 시책 합계 (예상)', manR(s.next)+'원'], ['2차년도 시책 합계 (예상)', manR(s.y2)+'원'],
-    ['교차FP (시책 제외)', s.cross+'명'], ['대리점 코드', s.ag+'명']
+    ['교차FP (시책 제외)', s.cross+'명'], ['대리점 코드', s.ag+'명'], ...prevStat()
   ].map(([k,v])=>`<div class="stat"><span class="k">${k}</span><b>${esc(v)}</b></div>`).join('');
   $('baseNote').textContent = `시책 기준: ${INFO.meta ? INFO.meta.title : ''} · 진행 중 ${curWeekLabel()}`;
 }
@@ -432,11 +451,12 @@ function pushGroups(){
   const max = +$('maxGap').value, g = new Map();
   filtered().forEach(p=>p.r.ops.forEach(o=>{
     if (max && o.d > max) return;
-    const key = o.hitIds.join(',') + '|' + o.key + '|' + o.target;
-    if (!g.has(key)) g.set(key, {title: o.hit.join(' + '), label: o.label, target: o.target, list: []});
-    g.get(key).list.push({p, d:o.d, gain:o.gain});
+    const key = o.key + '|' + o.target;   // 같은 목표(예: 1주차 인보험 10만)는 한 묶음. 받는 시책은 사람마다 다를 수 있음
+    if (!g.has(key)) g.set(key, {hits: [], label: o.label, target: o.target, list: []});
+    const x = g.get(key); o.hit.forEach(h=>{ if (!x.hits.includes(h)) x.hits.push(h); });
+    x.list.push({p, d:o.d, gain:o.gain});
   }));
-  return [...g.values()].map(x=>{ x.list.sort((a,b)=>a.d-b.d); x.sum = x.list.reduce((a,b)=>a+b.gain,0); return x; }).sort((a,b)=>b.list.length-a.list.length || b.sum-a.sum);
+  return [...g.values()].map(x=>{ x.title = x.hits.join(' + '); x.list.sort((a,b)=>a.d-b.d||b.gain-a.gain); x.sum = x.list.reduce((a,b)=>a+b.gain,0); return x; }).sort((a,b)=>b.list.length-a.list.length || b.sum-a.sum);
 }
 function renderPush(){
   const gs = pushGroups();
