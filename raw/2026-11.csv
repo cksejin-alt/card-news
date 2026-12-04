@@ -43,31 +43,6 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-11-29,19,일,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-11-29,19,일,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-11-29,19,일,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
-2026-11-30,5,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?v=2,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2026-11-30,5,월,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-11-30,5,월,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
-2026-11-30,7,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?v=2,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2026-11-30,7,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?v=kj1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2026-11-30,7,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?v=kj2,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2026-11-30,7,월,hub_click,0,fc,,card,1 보장 제안서,2,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
-2026-11-30,7,월,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-11-30,7,월,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
-2026-11-30,7,월,hub_lang,0,fc,ko,lang,ko,3,sytool-lang-ko,스영툴 · 언어 선택: ko
-2026-11-30,7,월,hub_lang,0,fc,ru,lang,ru,2,sytool-lang-ru,스영툴 · 언어 선택: ru
-2026-11-30,7,월,hub_lang,0,fc,vi,lang,vi,3,sytool-lang-vi,스영툴 · 언어 선택: vi
-2026-11-30,7,월,hub_lang,0,fc,zh,lang,zh,2,sytool-lang-zh,스영툴 · 언어 선택: zh
-2026-11-30,8,월,hub_click,0,fc,,card,1 보장 제안서,15,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
-2026-11-30,8,월,hub_click,0,fc,,card,2 돈되는 정보,15,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-11-30,8,월,hub_click,0,fc,,card,3 간병인보험 제안서,11,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
-2026-11-30,8,월,hub_click,0,fc,,card,4 수수료 계산기,5,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
-2026-11-30,8,월,hub_click,0,fc,,card,5 미팅 장소 추천,13,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
-2026-11-30,8,월,hub_click,0,fc,,card,6 운전자보험 제안서,13,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
-2026-11-30,8,월,hub_click,0,fc,,card,7 수술비 제안서,11,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
-2026-11-30,8,월,hub_click,0,fc,,card,8 모임 코스 짜기,17,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
-2026-11-30,8,월,hub_lang,0,fc,ko,lang,ko,4,sytool-lang-ko,스영툴 · 언어 선택: ko
-2026-11-30,8,월,hub_lang,0,fc,ru,lang,ru,3,sytool-lang-ru,스영툴 · 언어 선택: ru
-2026-11-30,8,월,hub_lang,0,fc,vi,lang,vi,4,sytool-lang-vi,스영툴 · 언어 선택: vi
-2026-11-30,8,월,hub_lang,0,fc,zh,lang,zh,4,sytool-lang-zh,스영툴 · 언어 선택: zh
 2026-11-30,9,월,hub_click,0,fc,,card,1 보장 제안서,11,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
 2026-11-30,9,월,hub_click,0,fc,,card,2 돈되는 정보,11,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-11-30,9,월,hub_click,0,fc,,card,3 간병인보험 제안서,3,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
