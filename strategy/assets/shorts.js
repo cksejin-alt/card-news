@@ -14,7 +14,7 @@
     ids: clip(q.get('s'), 80).split(',').filter(function (id) { return /^[a-z0-9-]+$/i.test(id) && Object.prototype.hasOwnProperty.call(DATA.ITEMS, id); }).slice(0, 3),
     c: clip(q.get('c'), 12), to: clip(q.get('to'), 24)
   };
-  var DUR = { hook: 4200, vs: 5200, count: 5000, stack: 5600, board: 5200, ladder: 5200, grid: 5200, steps: 5000, tally: 5000, points: 5000, checks: 4600, price: 4600, outro: 7000 };
+  var DUR = { hook: 4800, vs: 5200, count: 5000, stack: 5600, board: 5200, ladder: 5200, grid: 5200, steps: 5000, tally: 5000, points: 5000, checks: 4600, price: 4600, outro: 7000 };
   var FOOT = '사례·금액은 예시예요 · 실제 보장과 지급은 약관 기준이에요';
 
   /* ---------- 글자 도우미 ---------- */
@@ -44,7 +44,7 @@
   }
   /* 슬롯머신 숫자: 숫자는 돌아가는 띠, 나머지 글자는 그대로 */
   function reel(str) {
-    var h = '';
+    var h = '<span class="nv">';
     String(str).split('').forEach(function (ch) {
       if (/\d/.test(ch)) {
         var strip = ''; for (var i = 0; i < 20; i++) strip += '<i>' + (i % 10) + '</i>';
@@ -53,14 +53,16 @@
       else if (/[가-힣]/.test(ch)) h += '<span class="rc rc--k">' + esc(ch) + '</span>';
       else h += '<span class="rc">' + esc(ch) + '</span>';
     });
-    return h;
+    return h + '</span>';
   }
+  /* 금액은 처음엔 안 보이다가(at초까지), 나타나면서 0부터 굴러 올라가 정확한 금액에서 멈춘다 (캡틴 2026-12-05) */
   function spin(root, at) {
     var strips = root.querySelectorAll('.rl b');
-    strips.forEach(function (b, k) {
-      var d = Number(b.getAttribute('data-d'));
+    var nums = root.classList.contains('num') ? [root] : Array.prototype.slice.call(root.querySelectorAll('.num'));
+    nums.forEach(function (n) { n.style.animation = 'none'; void n.offsetWidth; n.style.animation = 'numIn .25s ease ' + at.toFixed(2) + 's both'; });
+    strips.forEach(function (b) {
       b.style.transition = 'none';
-      b.style.transform = 'translateY(-' + Math.floor(Math.random() * 10) + 'em)';
+      b.style.transform = 'translateY(0)';
     });
     void root.offsetWidth;
     strips.forEach(function (b, k) {
@@ -74,6 +76,16 @@
     if (Math.abs(r * 10 - Math.round(r * 10)) < 1e-6) return (Math.round(r * 10) / 10) + '배';
     return '약 ' + (r >= 10 ? Math.floor(r) : Math.floor(r * 10) / 10) + '배';
   }
+  /* 돈 터지기: 금화(₩)·지폐가 at초에 x·y(%) 지점에서 터져 나와 떨어진다 */
+  function money(at, x, y, n) {
+    var h = '', k;
+    for (k = 0; k < (n || 16); k++) {
+      var a = (k / (n || 16)) * Math.PI * 2 + (k % 3) * 0.4, sp = 18 + (k * 37 % 22);
+      h += '<i class="' + (k % 4 === 3 ? 'bill' : 'coin') + '"' + st({ left: x + '%', top: y + '%', '--t': (at + (k % 5) * 0.03).toFixed(2) + 's',
+        '--dx': Math.round(Math.cos(a) * sp) + 'vmin', '--up': Math.round(-Math.abs(Math.sin(a)) * sp - 8) + 'vmin', '--down': Math.round(30 + (k * 13 % 25)) + 'vmin', '--r': ((k * 47 % 360) - 180) + 'deg' }) + '>' + (k % 4 === 3 ? '' : '₩') + '</i>';
+    }
+    return '<div class="money">' + h + '</div>';
+  }
   function U(n, u) { return '<span class="num">' + reel(n) + (u ? '<small>' + esc(u) + '</small>' : '') + '</span>'; }
 
   /* ---------- 장면 그리기 (각자 html · 시간 · 들어올 때 할 일) ---------- */
@@ -85,19 +97,25 @@
       var mz = Math.max(18, Math.min(44, Math.floor((86 - unitW) / Math.max(1, w))));
       var sparks = ''; for (var i = 0; i < 12; i++) { var ang = i / 12 * Math.PI * 2; sparks += '<i class="spark"' + st({ left: '40%', top: '45%', '--x': Math.round(Math.cos(ang) * 46) + 'vmin', '--yy': Math.round(Math.sin(ang) * 36) + 'vmin' }) + '></i>'; }
       var toLine = V.to ? (idx === 0 ? V.to + '님, 혹시 알고 계셨어요?' : V.to + '님, 하나 더 있어요') : '';
-      var html = '<span class="kick a pop" style="--d:0"></span>' +
+      var graph = '<div class="hgraph">' + [18, 30, 44, 62, 88].map(function (v, i) { return '<i' + st({ '--h': v + '%', '--d': (0.2 + i * 0.28).toFixed(2) }) + '></i>'; }).join('') + '</div>';
+      var html = graph + (n ? money(1.75, 42, 50, 18) : '') + '<span class="kick a pop" style="--d:0"></span>' +
         (toLine ? '<p class="hook__foot a" style="--d:.05;color:#fff;font-size:calc(var(--u)*4.4)"></p>' : '') +
         '<p class="hook__pre a" style="--d:.1">' + rich(h.pre) + '</p>' +
-        (n ? '<div class="mega"' + st({ '--land': 1.3, '--mz': mz }) + '><div class="rays"></div>' + sparks +
+        (n ? '<div class="mega"' + st({ '--land': 1.75, '--mz': mz }) + '><div class="rays"></div>' + sparks +
           (h.lead ? '<span class="lead">' + esc(h.lead) + '</span>' : '') +
           '<span class="nu"><span class="n num">' + reel(n) + '</span>' + (h.unit ? '<span class="unit">' + esc(h.unit) + '</span>' : '') + '</span></div>' : '') +
-        cap(h.cap, n ? 1.45 : 0.3) +
-        (h.foot ? '<p class="hook__foot a" style="--d:2">' + esc(h.foot) + '</p>' : '') +
+        cap(h.cap, n ? 1.95 : 0.3) +
+        (h.foot ? '<p class="hook__foot a" style="--d:2.5">' + esc(h.foot) + '</p>' : '') +
         (it.img ? '<img class="sticker" alt="" src="assets/img/' + esc(it.img) + '.webp">' : '');
       return { html: html, dur: DUR.hook, fill: function (el) {
         el.querySelector('.kick').textContent = it.tag + (total > 1 ? '  ' + (idx + 1) + '/' + total : '');
         if (toLine) el.querySelector('.hook__foot').textContent = toLine;
-      }, enter: function (el) { spin(el, 0.3); } };
+      }, enter: function (el) {
+        var m = el.querySelector('.mega'); if (!m) return;
+        spin(m, 0.65);
+        /* 단위(만원·억 등)는 숫자가 멈추는 순간에 붙는다 */
+        var u = m.querySelector('.unit'); if (u) { u.style.animation = 'none'; void u.offsetWidth; u.style.animation = 'numIn .2s ease 1.7s both'; }
+      } };
     },
     vs: function (s) {
       var a = size(s.L.n), b = size(s.R.n), mx = Math.max(a, b) || 1;
@@ -109,7 +127,7 @@
         return '<div class="col ' + cls + '" style="--d:' + d + '">' + (cls === 'r' ? inBadge : '') + '<div class="col__v num">' + reel(x.n) + (x.u ? '<small>' + esc(x.u) + '</small>' : '') + '</div>' +
           '<div class="col__bar" style="--h:' + hh(size(x.n)) + ';--d:' + d + '"></div><div class="col__l">' + rich(x.l) + '</div></div>';
       }
-      return { html: cap(s.cap, 0) + '<div class="vs">' + col(s.L, 'l', 0.7) + col(s.R, 'r', 1.4) + '</div>' +
+      return { html: cap(s.cap, 0) + (s.low ? '' : money(2.3, 74, 42, 14)) + '<div class="vs">' + col(s.L, 'l', 0.7) + col(s.R, 'r', 1.4) + '</div>' +
         (badge && !inBadge ? '<div class="badge badge--' + (a <= b ? 'l' : 'r') + '" style="--d:2.5">' + esc(badge) + '</div>' : '') + (s.note ? '<p class="note a" style="--d:2.8">' + rich(s.note) + '</p>' : ''),
         enter: function (el) { spin(el.querySelector('.col.l'), 0.7); spin(el.querySelector('.col.r'), 1.4); } };
     },
@@ -121,7 +139,7 @@
     stack: function (s) {
       var mx = Math.max.apply(null, s.parts.map(function (p) { return size(p.n) || 1; }));
       var n = s.parts.length, last = 0.4 + n * 0.5;
-      return { html: cap(s.cap, 0) + '<div class="tower">' + s.parts.map(function (p, i) {
+      return { html: cap(s.cap, 0) + money(last + 0.9, 70, 80, 16) + '<div class="tower">' + s.parts.map(function (p, i) {
         return '<div class="blk a drop"' + st({ '--d': 0.4 + i * 0.5, '--f': (1 + (size(p.n) || 1) / mx * 3).toFixed(2) }) + '><span>' + rich(p.l) + '</span>' + U((i ? '+' : '') + p.n, p.u) + '</div>';
       }).join('') + '</div><div class="total a pop" style="--d:' + last + '"><span>' + esc(s.total.l) + '</span>' + U(s.total.n, s.total.u) + '</div>' +
         (s.note ? '<p class="note a" style="--d:' + (last + 0.8) + '">' + rich(s.note) + '</p>' : ''),
@@ -222,8 +240,182 @@
     } };
   }
 
+  /* ---------- 효과음 (녹음 파일 없이 브라우저가 직접 만드는 소리 · 영화 예고편 느낌) ----------
+   * 모든 소리는 넓은 홀 잔향(리버브)을 거치고, 마지막에 소리 크기를 고르게 다듬는다(컴프레서).
+   * 휴대폰은 사람이 한 번 눌러야 소리를 낼 수 있어서, '소리 켜기'를 누르면 처음부터 다시 재생한다. */
+  var AC = null, master = null, revIn = null, sound = false, noiseBuf = null, nextBeat = 0, beatN = 0;
+  var PAD = [[174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392], [164.81, 196, 246.94, 293.66], [220, 261.63, 329.63, 392]]; /* Fmaj7 · G · Em7 · Am7 */
+  function ac() {
+    if (!AC) {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+      AC = new C();
+      var comp = AC.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 14; comp.ratio.value = 3.5; comp.attack.value = 0.004; comp.release.value = 0.3;
+      var air = AC.createBiquadFilter(); air.type = 'lowpass'; air.frequency.value = 11000;
+      master = AC.createGain(); master.gain.value = 0.85;
+      master.connect(air); air.connect(comp); comp.connect(AC.destination);
+      /* 홀 잔향: 2.8초 동안 줄어드는 양쪽(스테레오) 잡음으로 만든 울림 */
+      var len = Math.floor(AC.sampleRate * 2.8), ir = AC.createBuffer(2, len, AC.sampleRate);
+      for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      var rev = AC.createConvolver(); rev.buffer = ir;
+      var revLo = AC.createBiquadFilter(); revLo.type = 'highpass'; revLo.frequency.value = 180;
+      var revOut = AC.createGain(); revOut.gain.value = 0.38;
+      revIn = AC.createGain(); revIn.connect(revLo); revLo.connect(rev); rev.connect(revOut); revOut.connect(comp);
+    }
+    if (AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  /* 소리 → (좌우 위치) → 원음 + 잔향으로 보내기 */
+  function out(node, wet, pan, t, dur, sweep) {
+    var p = node;
+    if (AC.createStereoPanner && (pan != null || sweep)) {
+      var sp = AC.createStereoPanner();
+      if (sweep) { sp.pan.setValueAtTime(-0.85, t); sp.pan.linearRampToValueAtTime(0.85, t + dur); } else sp.pan.value = pan;
+      node.connect(sp); p = sp;
+    }
+    p.connect(master);
+    if (wet) { var w = AC.createGain(); w.gain.value = wet; p.connect(w); w.connect(revIn); }
+  }
+  function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+  /* 기본 음 (o: a 올라오는 시간 · lp/lp1 밝기 변화 · detune · wet 잔향 · pan 좌우) */
+  function tone(type, f0, f1, t, dur, peak, o) {
+    o = o || {};
+    var osc = AC.createOscillator(), g = AC.createGain(), a = o.a || 0.006;
+    osc.type = type; osc.frequency.setValueAtTime(f0, t); if (f1) osc.frequency.exponentialRampToValueAtTime(f1, t + a + dur);
+    if (o.detune) osc.detune.value = o.detune;
+    env(g, t, a, peak, dur);
+    if (o.lp) {
+      var f = AC.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = o.q || 0.7;
+      f.frequency.setValueAtTime(o.lp, t); if (o.lp1) f.frequency.exponentialRampToValueAtTime(o.lp1, t + a + dur);
+      osc.connect(f); f.connect(g);
+    } else osc.connect(g);
+    out(g, o.wet || 0, o.pan, t, a + dur);
+    osc.start(t); osc.stop(t + a + dur + 0.1);
+  }
+  /* 유리 종소리 (FM 합성) */
+  function bell(fc, ratio, index, t, dur, peak, o) {
+    o = o || {};
+    var car = AC.createOscillator(), mod = AC.createOscillator(), mg = AC.createGain(), g = AC.createGain();
+    car.frequency.value = fc; mod.frequency.value = fc * ratio;
+    mg.gain.setValueAtTime(fc * index, t); mg.gain.exponentialRampToValueAtTime(fc * 0.02, t + dur * 0.7);
+    mod.connect(mg); mg.connect(car.frequency);
+    env(g, t, 0.003, peak, dur); car.connect(g);
+    out(g, o.wet == null ? 0.5 : o.wet, o.pan, t, dur);
+    car.start(t); mod.start(t); car.stop(t + dur + 0.1); mod.stop(t + dur + 0.1);
+  }
+  /* 바람·잡음 */
+  function hiss(t, dur, peak, type, f0, f1, q, o) {
+    o = o || {};
+    if (!noiseBuf) { noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); var dd = noiseBuf.getChannelData(0); for (var i = 0; i < dd.length; i++) dd[i] = Math.random() * 2 - 1; }
+    var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), a = o.a || 0.01;
+    s.buffer = noiseBuf; s.loop = true;
+    f.type = type; f.Q.value = q || 0.7; f.frequency.setValueAtTime(f0, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + a + dur);
+    env(g, t, a, peak, dur); s.connect(f); f.connect(g);
+    out(g, o.wet || 0, o.pan, t, a + dur, o.sweep);
+    s.start(t); s.stop(t + a + dur + 0.1);
+  }
+  /* 따뜻한 화음 (톱니파 2개를 살짝 어긋나게 겹치고 어둡게 걸러 부드럽게) */
+  function pad(freqs, t, a, dur, peak, lp, wet) {
+    freqs.forEach(function (f) {
+      [-7, 7].forEach(function (dt) { tone('sawtooth', f, 0, t, dur, peak, { a: a, lp: lp, detune: dt, wet: wet, pan: dt / 14 }); });
+    });
+  }
+  /* 녹음된 효과음 (Mixkit 효과음 무료 조건 · assets/sfx/) — 파일마다 소리가 터지는 지점(off)과 크기(gain)를 맞춰 둠
+   * impact: 0.85초부터 차오르다 2.15초에 가장 큼 · riser: 2.45초에 가장 큼 · glitter: 1.05초 · whoosh: 1.05초 · drum: 0.15초 */
+  var SAMP = {}, sampLoad = null;
+  var SFILES = ['impact', 'drum', 'whoosh', 'swoosh', 'glitter', 'riser', 'coin', 'click', 'chimes', 'bell'];
+  function loadSamples() {
+    if (sampLoad) return sampLoad;
+    sampLoad = Promise.all(SFILES.map(function (n) {
+      return fetch('assets/sfx/' + n + '.mp3').then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (res, rej) { AC.decodeAudioData(b, res, rej); }); })
+        .then(function (buf) { SAMP[n] = buf; })['catch'](function () { /* 못 받으면 만든 소리로 대신 */ });
+    }));
+    return sampLoad;
+  }
+  function samp(n, t, o) {
+    o = o || {}; var b = SAMP[n]; if (!b) return false;
+    var s = AC.createBufferSource(), g = AC.createGain(), gain = o.gain || 1, off = o.off || 0;
+    var dur = Math.min(o.dur || 99, b.duration - off); if (dur <= 0.02) return false;
+    s.buffer = b; if (o.rate) s.playbackRate.value = o.rate;
+    g.gain.setValueAtTime(gain, t); g.gain.setValueAtTime(gain, t + Math.max(0.01, dur - 0.15)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    s.connect(g); out(g, o.wet || 0, o.pan, t, dur);
+    s.start(t, off, dur + 0.02);
+    return true;
+  }
+  var SYN = {
+    whoosh: function (t) { hiss(t, 0.42, 0.2, 'bandpass', 160, 2600, 0.8, { a: 0.16, wet: 0.45, sweep: true }); },
+    boom: function (t) { tone('sine', 64, 30, t, 1.5, 0.95, { wet: 0.12 }); hiss(t, 0.7, 0.32, 'lowpass', 2400, 110, 0.6, { wet: 0.65 }); },
+    bell: function (t, p) { bell(1318.5 * (p || 1), 3.5, 2.2, t, 1.6, 0.12, { wet: 0.6 }); }
+  };
+  var SFX = {
+    /* 캡틴: '쓰윽' 전환 소리 별로 → 장면 전환·금액판 줄 소리는 뺌 (2026-12-05) */
+    whoosh: function () {},
+    swish: function () {},
+    /* 캡틴: '자동차 바퀴' 같은 클릭·엔진 소리 말고 맑은 소리로 (2026-12-05) */
+    pop: function (t, p) { bell(1567.98 * (p || 1), 2, 0.5, t, 0.4, 0.05, { wet: 0.45 }); },
+    tick: function (t) { bell(2637, 2, 0.4, t, 0.3, 0.025, { wet: 0.5 }); },
+    /* 숫자가 굴러갈 때: 맑은 종소리가 계단처럼 올라감 (도레미솔라 · 5음계) */
+    spin: function (t, len) {
+      len = len || 1; var P = [1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32, 2637.02], n = Math.max(5, Math.round(8 * len));
+      for (var i = 0; i < n; i++) bell(P[i % P.length], 2, 0.6, t + i * (len * 0.85 / n), 0.45, 0.028 + i * 0.004, { wet: 0.55, pan: (i % 2 ? 0.3 : -0.3) });
+    },
+    /* 첫 장면: 숫자가 돌기 시작할 때 틀면 1초 뒤(숫자가 꽂히는 순간) 가장 크게 터진다 */
+    build: function (t) { samp('impact', t, { off: 1.15, dur: 3.6, gain: 0.85, wet: 0.15 }) || SYN.boom(t + 1); },
+    boom: function (t) { samp('impact', t, { off: 2.05, dur: 2.4, gain: 0.85, wet: 0.15 }) || SYN.boom(t); },
+    ding: function (t) { samp('glitter', t, { off: 0.8, dur: 0.95, gain: 2.2, wet: 0.35 }); SYN.bell(t); },
+    kaching: function (t) { samp('coin', t, { gain: 1.5, wet: 0.25 }) || SYN.bell(t, 1.6); },
+    stamp: function (t) { samp('drum', t, { off: 0.1, dur: 1.3, gain: 0.9, wet: 0.2 }) || SYN.boom(t); },
+    rise: function (t, dur) {
+      dur = dur || 1; var P = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+      P.forEach(function (f, i) { bell(f, 2, 0.8, t + i * (dur / P.length), 0.6, 0.035 + i * 0.006, { wet: 0.55 }); });
+      pad([261.63, 392, 523.25], t, dur * 0.8, 0.4, 0.008, 1400, 0.6);
+    },
+    thud: function (t) { samp('drum', t, { off: 0.1, dur: 0.55, gain: 0.5, rate: 1.25 }); },
+    tada: function (t) {
+      samp('chimes', t, { gain: 0.8, wet: 0.35 }) || SYN.bell(t);
+      samp('impact', t, { off: 2.05, dur: 1.6, gain: 0.35 });
+      pad([261.63, 329.63, 392, 493.88, 587.33], t, 0.025, 1.9, 0.016, 2000, 0.6);
+    },
+    money: function (t) { samp('coin', t, { gain: 1.3, wet: 0.3 }); bell(2093, 2, 0.7, t + 0.02, 1.1, 0.07, { wet: 0.6, pan: -0.3 }); bell(2637.02, 2, 0.7, t + 0.09, 1.1, 0.06, { wet: 0.6, pan: 0.3 }); },
+    check: function (t) { samp('bell', t, { gain: 0.45, dur: 0.8, wet: 0.2 }) || SYN.bell(t, 0.6); }
+  };
+  function play(name, arg) { if (!sound || !ac() || !SFX[name]) return; try { SFX[name](AC.currentTime + 0.01, arg); } catch (e) { /* 소리 실패는 무시 */ } }
+  /* 배경음: 4초마다 바뀌는 따뜻한 화음 + 1초마다 아주 낮은 심장박동 같은 저음 */
+  function beat() {
+    if (!sound || paused || !AC) return;
+    if (nextBeat < AC.currentTime) nextBeat = AC.currentTime + 0.05;
+    while (nextBeat < AC.currentTime + 0.3) {
+      var t = nextBeat, step = beatN % 16;
+      if (step === 0) { var ch = PAD[(beatN / 16) % PAD.length]; pad(ch, t, 1.1, 3.6, 0.011, 950, 0.65); tone('sine', ch[0] / 2, 0, t, 3.4, 0.07, { a: 0.6 }); }
+      if (beatN % 4 === 0) tone('sine', 58, 40, t, 0.32, 0.2, { lp: 260 });
+      if (beatN % 4 === 2) hiss(t, 0.05, 0.012, 'highpass', 8500, 0, 0.7, { wet: 0.2 });
+      nextBeat += 0.25; beatN++;
+    }
+  }
+  /* 장면 종류별 소리 시점 (초) — 위 장면 그리기의 움직임 시간과 맞춘 것 */
+  function cues(kind, spec, html) {
+    var c = [], i;
+    if (kind === 'hook') return spec.num ? [[0.2, 'rise', 1.4], [0.65, 'spin', 1.1], [0.75, 'build'], [1.76, 'money'], [1.78, 'ding']] : [[0.3, 'pop']];
+    if (kind === 'outro') return [[0.15, 'pop'], [0.7, 'pop', 1.3], [1.4, 'check']];
+    switch (spec.t) {
+      case 'vs': c = [[0.7, 'rise', 1], [1.4, 'rise', 1.1], [2.3, spec.low ? 'ding' : 'money']]; if (html.indexOf('class="badge') > -1) c.push([2.5, 'stamp']); break;
+      case 'count': for (i = 0; i < Math.min(3, spec.items.length); i++) { c.push([0.6 + i * 0.6, 'spin', 0.7], [1.45 + i * 0.6, 'ding']); } break;
+      case 'stack': for (i = 0; i < spec.parts.length; i++) c.push([0.85 + i * 0.5, 'thud']); c.push([0.75 + spec.parts.length * 0.5, 'tada'], [1.3 + spec.parts.length * 0.5, 'money']); break;
+      case 'board': for (i = 0; i < Math.min(5, spec.rows.length); i++) c.push([0.5 + i * 0.4, 'swish'], [1.4 + i * 0.4, 'tick']); if (spec.hl != null) c.push([1.5 + spec.hl * 0.4, 'ding']); break;
+      case 'ladder': for (i = 0; i < spec.rows.length; i++) c.push([0.85 + i * 0.55, 'rise', 0.9], [1.75 + i * 0.55, 'ding']); break;
+      case 'grid': var k = 0; spec.rows.forEach(function (r) { r.cells.forEach(function (v) { if (parseFloat(v) < 100) c.push([0.6 + k * 0.16, 'tick']); k++; }); }); c.push([2.4, 'stamp'], [2.5, 'ding']); break;
+      case 'steps': for (i = 0; i < Math.min(4, spec.items.length); i++) c.push([0.5 + i * 0.55, 'pop', 1 + i * 0.15]); break;
+      case 'tally': for (i = 0; i < spec.items.length; i++) c.push([0.9 + i * 0.52, 'pop', 1 + i * 0.12]); c.push([0.95 + (spec.items.length - 1) * 0.52, 'ding']); break;
+      case 'points': for (i = 0; i < spec.items.length; i++) c.push([0.5 + i * 0.45, 'pop', 1 + i * 0.1]); break;
+      case 'checks': for (i = 0; i < Math.min(3, spec.items.length); i++) c.push([0.8 + i * 0.5, 'check']); break;
+      case 'price': c = [[0.3, 'swish'], [0.9, 'spin', 1], [1.9, 'kaching']]; break;
+    }
+    return c;
+  }
+
   /* ---------- 재생 ---------- */
-  var stage = document.getElementById('stage'), S = [], cur = -1, t0 = 0, elapsed = 0, paused = false, fills = [], flash;
+  var stage = document.getElementById('stage'), S = [], cur = -1, t0 = 0, elapsed = 0, paused = false, fills = [], flash, sndBtn;
 
   function make(kind, spec, it, idx, total) {
     var r = kind === 'hook' ? T.hook(spec, it, idx, total) : kind === 'outro' ? outro() : (T[spec.t] ? T[spec.t](spec) : null);
@@ -231,7 +423,8 @@
     var el = document.createElement('section'); el.className = 'sc sc--' + (kind === 'hook' ? 'hook' : kind === 'outro' ? 'cta' : spec.t);
     el.innerHTML = r.html;
     if (r.fill) r.fill(el);
-    return { el: el, dur: r.dur || DUR[spec && spec.t] || 5000, enter: r.enter, timed: r.timed || [], hook: kind === 'hook', outro: kind === 'outro' };
+    var sfx = cues(kind, spec || {}, r.html).map(function (q) { return { at: q[0] * 1000, fn: function () { play(q[1], q[2]); } }; });
+    return { el: el, dur: r.dur || DUR[spec && spec.t] || 5000, enter: r.enter, timed: (r.timed || []).concat(sfx), hook: kind === 'hook', outro: kind === 'outro' };
   }
 
   function go(i) {
@@ -243,6 +436,7 @@
     s.timed.forEach(function (x) { x.done = false; });
     if (s.enter) s.enter(s.el);
     flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+    play('whoosh');
     cur = i; elapsed = 0; t0 = performance.now();
     stage.classList.toggle('end', !!s.outro);
     fills.forEach(function (f, k) { f.style.width = k < i ? '100%' : '0'; });
@@ -251,6 +445,7 @@
   function tick(now) {
     requestAnimationFrame(tick);
     if (paused || cur < 0) return;
+    beat();
     var s = S[cur], e = elapsed + (now - t0);
     s.timed.forEach(function (x) { if (!x.done && e >= x.at) { x.done = true; x.fn(s.el); } });
     if (fills[cur]) fills[cur].style.width = Math.min(100, e / s.dur * 100) + '%';
@@ -263,12 +458,13 @@
   }
   function controls() {
     var downAt = 0, holdT = 0, held = false;
-    stage.addEventListener('pointerdown', function () {
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.target.closest('.snd')) return;
       downAt = Date.now(); held = false;
       holdT = setTimeout(function () { held = true; pause(true); }, 220);
     });
     stage.addEventListener('pointerup', function (ev) {
-      if (!downAt) return;
+      if (!downAt || ev.target.closest('.snd')) return;
       clearTimeout(holdT); downAt = 0;
       if (held) { pause(false); return; }
       var r = stage.getBoundingClientRect();
@@ -310,8 +506,19 @@
     flash = document.createElement('div'); flash.className = 'flash';
     var foot = document.createElement('p'); foot.className = 'foot'; foot.textContent = FOOT;
     var tip = document.createElement('p'); tip.className = 'tip'; tip.textContent = '누르면 넘어가요 · 꾹 누르면 멈춰요';
+    /* 소리 켜기 버튼: 켜면 처음부터 소리와 함께 다시 */
+    sndBtn = document.createElement('button'); sndBtn.type = 'button'; sndBtn.className = 'snd'; sndBtn.setAttribute('data-track', 'sound');
+    function sndLabel() { sndBtn.textContent = sound ? '🔊 소리 끄기' : '🔇 눌러서 소리 켜기'; sndBtn.classList.toggle('is-on', sound); }
+    sndLabel();
+    if (!(window.AudioContext || window.webkitAudioContext)) sndBtn.hidden = true;
+    sndBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      sound = !sound;
+      if (sound) { ac(); nextBeat = 0; beatN = 0; sndBtn.textContent = '🔊 소리 준비 중…'; var started = false; var startNow = function () { if (started) return; started = true; sndLabel(); go(0); }; loadSamples().then(startNow); setTimeout(startNow, 2000); } else sndLabel();
+      sndBtn.blur();
+    });
     S.forEach(function (s) { stage.appendChild(s.el); });
-    [bar, head, flash, foot, tip].forEach(function (x) { stage.appendChild(x); });
+    [bar, head, flash, foot, tip, sndBtn].forEach(function (x) { stage.appendChild(x); });
     document.title = (V.to ? V.to + '님 · ' : '') + V.ids.map(function (id) { return DATA.ITEMS[id].tag; }).join(' · ') + ' 쇼츠';
 
     controls();
