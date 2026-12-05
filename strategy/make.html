@@ -97,6 +97,16 @@
     .hint { font-size: 14.5px; color: var(--text2); margin: 12px 0 0; line-height: 1.7; }
     .empty { font-size: 15px; color: var(--mute); padding: 14px; border-radius: 14px; background: var(--paper); }
 
+    .shorts { margin-top: 18px; padding: 16px; border-radius: 20px; background: #16140F; color: #fff; }
+    .shorts__h { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+    .shorts__h small { font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E11D2A; }
+    .shorts__p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.72); }
+    .shorts .btns { margin-top: 0; }
+    .shorts .btn--sh { grid-column: 1 / -1; background: #FFD43B; color: #16140F; }
+    .shorts .btn--vd { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); font-size: 15px; }
+    .shorts .btn--vd:only-child, .shorts .btn--vd:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .shorts__vids { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    @media (max-width: 520px) { .shorts__vids { grid-template-columns: 1fr; } }
     .preview { position: sticky; top: 24px; }
     .phone { position: relative; width: 100%; aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 12px; background: var(--ink); box-shadow: 0 40px 80px -30px rgba(22,20,15,.55), inset 0 0 0 2px #2A2620; }
     .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 34px; background: var(--sand); }
@@ -153,6 +163,14 @@
             <button type="button" class="btn btn--main" id="copyMsg"><iconify-icon icon="solar:chat-round-line-linear"></iconify-icon><span>카톡 보낼 문장 + 링크 복사</span></button>
             <a class="btn btn--line" id="open" href="#" target="_blank" rel="noopener"><iconify-icon icon="solar:square-top-down-linear"></iconify-icon>새 창에서 보기</a>
             <button type="button" class="btn btn--line" id="reset"><iconify-icon icon="solar:restart-linear"></iconify-icon>고객 정보 지우기</button>
+          </div>
+          <div class="shorts" id="shorts">
+            <p class="shorts__h"><iconify-icon icon="solar:clapperboard-play-bold"></iconify-icon>쇼츠 영상으로 보내기 <small>NEW</small></p>
+            <p class="shorts__p">금액이 움직이며 나오는 세로 영상이에요. 링크로 보내거나, 영상 파일을 받아 카톡에 바로 올릴 수 있어요. 영상 파일에는 고객 이름이 들어가지 않아요.</p>
+            <div class="btns">
+              <button type="button" class="btn btn--sh" id="copyShorts"><iconify-icon icon="solar:link-round-bold"></iconify-icon>쇼츠 링크 복사</button>
+            </div>
+            <div class="shorts__vids" id="vids"></div>
           </div>
           <p class="hint">컨설턴트 이름·전화번호는 이 기기에만 기억돼요. 고객 성함은 링크에만 들어가고 따로 저장하지 않아요.</p>
         </div>
@@ -268,6 +286,36 @@
       return `${n}, 안녕하세요. ${c}${body} 편하게 보시고 궁금한 점은 언제든 물어보세요.\n`;
     }
 
+    // 쇼츠 화면 링크 (shorts.html, 최대 3개) · 카톡용 공용 영상 (video/담보.언어.mp4)
+    const VPRE = { '': '이달의보장_', zh: '本月保障_', vi: 'BaoHiem_', ru: 'Strahovka_' };
+    function shortsLink(v) {
+      if (!picked.length) return '';
+      const u = new URL('shorts.html', location.href);
+      u.searchParams.set('s', picked.slice(0, 3).join(','));
+      if (v.c) u.searchParams.set('c', v.c);
+      if (v.to) u.searchParams.set('to', v.to);
+      if (v.l) u.searchParams.set('l', v.l);
+      return u.toString();
+    }
+    const vidOk = {};
+    function drawVids(v) {
+      const box = $('vids'); box.textContent = '';
+      picked.forEach((id) => {
+        const it = DATA.ITEMS[id]; const src = `video/${id}${v.l ? '.' + v.l : ''}.mp4`;
+        const a = document.createElement('a');
+        a.className = 'btn btn--vd'; a.href = src;
+        a.download = VPRE[v.l || ''] + (v.l ? id : String(it.tag).replace(/[^p{L}p{N}]+/gu, '')) + '.mp4';
+        a.innerHTML = '<iconify-icon icon="solar:download-minimalistic-bold"></iconify-icon>';
+        a.append(picked.length > 1 ? `영상 받기 · ${it.tag}` : '카톡용 영상 받기');
+        if (vidOk[src] === false) a.classList.add('is-off');
+        box.appendChild(a);
+        if (vidOk[src] === undefined && location.protocol !== 'file:') {
+          vidOk[src] = null;
+          fetch(src, { method: 'HEAD' }).then((r) => { vidOk[src] = r.ok; if (!r.ok) render(); }).catch(() => { vidOk[src] = null; });
+        }
+      });
+    }
+
     let timer = null; let lastLink = '';
     function render() {
       const v = state();
@@ -276,6 +324,8 @@
       ['copyLink', 'copyMsg', 'share'].forEach((id) => { $(id).disabled = !link; });
       $('open').classList.toggle('is-off', !link);
       $('open').href = link || '#';
+      $('copyShorts').disabled = !link;
+      drawVids(v);
       drawTalk();
       $('telWarn').hidden = !link || v.p.length >= 9;
       clearTimeout(timer);
@@ -304,6 +354,10 @@
       render();
     }));
     $('copyLink').addEventListener('click', async () => { const ok = await copy(buildLink(state())); toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요'); });
+    $('copyShorts').addEventListener('click', async () => {
+      const v = state(); const ok = await copy(shortsLink(v));
+      toast(ok ? (picked.length > 3 ? '쇼츠는 앞의 3개까지만 들어가요. 링크를 복사했어요' : '쇼츠 링크를 복사했어요') : '복사가 안 됐어요');
+    });
     $('copyMsg').addEventListener('click', async () => { const v = state(); const ok = await copy(greeting(v) + buildLink(v)); toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요'); });
     if (typeof navigator.share === 'function') {
       $('share').hidden = false;
