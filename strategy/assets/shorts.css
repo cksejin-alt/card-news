@@ -403,3 +403,10 @@ body { font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; co
 /* 끝 장면: 영상 받기 버튼은 점검표 바로 아래, 맨 아래는 소리 버튼 자리 비우기 */
 .sc--cta { padding-bottom: calc(max(calc(var(--u) * 3), env(safe-area-inset-bottom)) + calc(var(--u) * 21)); }
 .rec .sc--cta { padding-bottom: calc(var(--u) * 10); }
+
+/* ---------- 위쪽에 늘 보이는 [📥 영상] 받기 ---------- */
+.hdl { margin-left: auto; flex: none; font-size: calc(var(--u) * 3.1); font-weight: 900; color: #191600; background: #FEE500; text-decoration: none;
+  padding: calc(var(--u) * .9) calc(var(--u) * 2.6); border-radius: 999px; box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,.4); pointer-events: auto; }
+.hdl + em { margin-left: calc(var(--u) * 1.6); }
+.head { pointer-events: none; }
+.head .hdl { pointer-events: auto; }

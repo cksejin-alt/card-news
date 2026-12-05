@@ -419,7 +419,12 @@
   }
 
   /* ---------- 재생 ---------- */
-  var stage = document.getElementById('stage'), S = [], cur = -1, t0 = 0, elapsed = 0, paused = false, fills = [], flash, sndBtn;
+  var stage = document.getElementById('stage'), S = [], cur = -1, t0 = 0, elapsed = 0, paused = false, fills = [], flash, sndBtn, dlTop;
+  function setDl(id) {
+    if (!dlTop || !id) return;
+    dlTop.href = 'video/' + id + '.mp4';
+    dlTop.setAttribute('download', '이달의보장_' + DATA.ITEMS[id].tag.replace(/[^가-힣A-Za-z0-9]+/g, '') + '.mp4');
+  }
 
   function make(kind, spec, it, idx, total) {
     var r = kind === 'hook' ? T.hook(spec, it, idx, total) : kind === 'outro' ? outro() : (T[spec.t] ? T[spec.t](spec) : null);
@@ -442,6 +447,7 @@
     flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
     play('whoosh');
     cur = i; elapsed = 0; t0 = performance.now();
+    if (s.item) setDl(s.item);
     stage.classList.toggle('end', !!s.outro);
     fills.forEach(function (f, k) { f.style.width = k < i ? '100%' : '0'; });
     if (window.sytrack) { if (s.hook && s.id) window.sytrack('pick', 'short-' + s.id); if (s.outro) window.sytrack('pick', 'short-end'); }
@@ -534,8 +540,8 @@
     if (!V.ids.length) { stage.insertAdjacentHTML('beforeend', '<p class="missing">쇼츠를 찾지 못했어요.<br>받으신 링크를 다시 눌러 보시거나 담당 컨설턴트에게 물어봐 주세요.</p>'); return; }
     V.ids.forEach(function (id, i) {
       var it = DATA.ITEMS[id], bd = BOARD[id] || autoBoard(it);
-      var h = make('hook', bd.hook, it, i, V.ids.length); h.id = id; S.push(h);
-      (bd.scenes || []).forEach(function (sp) { var s = make('scene', sp); if (s) S.push(s); });
+      var h = make('hook', bd.hook, it, i, V.ids.length); h.id = id; h.item = id; S.push(h);
+      (bd.scenes || []).forEach(function (sp) { var s = make('scene', sp); if (s) { s.item = id; S.push(s); } });
     });
     S.push(make('outro'));
 
@@ -546,6 +552,13 @@
     head.querySelector('span').textContent = V.c ? V.c + ' 컨설턴트' : '이달의 보장';
     var mid = DATA.ITEMS[V.ids[0]].month, mm = (DATA.MONTHS || []).filter(function (x) { return x.id === mid; })[0];
     head.querySelector('em').textContent = (mm ? mm.label : '') + ' 새 보장';
+    /* 처음부터 보이는 [📥 영상] — 지금 보고 있는 담보의 카톡용 영상 받기 (녹화 모드에는 없음) */
+    if (!V.rec) {
+      dlTop = document.createElement('a'); dlTop.className = 'hdl'; dlTop.textContent = '📥 영상'; dlTop.setAttribute('data-track', 'video-top');
+      ['pointerdown', 'pointerup'].forEach(function (t) { dlTop.addEventListener(t, function (ev) { ev.stopPropagation(); }); });
+      head.insertBefore(dlTop, head.querySelector('em'));
+      setDl(V.ids[0]);
+    }
     flash = document.createElement('div'); flash.className = 'flash';
     var foot = document.createElement('p'); foot.className = 'foot'; foot.textContent = FOOT;
     var tip = document.createElement('p'); tip.className = 'tip'; tip.textContent = '누르면 넘어가요 · 꾹 누르면 멈춰요';
