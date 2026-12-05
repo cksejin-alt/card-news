@@ -12,10 +12,55 @@
   var clip = function (s, n) { return String(s || '').trim().slice(0, n); };
   var V = {
     ids: clip(q.get('s'), 80).split(',').filter(function (id) { return /^[a-z0-9-]+$/i.test(id) && Object.prototype.hasOwnProperty.call(DATA.ITEMS, id); }).slice(0, 3),
-    c: clip(q.get('c'), 12), to: clip(q.get('to'), 24), rec: q.get('rec') === '1'
+    c: clip(q.get('c'), 12), to: clip(q.get('to'), 24), rec: q.get('rec') === '1',
+    l: ['zh', 'vi', 'ru'].indexOf(q.get('l')) > -1 ? q.get('l') : 'ko'
   };
+  /* 화면 문구 (담보 글은 strategies.{언어}.js · 장면 대본은 shorts.board.{언어}.js) */
+  var RU_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function ruTimes(r) { var n = Math.floor(parseFloat(String(r).replace(',', '.'))); return (String(r).indexOf(',') > -1 || (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14))) ? 'раза' : 'раз'; }
+  var UI = {
+    ko: { toFirst: function (t) { return t + '님, 혹시 알고 계셨어요?'; }, toMore: function (t) { return t + '님, 하나 더 있어요'; },
+      consultant: function (c) { return c + ' 컨설턴트'; }, head: '이달의 보장', month: function (m) { return m + '월 새 보장'; },
+      kick: '내 보험 확인', title: function (t) { return (t ? t + '님 보험에도\n' : '내 보험에도\n') + '**있을까요?**'; },
+      sub: function (c) { return (c ? c + ' 컨설턴트에게 ' : '담당 컨설턴트에게 ') + '편하게 물어보세요. 겹치는지, 빠진 곳은 없는지 같이 봐 드려요.'; },
+      sheet: '내 보험 점검표', ask: '있을까?', notes: '알아두실 점', foot: '사례·금액은 예시예요 · 실제 보장과 지급은 약관 기준이에요',
+      tip: '누르면 넘어가요 · 꾹 누르면 멈춰요', sndOff: '🔇 눌러서 소리 켜기', sndOn: '🔊 소리 끄기', sndLoad: '🔊 소리 준비 중…',
+      dlTop: '📥 영상', dlEnd: '📥 카톡용 영상 받기', file: '이달의보장_', suffix: ' 쇼츠', who: function (t) { return t + '님 · '; },
+      missing: '쇼츠를 찾지 못했어요.<br>받으신 링크를 다시 눌러 보시거나 담당 컨설턴트에게 물어봐 주세요.',
+      ratio: function (r, ex) { return (ex ? '' : '약 ') + r + '배'; }, dec: '.' },
+    zh: { toFirst: function (t) { return t + '，您知道吗？'; }, toMore: function (t) { return t + '，还有一项'; },
+      consultant: function (c) { return c + ' 顾问'; }, head: '本月保障', month: function (m) { return m + '月新保障'; },
+      kick: '查看我的保险', title: function (t) { return (t ? t + '的保险里\n' : '我的保险里\n') + '**有这项吗？**'; },
+      sub: function (c) { return (c ? c + '顾问' : '负责顾问') + '可以为您解答，一起看看是否重复、有没有遗漏。'; },
+      sheet: '我的保险检查表', ask: '有吗？', notes: '注意事项', foot: '案例·金额均为示例 · 实际保障与理赔以条款为准',
+      tip: '点击切换 · 长按暂停', sndOff: '🔇 点击开启声音', sndOn: '🔊 关闭声音', sndLoad: '🔊 正在准备声音…',
+      dlTop: '📥 视频', dlEnd: '📥 下载KakaoTalk用视频', file: '本月保障_', suffix: ' 短视频', who: function (t) { return t + ' · '; },
+      missing: '找不到短视频。<br>请重新点击收到的链接，或咨询负责顾问。',
+      ratio: function (r, ex) { return (ex ? '' : '约') + r + '倍'; }, dec: '.' },
+    vi: { toFirst: function (t) { return 'Quý khách ' + t + ', bạn đã biết chưa?'; }, toMore: function (t) { return 'Quý khách ' + t + ', còn một điều nữa'; },
+      consultant: function (c) { return c; }, head: 'Bảo hiểm tháng này', month: function (m) { return 'Tháng ' + m; },
+      kick: 'Kiểm tra bảo hiểm', title: function (t) { return (t ? 'Bảo hiểm của Quý khách ' + t + '\n' : 'Bảo hiểm của tôi\n') + '**đã có chưa?**'; },
+      sub: function (c) { return 'Cứ thoải mái hỏi ' + (c ? 'tư vấn viên ' + c : 'tư vấn viên phụ trách') + '. Chúng tôi sẽ cùng xem có trùng hay còn thiếu không.'; },
+      sheet: 'Bảng kiểm tra bảo hiểm', ask: 'Có chưa?', notes: 'Lưu ý', foot: 'Ví dụ và số tiền chỉ để minh họa · Chi trả thực tế theo điều khoản',
+      tip: 'Chạm để chuyển · Giữ để dừng', sndOff: '🔇 Chạm để bật âm thanh', sndOn: '🔊 Tắt âm thanh', sndLoad: '🔊 Đang chuẩn bị âm thanh…',
+      dlTop: '📥 Video', dlEnd: '📥 Tải video gửi KakaoTalk', file: 'BaoHiem_', suffix: ' – video ngắn', who: function (t) { return t + ' · '; },
+      missing: 'Không tìm thấy video.<br>Hãy bấm lại đường link hoặc hỏi tư vấn viên phụ trách.',
+      ratio: function (r, ex) { return 'gấp ' + (ex ? '' : '~') + r + ' lần'; }, dec: ',' },
+    ru: { toFirst: function (t) { return t + ', вы знали?'; }, toMore: function (t) { return t + ', и ещё одно'; },
+      consultant: function (c) { return c; }, head: 'Новое в страховании', month: function (m) { var r = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'][m - 1]; return r || ''; },
+      kick: 'Проверьте полис', title: function (t) { return (t ? t + ', есть ли это\n' : 'Есть ли это\n') + '**в вашей страховке?**'; },
+      sub: function (c) { return 'Спросите ' + (c ? 'консультанта ' + c : 'своего консультанта') + ' — вместе проверим пересечения и пробелы в защите.'; },
+      sheet: 'Чек-лист страховки', ask: 'Есть?', notes: 'Важно знать', foot: 'Примеры и суммы условны · Выплаты — по условиям договора',
+      tip: 'Нажмите — дальше · Удерживайте — пауза', sndOff: '🔇 Включить звук', sndOn: '🔊 Выключить звук', sndLoad: '🔊 Готовим звук…',
+      dlTop: '📥 Видео', dlEnd: '📥 Скачать видео для KakaoTalk', file: 'Strahovka_', suffix: ' — видео', who: function (t) { return t + ' · '; },
+      missing: 'Видео не найдено.<br>Откройте ссылку ещё раз или спросите своего консультанта.',
+      ratio: function (r, ex) { return (ex ? 'в ' : '≈ в ') + r + ' ' + ruTimes(r); }, dec: ',' }
+  };
+  var L = UI[V.l];
+  function vidSrc(id) { return 'video/' + id + (V.l === 'ko' ? '' : '.' + V.l) + '.mp4'; }
+  function vidName(id) { return L.file + String(DATA.ITEMS[id].tag).replace(/[^\p{L}\p{N}]+/gu, '') + '.mp4'; }
   var DUR = { hook: 4800, vs: 5200, count: 5000, stack: 5600, board: 5200, ladder: 5200, grid: 5200, steps: 5000, tally: 5000, points: 5000, checks: 4600, price: 4600, outro: 7000 };
-  var FOOT = '사례·금액은 예시예요 · 실제 보장과 지급은 약관 기준이에요';
+  var FOOT = L.foot;
 
   /* ---------- 글자 도우미 ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
@@ -50,7 +95,7 @@
         var strip = ''; for (var i = 0; i < 20; i++) strip += '<i>' + (i % 10) + '</i>';
         h += '<span class="rl"><b data-d="' + ch + '">' + strip + '</b></span>';
       } else if (ch === ' ') h += '<span class="rc rc--sp"></span>';
-      else if (/[가-힣]/.test(ch)) h += '<span class="rc rc--k">' + esc(ch) + '</span>';
+      else if (/[가-힣\u4e00-\u9fff]/.test(ch)) h += '<span class="rc rc--k">' + esc(ch) + '</span>';
       else h += '<span class="rc">' + esc(ch) + '</span>';
     });
     return h + '</span>';
@@ -73,8 +118,8 @@
   }
   function ratio(a, b) {
     var r = b / a; if (!isFinite(r) || r < 1.5) return '';
-    if (Math.abs(r * 10 - Math.round(r * 10)) < 1e-6) return (Math.round(r * 10) / 10) + '배';
-    return '약 ' + (r >= 10 ? Math.floor(r) : Math.floor(r * 10) / 10) + '배';
+    var ex = Math.abs(r * 10 - Math.round(r * 10)) < 1e-6, v = ex ? Math.round(r * 10) / 10 : (r >= 10 ? Math.floor(r) : Math.floor(r * 10) / 10);
+    return L.ratio(String(v).replace('.', L.dec), ex);
   }
   /* 돈 터지기: 금화(₩)·지폐가 at초에 x·y(%) 지점에서 터져 나와 떨어진다 */
   function money(at, x, y, n) {
@@ -96,7 +141,7 @@
       var w = digits * 0.6 + ko * 0.62 + sp * 0.22, unitW = h.unit ? String(h.unit).length * 10.6 + 2 : 0;
       var mz = Math.max(18, Math.min(44, Math.floor((86 - unitW) / Math.max(1, w))));
       var sparks = ''; for (var i = 0; i < 12; i++) { var ang = i / 12 * Math.PI * 2; sparks += '<i class="spark"' + st({ left: '40%', top: '45%', '--x': Math.round(Math.cos(ang) * 46) + 'vmin', '--yy': Math.round(Math.sin(ang) * 36) + 'vmin' }) + '></i>'; }
-      var toLine = V.to ? (idx === 0 ? V.to + '님, 혹시 알고 계셨어요?' : V.to + '님, 하나 더 있어요') : '';
+      var toLine = V.to ? (idx === 0 ? L.toFirst(V.to) : L.toMore(V.to)) : '';
       var graph = '<div class="hgraph">' + [18, 30, 44, 62, 88].map(function (v, i) { return '<i' + st({ '--h': v + '%', '--d': (0.2 + i * 0.28).toFixed(2) }) + '></i>'; }).join('') + '</div>';
       var html = graph + (n ? money(1.75, 42, 50, 18) : '') + '<span class="kick a pop" style="--d:0"></span>' +
         (toLine ? '<p class="hook__foot a" style="--d:.05;color:#fff;font-size:calc(var(--u)*4.4)"></p>' : '') +
@@ -118,16 +163,16 @@
       } };
     },
     vs: function (s) {
-      var a = size(s.L.n), b = size(s.R.n), mx = Math.max(a, b) || 1;
+      var B0 = s._base || s, a = size(B0.L.n), b = size(B0.R.n), mx = Math.max(a, b) || 1;
       var hh = function (v) { return (Math.max(5, v / mx * 100) * 0.58).toFixed(1) + '%'; };
       var badge = s.badge || (s.low ? '' : ratio(a, b));
       /* 보험료 비교(low)는 스티커를 오른쪽 막대 금액 바로 위에 끼워 넣어 숫자를 가리지 않게 */
-      var inBadge = s.low && badge ? '<div class="badge badge--in" style="--d:2.5">' + esc(badge) + '</div>' : '';
-      function col(x, cls, d) {
-        return '<div class="col ' + cls + '" style="--d:' + d + '">' + (cls === 'r' ? inBadge : '') + '<div class="col__v num">' + reel(x.n) + (x.u ? '<small>' + esc(x.u) + '</small>' : '') + '</div>' +
-          '<div class="col__bar" style="--h:' + hh(size(x.n)) + ';--d:' + d + '"></div><div class="col__l">' + rich(x.l) + '</div></div>';
+      var inBadge = badge ? '<div class="badge badge--in" style="--d:2.5">' + esc(badge) + '</div>' : '', badgeCol = s.low ? 'r' : (a <= b ? 'l' : 'r');
+      function col(x, cls, d, v) {
+        return '<div class="col ' + cls + '" style="--d:' + d + '">' + (cls === badgeCol ? inBadge : '') + '<div class="col__v num">' + reel(x.n) + (x.u ? '<small>' + esc(x.u) + '</small>' : '') + '</div>' +
+          '<div class="col__bar" style="--h:' + hh(v) + ';--d:' + d + '"></div><div class="col__l">' + rich(x.l) + '</div></div>';
       }
-      return { html: cap(s.cap, 0) + (s.low ? '' : money(2.3, 74, 42, 14)) + '<div class="vs">' + col(s.L, 'l', 0.7) + col(s.R, 'r', 1.4) + '</div>' +
+      return { html: cap(s.cap, 0) + (s.low ? '' : money(2.3, 74, 42, 14)) + '<div class="vs">' + col(s.L, 'l', 0.7, a) + col(s.R, 'r', 1.4, b) + '</div>' +
         (badge && !inBadge ? '<div class="badge badge--' + (a <= b ? 'l' : 'r') + '" style="--d:2.5">' + esc(badge) + '</div>' : '') + (s.note ? '<p class="note a" style="--d:2.8">' + rich(s.note) + '</p>' : ''),
         enter: function (el) { spin(el.querySelector('.col.l'), 0.7); spin(el.querySelector('.col.r'), 1.4); } };
     },
@@ -137,10 +182,11 @@
       }).join('') + '</div></div>', enter: function (el) { el.querySelectorAll('.tile').forEach(function (t, i) { spin(t, 0.6 + i * 0.6); }); } };
     },
     stack: function (s) {
-      var mx = Math.max.apply(null, s.parts.map(function (p) { return size(p.n) || 1; }));
+      var BP = (s._base || s).parts, pv = function (i) { return size((BP[i] || s.parts[i]).n) || 1; };
+      var mx = Math.max.apply(null, s.parts.map(function (p, i) { return pv(i); }));
       var n = s.parts.length, last = 0.4 + n * 0.5;
       return { html: cap(s.cap, 0) + money(last + 0.9, 70, 80, 16) + '<div class="tower">' + s.parts.map(function (p, i) {
-        return '<div class="blk a drop"' + st({ '--d': 0.4 + i * 0.5, '--f': (1 + (size(p.n) || 1) / mx * 3).toFixed(2) }) + '><span>' + rich(p.l) + '</span>' + U((i ? '+' : '') + p.n, p.u) + '</div>';
+        return '<div class="blk a drop"' + st({ '--d': 0.4 + i * 0.5, '--f': (1 + pv(i) / mx * 3).toFixed(2) }) + '><span>' + rich(p.l) + '</span>' + U((i ? '+' : '') + p.n, p.u) + '</div>';
       }).join('') + '</div><div class="total a pop" style="--d:' + last + '"><span>' + esc(s.total.l) + '</span>' + U(s.total.n, s.total.u) + '</div>' +
         (s.note ? '<p class="note a" style="--d:' + (last + 0.8) + '">' + rich(s.note) + '</p>' : ''),
         dur: DUR.stack + Math.max(0, n - 2) * 400,
@@ -153,12 +199,13 @@
         enter: function (el) { el.querySelectorAll('.row').forEach(function (r, i) { spin(r, 0.6 + i * 0.4); }); } };
     },
     ladder: function (s) {
-      var mx = Math.max.apply(null, s.rows.map(function (r) { return Math.max(size(r[1]) || 0, size(r[2]) || 0); })) || 1;
+      var BR = (s._base || s).rows, br = function (i) { return BR[i] || s.rows[i]; };
+      var mx = Math.max.apply(null, s.rows.map(function (r, i) { return Math.max(size(br(i)[1]) || 0, size(br(i)[2]) || 0); })) || 1;
       var w = function (v) { return Math.max(6, (size(v) || 0) / mx * 100).toFixed(1) + '%'; };
       return { html: cap(s.cap, 0) + '<div class="fill">' + (s.sub ? '<p class="lad__sub a" style="--d:.3">' + esc(s.sub) + '</p>' : '') +
         '<div class="ladder' + (s.down ? ' ladder--down' : '') + '">' + s.rows.map(function (r, i) {
           return '<div class="a" style="--d:' + (0.5 + i * 0.55) + '"><div class="lad__h"><span>' + rich(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>' +
-            '<div class="lad__b"><i class="was" style="--w0:' + w(r[1]) + '"></i><i class="now"' + st({ '--w0': w(r[1]), '--w1': w(r[2]), '--d': 0.5 + i * 0.55 }) + '></i>' + U(r[2]) + '</div></div>';
+            '<div class="lad__b"><i class="was" style="--w0:' + w(br(i)[1]) + '"></i><i class="now"' + st({ '--w0': w(br(i)[1]), '--w1': w(br(i)[2]), '--d': 0.5 + i * 0.55 }) + '></i>' + U(r[2]) + '</div></div>';
         }).join('') + '</div>' + (s.note ? '<p class="note a" style="--d:3">' + rich(s.note) + '</p>' : '') + '</div>',
         dur: DUR.ladder + Math.max(0, s.rows.length - 3) * 500,
         enter: function (el) { el.querySelectorAll('.lad__b').forEach(function (b, i) { spin(b, 0.9 + i * 0.55); }); } };
@@ -228,15 +275,15 @@
     var notes = [];
     V.ids.forEach(function (id) { var n = find(DATA.ITEMS[id].blocks || [], 'notes'); if (n) notes = notes.concat(n.items.slice(0, V.ids.length > 1 ? 1 : 2)); });
     /* 내 보험 점검표: 담보마다 '있음?' 칸이 깜빡인다 */
-    var sheet = '<div class="chk a pop" style="--d:.7"><div class="chk__h">내 보험 점검표</div>' + V.ids.map(function (id, i) {
-      return '<div class="chk__r" style="--i:' + i + '"><span>' + esc(DATA.ITEMS[id].tag) + '</span><b>있을까?</b></div>';
+    var sheet = '<div class="chk a pop" style="--d:.7"><div class="chk__h">' + esc(L.sheet) + '</div>' + V.ids.map(function (id, i) {
+      return '<div class="chk__r" style="--i:' + i + '"><span>' + esc(DATA.ITEMS[id].tag) + '</span><b>' + esc(L.ask) + '</b></div>';
     }).join('') + '</div>';
-    var html = '<div class="fill" style="justify-content:flex-start;gap:calc(var(--u)*4)"><span class="kick a pop" style="--d:0">내 보험 확인</span>' +
-      cap((V.to ? V.to + '님 보험에도\n' : '내 보험에도\n') + '**있을까요?**', 0.15, 'cta__h') + sheet +
+    var html = '<div class="fill" style="justify-content:flex-start;gap:calc(var(--u)*4)"><span class="kick a pop" style="--d:0">' + esc(L.kick) + '</span>' +
+      cap(L.title(V.to), 0.15, 'cta__h') + sheet +
       '<p class="cta__p a" style="--d:1.2"></p>' +
-      (notes.length ? '<div class="notes a" style="--d:1.6"><h3>알아두실 점</h3><ul>' + notes.map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '<li>' + esc(FOOT) + '</li></ul></div>' : '') + '</div>';
+      (notes.length ? '<div class="notes a" style="--d:1.6"><h3>' + esc(L.notes) + '</h3><ul>' + notes.map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '<li>' + esc(FOOT) + '</li></ul></div>' : '') + '</div>';
     return { html: html, dur: DUR.outro, kind: 'outro', fill: function (el) {
-      el.querySelector('.cta__p').textContent = (V.c ? V.c + ' 컨설턴트에게 ' : '담당 컨설턴트에게 ') + '편하게 물어보세요. 겹치는지, 빠진 곳은 없는지 같이 봐 드려요.';
+      el.querySelector('.cta__p').textContent = L.sub(V.c);
     } };
   }
 
@@ -422,8 +469,8 @@
   var stage = document.getElementById('stage'), S = [], cur = -1, t0 = 0, elapsed = 0, paused = false, fills = [], flash, sndBtn, dlTop;
   function setDl(id) {
     if (!dlTop || !id) return;
-    dlTop.href = 'video/' + id + '.mp4';
-    dlTop.setAttribute('download', '이달의보장_' + DATA.ITEMS[id].tag.replace(/[^가-힣A-Za-z0-9]+/g, '') + '.mp4');
+    dlTop.href = vidSrc(id);
+    dlTop.setAttribute('download', vidName(id));
   }
 
   function make(kind, spec, it, idx, total) {
@@ -517,8 +564,8 @@
     var end = S[S.length - 1].el.querySelector('.fill'); if (!end) return;
     var box = document.createElement('div'); box.className = 'vdl';
     V.ids.forEach(function (id) {
-      var a = document.createElement('a'); a.className = 'vdl__btn'; a.href = 'video/' + id + '.mp4'; a.setAttribute('download', '이달의보장_' + DATA.ITEMS[id].tag.replace(/[^가-힣A-Za-z0-9]+/g, '') + '.mp4');
-      a.setAttribute('data-track', 'video-' + id); a.textContent = '📥 카톡용 영상 받기' + (V.ids.length > 1 ? ' · ' + DATA.ITEMS[id].tag : '');
+      var a = document.createElement('a'); a.className = 'vdl__btn'; a.href = vidSrc(id); a.setAttribute('download', vidName(id));
+      a.setAttribute('data-track', 'video-' + id); a.textContent = L.dlEnd + (V.ids.length > 1 ? ' · ' + DATA.ITEMS[id].tag : '');
       a.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
       a.addEventListener('pointerup', function (ev) { ev.stopPropagation(); });
       box.appendChild(a);
@@ -537,9 +584,11 @@
 
   function start() {
     stage.innerHTML = '<div class="bg"><i></i><i></i><i></i></div><div class="grid-bg"></div><div class="vignette"></div>';
-    if (!V.ids.length) { stage.insertAdjacentHTML('beforeend', '<p class="missing">쇼츠를 찾지 못했어요.<br>받으신 링크를 다시 눌러 보시거나 담당 컨설턴트에게 물어봐 주세요.</p>'); return; }
+    if (!V.ids.length) { stage.insertAdjacentHTML('beforeend', '<p class="missing">' + L.missing + '</p>'); return; }
     V.ids.forEach(function (id, i) {
-      var it = DATA.ITEMS[id], bd = BOARD[id] || autoBoard(it);
+      var it = DATA.ITEMS[id], base = BOARD[id], TRB = window.SY_SHORTS_I18N && window.SY_SHORTS_I18N[V.l], tr = V.l !== 'ko' && TRB && TRB[id];
+      var bd = tr || (V.l === 'ko' ? base : null) || autoBoard(it);
+      if (tr && base) (tr.scenes || []).forEach(function (sp, k) { if (base.scenes[k] && base.scenes[k].t === sp.t) sp._base = base.scenes[k]; });
       var h = make('hook', bd.hook, it, i, V.ids.length); h.id = id; h.item = id; S.push(h);
       (bd.scenes || []).forEach(function (sp) { var s = make('scene', sp); if (s) { s.item = id; S.push(s); } });
     });
@@ -549,35 +598,35 @@
     S.forEach(function () { var i = document.createElement('i'); var b = document.createElement('b'); i.appendChild(b); bar.appendChild(i); fills.push(b); });
     var head = document.createElement('div'); head.className = 'head';
     head.innerHTML = '<i>✦</i><span></span><em></em>';
-    head.querySelector('span').textContent = V.c ? V.c + ' 컨설턴트' : '이달의 보장';
+    head.querySelector('span').textContent = V.c ? L.consultant(V.c) : L.head;
     var mid = DATA.ITEMS[V.ids[0]].month, mm = (DATA.MONTHS || []).filter(function (x) { return x.id === mid; })[0];
-    head.querySelector('em').textContent = (mm ? mm.label : '') + ' 새 보장';
+    head.querySelector('em').textContent = L.month(Number(String(mid).split('-')[1]) || 0);
     /* 처음부터 보이는 [📥 영상] — 지금 보고 있는 담보의 카톡용 영상 받기 (녹화 모드에는 없음) */
     if (!V.rec) {
-      dlTop = document.createElement('a'); dlTop.className = 'hdl'; dlTop.textContent = '📥 영상'; dlTop.setAttribute('data-track', 'video-top');
+      dlTop = document.createElement('a'); dlTop.className = 'hdl'; dlTop.textContent = L.dlTop; dlTop.setAttribute('data-track', 'video-top');
       ['pointerdown', 'pointerup'].forEach(function (t) { dlTop.addEventListener(t, function (ev) { ev.stopPropagation(); }); });
       head.insertBefore(dlTop, head.querySelector('em'));
       setDl(V.ids[0]);
     }
     flash = document.createElement('div'); flash.className = 'flash';
     var foot = document.createElement('p'); foot.className = 'foot'; foot.textContent = FOOT;
-    var tip = document.createElement('p'); tip.className = 'tip'; tip.textContent = '누르면 넘어가요 · 꾹 누르면 멈춰요';
+    var tip = document.createElement('p'); tip.className = 'tip'; tip.textContent = L.tip;
     /* 소리 켜기 버튼: 켜면 처음부터 소리와 함께 다시 */
     sndBtn = document.createElement('button'); sndBtn.type = 'button'; sndBtn.className = 'snd'; sndBtn.setAttribute('data-track', 'sound');
-    function sndLabel() { sndBtn.textContent = sound ? '🔊 소리 끄기' : '🔇 눌러서 소리 켜기'; sndBtn.classList.toggle('is-on', sound); }
+    function sndLabel() { sndBtn.textContent = sound ? L.sndOn : L.sndOff; sndBtn.classList.toggle('is-on', sound); }
     sndLabel();
     if (!(window.AudioContext || window.webkitAudioContext)) sndBtn.hidden = true;
     sndBtn.addEventListener('click', function (ev) {
       ev.stopPropagation();
       sound = !sound;
-      if (sound) { ac(); nextBeat = 0; beatN = 0; sndBtn.textContent = '🔊 소리 준비 중…'; var started = false; var startNow = function () { if (started) return; started = true; sndLabel(); go(0); }; loadSamples().then(startNow); setTimeout(startNow, 2000); } else sndLabel();
+      if (sound) { ac(); nextBeat = 0; beatN = 0; sndBtn.textContent = L.sndLoad; var started = false; var startNow = function () { if (started) return; started = true; sndLabel(); go(0); }; loadSamples().then(startNow); setTimeout(startNow, 2000); } else sndLabel();
       sndBtn.blur();
     });
     S.forEach(function (s) { stage.appendChild(s.el); });
     (V.rec ? [bar, head, flash, foot] : [bar, head, flash, foot, tip, sndBtn]).forEach(function (x) { stage.appendChild(x); });
     if (V.rec) { stage.classList.add('rec'); window.__shorts = { total: S.reduce(function (a, x) { return a + x.dur; }, 0), renderAudio: renderAudio, restart: function () { window.__shortsDone = false; go(0); } }; }
     else addVideoLinks();
-    document.title = (V.to ? V.to + '님 · ' : '') + V.ids.map(function (id) { return DATA.ITEMS[id].tag; }).join(' · ') + ' 쇼츠';
+    document.title = (V.to ? L.who(V.to) : '') + V.ids.map(function (id) { return DATA.ITEMS[id].tag; }).join(' · ') + L.suffix;
 
     controls();
     /* 글꼴이 다 온 뒤 시작 (느린 인터넷에서 첫 장면이 흘러가 버리지 않게), 최대 2.5초까지만 기다린다 */
@@ -587,5 +636,21 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin); else begin();
     setTimeout(begin, 2500);
   }
-  start();
+  /* 번역 덮어쓰기: 담보 글(tag·name·msg·hero·blocks)만 바꾸고 그림·달은 한국어판 그대로 (strat.js 와 같은 방식) */
+  function applyLang() {
+    var tr = window.SY_STRATEGY_I18N && window.SY_STRATEGY_I18N[V.l];
+    if (!tr || !tr.ITEMS) return false;
+    Object.keys(tr.ITEMS).forEach(function (id) {
+      var b = DATA.ITEMS[id], t = tr.ITEMS[id]; if (!b || !t) return;
+      ['tag', 'name', 'msg', 'hero', 'blocks'].forEach(function (k) { if (t[k]) b[k] = t[k]; });
+    });
+    return true;
+  }
+  function loadJs(src, cb) { var sc = document.createElement('script'); sc.src = src; sc.onload = function () { cb(true); }; sc.onerror = function () { cb(false); }; document.head.appendChild(sc); }
+  document.documentElement.lang = V.l;
+  if (V.l === 'ko') start();
+  else loadJs('assets/strategies.' + V.l + '.js?v=1', function (ok) {
+    if (!ok || !applyLang()) { V.l = 'ko'; L = UI.ko; FOOT = L.foot; document.documentElement.lang = 'ko'; start(); return; } /* 번역을 못 불러오면 한국어로 */
+    loadJs('assets/shorts.board.' + V.l + '.js?v=2', function () { start(); });
+  });
 })();

@@ -410,3 +410,28 @@ body { font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; co
 .hdl + em { margin-left: calc(var(--u) * 1.6); }
 .head { pointer-events: none; }
 .head .hdl { pointer-events: auto; }
+
+/* ---------- 다국어 (zh · vi · ru) ---------- */
+html[lang="zh"] body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif; }
+html[lang="zh"] .cap, html[lang="zh"] .cta__h { letter-spacing: 0; }
+html[lang="vi"] .cap, html[lang="ru"] .cap { font-size: calc(var(--u) * 7.2); letter-spacing: -.02em; }
+html[lang="vi"] .hook__pre, html[lang="ru"] .hook__pre { font-size: calc(var(--u) * 5.4); }
+html[lang="vi"] .cta__h, html[lang="ru"] .cta__h { font-size: calc(var(--u) * 8.4); }
+html[lang="vi"] .mega .lead, html[lang="ru"] .mega .lead { font-size: calc(var(--u) * 5.6); }
+/* 단위가 긴 언어(triệu won · млн вон): 큰 숫자 옆 단위 글자를 줄이고 바닥선은 그대로 */
+.mega .unit { font-size: calc(var(--u) * var(--uz, 11)); padding-bottom: calc((var(--mz) - var(--uz, 11)) * var(--u) * .2); }
+html[lang="vi"] .mega, html[lang="ru"] .mega { --uz: 7.4; }
+html[lang="vi"] .col__l, html[lang="ru"] .col__l, html[lang="vi"] .row > span, html[lang="ru"] .row > span { font-size: calc(var(--u) * 3.5); }
+/* 베트남어·러시아어: 끝 장면 문장이 길어 글씨를 조금 줄임 (영상에서 잘리지 않게) */
+html[lang="vi"] .sc--cta .notes li, html[lang="ru"] .sc--cta .notes li { font-size: calc(var(--u) * 3.1); line-height: 1.45; }
+html[lang="vi"] .cta__p, html[lang="ru"] .cta__p { font-size: calc(var(--u) * 3.7); }
+html[lang="vi"] .sc--cta .fill, html[lang="ru"] .sc--cta .fill { gap: calc(var(--u) * 3) !important; }
+html[lang="vi"] .chk__r span, html[lang="ru"] .chk__r span { font-size: calc(var(--u) * 4.4); }
+/* 베트남어·러시아어: 전후 막대 장면(줄 5개 + 긴 설명)이 아래 안내 줄과 겹치지 않게 */
+html[lang="vi"] .ladder, html[lang="ru"] .ladder { gap: calc(var(--u) * 2.6); }
+html[lang="vi"] .lad__b, html[lang="ru"] .lad__b { height: calc(var(--u) * 9); }
+html[lang="vi"] .lad__h > span, html[lang="ru"] .lad__h > span { font-size: calc(var(--u) * 3.8); }
+html[lang="vi"] .note, html[lang="ru"] .note { font-size: calc(var(--u) * 3); }
+html[lang="zh"] .ladder { gap: calc(var(--u) * 3); }
+html[lang="zh"] .lad__b { height: calc(var(--u) * 9.5); }
+html[lang="zh"] .note { font-size: calc(var(--u) * 3.1); }
