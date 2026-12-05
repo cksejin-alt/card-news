@@ -12,7 +12,7 @@
   var clip = function (s, n) { return String(s || '').trim().slice(0, n); };
   var V = {
     ids: clip(q.get('s'), 80).split(',').filter(function (id) { return /^[a-z0-9-]+$/i.test(id) && Object.prototype.hasOwnProperty.call(DATA.ITEMS, id); }).slice(0, 3),
-    c: clip(q.get('c'), 12), to: clip(q.get('to'), 24)
+    c: clip(q.get('c'), 12), to: clip(q.get('to'), 24), rec: q.get('rec') === '1'
   };
   var DUR = { hook: 4800, vs: 5200, count: 5000, stack: 5600, board: 5200, ladder: 5200, grid: 5200, steps: 5000, tally: 5000, points: 5000, checks: 4600, price: 4600, outro: 7000 };
   var FOOT = '사례·금액은 예시예요 · 실제 보장과 지급은 약관 기준이에요';
@@ -248,7 +248,13 @@
   function ac() {
     if (!AC) {
       var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-      AC = new C();
+      AC = new C(); buildChain();
+    }
+    if (AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function buildChain() {
+    {
       var comp = AC.createDynamicsCompressor();
       comp.threshold.value = -20; comp.knee.value = 14; comp.ratio.value = 3.5; comp.attack.value = 0.004; comp.release.value = 0.3;
       var air = AC.createBiquadFilter(); air.type = 'lowpass'; air.frequency.value = 11000;
@@ -262,8 +268,6 @@
       var revOut = AC.createGain(); revOut.gain.value = 0.38;
       revIn = AC.createGain(); revIn.connect(revLo); revLo.connect(rev); rev.connect(revOut); revOut.connect(comp);
     }
-    if (AC.state === 'suspended') AC.resume();
-    return AC;
   }
   /* 소리 → (좌우 위치) → 원음 + 잔향으로 보내기 */
   function out(node, wet, pan, t, dur, sweep) {
@@ -424,11 +428,11 @@
     el.innerHTML = r.html;
     if (r.fill) r.fill(el);
     var sfx = cues(kind, spec || {}, r.html).map(function (q) { return { at: q[0] * 1000, fn: function () { play(q[1], q[2]); } }; });
-    return { el: el, dur: r.dur || DUR[spec && spec.t] || 5000, enter: r.enter, timed: (r.timed || []).concat(sfx), hook: kind === 'hook', outro: kind === 'outro' };
+    return { el: el, dur: r.dur || DUR[spec && spec.t] || 5000, enter: r.enter, timed: (r.timed || []).concat(sfx), cueList: cues(kind, spec || {}, r.html), hook: kind === 'hook', outro: kind === 'outro' };
   }
 
   function go(i) {
-    if (i >= S.length) i = 0; /* 다 보면 처음부터 다시 */
+    if (i >= S.length) { if (V.rec) { window.__shortsDone = true; return; } i = 0; } /* 다 보면 처음부터 다시 (녹화 모드는 한 번만) */
     if (i < 0) i = 0;
     if (paused) { paused = false; stage.classList.remove('paused'); }
     if (cur > -1) S[cur].el.classList.remove('on');
@@ -477,6 +481,45 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) pause(true); });
   }
 
+  /* ---------- 카톡용 영상: 녹화할 때 소리를 장면 시점에 맞춰 한 파일로 만든다 (WAV, base64) ---------- */
+  function renderAudio() {
+    var C = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100;
+    var total = S.reduce(function (a, x) { return a + x.dur; }, 0) / 1000 + 1.2;
+    AC = new C(2, Math.ceil(sr * total), sr); buildChain(); noiseBuf = null; SAMP = {}; sampLoad = null;
+    return loadSamples().then(function () {
+      var t = 0;
+      S.forEach(function (x) { x.cueList.forEach(function (q) { try { SFX[q[1]](t + q[0], q[2]); } catch (e) { /* 건너뜀 */ } }); t += x.dur / 1000; });
+      for (var n = 0, bt = 0.05; bt < total - 0.6; n++, bt += 0.25) {
+        if (n % 16 === 0) { var ch = PAD[(n / 16) % PAD.length]; pad(ch, bt, 1.1, 3.6, 0.011, 950, 0.65); tone('sine', ch[0] / 2, 0, bt, 3.4, 0.07, { a: 0.6 }); }
+        if (n % 4 === 0) tone('sine', 58, 40, bt, 0.32, 0.2, { lp: 260 });
+        if (n % 4 === 2) hiss(bt, 0.05, 0.012, 'highpass', 8500, 0, 0.7, { wet: 0.2 });
+      }
+      return AC.startRendering();
+    }).then(function (buf) {
+      var L = buf.getChannelData(0), R = buf.getChannelData(1), n = L.length, out = new DataView(new ArrayBuffer(44 + n * 4));
+      function w(o, str) { for (var i = 0; i < str.length; i++) out.setUint8(o + i, str.charCodeAt(i)); }
+      w(0, 'RIFF'); out.setUint32(4, 36 + n * 4, true); w(8, 'WAVE'); w(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 2, true);
+      out.setUint32(24, sr, true); out.setUint32(28, sr * 4, true); out.setUint16(32, 4, true); out.setUint16(34, 16, true); w(36, 'data'); out.setUint32(40, n * 4, true);
+      for (var i = 0, o = 44; i < n; i++, o += 4) { out.setInt16(o, Math.max(-1, Math.min(1, L[i])) * 32767, true); out.setInt16(o + 2, Math.max(-1, Math.min(1, R[i])) * 32767, true); }
+      var bytes = new Uint8Array(out.buffer), bin = '', CH = 0x8000;
+      for (var j = 0; j < bytes.length; j += CH) bin += String.fromCharCode.apply(null, bytes.subarray(j, j + CH));
+      return btoa(bin);
+    });
+  }
+  /* 끝 장면에 [카톡용 영상 받기] (담보마다 미리 만들어 둔 공용 영상 video/담보.mp4) */
+  function addVideoLinks() {
+    var end = S[S.length - 1].el.querySelector('.fill'); if (!end) return;
+    var box = document.createElement('div'); box.className = 'vdl';
+    V.ids.forEach(function (id) {
+      var a = document.createElement('a'); a.className = 'vdl__btn'; a.href = 'video/' + id + '.mp4'; a.setAttribute('download', '이달의보장_' + DATA.ITEMS[id].tag.replace(/[^가-힣A-Za-z0-9]+/g, '') + '.mp4');
+      a.setAttribute('data-track', 'video-' + id); a.textContent = '📥 카톡용 영상 받기' + (V.ids.length > 1 ? ' · ' + DATA.ITEMS[id].tag : '');
+      a.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+      a.addEventListener('pointerup', function (ev) { ev.stopPropagation(); });
+      box.appendChild(a);
+    });
+    var chk = end.querySelector('.chk'); if (chk && chk.nextSibling) end.insertBefore(box, chk.nextSibling); else end.appendChild(box);
+  }
+
   /* 첫 장면 큰 숫자: 숫자 + 단위가 한 줄에 꽉 차도록 실제 폭을 재서 글자 크기 조절 */
   function fitMega() {
     stage.querySelectorAll('.mega').forEach(function (m) {
@@ -518,7 +561,9 @@
       sndBtn.blur();
     });
     S.forEach(function (s) { stage.appendChild(s.el); });
-    [bar, head, flash, foot, tip, sndBtn].forEach(function (x) { stage.appendChild(x); });
+    (V.rec ? [bar, head, flash, foot] : [bar, head, flash, foot, tip, sndBtn]).forEach(function (x) { stage.appendChild(x); });
+    if (V.rec) { stage.classList.add('rec'); window.__shorts = { total: S.reduce(function (a, x) { return a + x.dur; }, 0), renderAudio: renderAudio, restart: function () { window.__shortsDone = false; go(0); } }; }
+    else addVideoLinks();
     document.title = (V.to ? V.to + '님 · ' : '') + V.ids.map(function (id) { return DATA.ITEMS[id].tag; }).join(' · ') + ' 쇼츠';
 
     controls();

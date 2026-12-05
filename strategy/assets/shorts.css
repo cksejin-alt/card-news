@@ -389,3 +389,17 @@ body { font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; co
 .sc--cta { padding-bottom: calc(max(calc(var(--u) * 3), env(safe-area-inset-bottom)) + calc(var(--u) * 14)); }
 .hgraph { bottom: calc(max(calc(var(--u) * 3), env(safe-area-inset-bottom)) + calc(var(--u) * 21)); }
 .tip { bottom: calc(max(calc(var(--u) * 3), env(safe-area-inset-bottom)) + calc(var(--u) * 16.5)); }
+
+/* ---------- 카톡용 영상 받기 버튼 (끝 장면) ---------- */
+.vdl { display: flex; flex-direction: column; gap: calc(var(--u) * 2); }
+.vdl__btn { display: flex; align-items: center; justify-content: center; min-height: calc(var(--u) * 12.5); border-radius: calc(var(--u) * 3.4); text-decoration: none;
+  font-size: calc(var(--u) * 4.2); font-weight: 900; color: #191600; background: #FEE500; box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 8) rgba(0,0,0,.45); }
+.vdl__btn:active { transform: scale(.97); }
+
+/* ---------- 녹화 모드 (카톡용 영상 만들 때): 버튼 자리 여백 없이 ---------- */
+.rec .sc { padding-bottom: calc(var(--u) * 12); }
+.rec .sc--cta { padding-bottom: calc(var(--u) * 10); }
+.rec .hgraph { bottom: calc(var(--u) * 12); }
+/* 끝 장면: 영상 받기 버튼은 점검표 바로 아래, 맨 아래는 소리 버튼 자리 비우기 */
+.sc--cta { padding-bottom: calc(max(calc(var(--u) * 3), env(safe-area-inset-bottom)) + calc(var(--u) * 21)); }
+.rec .sc--cta { padding-bottom: calc(var(--u) * 10); }
