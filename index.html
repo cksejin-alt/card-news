@@ -184,6 +184,26 @@
   .guide .close { margin-top: 18px; width: 100%; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-weight: 800; font-size: 15px;
     background: #18181b; color: #fff; cursor: pointer; }
 
+  /* 12월 기네스 시책 (이번 달 한정 — 사용자가 내려 달라고 하면 이 블록과 #guinness 줄을 지운다) */
+  .gn { position: relative; display: flex; align-items: center; gap: 12px; overflow: hidden; isolation: isolate; border-radius: 1.25rem;
+    padding: 10px 12px 10px 10px; color: #2a1d05; text-decoration: none;
+    background: linear-gradient(110deg, #f7e7b4 0%, #e9c46a 35%, #fff1c7 50%, #d9a93c 75%, #f3dc95 100%);
+    box-shadow: 0 16px 34px -18px rgba(170,120,20,.75), inset 0 0 0 1px rgba(255,255,255,.55);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .gn:hover, .gn:focus-visible { transform: translateY(-3px); outline: none; box-shadow: 0 22px 40px -18px rgba(170,120,20,.9), inset 0 0 0 1px rgba(255,255,255,.7); }
+  .gn::before { content: ""; position: absolute; inset: -50% auto -50% -30%; width: 22%; z-index: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-18deg); animation: featShine 3.4s var(--ease) infinite; }
+  .gn > * { position: relative; z-index: 1; }
+  .gn img { width: 40px; height: 40px; border-radius: 12px; flex: none; box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); }
+  .gn .t { min-width: 0; flex: 1; }
+  .gn .t b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gn .t span { display: block; font-size: 12px; font-weight: 600; color: #6b4e12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gn .go { flex: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 7px 8px 7px 13px; font-size: 13px; font-weight: 800;
+    background: #1c1407; color: #f7e3a6; }
+  .gn .go i { width: 6px; height: 6px; border-radius: 9999px; background: #ffcf4d; animation: ping 1.6s ease-out infinite; }
+  @media (min-width: 640px) { .gn { padding: 12px 14px 12px 12px; } .gn .t b { font-size: 17px; } .gn .t span { font-size: 13px; } .gn img { width: 46px; height: 46px; } }
+  @media (prefers-reduced-motion: reduce) { .gn::before, .gn .go i { animation: none; } }
+
   /* 이달의 전략 — 인사말 아래 강조 배너 (번호와 상관없이 맨 위) */
   .feat { position: relative; display: block; overflow: hidden; isolation: isolate; border-radius: 1.75rem; color: #fff;
     background: radial-gradient(120% 140% at 0% 0%, #5b1024 0%, #2a0a14 45%, #13070b 100%);
@@ -313,6 +333,12 @@
     </header>
 
     <!-- 이달의 전략: 번호와 상관없이 맨 위 강조 배너 -->
+    <!-- 12월 기네스 시책: 이번 달 한정 (사용자가 내려 달라고 할 때까지). 조회 페이지는 매일 자료로 갱신됨 -->
+    <a class="gn reveal mb-2.5 sm:mb-3" style="--i:3" id="guinness" href="https://cksejin-alt.github.io/card-news/guinness/" target="_blank" rel="noopener">
+      <img src="guinness/app/icon-192.png" alt="">
+      <span class="t"><b>12월 기네스 · 내 실적 보기</b><span>리그 · 순위 · 남은 금액 (매일 갱신)</span></span>
+      <span class="go"><i></i>보기<iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon></span>
+    </a>
     <section class="reveal mb-2.5 sm:mb-4" style="--i:3" id="feature" aria-label="feature"></section>
 
     <!-- 도구 1~8: 같은 크기 (9번은 위 배너) -->
@@ -709,6 +735,11 @@
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('/card-news/sw.js', { scope: '/card-news/' }).catch(function () { /* 설치 장치 실패해도 화면은 그대로 */ });
     }
+
+    document.getElementById('guinness').addEventListener('click', function (e) {
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'sytool-click-guinness', title: '스영툴 · 12월 기네스 배너', event: true }); } catch (err) { /* 통계 실패는 무시 */ }
+      if (openOutside(this.href)) e.preventDefault();
+    });
 
     applyLang(initialLang(), false);
     setInterval(renderTime, 30000);
