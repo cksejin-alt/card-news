@@ -172,7 +172,7 @@
             </div>
             <div class="shorts__vids" id="vids"></div>
           </div>
-          <p class="hint">컨설턴트 이름·전화번호는 이 기기에만 기억돼요. 고객 성함은 링크에만 들어가고 따로 저장하지 않아요.</p>
+          <p class="hint">이름·전화번호는 저장하지 않아요. 비워 두면 고객 화면에 이름이 나오지 않아요.</p>
         </div>
       </div></div>
 
@@ -204,11 +204,8 @@
     let month = DATA.MONTHS[0] ? DATA.MONTHS[0].id : '';
     let picked = [];
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-      if (saved.c) $('c').value = saved.c;
-      if (saved.p) $('p').value = saved.p;
-    } catch (e) { /* 저장 불가 환경 */ }
+    // 이름·전화번호는 기억하지 않음(캡틴 요청) — 예전에 기억해 둔 값도 지운다
+    try { localStorage.removeItem(KEY); } catch (e) { /* 저장 불가 환경 */ }
 
     function drawMonths() {
       const box = $('months'); box.textContent = '';
@@ -333,7 +330,6 @@
         if (!link) { lastLink = ''; $('frame').removeAttribute('src'); return; }
         if (link !== lastLink) { lastLink = link; $('frame').src = link; }
       }, 500);
-      try { localStorage.setItem(KEY, JSON.stringify({ c: v.c, p: $('p').value.trim() })); } catch (e) { /* 저장 불가 환경 */ }
     }
 
     function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('is-on'), 2600); }
