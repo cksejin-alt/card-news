@@ -90,7 +90,9 @@ window.MW_FEATURED = [
 ];
 
 (function () {
-  var list = window.MW_FEATURED || [];
+  // 번역 홈은 assets/featured-<lang>.js 가 먼저 MW_FEATURED_LANG 을 정해 둔다
+  var list = window.MW_FEATURED_LANG || window.MW_FEATURED || [];
+  var dotLabel = window.MW_FEATURED_DOT || '{n}번째 자료 보기';
   var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   list = list.filter(function (x) { return !x.end || today <= x.end; });
   var sec = document.querySelector('[data-featured]');
@@ -110,18 +112,18 @@ window.MW_FEATURED = [
   // 점 버튼(어떤 자료가 몇 번째인지)
   var dots = $('[data-feat-dots]', sec);
   if (dots && list.length > 1) {
-    dots.innerHTML = list.map(function (x, i) { return '<button type="button" aria-label="' + (i + 1) + '번째 자료 보기" data-i="' + i + '"></button>'; }).join('');
+    dots.innerHTML = list.map(function (x, i) { return '<button type="button" aria-label="' + esc(dotLabel.replace('{n}', i + 1)) + '" data-i="' + i + '"></button>'; }).join('');
   }
 
   function render(i, first) {
     var x = list[i];
     var box = $('.feature', sec);
     var paint = function () {
-      $('[data-feat-h2]', sec).innerHTML = esc(x.h2[0]) + '<br><span class="accent">' + esc(x.h2[1]) + '</span>' + esc(x.h2[2] || '');
+      $('[data-feat-h2]', sec).innerHTML = x.h2html || (esc(x.h2[0]) + '<br><span class="accent">' + esc(x.h2[1]) + '</span>' + esc(x.h2[2] || ''));
       var a = $('.feature-main', sec); a.setAttribute('href', keepFrom(href(x)));
       $('.pic img', a).setAttribute('src', x.img);
       $('.tag', a).innerHTML = '<iconify-icon icon="solar:document-text-linear"></iconify-icon>' + esc(x.tag);
-      $('h3', a).innerHTML = x.title;
+      if (x.h2html) $('h3', a).textContent = x.title; else $('h3', a).innerHTML = x.title;
       $('.txt p', a).textContent = x.desc;
       var st = sec.querySelectorAll('.stat .core');
       x.stats.forEach(function (s, k) {

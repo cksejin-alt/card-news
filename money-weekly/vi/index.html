@@ -41,6 +41,17 @@ body { word-break: normal; overflow-wrap: break-word; }
 </style>
 <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 <style>/* 긴 단어가 목록 카드를 넘지 않게 */ .item .core > div { min-width: 0; } .item h5 { overflow-wrap: anywhere; hyphens: auto; } .feature > *, .stats > *, .stat .core { min-width: 0; } .stat .k, .stat .v, .stat .s { overflow-wrap: anywhere; }</style>
+<style>/* 이번 주 특집 돌려 보이기 (assets/featured.js) */
+[data-featured] .feature{transition:opacity .28s ease, transform .28s ease}
+[data-featured] .feature.feat-out{opacity:0;transform:translateY(8px)}
+[data-featured] .stat .v{font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+[data-featured] .stat .core, [data-featured] .stats > *{min-width:0}
+.stage .card img{object-fit:cover;width:100%;height:100%}
+.feat-dots{display:inline-flex;gap:6px;vertical-align:middle;margin-left:12px;flex-wrap:wrap}
+.feat-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(27,42,74,.22);cursor:pointer;transition:width .3s ease, background .3s ease}
+.feat-dots button[aria-current="true"]{width:22px;background:var(--green,#13A57A)}
+@media (prefers-reduced-motion: reduce){[data-featured] .feature{transition:none}}
+</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -64,7 +75,7 @@ body { word-break: normal; overflow-wrap: break-word; }
         <h1 class="h-display" style="margin-top:22px" data-words>Tuần này,<br>chuyện tiền bạc<br><span class="mark">đáng&nbsp;biết</span></h1>
         <p class="lead reveal" style="--i:3;margin-top:22px">Từ tiền hỗ trợ, tiết kiệm thuế, lãi suất, lương hưu đến vốn hỗ trợ cho người kinh doanh. Mỗi tuần, chúng tôi chọn lọc thông tin cần thiết và <b>tóm tắt trong vài thẻ, đọc chỉ mất 3 phút</b>.</p>
         <div class="actions reveal" style="--i:4">
-          <a class="btn btn-primary" href="issues/2026-11-3-isa.html" data-keep-from>Xem tài liệu tuần này<span class="ic"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span></a>
+          <a class="btn btn-primary" href="issues/2026-11-3-isa.html" data-keep-from data-feat-go>Xem tài liệu tuần này<span class="ic"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span></a>
           <a class="btn btn-ghost" href="#archive">Xem các tài liệu trước</a>
         </div>
         <div class="meta reveal" style="--i:5">
@@ -76,10 +87,10 @@ body { word-break: normal; overflow-wrap: break-word; }
       <div class="stage reveal" style="--i:2" aria-hidden="true">
         <div class="halo"></div>
         <img class="illus float slow" src="../assets/img/mw-hero.jpg" alt="" width="900" height="900" decoding="async" fetchpriority="high">
-        <div class="card c3 float"><img src="../assets/issues/2026-11-3-isa/vi/card-03.png" alt="" width="1080" height="1080" decoding="async"></div>
-        <div class="card c1 float"><img src="../assets/issues/2026-11-3-isa/vi/card-01.png" alt="" width="1080" height="1080" decoding="async"></div>
-        <div class="card c2 float"><img src="../assets/issues/2026-11-3-isa/vi/card-04.png" alt="" width="1080" height="1080" decoding="async"></div>
-        <div class="chip float" style="--rot:-2deg;animation-delay:-1s"><span class="ico"><iconify-icon icon="solar:hand-money-linear"></iconify-icon></span><span>Tiền thuế tối đa<b class="num">460.000 won</b></span></div>
+        <div class="card c3 float"><img data-feat-card src="../assets/issues/2026-11-3-isa/vi/card-03.png" alt="" width="1080" height="1080" decoding="async"></div>
+        <div class="card c1 float"><img data-feat-card src="../assets/issues/2026-11-3-isa/vi/card-01.png" alt="" width="1080" height="1080" decoding="async"></div>
+        <div class="card c2 float"><img data-feat-card src="../assets/issues/2026-11-3-isa/vi/card-04.png" alt="" width="1080" height="1080" decoding="async"></div>
+        <div class="chip float" style="--rot:-2deg;animation-delay:-1s"><span class="ico"><iconify-icon icon="solar:hand-money-linear"></iconify-icon></span><span data-feat-chip>Tiền thuế tối đa<b class="num">460.000 won</b></span></div>
       </div>
     </div>
     <div data-dock-after></div>
@@ -95,10 +106,10 @@ body { word-break: normal; overflow-wrap: break-word; }
     </div>
   </section>
 
-  <section class="sec" id="latest">
+  <section class="sec" id="latest" data-featured>
     <div class="wrap">
-      <span class="eyebrow reveal">Chủ đề đặc biệt tuần này</span>
-      <h2 class="h-section reveal" style="--i:1;margin-top:18px">Tài khoản giúp đưa thuế 15,4%<br>trên lợi nhuận về <span class="accent">0 won</span></h2>
+      <span class="eyebrow reveal">Chủ đề đặc biệt tuần này</span><div class="feat-dots" data-feat-dots role="group" aria-label="Chọn tài liệu"></div>
+      <h2 class="h-section reveal" data-feat-h2 style="--i:1;margin-top:18px">Tài khoản giúp đưa thuế 15,4%<br>trên lợi nhuận về <span class="accent">0 won</span></h2>
       <div class="feature" style="margin-top:44px">
         <a class="bezel feature-main lift reveal" href="issues/2026-11-3-isa.html" data-keep-from style="--i:2">
           <div class="core">
@@ -314,6 +325,8 @@ body { word-break: normal; overflow-wrap: break-word; }
   });
 })();
 </script>
+<script src="../assets/featured-vi.js?v=1" defer></script>
+<script src="../assets/featured.js?v=2" defer></script>
 <script src="../assets/site.js?v=13" defer></script>
 </body>
 </html>
