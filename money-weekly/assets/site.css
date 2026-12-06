@@ -574,13 +574,18 @@ section { position: relative; }
 .sender-call { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--green-d); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
 .sender-call iconify-icon { font-size: 16px; }
 
-/* 설계사 전용 '고객에게 보내기' 버튼 (스영툴로 들어온 기기만, 2026-12-06) */
-.fc-send { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px 0 16px; border-radius: 999px; background: #E5262F; color: #fff; font-size: 15.5px; font-weight: 800; text-decoration: none; box-shadow: 0 16px 34px -14px rgba(200,20,30,.75); transition: transform .4s var(--spring); }
-.fc-send:hover { transform: translateY(-2px); }
-.fc-send:active { transform: scale(.97); }
-.fc-send iconify-icon { font-size: 20px; }
-.fc-send small { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.22); }
-@media (min-width: 960px) { .fc-send { bottom: 28px; right: 28px; } }
+/* 설계사 전용 '고객에게 보내기' 버튼 — 크게·화면 아래 가운데·깜빡임 (보스 요청 2026-12-06) */
+.fc-send { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 46; width: min(calc(100% - 24px), 460px); display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 0 22px; border-radius: 999px; background: linear-gradient(135deg, #F0353E, #C8141E); color: #fff; font-size: 19px; font-weight: 900; letter-spacing: -.02em; text-decoration: none; box-shadow: 0 18px 38px -14px rgba(200,20,30,.8); animation: fcPulse 1.6s ease-in-out infinite; }
+.fc-send::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(240,53,62,.55); animation: fcRing 1.6s ease-out infinite; pointer-events: none; }
+.fc-send iconify-icon { font-size: 24px; }
+.fc-send small { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.24); }
+.fc-send:active { transform: translateX(-50%) scale(.97); }
+@keyframes fcPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+@keyframes fcRing { 0% { box-shadow: 0 0 0 0 rgba(240,53,62,.55); } 70% { box-shadow: 0 0 0 16px rgba(240,53,62,0); } 100% { box-shadow: 0 0 0 0 rgba(240,53,62,0); } }
+.is-fc .dock { bottom: calc(90px + env(safe-area-inset-bottom)); }
+.is-fc body { padding-bottom: 96px; }
+@media (min-width: 960px) { .fc-send { left: auto; right: 32px; bottom: 32px; transform: none; width: auto; min-width: 320px; } .fc-send:active { transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .fc-send, .fc-send::before { animation-duration: 3s; } }
 @media print { .fc-send { display: none !important; } }
 
 /* 지난 자료: 검색 · 개수 · 마감 임박 · 더 보기 (2026-12-06) */

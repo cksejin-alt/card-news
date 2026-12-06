@@ -56,6 +56,20 @@
     .card.is-soon { opacity: .5; cursor: not-allowed; }
     .card.is-soon:hover { transform: none; }
 
+    .find { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; margin-bottom: 12px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+    .find iconify-icon { font-size: 20px; color: var(--mute); }
+    .find input { height: 50px; padding: 0; background: none; box-shadow: none; font-size: 16px; }
+    .find input:focus { box-shadow: none; background: none; }
+    .find:focus-within { box-shadow: inset 0 0 0 2px var(--red-d); background: #fff; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; font: inherit; font-size: 14.5px; font-weight: 700; padding: 10px 15px; border-radius: 999px; background: #fff; color: var(--text2); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: all .4s var(--ease); }
+    .chips button .n { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: rgba(120,20,40,.07); font-size: 12.5px; font-weight: 800; text-align: center; }
+    .chips button.is-on { background: var(--ink); color: #fff; box-shadow: none; }
+    .chips button.is-on .n { background: rgba(255,255,255,.2); }
+    .chips button.soon { color: #C2410C; background: #FFF4EC; box-shadow: inset 0 0 0 1px rgba(232,89,12,.35); }
+    .chips button.soon.is-on { background: #E8590C; color: #fff; }
+    .nohit { grid-column: 1 / -1; margin: 0; padding: 16px; border-radius: 16px; background: var(--paper); color: var(--mute); font-size: 15px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     label { display: block; }
     .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 700; margin-bottom: 7px; }
@@ -120,6 +134,8 @@
       <div class="bezel"><div class="core">
         <div class="group">
           <p class="sec-title"><iconify-icon icon="solar:star-shine-linear"></iconify-icon>어떤 자료를 보낼까요 <small>· 1개를 골라 주세요</small></p>
+          <label class="find"><iconify-icon icon="solar:magnifer-linear" aria-hidden="true"></iconify-icon><input id="find" type="search" placeholder="찾는 자료 (예: 연금, 월세, 사장님)" autocomplete="off" aria-label="자료 찾기"></label>
+          <div class="chips" id="chips" role="toolbar" aria-label="자료 분류"></div>
           <div class="cards" id="cards"></div>
         </div>
 
@@ -156,10 +172,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- 자료 목록: 홈 '이번 주 특집'과 같은 목록을 쓴다 (새 자료는 featured.js 에 추가하면 여기에도 나온다) -->
-  <script src="assets/featured-zh.js?v=1"></script><script>window.SEND_zh = window.MW_FEATURED_LANG;</script>
-  <script src="assets/featured-ru.js?v=1"></script><script>window.SEND_ru = window.MW_FEATURED_LANG;</script>
-  <script src="assets/featured-vi.js?v=1"></script><script>window.SEND_vi = window.MW_FEATURED_LANG; window.MW_FEATURED_LANG = undefined;</script>
-  <script src="assets/featured.js?v=3"></script>
+  <script src="assets/featured-zh.js?v=2"></script><script>window.SEND_zh = window.MW_FEATURED_LANG;</script>
+  <script src="assets/featured-ru.js?v=2"></script><script>window.SEND_ru = window.MW_FEATURED_LANG;</script>
+  <script src="assets/featured-vi.js?v=2"></script><script>window.SEND_vi = window.MW_FEATURED_LANG; window.MW_FEATURED_LANG = undefined;</script>
+  <script src="assets/featured.js?v=4"></script>
   <script>
   (() => {
     'use strict';
@@ -189,9 +205,34 @@
       if (!ok(picked)) picked = '';
     } catch (e) { /* 그대로 */ }
 
+    // 분류 버튼: 전체 · 마감 임박(31일 안) · 카테고리(개수) — 홈 '지난 자료'와 같은 방식
+    const soonDay = new Date(Date.parse(today) + 31 * 86400000).toISOString().slice(0, 10);
+    const isSoon = (it) => !!it.end && it.end <= soonDay;
+    const TAGS = [];
+    ITEMS.forEach((it) => { if (it.tag && !TAGS.includes(it.tag)) TAGS.push(it.tag); });
+    let chip = 'all';
+    function inChip(it) { return chip === 'all' || (chip === 'soon' ? isSoon(it) : it.tag === chip); }
+    function drawChips() {
+      const box = $('chips'); box.textContent = '';
+      const defs = [['all', '전체', ITEMS.length + 1]];
+      const ns = ITEMS.filter(isSoon).length; if (ns) defs.push(['soon', '⏰ 마감 임박', ns]);
+      TAGS.forEach((t) => defs.push([t, t, ITEMS.filter((x) => x.tag === t).length]));
+      defs.forEach(([k, label, n]) => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = (k === chip ? 'is-on' : '') + (k === 'soon' ? ' soon' : '');
+        b.textContent = label; const s = document.createElement('span'); s.className = 'n'; s.textContent = n; b.appendChild(s);
+        b.addEventListener('click', () => { chip = k; drawChips(); drawCards(); });
+        box.appendChild(b);
+      });
+    }
+
     function drawCards() {
       const box = $('cards'); box.textContent = '';
-      [HOME, ...ITEMS].forEach((it) => {
+      const words = ($('find').value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hay = (it) => `${plain(it.title)} ${it.tag} ${it.desc}`.toLowerCase();
+      const list = [HOME, ...ITEMS].filter((it) => (it === HOME ? chip === 'all' : inChip(it)) && words.every((w) => hay(it).includes(w)));
+      if (!list.length) { const p = document.createElement('p'); p.className = 'nohit'; p.textContent = '찾는 자료가 없어요. 다른 말로 찾아보거나 분류를 바꿔 보세요.'; box.appendChild(p); }
+      list.forEach((it) => {
         const b = document.createElement('button');
         const can = ok(it.id);
         b.type = 'button'; b.className = `card${picked === it.id ? ' is-on' : ''}${can ? '' : ' is-soon'}`;
@@ -294,7 +335,8 @@
       drawCards(); render();
     });
 
-    drawCards(); render();
+    let ft; $('find').addEventListener('input', () => { clearTimeout(ft); ft = setTimeout(drawCards, 120); });
+    drawChips(); drawCards(); render();
     window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
   })();
   </script>

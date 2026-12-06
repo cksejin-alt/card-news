@@ -1,6 +1,36 @@
 /* 번역 홈(vi) '이번 주 특집' 돌려 보이기 목록 — 자동 생성(scratchpad build-featured-lang.js). 번역 페이지 내용만 사용. 새 번역판 게시 때 다시 만든다. */
 window.MW_FEATURED_LANG = [
  {
+  "id": "2026-12-03-prepay",
+  "tag": "Lãi suất · Vay vốn · Bất động sản",
+  "end": "2026-12-31",
+  "h2html": "Trả trước khoản vay Didimdol<br><span class=\"accent\">phí 0 won, đến cuối năm</span>",
+  "title": "Định trả trước khoản vay Didimdol? Đến hết ngày 31/12 phí là 0 won",
+  "desc": "Miễn phí trả nợ trước hạn cho các khoản vay mua nhà của Quỹ áp dụng với khoản trả đến ngày 31/12/2026. Kiểm tra khoản vay của bạn trong 30 giây.",
+  "img": "../assets/issues/2026-12-03-prepay/prepay-hero.jpg",
+  "chip": [
+   "cho khoản trả đến hết ngày 31/12",
+   "Phí 0 won"
+  ],
+  "stats": [
+   [
+    "Vay 6 tháng · trả 50 triệu won",
+    "Thông thường 250.000 won",
+    "Trả đến hết ngày 31/12 thì 0 won"
+   ],
+   [
+    "Vay 1 năm · trả 30 triệu won",
+    "Thông thường 120.000 won",
+    "Trả đến hết ngày 31/12 thì 0 won"
+   ],
+   [
+    "Đã vay hơn 3 năm",
+    "Vốn đã 0 won",
+    "Sau 3 năm không có phí"
+   ]
+  ]
+ },
+ {
   "id": "2026-11-29-pension",
   "tag": "Lương hưu · Tuổi già",
   "end": "2026-12-31",
