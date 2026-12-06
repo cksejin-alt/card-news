@@ -25,6 +25,17 @@
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},2500)</script>
 <link rel="stylesheet" href="assets/site.css?v=15">
 <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+<style>/* 이번 주 특집 돌려 보이기 (assets/featured.js) */
+[data-featured] .feature{transition:opacity .28s ease, transform .28s ease}
+[data-featured] .feature.feat-out{opacity:0;transform:translateY(8px)}
+[data-featured] .stat .v{font-size:clamp(1.6rem,4.2vw,2.3rem);overflow-wrap:anywhere}
+[data-featured] .stat .core, [data-featured] .stats > *{min-width:0}
+.stage .card img{object-fit:cover;width:100%;height:100%}
+.feat-dots{display:inline-flex;gap:6px;vertical-align:middle;margin-left:12px;flex-wrap:wrap}
+.feat-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(27,42,74,.22);cursor:pointer;transition:width .3s ease, background .3s ease}
+.feat-dots button[aria-current="true"]{width:22px;background:var(--green,#13A57A)}
+@media (prefers-reduced-motion: reduce){[data-featured] .feature{transition:none}}
+</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -48,7 +59,7 @@
         <h1 class="h-display" style="margin-top:22px" data-words>이번 주,<br>놓치면 <span class="mark">손해&nbsp;보는</span><br>돈 이야기</h1>
         <p class="lead reveal" style="--i:3;margin-top:22px">지원금, 절세, 금리, 연금, 사업자 정책자금까지. 매주 꼭 필요한 정보만 골라 <b>카드 몇 장으로 3분 만에</b> 정리해 드려요.</p>
         <div class="actions reveal" style="--i:4">
-          <a class="btn btn-primary" href="issues/2026-11-3-isa.html" data-keep-from>이번 주 자료 보기<span class="ic"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span></a>
+          <a class="btn btn-primary" href="issues/2026-11-3-isa.html" data-keep-from data-feat-go>이번 주 자료 보기<span class="ic"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span></a>
           <a class="btn btn-ghost" href="#archive">지난 자료 둘러보기</a>
         </div>
         <div class="meta reveal" style="--i:5">
@@ -60,10 +71,10 @@
       <div class="stage reveal" style="--i:2" aria-hidden="true">
         <div class="halo"></div>
         <img class="illus float slow" src="assets/img/mw-hero.jpg" alt="" width="900" height="900" decoding="async" fetchpriority="high">
-        <div class="card c3 float"><img src="assets/issues/2026-11-3-isa/card-03.png" alt="" width="1080" height="1080" decoding="async"></div>
-        <div class="card c1 float"><img src="assets/issues/2026-11-3-isa/card-01.png" alt="" width="1080" height="1080" decoding="async"></div>
-        <div class="card c2 float"><img src="assets/issues/2026-11-3-isa/card-04.png" alt="" width="1080" height="1080" decoding="async"></div>
-        <div class="chip float" style="--rot:-2deg;animation-delay:-1s"><span class="ico"><iconify-icon icon="solar:hand-money-linear"></iconify-icon></span><span>세금 최대<b class="num">46만 원</b></span></div>
+        <div class="card c3 float"><img data-feat-card src="assets/issues/2026-11-3-isa/card-03.png" alt="" width="1080" height="1080" decoding="async"></div>
+        <div class="card c1 float"><img data-feat-card src="assets/issues/2026-11-3-isa/card-01.png" alt="" width="1080" height="1080" decoding="async"></div>
+        <div class="card c2 float"><img data-feat-card src="assets/issues/2026-11-3-isa/card-04.png" alt="" width="1080" height="1080" decoding="async"></div>
+        <div class="chip float" style="--rot:-2deg;animation-delay:-1s"><span class="ico"><iconify-icon icon="solar:hand-money-linear"></iconify-icon></span><span data-feat-chip>세금 최대<b class="num">46만 원</b></span></div>
       </div>
     </div>
     <div data-dock-after></div>
@@ -79,10 +90,10 @@
     </div>
   </section>
 
-  <section class="sec" id="latest">
+  <section class="sec" id="latest" data-featured>
     <div class="wrap">
-      <span class="eyebrow reveal">이번 주 특집</span>
-      <h2 class="h-section reveal" style="--i:1;margin-top:18px">수익에 붙는 세금 15.4%,<br><span class="accent">0원</span>으로 만드는 통장</h2>
+      <span class="eyebrow reveal">이번 주 특집</span><div class="feat-dots" data-feat-dots role="group" aria-label="특집 자료 고르기"></div>
+      <h2 class="h-section reveal" data-feat-h2 style="--i:1;margin-top:18px">수익에 붙는 세금 15.4%,<br><span class="accent">0원</span>으로 만드는 통장</h2>
       <div class="feature" style="margin-top:44px">
         <a class="bezel feature-main lift reveal" href="issues/2026-11-3-isa.html" data-keep-from style="--i:2">
           <div class="core">
@@ -281,6 +292,7 @@
   <a class="pri" href="issues/2026-11-3-isa.html" data-keep-from><iconify-icon icon="solar:book-2-linear"></iconify-icon>이번 주 자료</a>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/featured.js?v=1" defer></script>
 <script src="assets/site.js?v=13" defer></script>
 </body>
 </html>
