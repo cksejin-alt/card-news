@@ -56,6 +56,7 @@
       missing: 'Видео не найдено.<br>Откройте ссылку ещё раз или спросите своего консультанта.',
       ratio: function (r, ex) { return (ex ? 'в ' : '≈ в ') + r + ' ' + ruTimes(r); }, dec: ',' }
   };
+  Object.assign(UI.ko, window.SY_SHORTS_UI || {}); /* 다른 사이트(돈되는 정보)가 화면 문구를 바꿀 때 */
   var L = UI[V.l];
   function vidSrc(id) { return 'video/' + id + (V.l === 'ko' ? '' : '.' + V.l) + '.mp4'; }
   function vidName(id) { return L.file + String(DATA.ITEMS[id].tag).replace(/[^\p{L}\p{N}]+/gu, '') + '.mp4'; }
@@ -65,6 +66,7 @@
   /* ---------- 글자 도우미 ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
   function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="y">$1</span>').replace(/\n/g, '<br>'); }
+  function noteP(s) { return s.note ? '<p class="note a" style="--d:2.4">' + rich(s.note) + '</p>' : ''; }
   function plain(s) { return String(s || '').replace(/\*\*/g, ''); }
   function st(o) { var s = ''; for (var k in o) s += k + ':' + o[k] + ';'; return ' style="' + s + '"'; }
   /* 자막: 한 단어씩 (b = 시작 초) */
@@ -179,7 +181,7 @@
     count: function (s) {
       return { html: cap(s.cap, 0) + '<div class="fill"><div class="tiles">' + s.items.slice(0, 3).map(function (x, i) {
         return '<div class="tile a slide" style="--d:' + (0.5 + i * 0.6) + '">' + U(x.n, x.u) + '<span>' + rich(x.l) + '</span></div>';
-      }).join('') + '</div></div>', enter: function (el) { el.querySelectorAll('.tile').forEach(function (t, i) { spin(t, 0.6 + i * 0.6); }); } };
+      }).join('') + '</div></div>' + noteP(s), enter: function (el) { el.querySelectorAll('.tile').forEach(function (t, i) { spin(t, 0.6 + i * 0.6); }); } };
     },
     stack: function (s) {
       var BP = (s._base || s).parts, pv = function (i) { return size((BP[i] || s.parts[i]).n) || 1; };
@@ -224,7 +226,7 @@
     steps: function (s) {
       return { html: cap(s.cap, 0) + '<div class="fill"><div class="steps">' + s.items.slice(0, 4).map(function (x, i) {
         return '<div class="step a" style="--d:' + (0.5 + i * 0.55) + '"><i class="num">' + (i + 1) + '</i><b>' + rich(x.t) + '</b>' + (x.d ? '<span>' + rich(x.d) + '</span>' : '') + '</div>';
-      }).join('') + '</div></div>' };
+      }).join('') + '</div></div>' + noteP(s) };
     },
     tally: function (s) {
       return { html: cap(s.cap, 0) + '<div class="fill tally"><div class="tally__big a pop" style="--d:.3"><span class="num">0</span><small>' + esc(s.unit || '') + '</small></div><div class="dots">' +
@@ -241,7 +243,7 @@
       var n = s.items.length;
       return { html: cap(s.cap, 0) + '<div class="fill"><div class="points' + (n === 3 ? ' points--3' : '') + '">' + s.items.map(function (x, i) {
         return '<div class="pt a pop" style="--d:' + (0.5 + i * 0.45) + '"><b>' + rich(x.t) + '</b>' + (x.d ? '<span>' + rich(x.d) + '</span>' : '') + '</div>';
-      }).join('') + '</div></div>' };
+      }).join('') + '</div></div>' + noteP(s) };
     },
     checks: function (s) {
       return { html: cap(s.cap, 0) + '<div class="fill"><ul class="checks">' + s.items.slice(0, 3).map(function (x, i) {
@@ -378,11 +380,21 @@
   function loadSamples() {
     if (sampLoad) return sampLoad;
     sampLoad = Promise.all(SFILES.map(function (n) {
-      return fetch('assets/sfx/' + n + '.mp3').then(function (r) { return r.arrayBuffer(); })
+      return fetch((window.SY_SHORTS_BASE || '') + 'assets/sfx/' + n + '.mp3').then(function (r) { return r.arrayBuffer(); })
         .then(function (b) { return new Promise(function (res, rej) { AC.decodeAudioData(b, res, rej); }); })
         .then(function (buf) { SAMP[n] = buf; })['catch'](function () { /* 못 받으면 만든 소리로 대신 */ });
-    }));
+    }).concat(S.filter(function (x) { return x.voice; }).map(function (x) {
+      return fetch(x.voice.src).then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (res, rej) { AC.decodeAudioData(b, res, rej); }); })
+        .then(function (buf) { SAMP['v:' + x.voice.src] = buf; })['catch'](function () { /* 목소리 없이 */ });
+    })));
     return sampLoad;
+  }
+  var vSrc = null;
+  function speak(src, t) {
+    var b = SAMP['v:' + src]; if (!b) return null;
+    var s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; g.gain.value = 1.15;
+    s.connect(g); out(g, 0.04, null, t, b.duration); s.start(t); return s;
   }
   function samp(n, t, o) {
     o = o || {}; var b = SAMP[n]; if (!b) return false;
@@ -493,6 +505,8 @@
     if (s.enter) s.enter(s.el);
     flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
     play('whoosh');
+    if (vSrc) { try { vSrc.stop(); } catch (e) { /* 이미 끝남 */ } vSrc = null; }
+    if (sound && AC && s.voice) vSrc = speak(s.voice.src, AC.currentTime + 0.15);
     cur = i; elapsed = 0; t0 = performance.now();
     if (s.item) setDl(s.item);
     stage.classList.toggle('end', !!s.outro);
@@ -541,7 +555,7 @@
     AC = new C(2, Math.ceil(sr * total), sr); buildChain(); noiseBuf = null; SAMP = {}; sampLoad = null;
     return loadSamples().then(function () {
       var t = 0;
-      S.forEach(function (x) { x.cueList.forEach(function (q) { try { SFX[q[1]](t + q[0], q[2]); } catch (e) { /* 건너뜀 */ } }); t += x.dur / 1000; });
+      S.forEach(function (x) { x.cueList.forEach(function (q) { try { SFX[q[1]](t + q[0], q[2]); } catch (e) { /* 건너뜀 */ } }); if (x.voice) speak(x.voice.src, t + 0.15); t += x.dur / 1000; });
       for (var n = 0, bt = 0.05; bt < total - 0.6; n++, bt += 0.25) {
         if (n % 16 === 0) { var ch = PAD[(n / 16) % PAD.length]; pad(ch, bt, 1.1, 3.6, 0.011, 950, 0.65); tone('sine', ch[0] / 2, 0, bt, 3.4, 0.07, { a: 0.6 }); }
         if (n % 4 === 0) tone('sine', 58, 40, bt, 0.32, 0.2, { lp: 260 });
@@ -593,6 +607,11 @@
       (bd.scenes || []).forEach(function (sp) { var s = make('scene', sp); if (s) { s.item = id; S.push(s); } });
     });
     S.push(make('outro'));
+    var VO = window.SY_SHORTS_VOICE || {};
+    S.forEach(function (x, k) {
+      if (x.outro) x.voice = VO._end; else if (x.item && VO[x.item]) x.voice = VO[x.item][S.slice(0, k).filter(function (y) { return y.item === x.item; }).length];
+      if (x.voice) x.dur = Math.max(x.dur, (x.voice.dur + 0.15) * 1000 + 600);
+    });
 
     var bar = document.createElement('div'); bar.className = 'bars';
     S.forEach(function () { var i = document.createElement('i'); var b = document.createElement('b'); i.appendChild(b); bar.appendChild(i); fills.push(b); });
