@@ -179,6 +179,15 @@
     let picked = ITEMS.length ? ITEMS[0].id : '';
     let lang = '';
     const ok = (id) => !lang || id === '' || HAS[lang].has(id);
+    // 자료 페이지의 '이 자료 고객에게 보내기'에서 오면 그 자료·언어를 미리 골라 둔다 (?id=…&l=zh)
+    try {
+      const q0 = new URLSearchParams(location.search);
+      const l0 = q0.get('l'); const id0 = q0.get('id');
+      if (l0 && HAS[l0]) { lang = l0; document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('is-on', x.dataset.lang === l0)); }
+      if (id0 !== null && (id0 === '' || ITEMS.some((x) => x.id === id0)) && ok(id0)) picked = id0;
+      else if (q0.has('id') || q0.has('l')) picked = q0.get('id') ? picked : '';
+      if (!ok(picked)) picked = '';
+    } catch (e) { /* 그대로 */ }
 
     function drawCards() {
       const box = $('cards'); box.textContent = '';
