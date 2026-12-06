@@ -107,7 +107,12 @@ window.MW_FEATURED = [
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var href = function (x) { return 'issues/' + x.id + '.html'; };
-  var keepFrom = function (u) { var m = location.search.match(/[?&]from=([^&]+)/); return m ? u + '?from=' + m[1] : u; };
+  // 보내기 화면이 붙인 보낸 사람·고객·전화(from·to·p)를 자료 링크에도 이어 붙인다
+  var keepFrom = function (u) {
+    var q = new URLSearchParams(location.search), out = new URLSearchParams();
+    ['from', 'to', 'p'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+    var s = out.toString(); return s ? u + '?' + s : u;
+  };
 
   // 점 버튼(어떤 자료가 몇 번째인지)
   var dots = $('[data-feat-dots]', sec);

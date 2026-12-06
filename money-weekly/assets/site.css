@@ -567,3 +567,9 @@ section { position: relative; }
 .item.is-closed .th img { filter: grayscale(1); opacity: .55; }
 .item.is-closed h5 { color: var(--muted); }
 .item .closed-badge { display: flex; width: max-content; margin: 6px 0 0; }
+
+/* 보내기 화면(send.html)이 붙인 고객 성함·전화하기 (2026-12-06) */
+.sender { flex-wrap: wrap; }
+.sender .to { color: var(--ink); }
+.sender-call { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--green-d); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
+.sender-call iconify-icon { font-size: 16px; }

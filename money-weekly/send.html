@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>돈되는 정보 고객에게 보내기</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FBF1F2">
+  <meta name="description" content="이번 주 돈되는 정보 자료를 골라 고객에게 카톡 링크로 바로 보내요. 컨설턴트 전용 페이지예요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="돈되는 정보, 골라서 바로 보내요">
+  <meta property="og:description" content="자료를 고르면 고객용 링크 완성 · 카톡으로 바로 (컨설턴트 전용)">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/money-weekly/og/home.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <style>
+    :root {
+      --ink: #1F1416; --text2: #5A4549; --mute: #8E7A7E; --paper: #FFF8F9; --sand: #FBF1F2;
+      --line: rgba(150,20,40,.12); --red: #E5262F; --red-d: #C8141E;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; color: var(--ink); word-break: keep-all; font-size: 16px; min-height: 100dvh;
+      background: radial-gradient(80% 60% at 90% 0%, #FFFAFB, rgba(255,250,251,0) 60%), radial-gradient(60% 50% at 0% 100%, rgba(242,120,140,.2), rgba(242,120,140,0) 65%), var(--sand); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 64px; }
+    .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--red-d); background: rgba(229,38,47,.12); box-shadow: inset 0 0 0 1px rgba(180,18,27,.2); }
+    .browse { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--text2); text-decoration: none; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px var(--line); }
+    h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -.035em; margin: 14px 0 6px; line-height: 1.25; }
+    .sub { margin: 0 0 26px; color: var(--text2); font-size: 17px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+    .bezel { padding: 6px; border-radius: 30px; background: rgba(120,20,40,.04); box-shadow: inset 0 0 0 1px rgba(120,20,40,.07); }
+    .core { border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -30px rgba(150,30,50,.25); padding: clamp(20px, 3vw, 32px); }
+    .sec-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--text2); margin: 0 0 12px; }
+    .sec-title iconify-icon { color: var(--red-d); font-size: 19px; }
+    .sec-title small { font-weight: 500; font-size: 14px; }
+    .group + .group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .card { position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 16px 16px 14px; border-radius: 20px;
+      background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: transform .5s var(--ease), box-shadow .4s var(--ease), background .4s var(--ease); }
+    .card:hover { transform: translateY(-3px); }
+    .card:active { transform: scale(.98); }
+    .card:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .card img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; box-shadow: 0 10px 18px -10px rgba(120,20,40,.35); }
+    .card .tag { font-size: 12.5px; font-weight: 700; color: var(--red-d); }
+    .card b { font-size: 17px; line-height: 1.35; letter-spacing: -.02em; }
+    .card span.d { font-size: 14px; color: var(--text2); line-height: 1.5; }
+    .card .tick { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: transparent;
+      box-shadow: inset 0 0 0 2px rgba(120,20,40,.18); background: #fff; transition: all .4s var(--ease); }
+    .card.is-on { background: #fff; box-shadow: inset 0 0 0 2px var(--red), 0 18px 34px -20px rgba(200,20,30,.55); }
+    .card.is-on .tick { background: var(--red); color: #fff; box-shadow: none; }
+    .card .due { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: #8A3A00; background: #FFE7D1; padding: 2px 8px; border-radius: 999px; }
+    .card .soon { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: var(--mute); background: rgba(120,20,40,.06); padding: 2px 8px; border-radius: 999px; }
+    .card.is-soon { opacity: .5; cursor: not-allowed; }
+    .card.is-soon:hover { transform: none; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; }
+    .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+    .lab small { font-weight: 500; color: var(--text2); font-size: 14px; }
+    input { width: 100%; height: 54px; border: 0; border-radius: 14px; padding: 0 16px; font: inherit; font-size: 18px; font-weight: 600; color: var(--ink);
+      background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .4s var(--ease), background .4s var(--ease); }
+    input:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px var(--red-d), 0 8px 24px -12px rgba(180,18,27,.4); }
+    .lang-top { max-width: 640px; margin: 14px 0 16px; }
+    .lang-top__lab { display: block; font-size: 15px; font-weight: 700; color: var(--text2); margin-bottom: 8px; }
+    .lang-top__lab small { font-weight: 500; font-size: 14px; margin-left: 4px; }
+    .seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px rgba(120,20,40,.08); }
+    .seg button { min-height: 46px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text2); cursor: pointer; transition: all .5s var(--ease); }
+    .seg button.is-on { background: #fff; color: var(--red-d); box-shadow: 0 6px 16px -8px rgba(120,20,40,.35); }
+
+    .out { margin-top: 22px; }
+    .linkbox { display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 14px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+    .linkbox code { flex: 1; min-width: 0; font-size: 14px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; color: inherit;
+      transition: transform .5s var(--ease), opacity .3s; }
+    [hidden] { display: none !important; }
+    .btn:active { transform: scale(.97); }
+    .btn[disabled], .btn.is-off { opacity: .4; pointer-events: none; }
+    .btn--main { grid-column: 1 / -1; background: var(--red); color: #fff; box-shadow: 0 14px 30px -14px rgba(180,18,27,.7); }
+    .btn--kakao { grid-column: 1 / -1; background: #FEE500; color: #191600; box-shadow: 0 14px 30px -14px rgba(120,100,0,.5); }
+    .btn--line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+    .btn--copy { flex: none; min-height: 42px; padding: 0 14px; font-size: 14px; background: var(--ink); color: #fff; }
+    .tel-warn { margin: 0 0 10px; padding: 11px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.6; color: #7A4B00; background: #FFF4D6; box-shadow: inset 0 0 0 1px rgba(200,140,20,.25); }
+    .hint { font-size: 14.5px; color: var(--text2); margin: 12px 0 0; line-height: 1.7; }
+    .preview { position: sticky; top: 24px; }
+    .phone { position: relative; width: 100%; aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 12px; background: var(--ink); box-shadow: 0 40px 80px -30px rgba(22,20,15,.55), inset 0 0 0 2px #2A2620; }
+    .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 34px; background: #F7F3EA; }
+    .phone__notch { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; border-radius: 999px; background: var(--ink); z-index: 2; }
+    .preview__cap { text-align: center; font-size: 15px; color: var(--text2); margin: 14px 0 0; }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; padding: 13px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; transition: all .6s var(--ease); pointer-events: none; z-index: 10; max-width: calc(100vw - 32px); text-align: center; }
+    .toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+    @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } .preview { position: static; max-width: 360px; width: 100%; margin: 0 auto; } }
+    @media (max-width: 520px) { .row, .btns { grid-template-columns: 1fr; } .seg { grid-template-columns: 1fr 1fr; border-radius: 22px; } .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <span class="pill"><iconify-icon icon="solar:wallet-money-linear"></iconify-icon>컨설턴트 전용</span>
+        <a class="browse" href="./" target="_blank" rel="noopener"><iconify-icon icon="solar:eye-linear"></iconify-icon>고객 사이트 둘러보기</a>
+      </div>
+      <h1>돈되는 정보 고객에게 보내기</h1>
+      <div class="lang-top">
+        <span class="lang-top__lab">고객 언어 <small>자료와 카톡 문장이 이 언어로 나가요</small></span>
+        <div class="seg" role="group" aria-label="고객 언어">
+          <button type="button" class="is-on" data-lang="">한국어</button>
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="ru">Русский</button>
+          <button type="button" data-lang="vi">Tiếng Việt</button>
+        </div>
+      </div>
+      <p class="sub">보낼 자료를 고르면 고객님께 보낼 링크가 바로 만들어져요. 이름과 전화번호를 넣으면 고객 화면에 보낸 사람과 전화하기 버튼이 보여요.</p>
+    </header>
+
+    <div class="grid">
+      <div class="bezel"><div class="core">
+        <div class="group">
+          <p class="sec-title"><iconify-icon icon="solar:star-shine-linear"></iconify-icon>어떤 자료를 보낼까요 <small>· 1개를 골라 주세요</small></p>
+          <div class="cards" id="cards"></div>
+        </div>
+
+        <div class="group">
+          <p class="sec-title"><iconify-icon icon="solar:user-id-linear"></iconify-icon>누가, 누구에게</p>
+          <div class="row">
+            <label><span class="lab">컨설턴트 이름</span><input id="c" maxlength="12" placeholder="예) 홍길동" autocomplete="off"></label>
+            <label><span class="lab">고객 성함 <small>선택</small></span><input id="to" maxlength="24" placeholder="예) 김하늘" autocomplete="off"></label>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <label><span class="lab">내 전화번호 <small>넣으면 고객 화면에 전화하기 버튼</small></span><input id="p" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off"></label>
+          </div>
+        </div>
+
+        <div class="out">
+          <p class="tel-warn" id="telWarn" hidden>이름을 넣어야 고객 화면 맨 위에 <b>보낸 사람</b>이 나와요. 전화번호까지 넣으면 <b>“전화하기”</b> 버튼이 생겨요.</p>
+          <div class="linkbox"><code id="link">—</code><button type="button" class="btn btn--copy" id="copyLink">링크 복사</button></div>
+          <div class="btns">
+            <button type="button" class="btn btn--kakao" id="share" hidden><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon>카톡으로 보내기</button>
+            <button type="button" class="btn btn--main" id="copyMsg"><iconify-icon icon="solar:chat-round-line-linear"></iconify-icon><span>카톡 보낼 문장 + 링크 복사</span></button>
+            <a class="btn btn--line" id="open" href="#" target="_blank" rel="noopener"><iconify-icon icon="solar:square-top-down-linear"></iconify-icon>새 창에서 보기</a>
+            <button type="button" class="btn btn--line" id="reset"><iconify-icon icon="solar:restart-linear"></iconify-icon>고객 정보 지우기</button>
+          </div>
+          <p class="hint">이름·전화번호는 저장하지 않아요. 비워 두면 고객 화면에 이름이 나오지 않아요. 링크 끝의 ref 표시는 몇 명이 열어 봤는지 세는 용도예요.</p>
+        </div>
+      </div></div>
+
+      <aside class="preview">
+        <div class="phone"><span class="phone__notch"></span><iframe id="frame" title="자료 미리보기"></iframe></div>
+        <p class="preview__cap">고객님 휴대폰에서 이렇게 보여요</p>
+      </aside>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 자료 목록: 홈 '이번 주 특집'과 같은 목록을 쓴다 (새 자료는 featured.js 에 추가하면 여기에도 나온다) -->
+  <script src="assets/featured-zh.js?v=1"></script><script>window.SEND_zh = window.MW_FEATURED_LANG;</script>
+  <script src="assets/featured-ru.js?v=1"></script><script>window.SEND_ru = window.MW_FEATURED_LANG;</script>
+  <script src="assets/featured-vi.js?v=1"></script><script>window.SEND_vi = window.MW_FEATURED_LANG; window.MW_FEATURED_LANG = undefined;</script>
+  <script src="assets/featured.js?v=3"></script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    try {
+      if (/KAKAOTALK/i.test(navigator.userAgent || '') && new URLSearchParams(location.search).get('inapp') !== '1') {
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+      }
+    } catch (e) { /* 그대로 진행 */ }
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const ITEMS = (window.MW_FEATURED || []).filter((x) => !x.end || today <= x.end);
+    const HAS = { zh: new Set((window.SEND_zh || []).map((x) => x.id)), ru: new Set((window.SEND_ru || []).map((x) => x.id)), vi: new Set((window.SEND_vi || []).map((x) => x.id)) };
+    const HOME = { id: '', tag: '전체 모음', title: '홈 · 모든 자료 한눈에', desc: '지원금·절세·대출·연금 자료를 한곳에서 골라 보게 해요.', img: 'assets/img/mw-hero.jpg' };
+    const digits = (s) => String(s || '').replace(/[^\d]/g, '');
+    const phoneFmt = (s) => { const d = digits(s).slice(0, 11); return d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}` : d; };
+    const plain = (s) => String(s || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '');
+    let picked = ITEMS.length ? ITEMS[0].id : '';
+    let lang = '';
+    const ok = (id) => !lang || id === '' || HAS[lang].has(id);
+
+    function drawCards() {
+      const box = $('cards'); box.textContent = '';
+      [HOME, ...ITEMS].forEach((it) => {
+        const b = document.createElement('button');
+        const can = ok(it.id);
+        b.type = 'button'; b.className = `card${picked === it.id ? ' is-on' : ''}${can ? '' : ' is-soon'}`;
+        b.setAttribute('aria-pressed', String(picked === it.id));
+        b.dataset.track = plain(it.title);
+        b.innerHTML = '<span class="tick">✓</span><img alt=""><span class="tag"></span><b></b><span class="d"></span>';
+        b.querySelector('img').src = it.img;
+        b.querySelector('.tag').textContent = it.tag;
+        b.querySelector('b').textContent = plain(it.title);
+        b.querySelector('.d').textContent = it.desc;
+        if (it.end) { const s = document.createElement('span'); s.className = 'due'; s.textContent = `마감 ${it.end.slice(5).replace('-', '/')}`; b.appendChild(s); }
+        if (!can) { const s = document.createElement('span'); s.className = 'soon'; s.textContent = '이 언어는 번역 준비 중'; b.appendChild(s); }
+        b.addEventListener('click', () => {
+          if (!can) { toast('이 자료는 아직 이 언어판이 없어요. 한국어로 보내거나 다른 자료를 골라 주세요'); return; }
+          picked = it.id; drawCards(); render();
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function state() { return { c: $('c').value.trim(), to: $('to').value.trim(), p: digits($('p').value), l: lang }; }
+    const item = () => (picked === '' ? HOME : ITEMS.find((x) => x.id === picked));
+
+    // 고객에게 보내는 링크: money-weekly/[언어/]issues/<id>.html?from=&to=&p=&ref=kakao-MMDD
+    function buildLink(v) {
+      if (!item() || !ok(picked)) return '';
+      const file = location.protocol === 'file:';
+      const path = (v.l ? `${v.l}/` : '') + (picked ? `issues/${picked}.html` : (file ? 'index.html' : ''));
+      const u = new URL(path || './', location.href);
+      if (v.c) u.searchParams.set('from', v.c);
+      if (v.to) u.searchParams.set('to', v.to);
+      if (v.p.length >= 9) u.searchParams.set('p', v.p);
+      u.searchParams.set('ref', `kakao-${today.slice(5, 7)}${today.slice(8, 10)}`);
+      return u.toString();
+    }
+
+    // 카톡으로 보낼 안내 문장 (고객 언어)
+    function greeting(v) {
+      const it = item();
+      if (v.l === 'zh') return `${v.to ? `${v.to}客户` : '尊敬的客户'}您好，${v.c ? `我是${v.c}顾问。` : ''}给您发送一份可能对您有用的省钱资讯，30秒就能确认自己是否符合条件。请慢慢看，有任何问题随时问我。\n`;
+      if (v.l === 'ru') return `${v.to ? `${v.to}, з` : 'З'}дравствуйте! ${v.c ? `Это ваш консультант ${v.c}. ` : ''}Отправляю полезную информацию о том, как сэкономить деньги. За 30 секунд можно проверить, подходит ли это вам. Смотрите в удобное время и задавайте любые вопросы.\n`;
+      if (v.l === 'vi') return `Chào ${v.to ? `Quý khách ${v.to}` : 'Quý khách'}, ${v.c ? `tôi là tư vấn viên ${v.c}. ` : ''}Tôi gửi Quý khách thông tin hữu ích giúp tiết kiệm tiền, chỉ cần 30 giây để kiểm tra mình có thuộc diện áp dụng không. Cứ xem thoải mái, có thắc mắc gì cứ hỏi tôi nhé.\n`;
+      const n = v.to ? `${v.to} 고객님` : '고객님';
+      const c = v.c ? `${v.c} 컨설턴트입니다. ` : '';
+      const body = picked ? `‘${plain(it.title)}’ 내용을 쉽게 정리한 자료예요. 나도 해당되는지 30초면 확인할 수 있어요.` : '놓치면 손해 보는 돈 정보를 한곳에 모아 둔 곳이에요. 관심 있는 것부터 골라 보세요.';
+      return `${n}, 안녕하세요. ${c}${body} 편하게 보시고 궁금한 점은 언제든 물어보세요.\n`;
+    }
+
+    let timer = null; let lastLink = '';
+    function render() {
+      const v = state();
+      const link = buildLink(v);
+      $('link').textContent = link || '자료를 먼저 골라 주세요';
+      ['copyLink', 'copyMsg', 'share'].forEach((id) => { $(id).disabled = !link; });
+      $('open').classList.toggle('is-off', !link);
+      $('open').href = link || '#';
+      $('telWarn').hidden = !link || (v.c && v.p.length >= 9);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!link) { lastLink = ''; $('frame').removeAttribute('src'); return; }
+        if (link !== lastLink) { lastLink = link; $('frame').src = link; }
+      }, 500);
+    }
+
+    function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('is-on'), 2600); }
+    async function copy(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (err) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let done = false; try { done = document.execCommand('copy'); } catch (e) { done = false; }
+        ta.remove(); return done;
+      }
+    }
+
+    ['c', 'to', 'p'].forEach((id) => $(id).addEventListener('input', render));
+    $('p').addEventListener('change', (e) => { e.target.value = phoneFmt(e.target.value); render(); });
+    document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+      lang = b.dataset.lang;
+      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('is-on', x === b));
+      if (!ok(picked)) { picked = ''; toast('고른 자료는 이 언어판이 아직 없어서 홈으로 바꿨어요'); }
+      drawCards(); render();
+    }));
+    $('copyLink').addEventListener('click', async () => { const done = await copy(buildLink(state())); toast(done ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요'); });
+    $('copyMsg').addEventListener('click', async () => { const v = state(); const done = await copy(greeting(v) + buildLink(v)); toast(done ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요'); });
+    if (typeof navigator.share === 'function') {
+      $('share').hidden = false;
+      $('copyMsg').classList.replace('btn--main', 'btn--line');
+      $('copyMsg').querySelector('span').textContent = '문장 + 링크 복사';
+    }
+    $('share').addEventListener('click', async () => {
+      const v = state(); const text = greeting(v) + buildLink(v);
+      try { await navigator.share({ text }); } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        const done = await copy(text); toast(done ? '공유 창이 안 열려서 문장과 링크를 복사했어요' : '공유가 안 됐어요. 복사 버튼을 써주세요');
+      }
+    });
+    $('reset').addEventListener('click', () => {
+      $('to').value = ''; lang = ''; picked = ITEMS.length ? ITEMS[0].id : '';
+      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('is-on', !x.dataset.lang));
+      drawCards(); render();
+    });
+
+    drawCards(); render();
+    window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
+  })();
+  </script>
+<script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="2" data-role="fc" defer></script>
+</body>
+</html>

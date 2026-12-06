@@ -69,19 +69,43 @@
     }).observe(sentinel);
   }
 
-  // 6) 보낸 사람 표시 (?from=이름) — 링크를 보낸 설계사 이름
+  // 6) 보낸 사람 표시 (?from=이름&to=고객&p=전화) — 보내기 화면(send.html)이 붙여 준다
   try {
-    var from = new URLSearchParams(location.search).get('from');
+    var qs = new URLSearchParams(location.search);
+    var from = (qs.get('from') || '').trim().slice(0, 12);
+    var to = (qs.get('to') || '').trim().slice(0, 24);
+    var tel = (qs.get('p') || '').replace(/[^\d]/g, '').slice(0, 11);
+    if (tel.length < 9) tel = '';
+    var lg = (document.documentElement.lang || 'ko').slice(0, 2);
+    var TXT = {
+      ko: { to: function (n) { return n + ' 고객님께 · '; }, call: '전화하기' },
+      zh: { to: function (n) { return '致' + n + ' · '; }, call: '打电话' },
+      ru: { to: function (n) { return n + ', '; }, call: 'Позвонить' },
+      vi: { to: function (n) { return 'Gửi ' + n + ' · '; }, call: 'Gọi điện' }
+    }[lg] || { to: function (n) { return n + ' · '; }, call: '전화하기' };
+    var telHref = tel ? 'tel:' + tel : '';
     if (from) {
-      from = from.trim().slice(0, 12);
       document.querySelectorAll('.sender').forEach(function (s) {
         s.querySelector('[data-from]').textContent = from;
         s.querySelector('.av').textContent = from.charAt(0);
+        if (to) { var t = document.createElement('span'); t.className = 'to'; t.textContent = TXT.to(to); var line = s.querySelector('[data-from]').parentNode; line.insertBefore(t, line.firstChild); }
+        if (telHref) { var c = document.createElement('a'); c.className = 'sender-call'; c.href = telHref; c.setAttribute('data-event', 'call'); c.innerHTML = '<iconify-icon icon="solar:phone-calling-bold" aria-hidden="true"></iconify-icon>'; c.appendChild(document.createTextNode(TXT.call)); s.appendChild(c); }
         s.classList.add('on');
       });
-      // 내부 링크에도 이름을 이어 붙인다
+    }
+    // 아래 빠른 이동 막대에도 전화하기
+    if (telHref) {
+      var dk = document.querySelector('.dock');
+      if (dk) { var dc = document.createElement('a'); dc.href = telHref; dc.setAttribute('data-event', 'call-dock'); dc.innerHTML = '<iconify-icon icon="solar:phone-calling-linear" aria-hidden="true"></iconify-icon>'; dc.appendChild(document.createTextNode(TXT.call)); dk.insertBefore(dc, dk.firstChild); }
+    }
+    // 내부 링크에도 이름·전화를 이어 붙인다
+    if (from || to || tel) {
       document.querySelectorAll('a[data-keep-from]').forEach(function (a) {
-        var u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('from', from); a.setAttribute('href', u.href);
+        var u = new URL(a.getAttribute('href'), location.href);
+        if (from) u.searchParams.set('from', from);
+        if (to) u.searchParams.set('to', to);
+        if (tel) u.searchParams.set('p', tel);
+        a.setAttribute('href', u.href);
       });
     }
   } catch (e) { /* 오래된 브라우저는 무시 */ }
