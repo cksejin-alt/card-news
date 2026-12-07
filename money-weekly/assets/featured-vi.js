@@ -1,6 +1,36 @@
 /* 번역 홈(vi) '이번 주 특집' 돌려 보이기 목록 — 자동 생성(scratchpad build-featured-lang.js). 번역 페이지 내용만 사용. 새 번역판 게시 때 다시 만든다. */
 window.MW_FEATURED_LANG = [
  {
+  "id": "2026-12-06-yellow",
+  "tag": "Dành cho chủ kinh doanh",
+  "end": "2026-12-31",
+  "h2html": "Quỹ Ô Vàng của chủ kinh doanh<br><span class=\"accent\">khấu trừ năm nay tính đến 31/12</span>",
+  "title": "Quỹ Ô Vàng: khấu trừ thu nhập năm nay tính các khoản đóng đến 31/12",
+  "desc": "Hạn mức khấu trừ thu nhập từ 2 đến 6 triệu won mỗi năm tùy theo thu nhập kinh doanh. Nếu năm nay bạn đóng ít hơn hạn mức, hãy kiểm tra trước cuối năm. Kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-06-yellow/yellow-hero.jpg",
+  "chip": [
+   "Hạn mức khấu trừ thu nhập mỗi năm",
+   "Tối đa 6 triệu won"
+  ],
+  "stats": [
+   [
+    "Thu nhập kinh doanh 30 triệu won · đóng 6 triệu won",
+    "khoảng 990.000 won",
+    "Giả định hạn mức 6 triệu won × thuế suất 16,5%"
+   ],
+   [
+    "Thu nhập kinh doanh 70 triệu won · đóng 4 triệu won",
+    "khoảng 1,06 triệu won",
+    "Giả định hạn mức 4 triệu won × thuế suất 26,4%"
+   ],
+   [
+    "Thu nhập kinh doanh 120 triệu won · đóng 2 triệu won",
+    "khoảng 770.000 won",
+    "Giả định hạn mức 2 triệu won × thuế suất 38,5%"
+   ]
+  ]
+ },
+ {
   "id": "2026-12-03-prepay",
   "tag": "Lãi suất · Vay vốn · Bất động sản",
   "end": "2026-12-31",
