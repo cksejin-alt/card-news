@@ -125,7 +125,7 @@
 
     var css = '#syNav{position:fixed;left:50%;bottom:calc(var(--sy-lift,0px) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;' +
       'display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(42,31,23,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);' +
-      'box-shadow:0 18px 36px -14px rgba(42,31,23,.7),inset 0 1px 0 rgba(255,255,255,.08);font-family:inherit;animation:syNavIn .45s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 100%}' +
+      'box-shadow:0 18px 36px -14px rgba(42,31,23,.7),0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.1);font-family:inherit;animation:syNavIn .45s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 100%}' +
       '#syNav button{display:inline-flex;align-items:center;gap:6px;border:0;margin:0;background:transparent;color:#FFF8EF;font-size:14px;font-weight:600;line-height:1.2;font-family:inherit;' +
       'padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .3s cubic-bezier(.16,1,.3,1)}' +
       '#syNav button svg{width:17px;height:17px;flex:none}#syNav button:hover{background:rgba(255,255,255,.12)}#syNav button:active{transform:scale(.96)}' +
