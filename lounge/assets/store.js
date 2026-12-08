@@ -135,7 +135,10 @@
     function loadProfile() { try { const p = JSON.parse(localStorage.getItem(PROFILE) || 'null'); return p && p.id ? p : null; } catch (e) { return null; } }
     function saveProfile(m) { try { if (m) localStorage.setItem(PROFILE, JSON.stringify({ id: m.id, name: m.name, branch: m.branch, role: m.role, title: m.title || '', signName: m.signName || '', phone: m.phone || '' })); else localStorage.removeItem(PROFILE); } catch (e) { /* 저장 불가 */ } }
     const done = (err) => window.dispatchEvent(new CustomEvent('tc:loaded', { detail: err ? err.message : '' }));
-    function fill(d) { saveProfile(d.me); me = d.me; customers = d.customers || []; touches = d.touches || []; users = d.users || []; feed = d.feed || []; }
+    // 시트가 숫자로 바꿔 0이 빠진 번호(1029851010)를 010-2985-1010 으로 되돌려 보여 줌
+    const fixPhone = (o) => o && o.phone ? { ...o, phone: (window.UI?.fmtPhone || (x => x))(/^1\d{9}$/.test(String(o.phone).replace(/\D/g, '')) ? '0' + String(o.phone).replace(/\D/g, '') : o.phone) } : o;
+    const fixAll = (d) => d && { ...d, ...(d.customers && { customers: d.customers.map(fixPhone) }), ...(d.users && { users: d.users.map(fixPhone) }), ...(d.me && { me: fixPhone(d.me) }), ...(d.user && { user: fixPhone(d.user) }) };
+    function fill(d) { d = fixAll(d); saveProfile(d.me); me = d.me; customers = d.customers || []; touches = d.touches || []; users = d.users || []; feed = d.feed || []; }
     const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
     return {
@@ -188,8 +191,8 @@
       },
       users() { return users.slice(); },
       feed() { return feed.slice(); },
-      adminUser(uid) { return call('adminUser', { uid }); },
-      adminCustomers() { return call('adminCustomers'); },
+      adminUser(uid) { return call('adminUser', { uid }).then(fixAll); },
+      adminCustomers() { return call('adminCustomers').then(fixAll); },
       async reassign(cids, to) { const r = await call('reassign', { cids, to }); await this.refresh(); return r; },
       setUserStatus(id, status) {
         users = users.map(u => u.id === id ? { ...u, status } : u);
