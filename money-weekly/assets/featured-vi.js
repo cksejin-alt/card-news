@@ -1,6 +1,66 @@
 /* 번역 홈(vi) '이번 주 특집' 돌려 보이기 목록 — 자동 생성(scratchpad build-featured-lang.js). 번역 페이지 내용만 사용. 새 번역판 게시 때 다시 만든다. */
 window.MW_FEATURED_LANG = [
  {
+  "id": "2026-12-08-yearend",
+  "tag": "Thuế · Tiết kiệm thuế",
+  "end": "2026-12-18",
+  "h2html": "\"Tháng lương thứ 13\",<br><span class=\"accent\">hãy tính trước</span>",
+  "title": "Xem trước quyết toán thuế cuối năm đến 18/12: kiểm tra khoản khấu trừ còn lại",
+  "desc": "Dùng số tiền tiêu bằng thẻ tháng 1~9 để tính trước số tiền dự kiến được hoàn vào tháng 1 năm sau. Khấu trừ thẻ tính từ phần vượt 25% tổng tiền lương. Kiểm tra khoản khấu trừ còn lại trong 30 giây.",
+  "img": "../assets/issues/2026-12-08-yearend/yearend-hero.jpg",
+  "chip": [
+   "Khấu trừ thẻ tính từ phần vượt mức này của tổng tiền lương",
+   "25%"
+  ],
+  "stats": [
+   [
+    "Tiêu bằng thẻ cả năm 9 triệu won",
+    "khấu trừ 0 won",
+    "Không vượt 25% (10 triệu won) thì không có khấu trừ thẻ"
+   ],
+   [
+    "Cả 12 triệu won bằng thẻ tín dụng",
+    "khấu trừ 300.000 won",
+    "Phần vượt 2 triệu won × 15%"
+   ],
+   [
+    "Phần vượt 2 triệu won bằng thẻ ghi nợ",
+    "khấu trừ 600.000 won",
+    "Thẻ tín dụng 10 triệu won + thẻ ghi nợ 2 triệu won · 2 triệu won × 30%"
+   ]
+  ]
+ },
+ {
+  "id": "2026-12-07-jongbu",
+  "tag": "Thuế · Tiết kiệm thuế",
+  "end": "2026-12-15",
+  "h2html": "Bạn đã nhận giấy báo thuế BĐS tổng hợp?<br><span class=\"accent\">Trên 3 triệu won có thể nộp chia</span>",
+  "title": "Thuế BĐS tổng hợp hạn 15/12: trên 3 triệu won có thể nộp chia",
+  "desc": "Số thuế phải nộp trên 3 triệu won thì có thể nộp chia một phần đến 15/06 năm sau mà không phải chịu tiền lãi. Đăng ký nộp chia cũng chậm nhất vào ngày 15/12. Kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-07-jongbu/jongbu-hero.jpg",
+  "chip": [
+   "Hạn nộp phần nộp chia",
+   "15/06/2027"
+  ],
+  "stats": [
+   [
+    "Số thuế phải nộp 3 triệu won",
+    "Không chia được",
+    "Chỉ khi \"trên\" 3 triệu won · nộp đủ đến 15/12"
+   ],
+   [
+    "Số thuế phải nộp 4 triệu won",
+    "tối đa 1 triệu won",
+    "3 triệu won đến 15/12 · 1 triệu won đến 15/06"
+   ],
+   [
+    "Số thuế phải nộp 10 triệu won",
+    "tối đa 5 triệu won",
+    "5 triệu won đến 15/12 · 5 triệu won đến 15/06"
+   ]
+  ]
+ },
+ {
   "id": "2026-12-06-yellow",
   "tag": "Dành cho chủ kinh doanh",
   "end": "2026-12-31",
