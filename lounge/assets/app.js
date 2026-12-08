@@ -224,9 +224,13 @@
     V.after?.[r.name]?.(r.args, app);
   }
   window.addEventListener('hashchange', render);
+  // 뒤에서 받아 온 고객 정보로 화면 다시 그리기 (글 쓰는 중인 화면은 건드리지 않음)
+  window.addEventListener('tc:loaded', (e) => {
+    if (e.detail) { if (location.hash !== '#/login') location.hash = '#/login'; else render(); setTimeout(() => { const m = document.getElementById('loginMsg'); if (m) { m.hidden = false; m.textContent = e.detail; } }, 50); return; }
+    if (['home', 'customers', 'activity', 'admin', 'customer'].includes(parse().name)) render();
+  });
   document.addEventListener('DOMContentLoaded', async () => {
     $('#scrim').addEventListener('click', closeSheet);
-    if (Store.remote) $('#app').innerHTML = `<div style="min-height:100dvh;display:grid;place-items:center"><div style="text-align:center"><span class="monogram" style="width:52px;height:52px;font-size:28px;margin:0 auto">T</span><p class="muted small mt-16">라운지 문을 여는 중…</p></div></div>`;
     await Store.boot();
     render();
   });

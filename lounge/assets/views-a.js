@@ -113,12 +113,10 @@
           else { msg('가입 신청을 보냈어요. 관리자가 승인하면 입장할 수 있어요.'); }
           e.target.pw.value = '';
         } else {
-          // 서버를 기다리는 동안 문이 닫히고, 답이 오면 바로 열림 (따로 기다리는 시간 없음)
+          // 문은 바로 열고, 아이디·비번 확인과 고객 정보는 뒤에서 (틀리면 입장 화면으로 돌아옴)
           const door = $('#door'); door.classList.add('close');
-          try { await Store.loginRemote(v); }
-          catch (err2) { door.classList.remove('close'); throw err2; }
-          location.hash = '#/home';
-          setTimeout(() => door.classList.remove('close'), 200);
+          Store.loginRemote(v).catch(() => {});
+          setTimeout(() => { location.hash = '#/home'; door.classList.remove('close'); }, 380);
         }
       } catch (err) { msg(err.message); }
       finally { btn.disabled = false; $('#goLabel').textContent = label; }
@@ -135,7 +133,7 @@
     return `
     <section>
       <div class="eyebrow reveal">${fmtDate(new Date())} · Concierge</div>
-      <h1 class="hero-title reveal">${esc(me.name)} 님, ${greet()}.<br>오늘 <em>${todayN}분의 고객</em>이 기다리고 있어요.</h1>
+      <h1 class="hero-title reveal">${esc(me.name)} 님, ${greet()}.<br>${Store.loading ? '고객 정보를 <em>불러오는 중</em>이에요…' : `오늘 <em>${todayN}분의 고객</em>이 기다리고 있어요.`}</h1>
       <p class="lead reveal">이관고객은 첫 30일이 관계의 전부를 정합니다. 라운지가 순서와 말을 준비해 두었어요.</p>
       <div class="row wrap gap-8 mt-24 reveal"><a class="btn btn-ghost" href="#/card/-/free">카드 스튜디오 · 그림 300여 장<span class="ico">${ic('solar:gallery-wide-linear')}</span></a></div>
     </section>
@@ -144,7 +142,7 @@
       <div class="bezel gold-edge span-8 reveal"><div class="core">
         <div class="row between"><div><div class="eyebrow">Today</div><h2 style="font-size:22px;margin-top:6px">오늘의 컨시어지</h2></div>
           <a class="btn btn-ghost sm" href="#/customers">전체 고객<span class="ico">${ic('solar:arrow-right-linear')}</span></a></div>
-        <div class="concierge mt-16">${s.due.length ? s.due.slice(0, 5).map(x => custRow(x.c, x.n)).join('') : `<div class="empty">${ic('solar:cup-hot-linear')}<p>오늘은 챙길 고객이 없어요. 여유로운 하루 되세요.</p></div>`}</div>
+        <div class="concierge mt-16">${Store.loading ? `<div class="empty">${ic('solar:hourglass-line-linear')}<p>잠시만요, 고객 정보를 가져오고 있어요…</p></div>` : s.due.length ? s.due.slice(0, 5).map(x => custRow(x.c, x.n)).join('') : `<div class="empty">${ic('solar:cup-hot-linear')}<p>오늘은 챙길 고객이 없어요. 여유로운 하루 되세요.</p></div>`}</div>
       </div></div>
       <div class="bezel span-4 reveal"><div class="core stack gap-16" style="justify-content:space-between">
         <div><div class="eyebrow">First touch</div><h2 style="font-size:20px;margin-top:6px">첫 인사 완료율</h2></div>

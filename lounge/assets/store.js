@@ -129,28 +129,44 @@
       return j.data;
     }
     const setToken = (t) => { token = t; try { localStorage.setItem(TOKEN, t); } catch (e) { /* 저장 불가 */ } };
-    const clearToken = () => { token = null; try { localStorage.removeItem(TOKEN); } catch (e) { /* 저장 불가 */ } };
-    function fill(d) { me = d.me; customers = d.customers || []; touches = d.touches || []; users = d.users || []; feed = d.feed || []; }
+    const clearToken = () => { token = null; saveProfile(null); try { localStorage.removeItem(TOKEN); } catch (e) { /* 저장 불가 */ } };
+    let loading = false, pending = false;
+    const PROFILE = 'tc.me.v1';   // 이름·본부·직급만 저장 (고객정보는 저장 안 함)
+    function loadProfile() { try { const p = JSON.parse(localStorage.getItem(PROFILE) || 'null'); return p && p.id ? p : null; } catch (e) { return null; } }
+    function saveProfile(m) { try { if (m) localStorage.setItem(PROFILE, JSON.stringify({ id: m.id, name: m.name, branch: m.branch, role: m.role, title: m.title || '', signName: m.signName || '', phone: m.phone || '' })); else localStorage.removeItem(PROFILE); } catch (e) { /* 저장 불가 */ } }
+    const done = (err) => window.dispatchEvent(new CustomEvent('tc:loaded', { detail: err ? err.message : '' }));
+    function fill(d) { saveProfile(d.me); me = d.me; customers = d.customers || []; touches = d.touches || []; users = d.users || []; feed = d.feed || []; }
     const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
     return {
       remote: true,
-      async boot() {
-        if (!token) return;
-        try { fill(await call('bootstrap')); } catch (e) { clearToken(); me = null; }
+      get loading() { return loading; },
+      // 다시 들어올 때: 저장해 둔 이름만으로 바로 화면을 열고, 고객 정보는 뒤에서 받아 채움
+      boot() {
+        if (!token) return Promise.resolve();
+        me = loadProfile();
+        if (!me) return call('bootstrap').then(fill).catch(() => { clearToken(); me = null; });
+        loading = true;
+        call('bootstrap').then(d => { fill(d); loading = false; done(); })
+          .catch(e => { loading = false; clearToken(); me = null; done(e); });
+        return Promise.resolve();
       },
       async refresh() { if (token) fill(await call('bootstrap')); },
-      async loginRemote(v) {
-        const d = await call('login', { id: v.id, pw: v.pw, name: v.name, branch: v.branch });
-        setToken(d.token);
-        fill(d.boot || await call('bootstrap'));   // 새 서버는 로그인 응답에 데이터까지 담아 줌
+      // 처음 들어올 때: 문은 바로 열고, 서버 확인은 뒤에서. 틀리면 입장 화면으로 돌려보냄
+      loginRemote(v) {
+        me = { id: v.id, name: v.name, branch: v.branch, role: 'fc', phone: '', title: '', signName: '' };
+        pending = true; loading = true;
+        return call('login', { id: v.id, pw: v.pw, name: v.name, branch: v.branch })
+          .then(async d => { setToken(d.token); fill(d.boot || await call('bootstrap')); })
+          .then(() => { pending = false; loading = false; done(); },
+                e => { pending = false; loading = false; me = null; done(e); throw e; });
       },
       register(f) { return call('register', f); },
       get me() { return me || { id: '', name: '', branch: '', role: 'fc', phone: '' }; },
-      get session() { return token && me ? { token } : null; },
+      get session() { return me && (token || pending) ? { token } : null; },
       logout() { call('logout').catch(() => {}); clearToken(); me = null; customers = []; touches = []; users = []; feed = []; },
       setMe(patch) {
-        me = { ...me, ...patch };
+        me = { ...me, ...patch }; saveProfile(me);
         clearTimeout(this._t); this._t = setTimeout(() => call('setMe', patch).catch(e => say(e.message)), 800);
       },
       customers() { return customers.slice(); },
