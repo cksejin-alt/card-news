@@ -33,7 +33,7 @@ COLUMNS = ["date", "hour", "weekday", "kind", "tool", "role", "lang", "act", "la
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 
 
-def api(path, params):
+def api(path, params, allow_404=False):
     url = SITE + "/api/v0" + path + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GOATCOUNTER_TOKEN"],
                                                "Content-Type": "application/json"})
@@ -42,7 +42,9 @@ def api(path, params):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read() or b"{}")
         except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < 5:  # 너무 자주 부르면 잠깐 쉬었다가
+            if e.code == 404 and allow_404:  # 다음 쪽이 없을 때 GoatCounter 가 404 를 줄 때가 있음 → 끝으로 봄
+                return None
+            if e.code in (429, 502, 503, 504) and attempt < 5:  # 너무 자주 부르면 잠깐 쉬었다가
                 time.sleep(int(e.headers.get("X-Rate-Limit-Reset", "5")) + 1)
                 continue
             body = " ".join(e.read()[:400].decode("utf-8", "replace").split())
@@ -75,10 +77,14 @@ def fetch(start, end):
         params = {"start": start.isoformat(), "end": end.isoformat(), "limit": 100}
         if seen:
             params["exclude_paths"] = ",".join(str(i) for i in seen)
-        d = api("/stats/hits", params)
+        d = api("/stats/hits", params, allow_404=bool(seen))
+        if d is None:
+            print(f"::notice::{pages + 1}쪽에서 404 → 앞 쪽까지만 사용", flush=True)
+            break
         hits = d.get("hits") or []
         for h in hits:
-            seen.append(h.get("path_id"))
+            if h.get("path_id") is not None:
+                seen.append(h.get("path_id"))
             path, event, title = h.get("path", ""), bool(h.get("event")), h.get("title", "")
             kind, tool, role, lang, act, label = classify(path, event)
             if kind == "pageview" and tool == "" or kind == "other_event":

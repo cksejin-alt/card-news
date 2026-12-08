@@ -1,4 +1,7 @@
 # 스영툴 사용 기록을 1시간마다 GoatCounter 에서 받아 stats 브랜치에 쌓는다
+#  - GitHub 의 예약 실행(schedule)은 하루 2~3번만 도는 일이 많아서,
+#    한 번 실행되면 약 5시간 30분 동안 매시 17분마다 직접 받고, 끝날 때 다음 실행을 스스로 예약한다(이어달리기)
+#    schedule 은 이어달리기가 끊겼을 때 다시 잇는 예비용
 #  - 원본: stats 브랜치 raw/YYYY-MM.csv (칸 설명은 .github/sytool-stats/collect.py)
 #  - 대시보드용 요약: stats 브랜치 summary.json → card-news/stats.html 이 읽음
 #  - 필요한 비밀값: 저장소 Settings → Secrets and variables → Actions → GOATCOUNTER_TOKEN
@@ -6,7 +9,7 @@ name: sytool-stats
 
 on:
   schedule:
-    - cron: "17 * * * *"   # 매시 17분
+    - cron: "17 */3 * * *"   # 예비용 (3시간마다)
   workflow_dispatch:        # Actions 화면에서 바로 돌리기
   push:                     # 수집기를 고치면 바로 한 번 돌려 보기
     branches: [main]
@@ -14,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 끝날 때 다음 실행을 스스로 예약
 
 concurrency:
   group: sytool-stats
@@ -22,32 +26,45 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - name: 수집기 코드 받기
         uses: actions/checkout@v4
         with:
           sparse-checkout: .github/sytool-stats
 
-      - name: stats 브랜치 받기 (없으면 새로 만들기)
+      - name: 매시간 받기 (약 5시간 30분)
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
           git config --global user.name "sytool-stats-bot"
           git config --global user.email "sytool-stats-bot@users.noreply.github.com"
-          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git ls-remote --exit-code --heads "$REPO" stats >/dev/null 2>&1; then
-            git clone --depth 1 --branch stats "$REPO" stats-data
-          else
-            mkdir stats-data && cd stats-data && git init -q -b stats && git remote add origin "$REPO"
-            printf '스영툴 사용 기록 (자동 생성). raw/ = 원본, summary.json = 대시보드용 요약\n' > README.md
-          fi
+          END=$(( $(date +%s) + 330*60 ))
+          ok=0; fail=0
+          while :; do
+            rm -rf stats-data
+            if git ls-remote --exit-code --heads "$REPO" stats >/dev/null 2>&1; then
+              git clone -q --depth 1 --branch stats "$REPO" stats-data
+            else
+              mkdir stats-data
+              (cd stats-data && git init -q -b stats && git remote add origin "$REPO")
+              echo "스영툴 사용 기록 (자동 생성). raw/ = 원본, summary.json = 대시보드용 요약" > stats-data/README.md
+            fi
+            if python3 .github/sytool-stats/collect.py stats-data; then
+              (cd stats-data && git add -A && { git diff --cached --quiet || git commit -q -m "stats: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"; } && git push -q origin stats)                 && ok=$((ok+1)) || fail=$((fail+1))
+            else
+              fail=$((fail+1))
+            fi
+            echo "::notice::$(TZ=Asia/Seoul date '+%H:%M') 받기 — 성공 $ok · 실패 $fail"
+            # 다음 매시 17분까지 쉬기 (시간이 모자라면 끝)
+            now=$(date +%s); next=$(( (now/3600)*3600 + 17*60 )); [ $next -le $((now+60)) ] && next=$((next+3600))
+            [ $next -ge $END ] && break
+            sleep $(( next - now ))
+          done
 
-      - name: 새 기록 받기 · 요약 만들기
+      - name: 다음 실행 예약 (이어달리기)
+        if: ${{ !cancelled() }}   # 사람이 취소하면 이어달리기도 멈춤
         env:
-          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
-        run: python3 .github/sytool-stats/collect.py stats-data
-
-      - name: stats 브랜치에 저장
-        run: |
-          cd stats-data
-          git add -A
-          git diff --cached --quiet || git commit -q -m "stats: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-          git push -q origin stats
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sytool-stats.yml --repo "${{ github.repository }}" --ref main
