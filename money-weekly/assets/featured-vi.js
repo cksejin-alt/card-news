@@ -31,6 +31,185 @@ window.MW_FEATURED_LANG = [
   ]
  },
  {
+  "id": "2026-12-08-nuri",
+  "tag": "Tiền hỗ trợ · Hoàn tiền",
+  "end": "2026-12-31",
+  "h2html": "Số dư thẻ Munhwa Nuri,<br><span class=\"accent\">hãy dùng trong năm nay</span>",
+  "title": "Số dư hỗ trợ thẻ Munhwa Nuri sẽ mất sau ngày 31/12",
+  "desc": "Tiền hỗ trợ 150.000 won/người/năm không được chuyển sang năm sau. Cách kiểm tra số dư, nơi có thể dùng và lưu ý khi hủy thanh toán cuối năm, kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-08-nuri/nuri-hero.jpg",
+  "chip": [
+   "Tiền hỗ trợ năm 2026 mỗi người, dùng đến 31/12",
+   "150.000 won"
+  ],
+  "stats": [
+   [
+    "Để nguyên 50.000 won còn lại",
+    "trả về 50.000 won",
+    "Sau 24 giờ ngày 31/12, tiền hỗ trợ còn lại tự động trả về Nhà nước (tiền tự nạp tính riêng)"
+   ],
+   [
+    "Thanh toán 24/12 → hủy 29/12",
+    "hoàn lại 3~5 ngày sau",
+    "Nếu hoàn lại sau khi đã sang năm mới, số tiền đó cũng bị trả về (ví dụ trong hướng dẫn chính thức)"
+   ],
+   [
+    "Dùng trước 23:59 ngày 31/12",
+    "trả về 0 won",
+    "Phần đã thanh toán đúng hạn tại cửa hàng liên kết được dùng cho sinh hoạt văn hóa của bạn"
+   ]
+  ]
+ },
+ {
+  "id": "2026-12-08-withhold",
+  "tag": "Dành cho chủ kinh doanh",
+  "end": "2026-12-31",
+  "h2html": "Khai thuế khấu trừ tại nguồn hằng tháng,<br><span class=\"accent\">còn 2 lần một năm</span>",
+  "title": "Chủ có nhân viên: đăng ký khai thuế khấu trừ tại nguồn 2 lần/năm, chậm nhất vào ngày 31/12",
+  "desc": "Nếu có từ 20 lao động thường xuyên trở xuống, việc khai và nộp thuế khấu trừ tại nguồn hằng tháng có thể gom lại thành 2 lần vào tháng 7 và tháng 1. Đăng ký cho nửa đầu năm 2027 chậm nhất vào ngày 31/12. Kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-08-withhold/withhold-hero.jpg",
+  "chip": [
+   "Số lao động thường xuyên năm trước từ mức này trở xuống thì có thể đăng ký",
+   "20 người"
+  ],
+  "stats": [
+   [
+    "Khai và nộp hằng tháng như hiện nay",
+    "1 năm 12 lần",
+    "Tờ khai + nộp thuế vào ngày 10 của tháng sau tháng trả lương"
+   ],
+   [
+    "Nếu được phê duyệt nộp theo nửa năm",
+    "1 năm 2 lần",
+    "Phần tháng 1~6: ngày 10/7 · phần tháng 7~12: ngày 10/1 năm sau"
+   ],
+   [
+    "Nếu đăng ký chậm nhất vào ngày 31/12",
+    "lần khai đầu 07/2027",
+    "Khai và nộp một lần phần tháng 1~6/2027 vào tháng 7"
+   ]
+  ]
+ },
+ {
+  "id": "2026-12-08-kamco",
+  "tag": "Lãi suất · Vay vốn · Bất động sản",
+  "end": "2026-12-31",
+  "h2html": "Bị đòi nợ quá hạn,<br><span class=\"accent\">vẫn có con đường để thở và bắt đầu lại</span>",
+  "title": "Quỹ mua lại nợ quá hạn cá nhân của KAMCO: hạn đăng ký cuối tháng 12",
+  "desc": "Một con đường giúp giảm áp lực đòi nợ và điều chỉnh việc trả nợ phù hợp hoàn cảnh. Người đã không được Ủy ban Phục hồi Tín dụng điều chỉnh nợ cũng có thể tự đăng ký. Kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-08-kamco/kamco-hero.jpg",
+  "chip": [
+   "Khoản nợ quá hạn cá nhân mà quỹ này đã mua lại đến cuối tháng 11/2025",
+   "179.000 khoản"
+  ],
+  "stats": [
+   [
+    "Trước hết, khi được mua lại",
+    "đòi nợ tạm hoãn",
+    "Miễn lãi phạt quá hạn · tạm hoãn đòi nợ chủ động như yêu cầu trả nợ"
+   ],
+   [
+    "Chia nhỏ theo hoàn cảnh",
+    "tối đa 10 năm",
+    "Trả góp dài hạn · tùy hoàn cảnh có thể hoãn trả nợ"
+   ],
+   [
+    "Nếu hoàn cảnh rất khó khăn",
+    "tối đa 60%",
+    "Giảm nợ · khác nhau tùy khả năng trả nợ và mức độ phục hồi thu nhập"
+   ]
+  ]
+ },
+ {
+  "id": "2026-12-08-saechul",
+  "tag": "Dành cho chủ kinh doanh",
+  "end": "2026-12-31",
+  "h2html": "Bớt gánh nặng nợ vay<br><span class=\"accent\">nhờ Quỹ Khởi đầu mới</span>",
+  "title": "Quỹ Khởi đầu mới giúp chủ kinh doanh bớt gánh nặng nợ, đăng ký đến hết tháng 12",
+  "desc": "Dành cho tiểu thương, người tự kinh doanh từng kinh doanh trong khoảng tháng 4/2020 ~ tháng 6/2025. Kéo dài thời hạn trả nợ, điều chỉnh lãi suất; quá hạn từ 3 tháng có thể được điều chỉnh nợ gốc sau thẩm định. Kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-08-saechul/saechul-hero.jpg",
+  "chip": [
+   "Thời hạn trả nợ dài nhất (khác nhau tùy loại khoản vay)",
+   "20 năm"
+  ],
+  "stats": [
+   [
+    "Quá hạn 10~89 ngày, hoặc đóng cửa, tạm nghỉ từ 6 tháng…",
+    "nợ gốc giữ nguyên",
+    "Thay vào đó điều chỉnh lãi suất, kéo dài thời hạn trả nợ (người có nguy cơ quá hạn)"
+   ],
+   [
+    "Quá hạn từ 3 tháng trở lên",
+    "giảm gốc tối đa 80%",
+    "0~80% khoản vay không thế chấp sau thẩm định tài sản, khả năng trả nợ (người quá hạn từ 3 tháng) · có thể không được giảm"
+   ],
+   [
+    "Thu nhập thấp, nhóm dễ bị tổn thương + quá hạn từ 3 tháng",
+    "giảm gốc tối đa 90%",
+    "Tùy điều kiện: ân hạn tối đa 3 năm · trả nợ tối đa 20 năm"
+   ]
+  ]
+ },
+ {
+  "id": "2026-12-08-hire",
+  "tag": "Dành cho chủ kinh doanh",
+  "end": "2026-12-31",
+  "h2html": "Nếu đã tuyển nhân viên,<br><span class=\"accent\">hãy xem ngày đăng ký trước</span>",
+  "title": "Chủ kinh doanh đã tuyển nhân viên: rà soát cuối năm ngày đăng ký trợ cấp tuyển dụng",
+  "desc": "Mỗi thanh niên tối đa 7,2 triệu won/năm. Đăng ký tham gia trong vòng 3 tháng kể từ ngày tuyển, tiền trợ cấp có thời hạn đăng ký theo từng đợt. Kiểm tra cửa hàng của bạn có thuộc diện trong 30 giây.",
+  "img": "../assets/issues/2026-12-08-hire/hire-hero.jpg",
+  "chip": [
+   "Trợ cấp doanh nghiệp tối đa mỗi thanh niên/năm",
+   "7,2 triệu won"
+  ],
+  "stats": [
+   [
+    "Đợt 1 · 6 tháng, tối đa 3,6 triệu won",
+    "hạn chót 31/10",
+    "2 tháng kể từ tháng sau tháng có ngày tròn 6 tháng (22/08)"
+   ],
+   [
+    "Đợt 2 · 3 tháng, tối đa 1,8 triệu won",
+    "hạn chót 31/01 năm sau",
+    "2 tháng kể từ tháng sau tháng có ngày tròn 9 tháng (22/11)"
+   ],
+   [
+    "Đợt 3 · 3 tháng, tối đa 1,8 triệu won",
+    "hạn chót 30/04 năm sau",
+    "2 tháng kể từ tháng sau tháng có ngày tròn 12 tháng (22/02 năm sau)"
+   ]
+  ]
+ },
+ {
+  "id": "2026-12-08-youthtax",
+  "tag": "Thuế · Tiết kiệm thuế",
+  "h2html": "Thanh niên ở doanh nghiệp vừa và nhỏ,<br><span class=\"accent\">giảm 90% thuế thu nhập</span>",
+  "title": "Thanh niên làm ở doanh nghiệp vừa và nhỏ: bạn đã xin giảm 90% thuế thu nhập chưa?",
+  "desc": "Thanh niên được giảm 90% thuế thu nhập trong 5 năm, hạn mức 2 triệu won/năm. Nộp 1 tờ đơn cho công ty, nộp muộn vẫn áp dụng từ ngày vào làm. Kiểm tra mình có thuộc diện trong 30 giây.",
+  "img": "../assets/issues/2026-12-08-youthtax/youthtax-hero.jpg",
+  "chip": [
+   "Hạn mức giảm mỗi năm · thanh niên giảm 90% thuế thu nhập",
+   "2 triệu won"
+  ],
+  "stats": [
+   [
+    "Thanh niên · thuế thu nhập 1 năm 400.000 won",
+    "giảm 360.000 won",
+    "400.000 won × 90% · thuế phải nộp còn 40.000 won"
+   ],
+   [
+    "Từ 60 tuổi · thuế thu nhập 1 năm 1 triệu won",
+    "giảm 700.000 won",
+    "1 triệu won × 70% · trong 3 năm"
+   ],
+   [
+    "Thanh niên · thuế thu nhập 1 năm 3 triệu won",
+    "giảm 2 triệu won",
+    "90% là 2,7 triệu won, nhưng hạn mức 1 năm là 2 triệu won"
+   ]
+  ]
+ },
+ {
   "id": "2026-12-07-jongbu",
   "tag": "Thuế · Tiết kiệm thuế",
   "end": "2026-12-15",
