@@ -108,4 +108,65 @@
     var label = clean(labelOf(el));
     if (label) send(actOf(el, label), label);
   }, true);
+
+  /* ── 이전 화면 · 처음으로 (아래 가운데 떠 있는 알약) ──
+   * 설계사 화면(fc)이거나 스영툴에서 열고 들어온 탭에만 보인다. 고객이 카톡 링크로 받은 화면엔 안 보임.
+   * 처음으로 = 스영툴 시작 화면, 이전 화면 = 브라우저 뒤로(첫 화면이면 스영툴로).
+   * 도구가 자기 이동 막대(#navbar)를 이미 갖고 있으면 넣지 않음. 빼고 싶으면 <body data-sy-nav="off"> */
+  var HUB = 'https://cksejin-alt.github.io/card-news/';
+  (function nav() {
+    try { if (window.top !== window) return; } catch (e) { return; }
+    var b = document.body;
+    if (!b || b.getAttribute('data-sy-nav') === 'off' || document.getElementById('navbar') || document.getElementById('syNav')) return;
+    var fromHub = /^https:\/\/cksejin-alt\.github\.io\/card-news\/?(\?[^#]*)?(#.*)?$/.test(document.referrer || '') || /[?&]fc=1\b/.test(location.search);
+    var flag = false;
+    try { if (fromHub || ROLE === 'fc') sessionStorage.setItem('sytool.nav', '1'); flag = sessionStorage.getItem('sytool.nav') === '1'; } catch (e) {}
+    if (!(ROLE === 'fc' || fromHub || flag)) return;
+
+    var css = '#syNav{position:fixed;left:50%;bottom:calc(var(--sy-lift,0px) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;' +
+      'display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(42,31,23,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);' +
+      'box-shadow:0 18px 36px -14px rgba(42,31,23,.7),inset 0 1px 0 rgba(255,255,255,.08);font-family:inherit;animation:syNavIn .45s cubic-bezier(.16,1,.3,1) both}' +
+      '#syNav button{display:inline-flex;align-items:center;gap:6px;border:0;margin:0;background:transparent;color:#FFF8EF;font-size:14px;font-weight:600;line-height:1.2;font-family:inherit;' +
+      'padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .3s cubic-bezier(.16,1,.3,1)}' +
+      '#syNav button svg{width:17px;height:17px;flex:none}#syNav button:hover{background:rgba(255,255,255,.12)}#syNav button:active{transform:scale(.96)}' +
+      '#syNav .sep{width:1px;height:18px;background:rgba(255,255,255,.18)}' +
+      '@keyframes syNavIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}' +
+      'body.sy-hasnav{padding-bottom:calc(var(--sy-lift,0px) + 84px)!important}' +
+      '@media print{#syNav{display:none!important}body.sy-hasnav{padding-bottom:0!important}}';
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+    var T = {
+      ko: ['이전 화면', '처음으로'], zh: ['上一页', '首页'], vi: ['Quay lại', 'Trang đầu'], ru: ['Назад', 'В начало']
+    }[lang()] || ['이전 화면', '처음으로'];
+    var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var bar = document.createElement('div');
+    bar.id = 'syNav'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', '화면 이동'); bar.setAttribute('data-no-track', '');
+    bar.innerHTML = '<button type="button" data-k="prev">' + svg('<path d="M15 18l-6-6 6-6"/>') + T[0] + '</button>' +
+      '<span class="sep" aria-hidden="true"></span>' +
+      '<button type="button" data-k="home">' + svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>') + T[1] + '</button>';
+    b.appendChild(bar); b.classList.add('sy-hasnav');
+
+    bar.addEventListener('click', function (e) {
+      var k = e.target.closest && e.target.closest('button'); if (!k) return;
+      if (k.getAttribute('data-k') === 'prev') {
+        send('nav', 'prev');
+        if (history.length > 1) { history.back(); return; }
+      } else send('nav', 'home');
+      location.href = HUB;
+    });
+
+    /* 도구 화면에 아래쪽 고정 막대(합계 띠 등)가 있으면 그 위로 올림 */
+    function lift() {
+      var h = window.innerHeight, up = 0, all = b.getElementsByTagName('*');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === bar || bar.contains(el)) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+        var r = el.getBoundingClientRect();
+        if (r.height > 0 && r.height < h * 0.4 && r.bottom >= h - 4 && r.width >= window.innerWidth * 0.6) up = Math.max(up, h - r.top);
+      }
+      document.documentElement.style.setProperty('--sy-lift', Math.round(up) + 'px');
+    }
+    lift(); setTimeout(lift, 1200); window.addEventListener('resize', lift);
+  })();
 })();
