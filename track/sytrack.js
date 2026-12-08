@@ -125,12 +125,12 @@
 
     var css = '#syNav{position:fixed;left:50%;bottom:calc(var(--sy-lift,0px) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;' +
       'display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(42,31,23,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);' +
-      'box-shadow:0 18px 36px -14px rgba(42,31,23,.7),inset 0 1px 0 rgba(255,255,255,.08);font-family:inherit;animation:syNavIn .45s cubic-bezier(.16,1,.3,1) both}' +
+      'box-shadow:0 18px 36px -14px rgba(42,31,23,.7),inset 0 1px 0 rgba(255,255,255,.08);font-family:inherit;animation:syNavIn .45s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 100%}' +
       '#syNav button{display:inline-flex;align-items:center;gap:6px;border:0;margin:0;background:transparent;color:#FFF8EF;font-size:14px;font-weight:600;line-height:1.2;font-family:inherit;' +
       'padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .3s cubic-bezier(.16,1,.3,1)}' +
       '#syNav button svg{width:17px;height:17px;flex:none}#syNav button:hover{background:rgba(255,255,255,.12)}#syNav button:active{transform:scale(.96)}' +
       '#syNav .sep{width:1px;height:18px;background:rgba(255,255,255,.18)}' +
-      '@keyframes syNavIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}' +
+      '@keyframes syNavIn{from{opacity:0}to{opacity:1}}' +
       'body.sy-hasnav{padding-bottom:calc(var(--sy-lift,0px) + 84px)!important}' +
       '@media print{#syNav{display:none!important}body.sy-hasnav{padding-bottom:0!important}}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -155,18 +155,49 @@
       location.href = HUB;
     });
 
-    /* 도구 화면에 아래쪽 고정 막대(합계 띠 등)가 있으면 그 위로 올림 */
-    function lift() {
-      var h = window.innerHeight, up = 0, all = b.getElementsByTagName('*');
+    /* 도구 화면에 아래쪽 고정 막대(합계 띠 등)가 있으면 그 위로 올림.
+     * 고정 요소 목록은 가끔만 새로 찾고(scan), 스크롤할 때는 그 목록의 위치만 다시 잰다(measure) */
+    var cands = [], lastScan = 0, up = 0, queued = false;
+    function scan() {
+      cands = []; lastScan = Date.now();
+      var all = b.getElementsByTagName('*');
       for (var i = 0; i < all.length; i++) {
-        var el = all[i]; if (el === bar || bar.contains(el)) continue;
-        var cs = getComputedStyle(el);
-        if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
-        var r = el.getBoundingClientRect();
-        if (r.height > 0 && r.height < h * 0.4 && r.bottom >= h - 4 && r.width >= window.innerWidth * 0.6) up = Math.max(up, h - r.top);
+        var el = all[i];
+        if (el !== bar && !bar.contains(el) && getComputedStyle(el).position === 'fixed') cands.push(el);
       }
-      document.documentElement.style.setProperty('--sy-lift', Math.round(up) + 'px');
     }
-    lift(); setTimeout(lift, 1200); window.addEventListener('resize', lift);
+    function measure() {
+      var h = window.innerHeight, w = window.innerWidth, n = 0;
+      for (var i = 0; i < cands.length; i++) {
+        var el = cands[i], cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) continue;
+        var r = el.getBoundingClientRect();
+        if (r.height > 0 && r.height < h * 0.4 && r.bottom >= h - 4 && r.top < h - 4 && r.width >= w * 0.6) n = Math.max(n, h - r.top);
+      }
+      up = Math.round(n);
+      document.documentElement.style.setProperty('--sy-lift', up + 'px');
+      place();
+    }
+    /* 화면이 확대·축소돼 있거나(보장 제안서처럼 A4 폭 페이지) 보이는 영역이 페이지 틀보다 작으면,
+     * 보이는 영역의 아래 가운데에 같은 크기로 붙인다 */
+    function place() {
+      var vv = window.visualViewport;
+      if (!vv) return;
+      var off = Math.abs(vv.width - window.innerWidth) > 2 || Math.abs(vv.height - window.innerHeight) > 2 || vv.offsetLeft > 1 || vv.offsetTop > 1;
+      if (!off) { bar.style.left = bar.style.top = bar.style.bottom = bar.style.transform = ''; return; }
+      bar.style.left = (vv.offsetLeft + vv.width / 2) + 'px';
+      bar.style.top = (vv.offsetTop + vv.height - (16 + up) / vv.scale) + 'px';
+      bar.style.bottom = 'auto';
+      bar.style.transform = 'translate(-50%,-100%) scale(' + (1 / vv.scale) + ')';
+    }
+    function tick() {
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () { queued = false; if (Date.now() - lastScan > 2000) scan(); measure(); });
+    }
+    scan(); measure();
+    setTimeout(function () { scan(); measure(); }, 1200);
+    window.addEventListener('resize', function () { scan(); measure(); });
+    window.addEventListener('scroll', tick, { passive: true });
+    if (window.visualViewport) { visualViewport.addEventListener('resize', tick); visualViewport.addEventListener('scroll', tick); }
   })();
 })();
