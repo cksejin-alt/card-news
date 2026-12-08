@@ -307,6 +307,20 @@ canvas#card{width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;display:b
 .namecard strong{font-family:var(--f-head);font-size:20px}
 .namecard span{font-size:13px;color:#E9D8C4;font-variant-numeric:tabular-nums}
 
+/* 이전 화면 · 처음으로 (아래 가운데 떠 있는 알약) */
+.navbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;
+  display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(42,31,23,.92);backdrop-filter:blur(12px);
+  box-shadow:0 18px 36px -14px rgba(42,31,23,.7),inset 0 1px 0 rgba(255,255,255,.08);animation:rise .45s var(--ease) both}
+.navbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#FFF8EF;font-weight:600;font-size:14px;
+  padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .3s var(--ease)}
+.navbar button svg{width:17px;height:17px}
+.navbar button:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.navbar button:active:not(:disabled){transform:scale(.96)}
+.navbar button:disabled{opacity:.38;cursor:default}
+.navbar .sep{width:1px;height:18px;background:rgba(255,255,255,.18)}
+body.hasnav .wrap{padding-bottom:110px}
+body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+
 /* 알림·시트 */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
   background:var(--ink);color:#FFF8EF;padding:12px 20px;border-radius:999px;font-size:14px;z-index:50;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg)}
@@ -534,6 +548,11 @@ canvas#card{width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;display:b
     </div>
     <p class="hint">출력하려면 '사진 저장'으로 받은 뒤 휴대폰·PC의 사진 앱에서 인쇄하세요.</p>
   </div>
+</div>
+<div class="navbar" id="navbar" role="navigation" aria-label="화면 이동" hidden>
+  <button type="button" id="navPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>이전 화면</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="navHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>처음으로</button>
 </div>
 <div class="toast" id="toast" hidden></div>
 <div class="sheet" id="sheet" hidden>
@@ -1720,10 +1739,47 @@ $("lvDel").onclick = async () => {
 
 /* ---------- 탭 ---------- */
 function showTab(name){
+  navMark();
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab===name)));
   ["make","box","lib","info","me"].forEach(n => { $("tab-"+n).hidden = n!==name; });
   window.scrollTo({top:0});
 }
+/* ---------- 이전 화면 · 처음으로 ---------- */
+// 화면 = 위 탭 + (만들기면) 고르기/고치기. 한 번의 동작에서 여러 번 바뀌어도 기록은 하나만 남김
+const nav = { stack: [], pending: null, silent: false };
+function curScreen(){
+  const tab = (document.querySelector('nav button[aria-selected="true"]') || {}).dataset?.tab || "make";
+  return { tab, view: $("viewEdit").hidden ? "pick" : "edit", y: window.scrollY };
+}
+function sameScreen(a, b){ return a.tab === b.tab && (a.tab !== "make" || a.view === b.view); }
+function navMark(){
+  if (nav.silent || nav.pending) return;
+  nav.pending = curScreen();
+  queueMicrotask(() => {
+    const before = nav.pending; nav.pending = null;
+    if (!sameScreen(before, curScreen())){ nav.stack.push(before); if (nav.stack.length > 30) nav.stack.shift(); }
+    updateNavBar();
+  });
+}
+function goScreen(s){
+  nav.silent = true;
+  showTab(s.tab); if (s.tab === "make") showView(s.view);
+  nav.silent = false;
+  requestAnimationFrame(() => window.scrollTo({ top: s.y || 0 }));
+  updateNavBar();
+}
+function goBack(){ const s = nav.stack.pop(); if (s) goScreen(s); }
+function goHome(){ nav.stack = []; goScreen({ tab:"make", view:"pick", y:0 }); }
+function updateNavBar(){
+  const c = curScreen(), atHome = c.tab === "make" && c.view === "pick";
+  $("navbar").hidden = atHome && !nav.stack.length;
+  $("navPrev").disabled = !nav.stack.length;
+  $("navHome").disabled = atHome;
+  document.body.classList.toggle("hasnav", !$("navbar").hidden);
+}
+$("navPrev").onclick = goBack;
+$("navHome").onclick = goHome;
+updateNavBar();
 document.querySelectorAll("nav button").forEach(b => { b.onclick = () => showTab(b.dataset.tab); });
 $("q").addEventListener("input", renderBox);
 
@@ -1976,6 +2032,7 @@ async function aiCands(req, tone){
   } catch(e){ if (gen === state.gen) $("orderStatus").textContent = `'${label}' 카드 6장을 만들었어요. 마음에 드는 카드를 누르세요.`; }
 }
 function showView(v){
+  navMark();
   $("viewPick").hidden = v !== "pick"; $("viewEdit").hidden = v !== "edit";
   window.scrollTo({top:0});
   if (v === "pick") scheduleCands(); else render();
