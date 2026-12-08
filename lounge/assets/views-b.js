@@ -113,6 +113,13 @@
     return set;
   }
 
+  // 2단계 문자: 1차가 통화였으면 '감사' 먼저, 아니면 '다시 인사' 먼저
+  function followTexts(prev) {
+    const all = TC.FOLLOW.texts || [];
+    const first = prev?.method === 'call' && prev?.result !== 'miss' ? 'thanks' : 'again';
+    return [...all.filter(t => t.key === first), ...all.filter(t => t.key !== first)];
+  }
+
   /* ── 단계별 터치 ───────────────────────────── */
   V.touch = ([id, n]) => {
     const c = Store.customer(id); if (!c) return V.customer([id]);
@@ -131,10 +138,18 @@
     }
     if (step === 2) {
       const prev = ts.filter(t => t.cid === c.id && t.step === 1).sort((x, y) => y.at - x.at)[0];
-      const f = TC.FOLLOW[prev?.method === 'call' ? 'call' : 'sms'];
-      return head(c, 2, title, prev ? `1차는 <b class="gold">${TC.METHODS[prev.method].label}</b>로 했고 반응은 “${TC.RESULTS[prev.result].label}”이었어요. 방법을 바꿔 다가가면 기억에 남아요.` : '1차 터치 기록이 아직 없어요. 1단계를 먼저 해도 좋아요.') + `
-      <div class="bezel gold-edge mt-32 reveal"><div class="core"><div class="eyebrow">Recommended</div><h2 style="font-size:20px;margin:6px 0 16px">${esc(f.title)}</h2><div class="msg">${esc(TC.fill(f.text, c, me))}</div>
-        <div class="row wrap gap-8 mt-16">${prev?.method === 'call' ? `<button class=\"btn btn-kakao sm plain\" data-kakao=\"${esc(TC.fill(f.text, c, me))}\">${ic('simple-icons:kakaotalk')} 카톡</button>` : ''}<button class="btn btn-ghost sm plain" id="cp2">복사</button><a class="btn btn-gold sm plain" href="${prev?.method === 'call' ? smsHref(c.phone, TC.fill(f.text, c, me)) : telHref(c.phone)}">${prev?.method === 'call' ? '문자 앱 열기' : '전화 걸기'}</a></div></div></div>
+      const rec = prev?.method === 'call' ? 'sms' : 'call';
+      const f = TC.FOLLOW.sms;
+      return head(c, 2, title, prev ? `1차는 <b class="gold">${TC.METHODS[prev.method].label}</b>로 했고 반응은 “${TC.RESULTS[prev.result].label}”이었어요. 이번엔 <b class="gold">${TC.METHODS[rec].label}</b>로 바꿔 다가가면 기억에 남아요.` : '1차 터치 기록이 아직 없어요. 1단계를 먼저 해도 좋아요.') + `
+      <div class="seg mt-32 reveal" id="mode"><button data-v="sms" class="${rec === 'sms' ? 'on' : ''}">${ic('solar:chat-round-dots-linear')} 문자${rec === 'sms' ? ' · 추천' : ''}</button><button data-v="call" class="${rec === 'call' ? 'on' : ''}">${ic('solar:phone-calling-linear')} 전화${rec === 'call' ? ' · 추천' : ''}</button></div>
+      <div id="pane-sms" ${rec === 'sms' ? '' : 'hidden'}>
+        <div class="row wrap gap-8 mt-24 reveal"><span class="small muted">두 번째 문자 ${followTexts(prev).length}개 · 고르면 오른쪽에 바로 들어가요</span></div>
+        ${msgBlock(followTexts(prev), c, me)}
+      </div>
+      <div id="pane-call" ${rec === 'call' ? '' : 'hidden'}>
+        <div class="bezel gold-edge mt-24 reveal"><div class="core"><div class="eyebrow">Call script</div><h2 style="font-size:20px;margin:6px 0 16px">${esc(f.title)}</h2><div class="msg">${esc(TC.fill(f.text, c, me))}</div>
+          <div class="row wrap gap-8 mt-16"><button class="btn btn-ghost sm plain" id="cp2">복사</button><a class="btn btn-gold sm plain" href="${telHref(c.phone)}">전화 걸기</a></div></div></div>
+      </div>
       <div class="section"><div class="section-head reveal"><h2>이런 반응이 오면</h2></div>${objections(k)}</div>
       ${logger()}`;
     }
@@ -226,7 +241,12 @@
       $('#hook', root).addEventListener('click', e => { hook = !hook; e.currentTarget.classList.toggle('on', hook); setText(); });
       $('#mode', root).addEventListener('change', e => { $('#pane-sms', root).hidden = e.detail !== 'sms'; $('#pane-call', root).hidden = e.detail !== 'call'; setMethod(e.detail); UI.reveal(root); });
     }
-    if (step === 2) $('#cp2', root)?.addEventListener('click', () => copy(TC.fill(TC.FOLLOW[method === 'sms' ? 'call' : 'sms'].text, c, Store.me)));
+    if (step === 2) {
+      const prev = Store.touches().filter(t => t.cid === c.id && t.step === 1).sort((x, y) => y.at - x.at)[0];
+      bindMsg(root, c, followTexts(prev));
+      $('#cp2', root)?.addEventListener('click', () => copy(TC.fill(TC.FOLLOW.sms.text, c, Store.me)));
+      $('#mode', root).addEventListener('change', e => { $('#pane-sms', root).hidden = e.detail !== 'sms'; $('#pane-call', root).hidden = e.detail !== 'call'; setMethod(e.detail); UI.reveal(root); });
+    }
     if (step === 3) {
       const show = (key) => { $('#detail', root).innerHTML = detail2(c, key); $$('#detail [data-copy]', root).forEach(b => b.addEventListener('click', () => copy(b.dataset.copy))); setMethod(key); };
       $('#choices', root).addEventListener('click', e => {
