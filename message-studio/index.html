@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="고객에게 보낼 인사 카드와 카톡 문구를 바로 만드는 작업실">
 <meta property="og:type" content="website">
-<meta property="og:title" content="고객 메시지 작업실">
-<meta property="og:description" content="상황만 고르면 이름·번호가 들어간 카드와 문구가 바로 나와요">
+<meta property="og:title" content="마음 배달 우체통">
+<meta property="og:description" content="고객님께 마음을 담은 카드와 안부를 보내는 작은 우체통">
 <meta property="og:image" content="https://cksejin-alt.github.io/card-news/message-studio/bg/lib/photo-03.jpg">
 <meta property="og:url" content="https://cksejin-alt.github.io/card-news/message-studio/">
 <meta name="theme-color" content="#F6EFE5">
-<title>고객 메시지 작업실</title>
+<title>마음 배달 우체통</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Jua&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&family=Do+Hyeon&family=Black+Han+Sans&family=Sunflower:wght@500;700&family=Nanum+Pen+Script&family=Gaegu:wght@400;700&family=Hi+Melody&family=Gamja+Flower&family=Yeon+Sung&family=East+Sea+Dokdo&family=Dongle:wght@400;700&family=Nanum+Gothic:wght@400;800&family=Noto+Serif+KR:wght@500;600&display=swap">
@@ -55,7 +55,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .mark{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
   background:linear-gradient(145deg,#B9774A,#7E4526);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),var(--shadow)}
 .mark svg{width:24px;height:24px}
-.eyebrow{display:block;font-size:11px;letter-spacing:.22em;font-weight:600;color:var(--accent);text-transform:uppercase;margin-bottom:2px}
+.eyebrow{display:block;font-size:12px;letter-spacing:.04em;font-weight:600;color:var(--accent);margin-bottom:2px}
 h1{font-family:var(--f-head);font-size:clamp(24px,3.4vw,32px);font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
 .who{color:var(--muted);font-size:13px;background:rgba(255,251,245,.7);border:1px solid var(--line);padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px)}
 
@@ -303,7 +303,7 @@ canvas#card{width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;display:b
 .mecard{max-width:560px;border-radius:26px;padding:24px;background:linear-gradient(180deg,#FFFDF9,#FBF3E8)}
 .mecard .namecard{border-radius:18px;padding:18px 20px;background:linear-gradient(145deg,#3A2A1F,#2A1F17);color:#FFF8EF;display:grid;gap:2px;
   box-shadow:0 18px 34px -18px rgba(42,31,23,.8)}
-.namecard small{font-size:11px;letter-spacing:.2em;color:#D9B48C;font-weight:600}
+.namecard small{font-size:12px;letter-spacing:.04em;color:#D9B48C;font-weight:600}
 .namecard strong{font-family:var(--f-head);font-size:20px}
 .namecard span{font-size:13px;color:#E9D8C4;font-variant-numeric:tabular-nums}
 
@@ -341,8 +341,8 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 <div class="wrap">
   <header>
     <div class="brand">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.2 1 2.3M12 3.5c0 1 1 1.2 1 2.3"/></svg></span>
-      <div><span class="eyebrow">Message Studio</span><h1>고객 메시지 작업실</h1></div>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21v-8"/><path d="M4 13V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4z"/><path d="M8 9h4"/><path d="M16 5V2.5h2.5"/><path d="M12.3 17.6c-.9-.7-2.3-1.6-2.3-2.8a1.2 1.2 0 0 1 2.3-.5 1.2 1.2 0 0 1 2.3.5c0 1.2-1.4 2.1-2.3 2.8z" fill="#FFF8EF" stroke="none"/></svg></span>
+      <div><span class="eyebrow">고객님께 마음 한 통</span><h1>마음 배달 우체통</h1></div>
     </div>
     <span class="who" id="who">불러오는 중…</span>
   </header>
@@ -445,6 +445,7 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
             <div class="sizes">
               <label for="fHeadScale">큰 제목 크기</label><input type="range" id="fHeadScale" min="60" max="150" step="5" value="100"><output id="oHeadScale">100%</output>
               <label for="fBodyScale">문장 크기</label><input type="range" id="fBodyScale" min="60" max="150" step="5" value="100"><output id="oBodyScale">100%</output>
+              <label for="fSignScale">내 이름·번호 크기</label><input type="range" id="fSignScale" min="70" max="160" step="5" value="100"><output id="oSignScale">100%</output>
             </div>
             <div class="row"><button class="btn small" id="btnSizeReset">기본 크기로</button><span class="status" id="sizeNote"></span></div>
           </div>
@@ -466,7 +467,7 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 
   <section id="tab-box" hidden>
     <div class="pagehead">
-      <span class="eyebrow">My Collection</span>
+      <span class="eyebrow">내 보관함</span>
       <h2>그동안 만든 카드를<br>한곳에 모아 두었어요</h2>
       <p id="boxLead">휴대폰과 PC 어디서 열어도 똑같이 보여요. 카드를 열어 고치거나 문구만 바로 복사할 수 있어요.</p>
     </div>
@@ -481,7 +482,7 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 
   <section id="tab-lib" hidden>
     <div class="pagehead">
-      <span class="eyebrow">Library</span>
+      <span class="eyebrow">내 자료실</span>
       <h2>상품 안내 자료를<br>꺼내 쓰는 서재예요</h2>
       <p>올려 둔 이미지를 누르면 아래에 내 이름과 전화번호 띠를 붙여 바로 저장하거나 보낼 수 있어요.</p>
     </div>
@@ -507,7 +508,7 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 
   <section id="tab-info" hidden>
     <div class="pagehead">
-      <span class="eyebrow">Weekly Notes</span>
+      <span class="eyebrow">돈되는 정보 모음</span>
       <h2>지난 돈되는 정보</h2>
       <p>그동안 올린 글이에요. 링크와 보낼 문구를 한 번에 복사하거나, 제목으로 사진을 바로 만들 수 있어요.</p>
     </div>
@@ -516,7 +517,7 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 
   <section id="tab-me" hidden>
     <div class="step mecard">
-      <div class="namecard" aria-hidden="true"><small>MY CARD</small><strong id="ncName">이름을 넣어 주세요</strong><span id="ncSub"></span></div>
+      <div class="namecard" aria-hidden="true"><small>내 명함</small><strong id="ncName">이름을 넣어 주세요</strong><span id="ncSub"></span></div>
       <p class="hint">여기 넣은 이름과 전화번호가 모든 사진과 문구 아래에 자동으로 들어가요. 휴대폰과 PC에서 똑같이 보여요.</p>
       <div class="field"><label for="pOrg">소속</label><input type="text" id="pOrg" placeholder="예: 메리츠화재 ○○지점"></div>
       <div class="field"><label for="pName">이름</label><input type="text" id="pName" placeholder="예: 홍길동 설계사"></div>
@@ -762,7 +763,7 @@ const cap = s => s[0].toUpperCase()+s.slice(1);
 
 const state = { sit:"newyear", bg:"newyear", tone:"polite", rel:"", layout:"photo", customer:"", memo:"",
   kicker:"", headline:"", body:"", msg:"", raw:null, photo:null, photoImg:null, showContact:true,
-  font:"auto", bodySame:false, headScale:1, bodyScale:1, finish:"plain", mock:"none",
+  font:"auto", bodySame:false, headScale:1, bodyScale:1, signScale:(() => { try { const v = Number(localStorage.getItem("msgstudio.sign")); return v >= .7 && v <= 1.6 ? v : 1; } catch { return 1; } })(), finish:"plain", mock:"none",
   editingId:null, aiOpts:[], picked:"lib0", manual:{}, touched:false, gen:0, photoTok:0 };
 // gen: 상황·말투·불러오기가 바뀔 때마다 +1 → 늦게 도착한 AI 결과가 새 작업을 덮지 않게
 let profile = { org:"", name:"", phone:"" };
@@ -925,10 +926,11 @@ function drawSign(x, y, fg, accent, maxW, align){
   ctx.fillRect(lx, y, 48, 2);
   const c = fg === "#FFFFFF" ? "rgba(255,255,255,.92)" : PAPER_MUTED;
   if (!has){ ctx.fillStyle = c; ctx.font = "400 30px "+fontBody; ctx.fillText("궁금한 점은 편하게 물어보세요", x, y+28); ctx.textAlign = "left"; return; }
+  const k = state.signScale || 1;   // 내 이름·번호 크기(사용자 조절 70~160%)
   let yy = y + 26;
   ctx.fillStyle = c;
-  if (who){ ctx.font = fitFont(who, 400, 30, maxW, 20, fontBody); ctx.fillText(who, x, yy); yy += 44; }
-  if (profile.phone){ ctx.font = fitFont(profile.phone, 500, 32, maxW, 22, fontBody); ctx.fillText(profile.phone, x, yy); }
+  if (who){ ctx.font = fitFont(who, 400, Math.round(30*k), maxW, Math.round(20*k), fontBody); ctx.fillText(who, x, yy); yy += Math.round(44*k); }
+  if (profile.phone){ ctx.font = fitFont(profile.phone, 500, Math.round(32*k), maxW, Math.round(22*k), fontBody); ctx.fillText(profile.phone, x, yy); }
   ctx.textAlign = "left";
 }
 function bgLowerDark(){
@@ -1008,8 +1010,9 @@ function drawFooter(x, yLine, fg, accent, maxW){
   ctx.beginPath(); ctx.moveTo(x, yLine); ctx.lineTo(x+maxW, yLine); ctx.stroke(); ctx.globalAlpha = 1;
   ctx.fillStyle = fg;
   if (has){
-    if (who){ ctx.font = fitFont(who, 500, 34, maxW, 22, fontBody); ctx.fillText(who, x, yLine+26); }
-    if (profile.phone){ ctx.font = fitFont(profile.phone, 700, 46, maxW, 28, fontBody); ctx.fillStyle = accent; ctx.fillText(profile.phone, x, yLine+74); }
+    const k = Math.min(state.signScale || 1, 1.35);   // 예전 배치는 아래 자리가 좁아 135%까지만
+    if (who){ ctx.font = fitFont(who, 500, Math.round(34*k), maxW, Math.round(22*k), fontBody); ctx.fillText(who, x, yLine+26); }
+    if (profile.phone){ ctx.font = fitFont(profile.phone, 700, Math.round(46*k), maxW, Math.round(28*k), fontBody); ctx.fillStyle = accent; ctx.fillText(profile.phone, x, yLine+26+Math.round(48*k)); }
   } else {
     ctx.globalAlpha = .8; ctx.font = "400 32px "+fontBody; ctx.fillText("궁금한 점은 편하게 물어보세요", x, yLine+40); ctx.globalAlpha = 1;
   }
@@ -1162,8 +1165,12 @@ function buildKickers(){
   const box = $("kickerChips"); box.textContent = "";
   KICKERS.forEach(k => box.appendChild(chip(k, state.kicker.trim()===k, () => setKicker(k, true))));
 }
-function setSizes(h, b){
-  state.headScale = h; state.bodyScale = b;
+// 내 이름·번호 크기는 이 기기에 기억해서 다음 카드에도 그대로 씀
+function rememberedSign(){ try { const v = Number(localStorage.getItem("msgstudio.sign")); return v >= .7 && v <= 1.6 ? v : 1; } catch { return 1; } }
+function rememberSign(v){ try { localStorage.setItem("msgstudio.sign", String(v)); } catch {} }
+function setSizes(h, b, sg){
+  state.headScale = h; state.bodyScale = b; state.signScale = sg || rememberedSign();
+  $("fSignScale").value = Math.round(state.signScale*100); $("oSignScale").textContent = Math.round(state.signScale*100) + "%";
   $("fHeadScale").value = Math.round(h*100); $("oHeadScale").textContent = Math.round(h*100) + "%";
   $("fBodyScale").value = Math.round(b*100); $("oBodyScale").textContent = Math.round(b*100) + "%";
 }
@@ -1349,10 +1356,11 @@ function bindInputs(){
   $("btnKickerDel").onclick = () => setKicker("", true);
   // 글씨체·크기
   $("fBodySame").addEventListener("change", e => { state.bodySame = e.target.checked; scheduleRender(); });
-  [["fHeadScale","oHeadScale","headScale"],["fBodyScale","oBodyScale","bodyScale"]].forEach(([id,out,key]) => {
-    $(id).addEventListener("input", e => { state[key] = Number(e.target.value)/100; $(out).textContent = e.target.value + "%"; scheduleRender(); });
+  [["fHeadScale","oHeadScale","headScale"],["fBodyScale","oBodyScale","bodyScale"],["fSignScale","oSignScale","signScale"]].forEach(([id,out,key]) => {
+    $(id).addEventListener("input", e => { state[key] = Number(e.target.value)/100; $(out).textContent = e.target.value + "%"; if (key === "signScale") rememberSign(state[key]); scheduleRender(); });
   });
-  $("btnSizeReset").onclick = () => { setSizes(1, 1); scheduleRender(); };
+  $("btnSizeReset").onclick = () => { rememberSign(1); setSizes(1, 1, 1); scheduleRender(); };
+  $("fSignScale").value = Math.round(state.signScale*100); $("oSignScale").textContent = Math.round(state.signScale*100) + "%";
   $("fContact").addEventListener("change", e => { state.showContact = e.target.checked; scheduleRender(); });
   $("fPhoto").addEventListener("change", onPhoto);
   $("btnNoPhoto").onclick = () => { setPhoto(null); $("fPhoto").value=""; };
@@ -1440,7 +1448,7 @@ async function storeWork(){
   render();
   const now = Date.now();
   const doc = { tpl:state.sit, bg:state.bg, tone:state.tone, font:state.font, bodySame:state.bodySame, finish:state.finish, mock:state.mock,
-    headScale:state.headScale, bodyScale:state.bodyScale, layout:state.layout, rel:state.rel, memo:state.memo.trim(),
+    headScale:state.headScale, bodyScale:state.bodyScale, signScale:state.signScale, layout:state.layout, rel:state.rel, memo:state.memo.trim(),
     customer:state.customer.trim(), kicker:state.kicker, headline:state.headline, body:state.body, msg:state.msg,
     showContact:state.showContact, thumb:thumb(), updatedAt:now };
   if (state.photo && state.photo.length < 190000) doc.photo = state.photo;
@@ -1522,7 +1530,7 @@ function loadWork(w){
   state.font = FONT[w.font] ? w.font : "auto"; state.bodySame = w.bodySame === true; $("fBodySame").checked = state.bodySame;
   state.finish = w.finish === "luxe" ? "luxe" : "plain"; state.mock = MOCKS.some(m=>m.id===w.mock) ? w.mock : "none"; buildFinish();
   const sc = v => (typeof v === "number" && v >= .6 && v <= 1.5) ? v : 1;
-  setSizes(sc(w.headScale), sc(w.bodyScale)); buildFonts();
+  setSizes(sc(w.headScale), sc(w.bodyScale), (typeof w.signScale === "number" && w.signScale >= .7 && w.signScale <= 1.6) ? w.signScale : 1); buildFonts();
   state.layout = LAYOUTS.some(l=>l.id===w.layout) ? w.layout : "bottom"; state.rel = String(w.rel||"");
   state.customer = String(w.customer||""); $("fCustomer").value = state.customer;
   state.memo = String(w.memo||""); $("fMemo").value = state.memo;
