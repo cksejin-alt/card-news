@@ -2,6 +2,24 @@
    레벨 계산은 임시(100 EXP마다 1레벨). 규칙이 정해지면 TC.levelOf만 바꾸면 됨. */
 (function () {
   const PER = 100;
+  // 경험치 규칙 (서버 Code.gs의 XP_RULES와 같게 유지)
+  const XP_RULES = { customer: 50, complete: 20, custPerDay: 10, step: [0, 15, 10, 25, 20, 10], good: 5 };
+  const kstDay = (t) => new Date(Number(t) + 9 * 36e5).toISOString().slice(0, 10);
+  // 미리 계산(화면 안내·시안용): 고객 등록
+  function customerAward(c, mine) {
+    const today = kstDay(Date.now());
+    if ((mine || []).filter(x => kstDay(x.createdAt || 0) === today).length >= XP_RULES.custPerDay) return [];
+    const g = [{ label: '이관고객 등록', n: XP_RULES.customer }];
+    if (c.phone && c.address) g.push({ label: '정보 완성 보너스', n: XP_RULES.complete });
+    return g;
+  }
+  // 터치: 고객·단계마다 처음 기록할 때만
+  function touchAward(t, touches) {
+    if ((touches || []).some(x => x.cid === t.cid && Number(x.step) === Number(t.step))) return [];
+    const g = [{ label: t.step + '단계 터치', n: XP_RULES.step[t.step] || 0 }];
+    if (t.result === 'good') g.push({ label: '반갑게 응대 보너스', n: XP_RULES.good });
+    return g;
+  }
   const levelOf = (xp) => Math.min(50, 1 + Math.floor((Number(xp) || 0) / PER));
   const progressOf = (xp) => levelOf(xp) >= 50 ? 1 : ((Number(xp) || 0) % PER) / PER;
   const wait = (ms) => new Promise(r => setTimeout(r, ms));
@@ -16,21 +34,21 @@
     }
   }
 
-  async function show(res, me) {
+  async function show(res, me, opt = {}) {
     if (!res || !res.gains?.length) return;   // 오늘 이미 받았으면(다른 기기) 받은 내역을 다시 보여 줌
     const before = res.before || 0, lv0 = levelOf(before);
     const ov = document.createElement('div');
     ov.className = 'xp-ov';
     ov.innerHTML = `
       <div class="xp-box" role="dialog" aria-label="오늘의 접속 경험치">
-        <div class="xp-eyebrow">${res.already ? "Today's Welcome" : 'Daily Welcome'}</div>
-        <h2 class="xp-title">${UI.esc(me.name || '')} 님, ${res.already ? '오늘 받은 <em>경험치</em>예요' : '오늘도 <em>어서 오세요</em>'}</h2>
+        <div class="xp-eyebrow">${opt.eyebrow || (res.already ? "Today's Welcome" : 'Daily Welcome')}</div>
+        <h2 class="xp-title">${opt.title || `${UI.esc(me.name || '')} 님, ${res.already ? '오늘 받은 <em>경험치</em>예요' : '오늘도 <em>어서 오세요</em>'}`}</h2>
         <div class="xp-stage"><div class="xp-medal">${TC.medal(lv0, 150)}</div><div class="xp-pops"></div></div>
         <div class="xp-total"><b class="xp-num">+0</b><span>EXP</span></div>
         <div class="xp-lv"><span class="xp-lvname">${TC.tierOf(lv0).name} Lv.${lv0}</span><span class="xp-now">${before} EXP</span></div>
         <div class="xp-bar"><i style="width:${progressOf(before) * 100}%"></i></div>
         <ul class="xp-list"></ul>
-        <button class="btn btn-gold block xp-go" type="button">라운지로 입장</button>
+        <button class="btn btn-gold block xp-go" type="button">${opt.button || '라운지로 입장'}</button>
       </div>`;
     document.body.appendChild(ov);
     const $ = (s) => ov.querySelector(s);
@@ -70,6 +88,20 @@
     $('.xp-total').classList.add('done');
   }
 
-  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, XP_PER_LEVEL: PER });
-  window.XP = { show };
+  // 터치 기록 같은 작은 보상: 화면 가운데 "+15 EXP"가 팡! (레벨이 오르면 큰 화면)
+  function pop(award, me) {
+    if (!award || !award.gains?.length) return;
+    if (levelOf(award.xp) > levelOf(award.before)) { show(award, me, { eyebrow: 'Level up', title: '<em>LEVEL UP!</em>', button: '계속하기' }); return; }
+    const sum = award.gains.reduce((a, g) => a + g.n, 0);
+    const el = document.createElement('div');
+    el.className = 'xp-float';
+    el.innerHTML = `<b>+${sum}</b><span>EXP</span><small>${award.gains.map(g => UI.esc(g.label)).join(' · ')}</small>`;
+    document.body.appendChild(el);
+    confetti(el, 16);
+    try { navigator.vibrate?.([14, 30, 14]); } catch (e) { /* 진동 없음 */ }
+    setTimeout(() => el.remove(), 1900);
+  }
+
+  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, XP_PER_LEVEL: PER, XP_RULES, customerAward, touchAward });
+  window.XP = { show, pop };
 })();

@@ -158,7 +158,7 @@
     </header>
     <nav class="dock" aria-label="주 메뉴">
       ${items.map(([r, label, icon]) => r === 'add'
-        ? `<a href="#/add" class="plus ${top === 'add' ? 'on' : ''}" aria-label="고객 등록">${ic(icon)}</a>`
+        ? `<a href="#/add" class="plus ${top === 'add' ? 'on' : ''}" aria-label="고객 등록, 최대 ${window.TC?.XP_RULES ? TC.XP_RULES.customer + TC.XP_RULES.complete : 70} 경험치">${ic(icon)}<b class="plus-exp">+${window.TC?.XP_RULES ? TC.XP_RULES.customer + TC.XP_RULES.complete : 70}</b></a>`
         : `<a href="#/${r}" class="${top === r ? 'on' : ''}">${ic(icon)}<span>${label}</span></a>`).join('')}
     </nav>`;
   }

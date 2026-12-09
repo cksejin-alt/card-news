@@ -134,7 +134,10 @@
     <section>
       ${window.XP && me.id ? (() => { const xp = me.xp || 0, lv = TC.levelOf(xp), t = TC.tierOf(lv); return `
       <a class="lv-strip reveal" href="levels.html" aria-label="내 멤버십 레벨">${TC.medal(lv, 64, { lite: true })}
-        <span class="lv-txt"><span class="lv-k">${t.en} Membership</span><b>${t.name} Lv.${lv}</b><span class="lv-bar"><i style="width:${TC.progressOf(xp) * 100}%"></i></span><span class="lv-n">${xp} EXP · 다음 레벨까지 ${lv >= 50 ? 0 : TC.XP_PER_LEVEL - (xp % TC.XP_PER_LEVEL)}</span></span></a>`; })() : ''}
+        <span class="lv-txt"><span class="lv-k">${t.en} Membership</span><b>${t.name} Lv.${lv}</b><span class="lv-bar"><i style="width:${TC.progressOf(xp) * 100}%"></i></span><span class="lv-n">${xp} EXP · 다음 레벨까지 ${lv >= 50 ? 0 : TC.XP_PER_LEVEL - (xp % TC.XP_PER_LEVEL)}</span></span></a>
+      ${lv < 50 ? (() => { const need = TC.XP_PER_LEVEL - (xp % TC.XP_PER_LEVEL), per = TC.XP_RULES.customer + TC.XP_RULES.complete, k = Math.max(1, Math.ceil(need / per)); return `
+      <a class="tempt tempt-home reveal" href="#/add"><span class="tempt-big">+<b>${per}</b><small>EXP</small></span>
+        <span class="tempt-txt"><b>고객 ${k}명만 등록하면 Lv.${lv + 1}!</b><span class="small">이관고객 한 분 = 최대 +${per} EXP · 지금 바로 모시기</span></span>${ic('solar:arrow-right-linear', 'class="tempt-go"')}</a>`; })() : ''}`; })() : ''}
       <div class="eyebrow reveal">${fmtDate(new Date())} · Concierge</div>
       <h1 class="hero-title reveal">${esc(me.name)} 님, ${greet()}.<br>${Store.loading ? '고객 정보를 <em>불러오는 중</em>이에요…' : `오늘 <em>${todayN}분의 고객</em>이 기다리고 있어요.`}</h1>
       <p class="lead reveal">이관고객은 첫 30일이 관계의 전부를 정합니다. 라운지가 순서와 말을 준비해 두었어요.</p>
@@ -252,7 +255,12 @@
     <div class="eyebrow reveal">New client</div>
     <h1 class="hero-title reveal">이관고객을 <em>라운지에 모십니다</em></h1>
     <p class="lead reveal">입력하신 정보로 고객 유형을 읽고, 첫 인사부터 90일 뒤까지 접근 순서를 바로 짜 드려요.</p>
-    <form id="addForm" class="bezel gold-edge mt-32 reveal"><div class="core">
+    <div class="tempt mt-24 reveal" id="tempt">
+      <span class="tempt-big">+<b id="temptN">${TC.XP_RULES ? TC.XP_RULES.customer : 50}</b><small>EXP</small></span>
+      <span class="tempt-txt"><b>이관고객 한 분 등록할 때마다</b>
+        <span class="tempt-chips"><i class="on">등록 +${TC.XP_RULES?.customer || 50}</i><i id="bonusChip">휴대폰·주소까지 채우면 +${TC.XP_RULES?.complete || 20}</i></span></span>
+    </div>
+    <form id="addForm" class="bezel gold-edge mt-24 reveal"><div class="core">
       <div class="form-grid">
         <div class="field"><label>고객 이름 *</label><input class="input" name="name" required placeholder="예) 김하늘"></div>
         <div class="field"><label>성별</label><div class="seg full" id="g"><button type="button" class="on" data-v="F">여성</button><button type="button" data-v="M">남성</button></div></div>
@@ -268,7 +276,7 @@
         <div class="field"><label>메모</label><input class="input" name="memo" placeholder="전 담당자 메모, 특이사항"></div>
       </div>
       <div class="row between wrap gap-12 mt-32"><p class="small muted">${ic('solar:lock-keyhole-minimalistic-linear', 'class="gold"')} 고객 정보는 본인과 관리자만 볼 수 있어요.</p>
-        <button class="btn btn-gold" type="submit">분석하고 로드맵 받기<span class="ico">${ic('solar:stars-minimalistic-linear')}</span></button></div>
+        <button class="btn btn-gold" type="submit">등록하고 <b class="exp-chip" id="submitExp">+${TC.XP_RULES?.customer || 50} EXP</b> 받기<span class="ico">${ic('solar:stars-minimalistic-linear')}</span></button></div>
     </div></form>`;
   V.after.add = (a, root) => {
     let gender = 'F';
@@ -285,6 +293,14 @@
       $('#jobHint', root).innerHTML = v ? `${ic('solar:stars-minimalistic-linear', 'class="gold"')} 분석할 때는 <b class="gold">${esc(TC.jobGroup(v))}</b> 고객으로 보고 추천해요` : '';
     });
     $('#prods', root).addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) b.classList.toggle('on'); });
+    const bonus = () => {   // 휴대폰·주소를 채우면 보너스가 켜짐
+      const f = $('#addForm', root), g = TC.customerAward ? TC.customerAward({ phone: f.phone.value.trim(), address: f.address.value.trim() }, Store.customers().filter(c => !c.owner || c.owner === Store.me.id)) : [];
+      const n = g.reduce((a, x) => a + x.n, 0), full = g.length > 1;
+      $('#bonusChip', root).classList.toggle('on', full);
+      $('#temptN', root).textContent = n; $('#submitExp', root).textContent = '+' + n + ' EXP';
+      $('#tempt', root).classList.toggle('full', full); $('#tempt', root).classList.toggle('none', !n);
+    };
+    ['phone', 'address'].forEach(k => $('#addForm', root)[k].addEventListener('input', bonus)); bonus();
     $('#addForm', root).addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(e.target);
@@ -298,7 +314,6 @@
         address: f.get('address').trim(), job, products, premium: +f.get('premium') || 0,
         transferDate: f.get('transferDate') || new Date().toISOString().slice(0, 10), memo: f.get('memo').trim()
       });
-      toast('분석을 마쳤어요. 로드맵을 확인하세요', 'solar:stars-minimalistic-bold');
       location.hash = '#/customer/' + id;
     });
   };

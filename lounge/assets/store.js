@@ -89,9 +89,22 @@
     setMe(patch) { db.me = { ...db.me, ...patch }; save(); },
     customers() { return db.customers.slice(); },
     customer(id) { return db.customers.find(c => c.id === id); },
-    addCustomer(c) { const id = 'c' + Date.now().toString(36); db.customers = [{ ...c, id, owner: db.me.id, createdAt: Date.now() }, ...db.customers]; save(); return id; },
+    addCustomer(c) {
+      const id = 'c' + Date.now().toString(36), gains = window.TC?.customerAward ? TC.customerAward(c, db.customers) : [];
+      db.customers = [{ ...c, id, owner: db.me.id, createdAt: Date.now() }, ...db.customers];
+      const before = db.me.xp || 0, xp = before + gains.reduce((a, g) => a + g.n, 0);
+      db.me = { ...db.me, xp }; save();
+      if (gains.length) setTimeout(() => window.XP?.show({ before, xp, gains }, db.me, { eyebrow: 'New Client', title: '고객 등록 <em>보너스!</em>', button: '로드맵 보기' }), 400);
+      return id;
+    },
     touches() { return db.touches.slice(); },
-    addTouch(t) { db.touches = [...db.touches, { ...t, id: t.cid + '-' + Date.now(), at: Date.now(), uid: db.me.id }]; save(); },
+    addTouch(t) {
+      const gains = window.TC?.touchAward ? TC.touchAward(t, db.touches) : [];
+      db.touches = [...db.touches, { ...t, id: t.cid + '-' + Date.now(), at: Date.now(), uid: db.me.id }];
+      const before = db.me.xp || 0, xp = before + gains.reduce((a, g) => a + g.n, 0);
+      db.me = { ...db.me, xp }; save();
+      if (gains.length) setTimeout(() => window.XP?.pop({ before, xp, gains }, db.me), 400);
+    },
     users() { return db.users.slice(); },
     adminCustomers() {   // 시안: 내 고객만 (담당자 = 나)
       const ts = db.touches;
@@ -189,6 +202,7 @@
         customers = [row, ...customers];
         call('addCustomer', { c: row }).then(r => {
           if (r.id !== id) customers = customers.map(x => x.id === id ? { ...x, id: r.id } : x);
+          if (r.award?.gains?.length) { me = { ...me, xp: r.award.xp }; saveProfile(me); window.XP?.show(r.award, me, { eyebrow: 'New Client', title: '고객 등록 <em>보너스!</em>', button: '로드맵 보기' }); }
         }).catch(e => { customers = customers.filter(x => x.id !== id); say('고객이 저장되지 않았어요: ' + e.message); });
         return id;
       },
@@ -196,7 +210,10 @@
       addTouch(t) {
         const tmp = { ...t, id: 'tmp' + Date.now(), at: Date.now(), uid: me.id };
         touches = [...touches, tmp];
-        call('addTouch', { t }).then(saved => { touches = touches.map(x => x.id === tmp.id ? saved : x); })
+        call('addTouch', { t }).then(saved => {
+          touches = touches.map(x => x.id === tmp.id ? saved : x);
+          if (saved.award?.gains?.length) { me = { ...me, xp: saved.award.xp }; saveProfile(me); window.XP?.pop(saved.award, me); }
+        })
           .catch(e => { touches = touches.filter(x => x.id !== tmp.id); say('기록이 저장되지 않았어요: ' + e.message); });
       },
       users() { return users.slice(); },

@@ -67,14 +67,19 @@
       <div class="result-row" id="results">${Object.entries(TC.RESULTS).map(([k, r]) => `<button class="result" data-r="${k}">${ic(r.icon)}${r.label}</button>`).join('')}</div>
       <textarea class="input mt-16" id="memo" placeholder="고객 반응, 다음에 기억할 것 (예: 오후 3시 이후 통화 선호)" style="min-height:96px"></textarea>
       <div class="row between wrap gap-12 mt-16"><span class="small muted" id="methodNow"></span>
-        <button class="btn btn-gold" id="saveLog">기록 남기기<span class="ico">${ic('solar:check-read-linear')}</span></button></div>
+        <button class="btn btn-gold" id="saveLog">기록 남기기<b class="exp-chip" id="logExp" hidden></b><span class="ico">${ic('solar:check-read-linear')}</span></button></div>
     </div></section>`;
 
   function bindLogger(root, c, step, getMethod) {
     let result = null;
     const upd = () => { $('#methodNow', root).innerHTML = `${ic('solar:tag-linear', 'class="gold"')} 방법: ${TC.METHODS[getMethod()]?.label || '-'}`; };
-    upd(); root.addEventListener('methodchange', upd);
-    $('#results', root).addEventListener('click', e => { const b = e.target.closest('.result'); if (!b) return; result = b.dataset.r; $$('#results .result', root).forEach(x => x.classList.toggle('on', x === b)); });
+    const exp = () => {   // 받을 경험치를 버튼에 미리 보여 줌 (처음 기록할 때만)
+      const g = window.TC?.touchAward ? TC.touchAward({ cid: c.id, step, result }, Store.touches()) : [];
+      const n = g.reduce((a, x) => a + x.n, 0), el = $('#logExp', root);
+      el.hidden = !n; el.textContent = '+' + n + ' EXP';
+    };
+    upd(); exp(); root.addEventListener('methodchange', upd);
+    $('#results', root).addEventListener('click', e => { const b = e.target.closest('.result'); if (!b) return; result = b.dataset.r; $$('#results .result', root).forEach(x => x.classList.toggle('on', x === b)); exp(); });
     $('#saveLog', root).addEventListener('click', () => {
       if (!result) { toast('결과를 하나 골라 주세요', 'solar:danger-triangle-linear'); $('#results').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       Store.addTouch({ cid: c.id, step, method: getMethod(), result, memo: $('#memo', root).value.trim() });
