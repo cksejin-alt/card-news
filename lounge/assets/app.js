@@ -230,10 +230,14 @@
   let dailyDone = false;
   function daily() {
     if (dailyDone || !Store.session || Store.loading || !Store.checkin || !window.XP) return;
-    const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
-    if (Store.me.xpDay === today) return;
+    const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), key = 'tc.xpShown.' + (Store.me.id || '');
+    let shown = ''; try { shown = localStorage.getItem(key) || ''; } catch (e) { shown = ''; }
+    if (shown === today) return;   // 이 기기에서 오늘 이미 봤음 (경험치 자체는 서버가 하루 한 번만 줌)
     dailyDone = true;
-    Store.checkin().then(r => { if (r && !r.already) { XP.show(r, Store.me); if (parse().name === 'home') setTimeout(render, 200); } }).catch(() => { dailyDone = false; });
+    Store.checkin().then(r => {
+      try { localStorage.setItem(key, today); } catch (e) { /* 저장 불가 */ }
+      if (r && r.gains?.length) { XP.show(r, Store.me); if (parse().name === 'home') setTimeout(render, 200); }
+    }).catch(() => { dailyDone = false; });
   }
   window.addEventListener('tc:loaded', (e) => {
     if (!e.detail) setTimeout(daily, 300);

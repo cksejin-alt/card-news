@@ -210,7 +210,7 @@
       },
       async checkin() {   // 하루 한 번 접속 경험치 (서버가 날짜 확인)
         const r = await call('checkin');
-        if (!r.already) { me = { ...me, xp: r.xp, streak: r.streak, xpDay: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10) }; saveProfile(me); }
+        me = { ...me, xp: r.xp, streak: r.streak, xpDay: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10) }; saveProfile(me);
         return r;
       },
       event(name, detail) { if (token) call('event', { name, detail: String(detail || '').slice(0, 100) }).catch(() => {}); },

@@ -17,14 +17,14 @@
   }
 
   async function show(res, me) {
-    if (!res || res.already || !res.gains?.length) return;
+    if (!res || !res.gains?.length) return;   // 오늘 이미 받았으면(다른 기기) 받은 내역을 다시 보여 줌
     const before = res.before || 0, lv0 = levelOf(before);
     const ov = document.createElement('div');
     ov.className = 'xp-ov';
     ov.innerHTML = `
       <div class="xp-box" role="dialog" aria-label="오늘의 접속 경험치">
-        <div class="xp-eyebrow">Daily Welcome</div>
-        <h2 class="xp-title">${UI.esc(me.name || '')} 님, 오늘도 <em>어서 오세요</em></h2>
+        <div class="xp-eyebrow">${res.already ? "Today's Welcome" : 'Daily Welcome'}</div>
+        <h2 class="xp-title">${UI.esc(me.name || '')} 님, ${res.already ? '오늘 받은 <em>경험치</em>예요' : '오늘도 <em>어서 오세요</em>'}</h2>
         <div class="xp-stage"><div class="xp-medal">${TC.medal(lv0, 150)}</div><div class="xp-pops"></div></div>
         <div class="xp-total"><b class="xp-num">+0</b><span>EXP</span></div>
         <div class="xp-lv"><span class="xp-lvname">${TC.tierOf(lv0).name} Lv.${lv0}</span><span class="xp-now">${before} EXP</span></div>
