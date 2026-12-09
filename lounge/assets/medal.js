@@ -14,14 +14,16 @@
   function medal(lv, size = 104, opt = {}) {
     lv = Math.max(1, Math.min(50, Math.floor(lv) || 1));
     const t = tierOf(lv), r = rank(t);
-    const sparks = r >= 5 ? [[8, 12, 0], [84, 20, .9], [14, 80, 1.7], [88, 74, .5]].slice(0, r >= 5 ? 4 : 2)
-      .map(([x, y, d]) => `<i class="m-spark" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('') : '';
+    const pts = [[6, 10, 0], [86, 16, .9], [12, 82, 1.5], [88, 78, .4], [48, -6, 1.1], [-4, 46, .7]];
+    const sparks = pts.slice(0, [2, 3, 4, 4, 5, 6][r]).map(([x, y, d]) => `<i class="m-spark" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
+    const orbit = r >= 3 ? `<span class="m-orbit" style="position:absolute;inset:-26%"><i style="--od:3s"></i></span>${r >= 5 ? '<span class="m-orbit b" style="position:absolute;inset:-26%"><i style="--od:4.4s"></i></span>' : ''}` : '';
     return `<span class="medal t-${t.key}${opt.mini ? ' mini' : ''}" style="--s:${size}px" role="img" aria-label="${t.name} 레벨 ${lv}">
-      <i class="m-halo"></i>${r >= 2 ? '<i class="m-rays"></i>' : ''}${r >= 4 ? '<i class="m-orbit"></i>' : ''}
+      <i class="m-halo"></i><i class="m-rays"></i>${r >= 2 ? '<i class="m-rays rev"></i>' : ''}
+      ${r >= 4 ? '<i class="m-ribbon l"></i><i class="m-ribbon r"></i>' : ''}${r >= 2 ? '<i class="m-frame"></i>' : ''}
       <i class="m-burst"></i><i class="m-wave"></i><i class="m-wave d2"></i>
       <span class="m-tilt"><span class="m-coin"><i class="m-edge"></i><span class="m-back">${lv}</span>
-        <span class="m-face"><iconify-icon class="m-ico" icon="${t.icon}"></iconify-icon><b class="m-lv"><small>LV</small>${lv}</b><i class="m-shine" style="animation-delay:${(lv % 7) * .4}s"></i></span>
-      </span></span>${sparks}${t.key === 'prestige' ? '<em class="m-tag">PRESTIGE</em>' : ''}
+        <span class="m-face"><iconify-icon class="m-ico" icon="${t.icon}"></iconify-icon><b class="m-lv"><small>Lv.</small>${lv}</b><i class="m-shine" style="animation-delay:${(lv % 7) * .3}s"></i></span>
+      </span></span><i class="m-ring"></i>${orbit}${opt.mini ? '' : sparks}${t.key === 'prestige' ? '<em class="m-tag">PRESTIGE</em>' : ''}
     </span>`;
   }
 
@@ -31,10 +33,11 @@
     const coin = el.querySelector('.m-coin');
     coin.classList.remove('spin'); void coin.offsetWidth; coin.classList.add('spin');
     el.querySelectorAll('.m-burst,.m-wave').forEach(x => { x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); });
-    for (let i = 0; i < 14; i++) {
-      const d = document.createElement('i'), a = Math.PI * 2 * i / 14 + Math.random() * .3, r = 60 + Math.random() * 50;
+    const cols = ['#FFD86A', '#FFF6D8', '#F0C860', '#FFFFFF', '#E8B4C8', '#BFE6FF'];
+    for (let i = 0; i < 22; i++) {
+      const d = document.createElement('i'), a = Math.PI * 2 * i / 22 + Math.random() * .3, r = 70 + Math.random() * 60;
       d.className = 'm-dust';
-      d.style.cssText = `--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;animation-delay:${Math.random() * .25}s`;
+      d.style.cssText = `--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;--rot:${Math.random() * 720 - 360}deg;background:${cols[i % cols.length]};animation-delay:${Math.random() * .2}s`;
       el.appendChild(d); setTimeout(() => d.remove(), 1900);
     }
     try { navigator.vibrate?.([12, 40, 12, 40, 30]); } catch (e) { /* 진동 없음 */ }

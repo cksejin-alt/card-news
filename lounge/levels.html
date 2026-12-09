@@ -6,20 +6,20 @@
 <title>Lounge Membership · 레벨 마크</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/app.css?v=16">
-<link rel="stylesheet" href="assets/medal.css?v=16">
+<link rel="stylesheet" href="assets/app.css?v=17">
+<link rel="stylesheet" href="assets/medal.css?v=17">
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
 <style>
   .lv-wrap{max-width:860px;margin:0 auto;padding:40px 16px 80px}
   .lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
   @media (max-width:640px){.lv-grid{grid-template-columns:repeat(2,1fr)}}
-  .lv-card{position:relative;border-radius:var(--r-lg);padding:44px 10px 22px;text-align:center;cursor:pointer;overflow:hidden;
+  .lv-card{position:relative;border-radius:var(--r-lg);padding:54px 10px 24px;text-align:center;cursor:pointer;overflow:hidden;
     background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);transition:border-color .3s}
   .lv-card{width:100%;font:inherit;color:inherit}.lv-card:hover,.lv-card:focus-visible{border-color:var(--gold);outline:none}
-  .lv-card .en{display:block;margin-top:40px;font-family:var(--serif);font-size:13px;letter-spacing:.32em;text-indent:.32em;color:var(--gold);text-transform:uppercase}
-  .lv-card b{display:block;margin-top:2px;font-size:17px;font-weight:600}
-  .lv-card .rg{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-  .lv-card .nt{display:block;font-size:12px;color:var(--ink-2);margin-top:8px}
+  .lv-card .en{display:block;margin-top:48px;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.24em;text-indent:.24em;color:var(--gold-2);text-transform:uppercase}
+  .lv-card b{display:block;margin-top:4px;font-size:21px;font-weight:700;color:#fff}
+  .lv-card .rg{display:inline-block;font-size:14px;font-weight:600;color:var(--gold-2);margin-top:6px;padding:2px 10px;border-radius:99px;background:rgba(216,184,120,.12)}
+  .lv-card .nt{display:block;font-size:14.5px;color:var(--ink);margin-top:10px}
   .lv-card.prestige{border-color:var(--line-gold);background:radial-gradient(circle at 50% 30%,rgba(216,184,120,.10),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
   .hero{display:flex;gap:28px;align-items:center;margin-top:40px;padding:28px;border-radius:var(--r-xl);border:1px solid var(--line-gold);
     background:radial-gradient(circle at 15% 50%,rgba(216,184,120,.10),transparent 55%),var(--bg-2)}
@@ -51,12 +51,12 @@
 
   <div class="name-row"><span id="mini"></span><b>최세진</b><span style="color:var(--mute);font-size:13px">천안본부 · 이름 옆 작은 마크</span></div>
 </main>
-<script src="assets/medal.js?v=16"></script>
+<script src="assets/medal.js?v=17"></script>
 <script>
   const ranges = ['Lv.1~9', 'Lv.10~19', 'Lv.20~29', 'Lv.30~39', 'Lv.40~49', 'Lv.50'];
   const show = [5, 10, 20, 30, 40, 50];
   document.getElementById('grid').innerHTML = TC.TIERS.map((t, i) => `
-    <button type="button" class="lv-card ${t.key}" aria-label="${t.name} 레벨업 장면 보기">${TC.medal(show[i], 96)}
+    <button type="button" class="lv-card ${t.key}" aria-label="${t.name} 레벨업 장면 보기">${TC.medal(show[i], 100)}
       <span class="en">${t.en}</span><b>${t.name}</b><span class="rg">${ranges[i]}</span><span class="nt">${t.note}</span></button>`).join('');
   document.querySelectorAll('.lv-card').forEach(c => c.addEventListener('click', () => TC.medalLevelUp(c.querySelector('.medal'))));
   document.getElementById('heroMedal').innerHTML = TC.medal(24, 132);
