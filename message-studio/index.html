@@ -1694,6 +1694,19 @@ document.addEventListener("click", e => {
   e.preventDefault(); e.stopImmediatePropagation();
   showSheet("휴대폰에서만 돼요", "PC에는 문자 기능이 없어서 문자 보내기는 휴대폰에서만 돼요. 휴대폰에서 이 화면을 열고 같은 버튼을 눌러 주세요. 카카오톡은 PC에서도 '카톡으로 보내기'로 사진 저장·글 복사 후 보낼 수 있어요.");
 }, true);
+// 전화번호 칸: 숫자만 쳐도 010-0000-0000 꼴로 바로 바꿔 줌(지울 때는 건드리지 않음), 칸을 떠날 때 한 번 더 정리
+function liveTel(v){
+  const d = String(v || "").replace(/D/g, "").slice(0, 11), seoul = d.startsWith("02");
+  const a = seoul ? 2 : 3, mid = d.length > (seoul ? 9 : 10) ? 4 : 3;
+  if (d.length <= a) return d;
+  if (d.length <= a + mid) return d.slice(0, a) + "-" + d.slice(a);
+  return d.slice(0, a) + "-" + d.slice(a, a + mid) + "-" + d.slice(a + mid, a + mid + 4);
+}
+document.addEventListener("input", e => {
+  const t = e.target; if (!t || t.type !== "tel" || String(e.inputType || "").startsWith("delete")) return;
+  const v = liveTel(t.value); if (v !== t.value) t.value = v;
+}, true);
+document.addEventListener("blur", e => { const t = e.target; if (t && t.type === "tel" && t.value.trim()) t.value = fmtPhone(t.value); }, true);
 // 파일 저장: claude.ai면 저장 창, 깃허브판이면 바로 내려받기
 async function saveBlob(blob, name){
   const dl = await downloadsP;
@@ -1907,7 +1920,7 @@ function drawNamecard(){
 }
 function afterProfile(){ drawNamecard(); updateContactHint(); renderIssues(); scheduleRender(); if (lv.item) drawLib(); }
 $("btnProfile").onclick = async () => {
-  const next = { org:$("pOrg").value.trim(), name:$("pName").value.trim(), phone:$("pPhone").value.trim() };
+  const next = { org:$("pOrg").value.trim(), name:$("pName").value.trim(), phone:fmtPhone($("pPhone").value) };
   if (!profileRef){ profile = next; afterProfile(); $("profileStatus").textContent = "이 화면에만 적용했어요. 보관함에 연결되면 저장돼요."; return; }
   const b = $("btnProfile"); b.disabled = true;
   try { await profileRef.set(next); profile = next; afterProfile(); $("profileStatus").textContent = hasClaude ? "저장했어요. 휴대폰·PC 모두 적용돼요." : "저장했어요. 이 기기에서 계속 적용돼요."; }
@@ -2280,7 +2293,7 @@ async function connect(){
     $("who").textContent = "이 기기에 저장";
     $("boxLead").textContent = "저장한 카드는 지금 쓰는 이 휴대폰(또는 PC) 브라우저에 보관돼요. 카드를 열어 고치거나 문구만 바로 복사할 수 있어요.";
     const meHint = document.querySelector("#tab-me .hint"); if (meHint) meHint.textContent = "여기 넣은 이름과 전화번호가 모든 사진과 문구 아래에 자동으로 들어가요. 이 기기 브라우저에 저장돼요.";
-    profileRef.onSnapshot(snap => { const d = snap.data(); profile = { org:String(d.org||""), name:String(d.name||""), phone:String(d.phone||"") }; fillProfileForm(); afterProfile(); });
+    profileRef.onSnapshot(snap => { const d = snap.data(); profile = { org:String(d.org||""), name:String(d.name||""), phone:fmtPhone(String(d.phone||"")) }; fillProfileForm(); afterProfile(); });
     worksCol.orderBy().limit().onSnapshot(snap => { works = snap.docs.map(d => ({ id:d.id, ...d.data() })); renderBox(); });
     return;
   }
@@ -2301,7 +2314,7 @@ async function connect(){
   const timer = setTimeout(() => { boxNote = "보관함이 아직 응답하지 않아요. 인터넷 연결을 확인해 주세요."; renderBox(); }, 10000);
   profileRef.onSnapshot(snap => {
     const d = snap.exists ? snap.data() : {};
-    profile = { org:String(d.org||""), name:String(d.name||""), phone:String(d.phone||"") };
+    profile = { org:String(d.org||""), name:String(d.name||""), phone:fmtPhone(String(d.phone||"")) };
     fillProfileForm(); afterProfile();
   }, () => {});
   worksCol.orderBy("updatedAt","desc").limit(500).onSnapshot(snap => {
