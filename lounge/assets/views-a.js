@@ -133,7 +133,7 @@
     return `
     <section>
       ${window.XP && me.id ? (() => { const xp = me.xp || 0, lv = TC.levelOf(xp), t = TC.tierOf(lv); return `
-      <a class="lv-strip reveal" href="levels.html" aria-label="내 멤버십 레벨">${TC.medal(lv, 64)}
+      <a class="lv-strip reveal" href="levels.html" aria-label="내 멤버십 레벨">${TC.medal(lv, 64, { lite: true })}
         <span class="lv-txt"><span class="lv-k">${t.en} Membership</span><b>${t.name} Lv.${lv}</b><span class="lv-bar"><i style="width:${TC.progressOf(xp) * 100}%"></i></span><span class="lv-n">${xp} EXP · 다음 레벨까지 ${lv >= 50 ? 0 : TC.XP_PER_LEVEL - (xp % TC.XP_PER_LEVEL)}</span></span></a>`; })() : ''}
       <div class="eyebrow reveal">${fmtDate(new Date())} · Concierge</div>
       <h1 class="hero-title reveal">${esc(me.name)} 님, ${greet()}.<br>${Store.loading ? '고객 정보를 <em>불러오는 중</em>이에요…' : `오늘 <em>${todayN}분의 고객</em>이 기다리고 있어요.`}</h1>

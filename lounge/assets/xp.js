@@ -49,7 +49,7 @@
       const m = $('.xp-medal .medal');
       m.querySelectorAll('.m-burst,.m-wave').forEach(x => { x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); });
       $('.xp-medal').classList.remove('bump'); void $('.xp-medal').offsetWidth; $('.xp-medal').classList.add('bump');
-      confetti($('.xp-stage'), 18);
+      confetti($('.xp-stage'), 12);
       try { navigator.vibrate?.(18); } catch (e) { /* 진동 없음 */ }
       $('.xp-num').textContent = '+' + sum;
       $('.xp-now').textContent = xp + ' EXP';
@@ -61,7 +61,7 @@
     if (lv1 > lv0) {   // 레벨업!
       $('.xp-medal').innerHTML = TC.medal(lv1, 150);
       TC.medalLevelUp($('.xp-medal .medal'));
-      confetti($('.xp-stage'), 34);
+      confetti($('.xp-stage'), 22);
       $('.xp-lvname').textContent = `${TC.tierOf(lv1).name} Lv.${lv1}`;
       $('.xp-title').innerHTML = `<em>LEVEL UP!</em> Lv.${lv1} 달성`;
       ov.classList.add('lvup');

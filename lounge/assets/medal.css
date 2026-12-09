@@ -4,15 +4,15 @@
 .medal>i,.medal>em{position:absolute;pointer-events:none}
 
 /* 뒤 빛 (모든 등급) */
-.m-halo{inset:-42%;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 64%);animation:m-breathe 2.4s ease-in-out infinite}
+.m-halo{inset:-42%;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 64%);animation:m-breathe 2.4s ease-in-out infinite;will-change:transform,opacity}
 /* 회전 빛줄기 (모든 등급, 등급 오를수록 진하게) */
 .m-rays{inset:-70%;border-radius:50%;opacity:var(--rayo,.6);
   background:repeating-conic-gradient(from 0deg,var(--ray) 0 5deg,transparent 5deg 15deg);
   -webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);
-  animation:m-turn 16s linear infinite}
+  animation:m-turn 16s linear infinite;will-change:transform}
 .m-rays.rev{animation-duration:26s;animation-direction:reverse;opacity:calc(var(--rayo,.6)*.55)}
 /* 골드 이상: 톱니 메달 테 */
-.m-frame{inset:-16%;background:var(--frame);filter:drop-shadow(0 0 8px var(--glow));animation:m-turn 34s linear infinite;
+.m-frame{inset:-16%;background:var(--frame);filter:drop-shadow(0 0 8px var(--glow));animation:m-turn 34s linear infinite;will-change:transform;
   clip-path:polygon(50% 0%,57% 11%,69% 4%,72% 17%,85% 15%,83% 28%,96% 31%,89% 43%,100% 50%,89% 57%,96% 69%,83% 72%,85% 85%,72% 83%,69% 96%,57% 89%,50% 100%,43% 89%,31% 96%,28% 83%,15% 85%,17% 72%,4% 69%,11% 57%,0% 50%,11% 43%,4% 31%,17% 28%,15% 15%,28% 17%,31% 4%,43% 11%)}
 /* 블랙 이상: 리본 */
 .m-ribbon{bottom:-34%;width:30%;height:48%;background:var(--rib);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
@@ -22,17 +22,17 @@
 .m-ring{inset:-6%;border-radius:50%;
   background:conic-gradient(from 0deg,transparent 0 55%,#fff 70%,var(--ring) 78%,transparent 92%);
   -webkit-mask:radial-gradient(closest-side,transparent 84%,#000 86% 98%,transparent 100%);
-  mask:radial-gradient(closest-side,transparent 84%,#000 86% 98%,transparent 100%);animation:m-turn 2.4s linear infinite}
+  mask:radial-gradient(closest-side,transparent 84%,#000 86% 98%,transparent 100%);animation:m-turn 2.4s linear infinite;will-change:transform}
 /* 플래티넘 이상: 궤도를 도는 빛 구슬 */
 .m-orbit{inset:-26%;transform:rotateX(72deg);transform-style:preserve-3d}
-.m-orbit i{position:absolute;inset:0;animation:m-turn var(--od,3s) linear infinite}
+.m-orbit i{position:absolute;inset:0;animation:m-turn var(--od,3s) linear infinite;will-change:transform}
 .m-orbit i::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;
   background:#fff;box-shadow:0 0 8px 3px var(--glow),0 0 16px 6px var(--glow)}
 .m-orbit.b{transform:rotateX(72deg) rotateY(55deg)}
 
 /* 동전 */
 .m-tilt,.m-coin{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
-.m-tilt{animation:m-sway 4.5s ease-in-out infinite}
+.m-tilt{animation:m-sway 4.5s ease-in-out infinite;will-change:transform}
 .m-coin.spin{animation:m-flip 1.6s cubic-bezier(.2,.7,.2,1) 1}
 .m-edge{position:absolute;inset:0;border-radius:50%;background:var(--edge);transform:translateZ(-3px);box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .m-back{position:absolute;inset:0;border-radius:50%;transform:rotateY(180deg) translateZ(2px);-webkit-backface-visibility:hidden;backface-visibility:hidden;
@@ -61,7 +61,7 @@
   -webkit-text-stroke:calc(var(--s)*.012) var(--stroke);paint-order:stroke fill;
   text-shadow:0 2px 3px rgba(0,0,0,.55)}
 .m-lv small{font-size:.55em;font-weight:800;margin-right:.08em;vertical-align:.18em}
-.m-shine{position:absolute;inset:-20%;z-index:2;mix-blend-mode:screen;
+.m-shine{position:absolute;inset:-20%;z-index:2;will-change:transform;
   background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.4) 46%,#fff 49%,rgba(255,255,255,.55) 50.5%,transparent 56%);
   transform:translateX(-120%);animation:m-sweep var(--sweep,3s) ease-in-out infinite}
 .m-tag{left:50%;bottom:-30%;transform:translateX(-50%);padding:3px 12px;border-radius:999px;white-space:nowrap;z-index:3;
@@ -124,10 +124,16 @@
 .medal.mini .m-rays,.medal.mini .m-orbit,.medal.mini .m-spark,.medal.mini .m-tag,.medal.mini .m-ribbon,.medal.mini .m-frame,.medal.mini .m-lv,.medal.mini .m-shine,.medal.mini .m-ring{display:none}
 .medal.mini .m-halo{animation:none;opacity:.6}.medal.mini .m-ico{font-size:calc(var(--s)*.55)}
 @media (prefers-reduced-motion:reduce){.medal *{animation:none!important}}
+/* 화면 밖 메달은 멈춤 */
+.medal.paused *{animation-play-state:paused!important}
+/* 가벼운 모드: 홈 띠, 저사양 폰 — 빛줄기 1겹만, 궤도·반짝이·테두리 빛 없음 */
+.medal.lite .m-rays.rev,.medal.lite .m-orbit,.medal.lite .m-spark,.medal.lite .m-ring,html.lowfx .medal .m-rays.rev,html.lowfx .medal .m-orbit,html.lowfx .medal .m-ring{display:none}
+.medal.lite .m-halo,html.lowfx .medal .m-halo{animation:none}
+html.lowfx .medal .m-spark:nth-of-type(n+3){display:none}
 
 /* ── 하루 한 번 접속 경험치 화면 ── */
 .xp-ov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .35s;
-  background:radial-gradient(circle at 50% 38%,rgba(216,184,120,.22),rgba(7,8,10,.92) 60%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  background:radial-gradient(circle at 50% 38%,rgba(216,184,120,.22),rgba(7,8,10,.92) 60%);}
 .xp-ov.in{opacity:1}.xp-ov.out{opacity:0}
 .xp-box{width:min(380px,100%);text-align:center;padding:26px 20px 20px;border-radius:28px;border:1px solid rgba(216,184,120,.45);
   background:linear-gradient(180deg,#17140E,#0B0B0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(216,184,120,.18);
