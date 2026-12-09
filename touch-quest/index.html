@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1c">
+<meta name="robots" content="noindex">
+<title>오늘의 터치 퀘스트</title>
+<meta name="description" content="오늘도 신나게 고객터치! 터치할 때마다 게이지가 차고, 매주 레벨업하는 활동 퀘스트">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘의 터치 퀘스트">
+<meta property="og:description" content="오늘도 신나게 고객터치! 매주 레벨업하고 마크를 모아보세요 🎁">
+<meta property="og:url" content="https://cksejin-alt.github.io/card-news/touch-quest/">
+<meta property="og:image" content="https://cksejin-alt.github.io/card-news/touch-quest/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="badge.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="practice" class="practice" hidden>연습 모드 · 기록이 이 기기에만 저장돼요</div>
+
+<!-- 로그인 / 회원가입 -->
+<main id="v-auth" class="view" hidden>
+  <div class="brand">
+    <div id="authBadge"></div>
+    <h1>오늘의 터치 퀘스트</h1>
+    <p class="muted">오늘도 신나게 고객터치!</p>
+  </div>
+  <div class="seg" role="tablist">
+    <button type="button" class="on" data-auth="login" role="tab">로그인</button>
+    <button type="button" data-auth="signup" role="tab">회원가입</button>
+  </div>
+  <form id="f-login" class="card form" autocomplete="on" novalidate>
+    <label>코드번호<input name="code" autocomplete="username" autocapitalize="characters" required></label>
+    <label>비밀번호 4자리<input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" required></label>
+    <p class="err" data-err></p>
+    <button class="primary" type="submit">들어가기</button>
+  </form>
+  <form id="f-signup" class="card form" hidden novalidate>
+    <label>본부<select name="hq" required><option value="">본부를 골라주세요</option></select></label>
+    <label>이름<input name="name" autocomplete="name" required></label>
+    <label>코드번호<input name="code" autocapitalize="characters" required></label>
+    <label>비밀번호 4자리<input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required></label>
+    <label>비밀번호 확인<input name="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required></label>
+    <p class="err" data-err></p>
+    <button class="primary" type="submit">가입하고 시작하기</button>
+  </form>
+</main>
+
+<!-- 퀘스트 -->
+<main id="v-quest" class="view" hidden>
+  <header class="top">
+    <div id="topMini"></div>
+    <div><b id="topName"></b><span class="muted" id="topHq"></span></div>
+  </header>
+  <section class="hero card">
+    <div class="banner" id="banner">LEVEL UP!</div>
+    <div id="heroBadge"></div>
+    <p class="hero-sub" id="heroSub"></p>
+  </section>
+  <section class="card">
+    <div class="row-between">
+      <h2>오늘의 퀘스트</h2>
+      <span class="muted" id="todayLabel"></span>
+    </div>
+    <div class="count"><b id="cnt">0</b><span> / <span id="goal">3</span> 터치</span></div>
+    <div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="gauge"><i id="bar"></i><span id="pct">0%</span></div>
+    <p class="cheer" id="cheer" aria-live="polite"></p>
+    <div class="touches">
+      <button type="button" class="touch" data-type="전화"><span aria-hidden="true">📞</span>전화<small data-n="전화">0</small></button>
+      <button type="button" class="touch" data-type="카톡"><span aria-hidden="true">💬</span>카톡<small data-n="카톡">0</small></button>
+      <button type="button" class="touch" data-type="방문"><span aria-hidden="true">🚶</span>방문<small data-n="방문">0</small></button>
+    </div>
+    <button type="button" class="link" id="undoBtn">잘못 눌렀어요 (하나 빼기)</button>
+  </section>
+  <section class="card">
+    <div class="row-between"><h2>이번 주</h2><span class="muted" id="weekLabel"></span></div>
+    <div class="week" id="week"></div>
+    <ul class="conds" id="conds"></ul>
+  </section>
+</main>
+
+<!-- 체결 -->
+<main id="v-deals" class="view" hidden>
+  <h1 class="page-title">체결 입력</h1>
+  <form id="f-deal" class="card form" novalidate>
+    <label>체결일<input name="date" type="date" required></label>
+    <label>상품명<input name="product" maxlength="40" placeholder="운전자보험" required></label>
+    <label>월납 보험료 (원)<input name="premium" type="number" inputmode="numeric" min="1" placeholder="50000" required></label>
+    <label>메모 (선택)<input name="memo" maxlength="100" placeholder="고객 이름 등 개인정보는 적지 마세요"></label>
+    <p class="err" data-err></p>
+    <button class="primary" type="submit">승인 요청하기</button>
+  </form>
+  <p class="muted small">관리자가 승인해야 레벨업 체결로 인정돼요.</p>
+  <h2 class="sec">내 체결</h2>
+  <ul class="list" id="dealList"></ul>
+</main>
+
+<!-- 관리자 -->
+<main id="v-admin" class="view" hidden>
+  <div class="row-between"><h1 class="page-title">관리자</h1><select id="hqPick" hidden aria-label="본부 고르기"></select></div>
+  <div class="seg" role="tablist">
+    <button type="button" class="on" data-atab="pending" role="tab">승인 대기 <b id="pendCnt"></b></button>
+    <button type="button" data-atab="members" role="tab">본부 현황</button>
+    <button type="button" data-atab="gifts" role="tab">선물 <b id="giftCnt"></b></button>
+  </div>
+  <ul class="list" id="a-pending"></ul>
+  <ul class="list" id="a-members" hidden></ul>
+  <ul class="list" id="a-gifts" hidden></ul>
+</main>
+
+<!-- 내 정보 -->
+<main id="v-me" class="view" hidden>
+  <h1 class="page-title">내 정보</h1>
+  <div class="card me-card" id="meCard"></div>
+  <form id="f-pin" class="card form" novalidate>
+    <h2>비밀번호 바꾸기</h2>
+    <label>지금 비밀번호<input name="oldPin" type="password" inputmode="numeric" maxlength="4" required></label>
+    <label>새 비밀번호 4자리<input name="newPin" type="password" inputmode="numeric" maxlength="4" required></label>
+    <p class="err" data-err></p>
+    <button class="primary" type="submit">바꾸기</button>
+  </form>
+  <div class="card rules">
+    <h2>레벨 규칙</h2>
+    <p>한 주(월~일) 7일 중 <b>5일 이상</b> 하루 목표를 채우면 레벨업! 한 주에 1단계씩 올라가요.</p>
+    <p>Lv10부터는 승인된 체결도 필요해요. Lv10~19는 1건, Lv20~29는 2건, Lv30부터는 3건이에요.</p>
+    <p>못 채운 주는 레벨이 그대로예요. 한 주 동안 터치가 0번이면 1단계 내려가요.</p>
+    <p>Lv10·20·30·40·50에 오르면 본부장님 선물이 있어요 🎁</p>
+  </div>
+  <button type="button" class="ghost wide" id="logoutBtn">로그아웃</button>
+  <button type="button" class="ghost wide" id="practiceReset" hidden>연습 기록 모두 지우기</button>
+</main>
+
+<nav class="tabs" id="tabs" hidden>
+  <button type="button" data-go="quest" class="on"><span aria-hidden="true">🎯</span>퀘스트</button>
+  <button type="button" data-go="deals"><span aria-hidden="true">📝</span>체결</button>
+  <button type="button" data-go="admin" id="adminTab" hidden><span aria-hidden="true">🛡️</span>관리자</button>
+  <button type="button" data-go="me"><span aria-hidden="true">👤</span>내 정보</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="server.js"></script>
+<script src="mock.js"></script>
+<script src="api.js"></script>
+<script src="badge.js"></script>
+<script src="ui.js"></script>
+<script src="quest.js"></script>
+<script src="deals.js"></script>
+<script src="admin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

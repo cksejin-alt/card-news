@@ -1,0 +1,406 @@
+/*
+ * 오늘의 터치 퀘스트 — 서버 핵심 (저장소와 상관없이 같은 코드)
+ * 구글 Apps Script(Server.gs)와 브라우저 연습 저장소(mock.js)가 함께 쓴다. 약속은 API.md.
+ *
+ * store 약속 (표 이름 = API.md 시트 이름, 줄 = 열 이름을 키로 한 객체)
+ *   store.all(table)                   → 줄 객체 배열 (복사본)
+ *   store.insert(table, row)
+ *   store.update(table, matchFn, patch) → 바뀐 줄 수
+ *   store.remove(table, matchFn)        → 지운 줄 수
+ *   store.withLock(fn)                  → fn을 혼자 실행하고 결과를 돌려줌
+ * deps 약속: { now: () => Date, randomHex: (nBytes) => string, log: (err) => void }
+ */
+function createServer(store, deps) {
+  var MAX_FAILS = 5;
+  var LOCK_MS = 10 * 60 * 1000;
+  var SESSION_DAYS = 90;
+  var DEAL_BACK_DAYS = 13; // 오늘 포함 14일
+  var MSG = {
+    relogin: '다시 로그인해 주세요.',
+    denied: '권한이 없어요.',
+    wrongLogin: '코드번호나 비밀번호가 맞지 않아요.',
+    locked: '비밀번호를 여러 번 틀려서 10분 동안 잠겼어요.',
+    unknown: '알 수 없는 요청이에요.',
+    retry: '잠시 후 다시 해주세요.'
+  };
+  var ADMIN_ROLES = ['admin', 'head', 'super'];
+
+  function UserError(message) { this.message = message; }
+
+  function fail(message) { throw new UserError(message); }
+  function nowIso() { return deps.now().toISOString(); }
+  function today() { return TQ.todayKST(deps.now()); }
+  function thisWeek() { return TQ.weekStartOf(today()); }
+  function up(code) { return String(code || '').trim().toUpperCase(); }
+  function isTrue(v) { return v === true || v === 'TRUE' || v === 'true'; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+
+  // ---------- 회원·세션 ----------
+  function findMember(code) {
+    var c = up(code);
+    var rows = store.all('Members').filter(function (m) { return up(m.code) === c; });
+    return rows.length ? rows[0] : null;
+  }
+  function publicMe(m) {
+    return { code: up(m.code), name: m.name, hq: m.hq, role: m.role || 'member', level: num(m.level) || 1 };
+  }
+  function hashPin(salt, pin) { return sha256(String(salt) + String(pin)); }
+
+  function newSession(code) {
+    var token = deps.randomHex(24);
+    store.insert('Sessions', { token: token, code: up(code), createdAt: nowIso() });
+    return token;
+  }
+  function memberFromToken(token) {
+    if (!token) fail(MSG.relogin);
+    var s = store.all('Sessions').filter(function (x) { return x.token === token; })[0];
+    if (!s) fail(MSG.relogin);
+    var ageDays = (deps.now().getTime() - Date.parse(s.createdAt)) / 86400000;
+    if (!(ageDays <= SESSION_DAYS)) { store.remove('Sessions', function (x) { return x.token === token; }); fail(MSG.relogin); }
+    var m = findMember(s.code);
+    if (!m) fail(MSG.relogin);
+    return m;
+  }
+
+  function signup(req) {
+    var f = { hq: req.hq, name: String(req.name || '').trim(), code: up(req.code), pin: String(req.pin || '') };
+    var bad = TQ.validateSignup(f);
+    if (bad) fail(bad);
+    if (findMember(f.code)) fail('이미 가입된 코드번호예요.');
+    var salt = deps.randomHex(8);
+    var m = { code: f.code, name: f.name, hq: f.hq, role: 'member', level: 1, pinHash: hashPin(salt, f.pin), salt: salt,
+      failCount: 0, lockUntil: '', lastLevelUpWeek: '', createdAt: nowIso() };
+    store.insert('Members', m);
+    return { token: newSession(f.code), me: publicMe(m) };
+  }
+
+  function login(req) {
+    var m = findMember(req.code);
+    if (!m) fail(MSG.wrongLogin);
+    if (m.lockUntil && Date.parse(m.lockUntil) > deps.now().getTime()) fail(MSG.locked);
+    if (hashPin(m.salt, String(req.pin || '')) !== m.pinHash) {
+      var fails = num(m.failCount) + 1;
+      var patch = fails >= MAX_FAILS
+        ? { failCount: 0, lockUntil: new Date(deps.now().getTime() + LOCK_MS).toISOString() }
+        : { failCount: fails };
+      store.update('Members', byCode(m.code), patch);
+      fail(fails >= MAX_FAILS ? MSG.locked : MSG.wrongLogin);
+    }
+    store.update('Members', byCode(m.code), { failCount: 0, lockUntil: '' });
+    return { token: newSession(m.code), me: publicMe(m) };
+  }
+  function byCode(code) { var c = up(code); return function (r) { return up(r.code) === c; }; }
+
+  // ---------- 하루·주 계산 ----------
+  function dayRow(code, date) {
+    var c = up(code);
+    return store.all('Days').filter(function (d) { return up(d.code) === c && d.date === date; })[0] || null;
+  }
+  function weekStats(code, week) {
+    var c = up(code), dates = TQ.weekDates(week);
+    var days = store.all('Days').filter(function (d) { return up(d.code) === c && dates.indexOf(d.date) >= 0; });
+    var deals = store.all('Deals').filter(function (d) { return up(d.code) === c && TQ.weekStartOf(d.date) === week; });
+    return {
+      days: days,
+      daysMet: days.filter(function (d) { return isTrue(d.met); }).length,
+      touches: days.reduce(function (s, d) { return s + num(d.count); }, 0),
+      approvedDeals: deals.filter(function (d) { return d.status === 'approved'; }).length,
+      pendingDeals: deals.filter(function (d) { return d.status === 'pending'; }).length
+    };
+  }
+
+  function tryLevelUp(code, week) {
+    var m = findMember(code);
+    if (!m) return { leveledUp: false, level: 0, giftLevel: null };
+    var level = num(m.level) || 1, w = week || thisWeek();
+    var st = weekStats(code, w);
+    var ok = TQ.canLevelUp({ level: level, daysMet: st.daysMet, approvedDeals: st.approvedDeals,
+      lastLevelUpWeek: m.lastLevelUpWeek || '', week: w });
+    if (!ok) return { leveledUp: false, level: level, giftLevel: null };
+    var next = level + 1;
+    store.update('Members', byCode(code), { level: next, lastLevelUpWeek: w });
+    var gift = TQ.isGiftLevel(next) ? next : null;
+    if (gift) store.insert('Gifts', { code: up(code), name: m.name, hq: m.hq, level: next, reachedAt: nowIso(),
+      given: false, givenBy: '', givenAt: '' });
+    return { leveledUp: true, level: next, giftLevel: gift };
+  }
+
+  function state(m) {
+    var fresh = findMember(m.code), level = num(fresh.level) || 1;
+    var t = today(), w = thisWeek(), st = weekStats(fresh.code, w), row = dayRow(fresh.code, t);
+    var byDate = {};
+    st.days.forEach(function (d) { byDate[d.date] = d; });
+    var byType = {};
+    TQ.TOUCH_TYPES.forEach(function (k) { byType[k] = row ? num(row[k]) : 0; });
+    return {
+      me: publicMe(fresh), today: t,
+      goal: row ? num(row.goal) : TQ.goalFor(level),
+      todayCount: row ? num(row.count) : 0, todayByType: byType,
+      week: {
+        start: w,
+        days: TQ.weekDates(w).map(function (date) {
+          var d = byDate[date];
+          return d ? { date: date, count: num(d.count), goal: num(d.goal), met: isTrue(d.met) }
+                   : { date: date, count: 0, goal: null, met: false };
+        }),
+        daysMet: st.daysMet, approvedDeals: st.approvedDeals, pendingDeals: st.pendingDeals
+      },
+      dealsNeeded: TQ.dealsNeededFor(level),
+      leveledThisWeek: fresh.lastLevelUpWeek === w
+    };
+  }
+
+  function changeTouch(m, type, delta) {
+    if (TQ.TOUCH_TYPES.indexOf(type) < 0) fail('터치 종류를 다시 골라주세요.');
+    var t = today(), row = dayRow(m.code, t);
+    if (!row) {
+      if (delta < 0) return;
+      row = { date: t, code: up(m.code), count: 0, goal: TQ.goalFor(num(m.level) || 1), met: false };
+      TQ.TOUCH_TYPES.forEach(function (k) { row[k] = 0; });
+      store.insert('Days', row);
+    }
+    var typeCount = num(row[type]) + delta;
+    if (typeCount < 0) return;
+    var count = Math.max(0, num(row.count) + delta);
+    var patch = { count: count, met: count >= num(row.goal) };
+    patch[type] = typeCount;
+    var c = up(m.code);
+    store.update('Days', function (d) { return up(d.code) === c && d.date === t; }, patch);
+  }
+
+  function touch(m, req) {
+    changeTouch(m, req.type, 1);
+    var lv = tryLevelUp(m.code, thisWeek());
+    var s = state(m);
+    s.leveledUp = lv.leveledUp;
+    s.giftLevel = lv.giftLevel;
+    return s;
+  }
+  function undoTouch(m, req) { changeTouch(m, req.type, -1); return state(m); }
+
+  // ---------- 체결 ----------
+  function publicDeal(d) {
+    return { id: d.id, code: up(d.code), name: d.name, hq: d.hq, date: d.date, product: d.product, premium: num(d.premium),
+      memo: d.memo || '', status: d.status, reviewer: d.reviewer || '', reviewedAt: d.reviewedAt || '', note: d.note || '',
+      createdAt: d.createdAt };
+  }
+  function submitDeal(m, req) {
+    var f = { date: String(req.date || ''), product: String(req.product || '').trim(), premium: req.premium,
+      memo: String(req.memo || '').trim() };
+    var bad = TQ.validateDeal(f);
+    if (bad) fail(bad);
+    var t = today();
+    if (f.date > t || f.date < TQ.addDays(t, -DEAL_BACK_DAYS)) fail('체결일은 최근 2주 안으로 골라주세요.');
+    var d = { id: 'D' + deps.randomHex(6), code: up(m.code), name: m.name, hq: m.hq, date: f.date, product: f.product,
+      premium: Math.round(Number(f.premium)), memo: f.memo, status: 'pending', reviewer: '', reviewedAt: '', note: '',
+      createdAt: nowIso() };
+    store.insert('Deals', d);
+    return { deal: publicDeal(d) };
+  }
+  function myDeals(m) {
+    var c = up(m.code);
+    var list = store.all('Deals').filter(function (d) { return up(d.code) === c; });
+    list.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    return { deals: list.slice(0, 30).map(publicDeal) };
+  }
+
+  // ---------- 비밀번호 ----------
+  function changePin(m, req) {
+    if (hashPin(m.salt, String(req.oldPin || '')) !== m.pinHash) fail('지금 비밀번호가 맞지 않아요.');
+    var bad = TQ.validatePin(req.newPin);
+    if (bad) fail(bad);
+    var salt = deps.randomHex(8);
+    store.update('Members', byCode(m.code), { salt: salt, pinHash: hashPin(salt, String(req.newPin)) });
+    return {};
+  }
+  function logout(token) {
+    store.remove('Sessions', function (s) { return s.token === token; });
+    return {};
+  }
+
+  // ---------- 관리자 ----------
+  function requireAdmin(m) { if (ADMIN_ROLES.indexOf(m.role) < 0) fail(MSG.denied); }
+  function canSeeHq(m, hq) { return m.role === 'super' || m.hq === hq; }
+  function visibleHqs(m) { return m.role === 'super' ? TQ.HQ_LIST.slice() : [m.hq]; }
+
+  function adminOverview(m, req) {
+    requireAdmin(m);
+    var hqs = visibleHqs(m);
+    var hq = req.hq && hqs.indexOf(req.hq) >= 0 ? req.hq : hqs[0];
+    var w = thisWeek(), t = today();
+    var members = store.all('Members').filter(function (x) { return x.hq === hq; }).map(function (x) {
+      var st = weekStats(x.code, w), row = dayRow(x.code, t);
+      return { code: up(x.code), name: x.name, role: x.role || 'member', level: num(x.level) || 1,
+        todayCount: row ? num(row.count) : 0, daysMet: st.daysMet, approvedDeals: st.approvedDeals,
+        pendingDeals: st.pendingDeals, weekTouches: st.touches };
+    });
+    members.sort(function (a, b) { return b.level - a.level || String(a.name).localeCompare(String(b.name), 'ko'); });
+    var pending = store.all('Deals').filter(function (d) { return d.hq === hq && d.status === 'pending'; });
+    pending.sort(function (a, b) { return String(a.createdAt).localeCompare(String(b.createdAt)); });
+    var gifts = store.all('Gifts').filter(function (g) { return g.hq === hq && !isTrue(g.given); })
+      .map(function (g) { return { code: up(g.code), name: g.name, level: num(g.level), reachedAt: g.reachedAt }; });
+    return { hqs: hqs, hq: hq, myRole: m.role, members: members, pending: pending.map(publicDeal), gifts: gifts };
+  }
+
+  function reviewDeal(m, req) {
+    requireAdmin(m);
+    var d = store.all('Deals').filter(function (x) { return x.id === req.id; })[0];
+    if (!d || !canSeeHq(m, d.hq)) fail(MSG.denied);
+    if (d.status !== 'pending') fail('이미 처리된 체결이에요.');
+    if (req.decision !== 'approve' && req.decision !== 'reject') fail(MSG.unknown);
+    var patch = { status: req.decision === 'approve' ? 'approved' : 'rejected', reviewer: m.name,
+      reviewedAt: nowIso(), note: String(req.note || '').slice(0, 100) };
+    store.update('Deals', function (x) { return x.id === d.id; }, patch);
+    var lv = { leveledUp: false, level: 0, giftLevel: null };
+    if (patch.status === 'approved' && TQ.weekStartOf(d.date) === thisWeek()) lv = tryLevelUp(d.code, thisWeek());
+    var after = store.all('Deals').filter(function (x) { return x.id === d.id; })[0];
+    return { deal: publicDeal(after), leveledUp: lv.leveledUp, level: lv.level, giftLevel: lv.giftLevel };
+  }
+
+  function targetInScope(m, code) {
+    var target = findMember(code);
+    if (!target || !canSeeHq(m, target.hq)) fail(MSG.denied);
+    return target;
+  }
+
+  function resetPin(m, req) {
+    requireAdmin(m);
+    var target = targetInScope(m, req.code);
+    if (target.role === 'super' && m.role !== 'super') fail(MSG.denied);
+    var pin = String(parseInt(deps.randomHex(2), 16) % 10000);
+    while (pin.length < 4) pin = '0' + pin;
+    var salt = deps.randomHex(8);
+    store.update('Members', byCode(target.code), { salt: salt, pinHash: hashPin(salt, pin), failCount: 0, lockUntil: '' });
+    var c = up(target.code);
+    store.remove('Sessions', function (s) { return up(s.code) === c; });
+    return { tempPin: pin };
+  }
+
+  function setRole(m, req) {
+    requireAdmin(m);
+    var target = targetInScope(m, req.code), role = req.role;
+    if (up(target.code) === up(m.code) || target.role === 'super') fail(MSG.denied);
+    if (m.role === 'head') {
+      var allowed = (role === 'admin' || role === 'member') && (target.role === 'admin' || target.role === 'member' || !target.role);
+      if (!allowed) fail(MSG.denied);
+    } else if (m.role === 'super') {
+      if (['member', 'admin', 'head'].indexOf(role) < 0) fail(MSG.denied);
+    } else {
+      fail(MSG.denied);
+    }
+    store.update('Members', byCode(target.code), { role: role });
+    return { code: up(target.code), role: role };
+  }
+
+  function giftDone(m, req) {
+    requireAdmin(m);
+    var c = up(req.code), lv = num(req.level);
+    var g = store.all('Gifts').filter(function (x) { return up(x.code) === c && num(x.level) === lv; })[0];
+    if (!g || !canSeeHq(m, g.hq)) fail(MSG.denied);
+    store.update('Gifts', function (x) { return up(x.code) === c && num(x.level) === lv; },
+      { given: true, givenBy: m.name, givenAt: nowIso() });
+    return {};
+  }
+
+  // ---------- 주간 정산 ----------
+  function weeklySettle() {
+    return store.withLock(function () {
+      var lastWeek = TQ.addDays(thisWeek(), -7);
+      var done = {};
+      store.all('Weeks').forEach(function (r) { if (r.week === lastWeek) done[up(r.code)] = true; });
+      var count = 0;
+      store.all('Members').forEach(function (m) {
+        var c = up(m.code);
+        if (done[c]) return;
+        var before = num(m.level) || 1;
+        var lv = tryLevelUp(c, lastWeek);
+        var st = weekStats(c, lastWeek);
+        var afterUp = lv.leveledUp ? lv.level : before;
+        var after = TQ.levelAfterIdleCheck(afterUp, st.touches);
+        if (after !== afterUp) store.update('Members', byCode(c), { level: after });
+        store.insert('Weeks', { week: lastWeek, code: c, levelBefore: before, levelAfter: after, weekTouches: st.touches,
+          daysMet: st.daysMet, dealsApproved: st.approvedDeals,
+          result: after > before ? 'up' : after < before ? 'down' : 'keep', settledAt: nowIso() });
+        count++;
+      });
+      return count;
+    });
+  }
+
+  // ---------- 요청 처리 ----------
+  var PUBLIC = { signup: signup, login: login };
+  var PRIVATE = { state: state, touch: touch, undoTouch: undoTouch, submitDeal: submitDeal, myDeals: myDeals,
+    changePin: changePin, adminOverview: adminOverview, reviewDeal: reviewDeal, resetPin: resetPin,
+    setRole: setRole, giftDone: giftDone };
+  var READ_ONLY = { state: true, myDeals: true, adminOverview: true };
+
+  function handle(req) {
+    try {
+      req = req || {};
+      var action = req.action;
+      var run;
+      if (PUBLIC[action]) {
+        run = function () { return PUBLIC[action](req); };
+      } else if (action === 'logout') {
+        run = function () { return logout(req.token); };
+      } else if (PRIVATE[action]) {
+        run = function () { return PRIVATE[action](memberFromToken(req.token), req); };
+      } else {
+        fail(MSG.unknown);
+      }
+      var data = READ_ONLY[action] ? run() : store.withLock(run);
+      return { ok: true, data: data };
+    } catch (e) {
+      if (e instanceof UserError) return { ok: false, error: e.message };
+      deps.log(e);
+      return { ok: false, error: MSG.retry };
+    }
+  }
+
+  return { handle: handle, weeklySettle: weeklySettle, tryLevelUp: tryLevelUp };
+}
+
+/* 순수 자바스크립트 SHA-256 (16진수). Apps Script와 브라우저에서 똑같이 동작. */
+function sha256(text) {
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,
+    0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,
+    0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,
+    0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,
+    0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var bytes = [], s = unescape(encodeURIComponent(String(text)));
+  for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i));
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  var hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+    (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var W = new Array(64);
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  for (var off = 0; off < bytes.length; off += 64) {
+    for (var t = 0; t < 16; t++) {
+      var j = off + t * 4;
+      W[t] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+    }
+    for (t = 16; t < 64; t++) {
+      var s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+      var s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+      W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (t = 0; t < 64; t++) {
+      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map(function (x) { return ('00000000' + x.toString(16)).slice(-8); }).join('');
+}

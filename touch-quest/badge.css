@@ -1,0 +1,89 @@
+/* 레벨 마크 (badges.html 시안에서 가져옴) */
+.stage { --s: 104px; width: var(--s); height: var(--s); margin: 0 auto; position: relative; perspective: 600px; }
+.stage > * { position:absolute; pointer-events:none; }
+.aura { inset:-38%; border-radius:50%; background: radial-gradient(circle, var(--glow) 0%, transparent 62%);
+  animation: b-pulse 2.4s ease-in-out infinite; }
+.rays { inset:-62%; border-radius:50%; background: repeating-conic-gradient(from 0deg, var(--ray) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); mask: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: b-turn 14s linear infinite; opacity:.9; }
+.rays.rev { animation-duration: 22s; animation-direction: reverse; opacity:.5; }
+.frame { inset:-15%; background: conic-gradient(from 0deg, #fff6c9, #e0a32a, #fff1b0, #b8770f, #ffe38a, #e0a32a, #fff6c9);
+  clip-path: polygon(50% 0%,57% 11%,69% 4%,72% 17%,85% 15%,83% 28%,96% 31%,89% 43%,100% 50%,89% 57%,96% 69%,83% 72%,85% 85%,72% 83%,69% 96%,57% 89%,50% 100%,43% 89%,31% 96%,28% 83%,15% 85%,17% 72%,4% 69%,11% 57%,0% 50%,11% 43%,4% 31%,17% 28%,15% 15%,28% 17%,31% 4%,43% 11%);
+  animation: b-turn 30s linear infinite; filter: drop-shadow(0 0 6px rgba(255,210,90,.8)); }
+.ribbon { bottom:-30%; width:28%; height:44%; background: var(--rib); clip-path: polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); }
+.ribbon.l { left:18%; transform: rotate(16deg); }
+.ribbon.r { right:18%; transform: rotate(-16deg); }
+.ring { inset:-7%; border-radius:50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, #fff 70%, var(--c1) 78%, transparent 92%);
+  -webkit-mask: radial-gradient(closest-side, transparent 84%, #000 86% 98%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 84%, #000 86% 98%, transparent 100%);
+  animation: b-turn 2.2s linear infinite; }
+.tilt, .coin { inset:0; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+.tilt { animation: b-sway 4.5s ease-in-out infinite; }
+.coin { position:absolute; }
+.coin.spin { animation: b-levelup 1.5s cubic-bezier(.2,.7,.2,1) 1; }
+.edge { position:absolute; inset:0; border-radius:50%; background: var(--edge); }
+.face { position:absolute; inset:0; border-radius:50%; overflow:hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.9) 0 6%, transparent 30%),
+    radial-gradient(circle at 50% 50%, var(--c1) 0%, var(--c2) 58%, var(--c3) 100%);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.6), inset 0 -5px 7px rgba(0,0,0,.4),
+    inset 0 0 0 calc(var(--s)*.06) var(--rim), inset 0 0 0 calc(var(--s)*.075) rgba(255,255,255,.6),
+    inset 0 -8px 18px rgba(0,0,0,.35);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.face .icon { font-size: calc(var(--s)*.4); line-height:1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+.face .lv { font-weight: 900; font-size: calc(var(--s)*.15); color:#fff; margin-top: 2px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 0 8px rgba(0,0,0,.3); letter-spacing: .5px; }
+.shine { position:absolute; inset:-20%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 46%, #fff 49%, rgba(255,255,255,.55) 50.5%, transparent 55%);
+  transform: translateX(-120%); animation: b-sweep var(--sweep, 3s) ease-in-out infinite; mix-blend-mode: screen; }
+.orbit { inset:-24%; transform: rotateX(72deg); transform-style: preserve-3d; }
+.orbit i { position:absolute; inset:0; animation: b-turn var(--od, 3s) linear infinite; }
+.orbit i::before { content:""; position:absolute; left:50%; top:-5px; width:10px; height:10px; margin-left:-5px; border-radius:50%;
+  background: #fff; box-shadow: 0 0 8px 3px var(--glow), 0 0 16px 6px var(--glow); }
+.orbit.b { transform: rotateX(72deg) rotateY(55deg); }
+.spark { width:14px; height:14px;
+  background: radial-gradient(circle, #fff 0 18%, transparent 20%),
+    linear-gradient(transparent 44%, #fff 45% 55%, transparent 56%),
+    linear-gradient(90deg, transparent 44%, #fff 45% 55%, transparent 56%);
+  animation: b-twinkle 1.8s ease-in-out infinite; opacity:0; }
+.legend .face { background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 6%, transparent 30%),
+    conic-gradient(from 0deg, #ff6b9a, #ffd166, #6ef0a8, #5cc8ff, #b18cff, #ff6b9a);
+  animation: b-holo 4s linear infinite; }
+.legend .rays { background: repeating-conic-gradient(from 0deg, #ff8fb1 0 6deg, transparent 6deg 12deg, #ffe08a 12deg 18deg, transparent 18deg 24deg, #8fe8ff 24deg 30deg, transparent 30deg 36deg); }
+.legend .frame { background: conic-gradient(from 0deg, #ffd1e0, #fff3b0, #c6ffe0, #c9ecff, #e2d4ff, #ffd1e0); filter: drop-shadow(0 0 8px #fff); }
+.lite.legend .face { animation: none; }
+.lite .frame { filter: none; }
+.tag { left:50%; bottom:-34%; transform: translateX(-50%); padding: 3px 12px; border-radius: 999px; white-space:nowrap;
+  font-weight:900; font-size: calc(var(--s)*.12); letter-spacing: 2px; color:#3a2300;
+  background: linear-gradient(90deg,#ffd166,#fff6c9,#ffd166); background-size:200% 100%; animation: b-tagshine 2s linear infinite;
+  box-shadow: 0 0 12px rgba(255,214,102,.8); }
+.burst { inset:-70%; border-radius:50%; opacity:0;
+  background: radial-gradient(circle, #fff 0 4%, rgba(255,255,255,.6) 10%, var(--glow) 30%, transparent 60%); }
+.burst.go { animation: b-flash .9s ease-out 1; }
+.wave { inset:-5%; border-radius:50%; border: 3px solid #fff; opacity:0; }
+.wave.go { animation: b-wave .9s ease-out 1; }
+.wave.go.d2 { animation-delay: .18s; }
+.confetti { left:50%; top:50%; width:9px; height:14px; border-radius:2px; opacity:0;
+  animation: b-pop 1.3s cubic-bezier(.15,.7,.3,1) forwards; }
+.mini .lv, .mini .spark, .mini .shine, .mini .orbit, .mini .rays, .mini .ribbon, .mini .tag, .mini .ring { display:none; }
+.mini .tilt, .mini .aura { animation: none; }
+.mini .tilt { transform: rotateY(-20deg); }
+.paused, .paused * { animation-play-state: paused !important; }
+
+@keyframes b-sway { 0%,100% { transform: rotateY(-28deg) rotateX(8deg); } 50% { transform: rotateY(28deg) rotateX(-6deg); } }
+@keyframes b-levelup { 0% { transform: rotateY(0) scale(1); } 40% { transform: rotateY(540deg) scale(1.3); } 100% { transform: rotateY(1080deg) scale(1); } }
+@keyframes b-sweep { 0%,35% { transform: translateX(-120%); } 70%,100% { transform: translateX(120%); } }
+@keyframes b-pulse { 0%,100% { opacity:.55; transform: scale(.92); } 50% { opacity:1; transform: scale(1.08); } }
+@keyframes b-twinkle { 0%,100% { opacity:0; transform: scale(.3) rotate(0); } 50% { opacity:1; transform: scale(1.15) rotate(45deg); } }
+@keyframes b-holo { to { filter: hue-rotate(360deg); } }
+@keyframes b-turn { to { transform: rotate(360deg); } }
+@keyframes b-tagshine { to { background-position: -200% 0; } }
+@keyframes b-flash { 0% { opacity:0; transform: scale(.3); } 25% { opacity:1; } 100% { opacity:0; transform: scale(1.5); } }
+@keyframes b-wave { 0% { opacity:.9; transform: scale(.8); } 100% { opacity:0; transform: scale(2.4); } }
+@keyframes b-pop { 0% { opacity:1; transform: translate(-50%,-50%) rotate(0) scale(.4); } 70% { opacity:1; }
+  100% { opacity:0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .tilt, .coin, .shine, .aura, .spark, .burst, .wave, .rays, .ring, .frame, .orbit i, .legend .face, .tag { animation: none !important; } }
