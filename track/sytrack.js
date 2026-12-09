@@ -131,6 +131,12 @@
       '#syNav button svg{width:17px;height:17px;flex:none}#syNav button:hover{background:rgba(255,255,255,.12)}#syNav button:active{transform:scale(.96)}' +
       '#syNav .sep{width:1px;height:18px;background:rgba(255,255,255,.18)}' +
       '@keyframes syNavIn{from{opacity:0}to{opacity:1}}' +
+      /* 겹칠 때: 양쪽 아래 구석 동그라미 둘로 나눔 */
+      '#syNav.sy-split{left:0;right:0;transform:none;justify-content:space-between;padding:0 12px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:0;pointer-events:none}' +
+      '#syNav.sy-split .sep,#syNav.sy-split .t{display:none}' +
+      '#syNav.sy-split button{pointer-events:auto;width:48px;height:48px;padding:0;justify-content:center;background:rgba(42,31,23,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);' +
+      'box-shadow:0 14px 28px -12px rgba(42,31,23,.7),0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.1)}' +
+      '#syNav.sy-split button svg{width:20px;height:20px}#syNav.sy-split button:hover{background:rgba(62,47,36,.95)}' +
       'body.sy-hasnav{padding-bottom:calc(var(--sy-lift,0px) + 84px)!important}' +
       '@media print{#syNav{display:none!important}body.sy-hasnav{padding-bottom:0!important}}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -141,9 +147,9 @@
     var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var bar = document.createElement('div');
     bar.id = 'syNav'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', '화면 이동'); bar.setAttribute('data-no-track', '');
-    bar.innerHTML = '<button type="button" data-k="prev">' + svg('<path d="M15 18l-6-6 6-6"/>') + T[0] + '</button>' +
+    bar.innerHTML = '<button type="button" data-k="prev" aria-label="' + T[0] + '" title="' + T[0] + '">' + svg('<path d="M15 18l-6-6 6-6"/>') + '<span class="t">' + T[0] + '</span></button>' +
       '<span class="sep" aria-hidden="true"></span>' +
-      '<button type="button" data-k="home">' + svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>') + T[1] + '</button>';
+      '<button type="button" data-k="home" aria-label="' + T[1] + '" title="' + T[1] + '">' + svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>') + '<span class="t">' + T[1] + '</span></button>';
     b.appendChild(bar); b.classList.add('sy-hasnav');
 
     bar.addEventListener('click', function (e) {
@@ -166,29 +172,51 @@
         if (el !== bar && !bar.contains(el) && getComputedStyle(el).position === 'fixed') cands.push(el);
       }
     }
-    function measure() {
-      var h = window.innerHeight, w = window.innerWidth, n = 0;
+    /* 보이는 고정 요소 중 화면 높이 40% 미만인 것(막대·버튼)만 대상 */
+    function shown() {
+      var h = window.innerHeight, out = [];
       for (var i = 0; i < cands.length; i++) {
         var el = cands[i], cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) continue;
         var r = el.getBoundingClientRect();
-        if (r.height > 0 && r.height < h * 0.4 && r.bottom >= h - 4 && r.top < h - 4 && r.width >= w * 0.6) n = Math.max(n, h - r.top);
+        if (r.width > 0 && r.height > 0 && r.height < h * 0.4 && r.bottom > 0 && r.top < h) out.push(r);
       }
-      up = Math.round(n);
-      document.documentElement.style.setProperty('--sy-lift', up + 'px');
-      place();
+      return out;
+    }
+    function hit(a, r) { return a.left < r.right + 4 && a.right > r.left - 4 && a.top < r.bottom + 4 && a.bottom > r.top - 4; }
+    function setUp(v) { up = Math.max(0, Math.round(v)); document.documentElement.style.setProperty('--sy-lift', up + 'px'); place(); }
+    function measure() {
+      var h = window.innerHeight, w = window.innerWidth, rs = shown(), n = 0, i;
+      /* 1) 화면 폭 대부분을 덮는 아래 막대 → 알약을 그 위로 */
+      for (i = 0; i < rs.length; i++) if (rs[i].bottom >= h - 4 && rs[i].width >= w * 0.6) n = Math.max(n, h - rs[i].top);
+      bar.classList.remove('sy-split'); setUp(n);
+      /* 2) 그래도 알약 자리에 다른 막대·버튼이 걸리면 → 양쪽 구석 동그라미로 */
+      var br = bar.getBoundingClientRect(), clash = false;
+      for (i = 0; i < rs.length && !clash; i++) if (hit(br, rs[i])) clash = true;
+      if (!clash) return;
+      bar.classList.add('sy-split'); setUp(0);
+      var bs = bar.querySelectorAll('button'), m = 0;
+      for (var j = 0; j < bs.length; j++) {
+        var c = bs[j].getBoundingClientRect();
+        for (i = 0; i < rs.length; i++) if (hit(c, rs[i])) m = Math.max(m, h - rs[i].top - 8);
+      }
+      if (m) setUp(m);
     }
     /* 화면이 확대·축소돼 있거나(보장 제안서처럼 A4 폭 페이지) 보이는 영역이 페이지 틀보다 작으면,
-     * 보이는 영역의 아래 가운데에 같은 크기로 붙인다 */
+     * 보이는 영역의 아래에 같은 크기로 붙인다 */
     function place() {
-      var vv = window.visualViewport;
-      if (!vv) return;
-      var off = Math.abs(vv.width - window.innerWidth) > 2 || Math.abs(vv.height - window.innerHeight) > 2 || vv.offsetLeft > 1 || vv.offsetTop > 1;
-      if (!off) { bar.style.left = bar.style.top = bar.style.bottom = bar.style.transform = ''; return; }
-      bar.style.left = (vv.offsetLeft + vv.width / 2) + 'px';
-      bar.style.top = (vv.offsetTop + vv.height - (16 + up) / vv.scale) + 'px';
-      bar.style.bottom = 'auto';
-      bar.style.transform = 'translate(-50%,-100%) scale(' + (1 / vv.scale) + ')';
+      var vv = window.visualViewport, S = bar.style;
+      var off = vv && (Math.abs(vv.width - window.innerWidth) > 2 || Math.abs(vv.height - window.innerHeight) > 2 || vv.offsetLeft > 1 || vv.offsetTop > 1);
+      if (!off) { S.left = S.right = S.top = S.bottom = S.width = S.transform = S.transformOrigin = ''; return; }
+      var k = 1 / vv.scale;
+      S.top = (vv.offsetTop + vv.height - (16 + up) * k) + 'px'; S.bottom = 'auto';
+      if (bar.classList.contains('sy-split')) {
+        S.left = vv.offsetLeft + 'px'; S.right = 'auto'; S.width = (vv.width * vv.scale) + 'px';
+        S.transformOrigin = '0 0'; S.transform = 'scale(' + k + ') translateY(-100%)';
+      } else {
+        S.left = (vv.offsetLeft + vv.width / 2) + 'px'; S.right = S.width = '';
+        S.transformOrigin = ''; S.transform = 'translate(-50%,-100%) scale(' + k + ')';
+      }
     }
     function tick() {
       if (queued) return; queued = true;
@@ -198,6 +226,8 @@
     setTimeout(function () { scan(); measure(); }, 1200);
     window.addEventListener('resize', function () { scan(); measure(); });
     window.addEventListener('scroll', tick, { passive: true });
+    /* 스크롤 뒤 미끄러져 올라오는 막대는 움직임이 끝난 뒤에 다시 잼 */
+    document.addEventListener('transitionend', tick, true);
     if (window.visualViewport) { visualViewport.addEventListener('resize', tick); visualViewport.addEventListener('scroll', tick); }
   })();
 })();
