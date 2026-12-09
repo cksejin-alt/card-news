@@ -131,6 +131,13 @@ textarea{resize:vertical;min-height:80px}
 .qgroup h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2)}
 .qgroup h3 small{font-weight:500;color:var(--muted);font-size:12px}
 .qgroup.now{background:linear-gradient(160deg,#FFF6EA,#FBE9D5);border-color:#E9CDAE}
+/* 새 식구 모시기: 맨 앞 한 줄 전체, 진한 에스프레소 카드로 가장 눈에 띄게 */
+.qgroup.recruit{grid-column:1/-1;background:linear-gradient(150deg,#3A2A20,#5B3F2C);border-color:#3A2A20;color:#FFF7EC;padding:18px 18px 20px;box-shadow:0 14px 30px -18px rgba(42,31,23,.8)}
+.qgroup.recruit h3{font-size:18px;flex-wrap:wrap}
+.qgroup.recruit h3 small{color:#EBCFA8;font-size:13px}
+.qgroup.recruit h3 .dot{background:#F2B866;width:10px;height:10px}
+.qgroup.recruit .chip{background:#FFF7EC;border-color:transparent;color:#3A2A20;font-weight:600}
+.qgroup.recruit .chip:hover{background:#FFE9C9}
 #quickChips .chip{font-size:14px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 4px 14px}
 .sechead h2{margin:0;font-family:var(--f-head);font-size:22px;font-weight:700;letter-spacing:-.01em}
@@ -2173,9 +2180,9 @@ function buildQuick(){
   const m = new Date().getMonth() + 1;
   const now = [...new Set(EVENTS.filter(e => e.m.includes(m)).map(e => e.label))];
   const groups = [
+    { title: "새 식구 모시기", sub: "도입 후보자에게 · 보험스쿨 " + SCHOOL.D, items: RECRUIT.map(t => t.label), cls: "recruit" },
     { title: m + "월에 보내기 좋은", sub: "이번 달 행사", items: now, cls: "now" },
     { title: "기본 인사", sub: "언제든", items: ["안부 인사", "감사 인사", "생일 축하", "보장 점검", "돈되는 정보"] },
-    { title: "새 식구 모시기", sub: "후보자에게 · 보험스쿨 " + SCHOOL.D, items: RECRUIT.map(t => t.label) },
     { title: "이관 고객", sub: "새로 맡은 고객", items: TRANSFER.map(t => t.label) },
     { title: "신규 계약", sub: "가입 감사·안부", items: CONTRACT.map(t => t.label) },
     { title: "보험금 청구", sub: "안내·쾌유", items: CLAIM.map(t => t.label) },
