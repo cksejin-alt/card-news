@@ -368,6 +368,37 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 #sheetTitle{font-family:var(--f-head);font-size:18px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* 고객 명부 */
+.custtop{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.custtop .go{background:#22A652;border-color:#1E9449;color:#fff}
+.clist{display:flex;flex-direction:column;gap:10px}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.crow input[type=checkbox],.mswho input{width:20px;height:20px;accent-color:var(--accent)}
+.crow .ctop{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.crow .nm,.mscard .nm{font-weight:700;font-size:16px}
+.crow .ph,.mscard .ph{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.gtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.gtag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.crow .memo{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.crow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.crow a.btn{text-decoration:none;color:inherit}
+@media (max-width:560px){.crow{grid-template-columns:auto minmax(0,1fr)}.crow .acts{grid-column:2;justify-content:flex-start}}
+.selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--ink);color:#FFF8EF;
+  margin-bottom:12px;position:sticky;top:8px;z-index:5;box-shadow:var(--shadow)}
+.selbar b{margin-right:4px}
+.gsrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center}
+.gsrow span{font-size:13px;color:var(--muted);white-space:nowrap}
+.mswho{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;padding:6px 2px}
+.mswho label{display:flex;gap:10px;align-items:center;font-size:14px}
+.msprev{white-space:pre-wrap;background:#FFFDF9;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.mswarn{font-size:13px;line-height:1.5;background:#FFF3E2;border:1px solid #EBCFA8;color:#6A4524;border-radius:14px;padding:10px 12px}
+.mswarn.night{background:#FCE8E6;border-color:#E9B1AA;color:#8A2A1F}
+.msprog{display:flex;gap:10px;align-items:center}
+.msprog span{flex:1;height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.msprog i{display:block;height:100%;background:#22A652;width:0;transition:width .4s var(--ease)}
+.mscard{display:flex;flex-direction:column;gap:6px}
+a.sendbtn{text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
@@ -382,6 +413,7 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
   <nav role="tablist">
     <button role="tab" data-tab="make" aria-selected="true">만들기</button>
     <button role="tab" data-tab="box" aria-selected="false">보관함 <span id="boxCount"></span></button>
+    <button role="tab" data-tab="cust" aria-selected="false">고객 명부 <span id="custCount"></span></button>
     <button role="tab" data-tab="lib" aria-selected="false">자료실 <span id="libCount"></span></button>
     <button role="tab" data-tab="info" aria-selected="false">지난 돈되는 정보</button>
     <button role="tab" data-tab="me" aria-selected="false">내 정보</button>
@@ -421,6 +453,7 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
             <button class="sendbtn kakao" id="btnSendKakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.3-9-7.3z"/></svg>카톡으로 보내기</button>
             <button class="sendbtn sms" id="btnSendSms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>문자로 보내기</button>
           </div>
+          <button class="btn" id="btnSendMany" style="width:100%;margin-top:8px">고객 명부에서 여러 명에게 문자 보내기</button>
           <div class="actions">
             <button class="btn" id="btnSaveImg">사진 저장</button>
             <button class="btn" id="btnCopyMsg">문구 복사</button>
@@ -517,6 +550,36 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
     <div id="boxEmpty" class="empty" hidden></div>
   </section>
 
+  <section id="tab-cust" hidden>
+    <div class="pagehead">
+      <span class="eyebrow">고객 명부</span>
+      <h2>고객을 그룹으로 묶어 두고<br>한 번에 챙겨요</h2>
+      <p id="custLead">이름과 전화번호를 저장해 두면 그룹을 골라 고객마다 이름이 들어간 문자를 차례로 보낼 수 있어요. 휴대폰과 PC에서 똑같이 보여요.</p>
+    </div>
+    <div class="custtop">
+      <button class="btn primary" id="btnCustAdd">+ 고객 추가</button>
+      <button class="btn" id="btnCustBulk">여러 명 한 번에 넣기</button>
+      <button class="btn" id="btnGroupManage">그룹 설정</button>
+      <button class="btn go" id="btnBulkSend">단체 문자 보내기</button>
+    </div>
+    <div class="toolbar">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="cq" placeholder="이름·번호·메모로 찾기" aria-label="고객 명부에서 찾기"></label>
+      <div class="chips" id="groupChips" aria-label="그룹별로 보기"></div>
+    </div>
+    <div class="selbar" id="selBar" hidden>
+      <b id="selCount"></b>
+      <button class="btn small" id="btnSelAll"></button>
+      <button class="btn small" id="btnSelAddG">그룹에 넣기</button>
+      <button class="btn small" id="btnSelRmG">그룹에서 빼기</button>
+      <button class="btn small" id="btnSelSend">이 분들께 문자</button>
+      <button class="btn small" id="btnSelDel">지우기</button>
+      <button class="btn small" id="btnSelClear">선택 취소</button>
+    </div>
+    <div id="custList" class="clist"></div>
+    <div id="custEmpty" class="empty" hidden></div>
+  </section>
+
   <section id="tab-lib" hidden>
     <div class="pagehead">
       <span class="eyebrow">내 자료실</span>
@@ -585,6 +648,84 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
       <div class="row"><button class="btn primary small" id="lvEditSave">저장</button><button class="btn small" id="lvDel">이 자료 지우기</button></div>
     </div>
     <p class="hint">출력하려면 '사진 저장'으로 받은 뒤 휴대폰·PC의 사진 앱에서 인쇄하세요.</p>
+  </div>
+</div>
+<div class="sheet" id="custSheet" hidden>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><strong id="csTitle">고객 추가</strong><button class="btn small" id="csClose">닫기</button></div>
+    <div class="field"><label for="csName">이름</label><input type="text" id="csName" maxlength="20" placeholder="예: 김하늘" autocomplete="off"></div>
+    <div class="field"><label for="csPhone">전화번호</label><input type="tel" id="csPhone" placeholder="010-0000-0000" autocomplete="off"></div>
+    <div class="hint">그룹 (여러 개 고를 수 있어요)</div>
+    <div class="chips" id="csGroups"></div>
+    <div class="row"><input type="text" id="csNewGroup" maxlength="20" placeholder="새 그룹 이름" style="flex:1 1 140px"><button class="btn small" id="csAddGroup">그룹 만들기</button></div>
+    <div class="field"><label for="csMemo">메모 <span class="hint">(선택)</span></label><input type="text" id="csMemo" maxlength="60" placeholder="예: 3월 갱신, 손주 보심" autocomplete="off"></div>
+    <div class="row"><button class="btn primary" id="csSave">저장</button><button class="btn small" id="csDel" hidden>이 고객 지우기</button></div>
+    <p class="status" id="csStatus"></p>
+  </div>
+</div>
+<div class="sheet" id="bulkSheet" hidden>
+  <div class="box wide">
+    <div class="row" style="justify-content:space-between"><strong>여러 명 한 번에 넣기</strong><button class="btn small" id="bkClose">닫기</button></div>
+    <p class="hint">엑셀이나 휴대폰 메모에서 이름과 전화번호가 있는 줄을 통째로 복사해 아래에 붙여 넣으세요. 한 줄에 한 명이면 돼요. 이름·번호 말고 다른 칸은 메모로 들어가요.</p>
+    <textarea id="bkText" rows="8" placeholder="김하늘	010-1234-5678&#10;박서준 010 2345 6789 3월 갱신&#10;이수민,01034567890"></textarea>
+    <div class="row"><label class="btn small" for="bkFile">CSV·텍스트 파일 열기</label><input type="file" id="bkFile" accept=".csv,.txt,text/csv,text/plain" hidden></div>
+    <div class="hint">넣을 그룹 (선택)</div>
+    <div class="chips" id="bkGroups"></div>
+    <p class="status" id="bkPreview"></p>
+    <div class="row"><button class="btn primary" id="bkGo">명부에 넣기</button></div>
+    <p class="status" id="bkStatus"></p>
+  </div>
+</div>
+<div class="sheet" id="groupSheet" hidden>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><strong>그룹 설정</strong><button class="btn small" id="gsClose">닫기</button></div>
+    <p class="hint">고객을 묶어 둘 그룹이에요. 이름 칸을 고치면 바로 저장돼요. 한 고객이 여러 그룹에 들어갈 수 있어요.</p>
+    <div id="gsList" class="clist"></div>
+    <div class="row"><input type="text" id="gsNew" maxlength="20" placeholder="새 그룹 이름 (예: VIP)" style="flex:1 1 160px"><button class="btn primary small" id="gsAdd">만들기</button></div>
+    <div class="hint">자주 쓰는 그룹 (누르면 바로 만들어져요)</div>
+    <div class="chips" id="gsSuggest"></div>
+    <p class="status" id="gsStatus"></p>
+  </div>
+</div>
+<div class="sheet" id="pickGSheet" hidden>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><strong id="pgTitle"></strong><button class="btn small" id="pgClose">닫기</button></div>
+    <div class="chips" id="pgList"></div>
+    <div class="row" id="pgNewRow"><input type="text" id="pgNew" maxlength="20" placeholder="새 그룹 이름" style="flex:1 1 140px"><button class="btn small" id="pgAdd">새 그룹 만들어 넣기</button></div>
+    <p class="status" id="pgStatus"></p>
+  </div>
+</div>
+<div class="sheet" id="msSheet" hidden>
+  <div class="box wide">
+    <div class="row" style="justify-content:space-between"><strong>여러 고객에게 문자 보내기</strong><button class="btn small" id="msClose">닫기</button></div>
+    <div id="msSetup" class="mscard" style="gap:12px">
+      <div class="hint">① 받을 사람</div>
+      <div class="chips" id="msGroups"></div>
+      <details><summary class="hint" id="msWhoSum"></summary><div class="mswho" id="msWhoList"></div></details>
+      <div class="hint">② 보낼 문구 — <b>{고객}</b> 자리에 고객마다 '김하늘님'처럼 이름이 들어가요</div>
+      <textarea id="msText" rows="6"></textarea>
+      <div class="row"><button class="btn small" id="msInsName">{고객} 넣기</button><label class="toggle" style="font-size:13px"><input type="checkbox" id="msSign" checked> 내 이름·번호 붙이기</label></div>
+      <div class="mswarn" id="msWarn"></div>
+      <div class="hint">미리보기</div>
+      <div class="msprev" id="msPrev"></div>
+      <button class="sendbtn sms" id="msStart">한 명씩 보내기 시작</button>
+      <p class="hint">단체방이 아니라 한 분씩 따로 보내져요. 받는 분끼리 서로 번호가 보이지 않아요.</p>
+    </div>
+    <div id="msRun" class="mscard" style="gap:12px" hidden>
+      <div class="msprog"><b id="msPos"></b><span><i id="msBar"></i></span></div>
+      <div class="nm" id="msName"></div><div class="ph" id="msPhone"></div>
+      <div class="msprev" id="msOne"></div>
+      <a class="sendbtn sms" id="msOpen" href="sms:">문자 열기</a>
+      <div class="row" style="justify-content:space-between"><button class="btn small" id="msBack">← 이전</button><button class="btn small" id="msCopy">문구 복사</button><button class="btn small" id="msNext">다음 사람 →</button></div>
+      <p class="hint" id="msRunHint"></p>
+      <button class="btn small" id="msPhoto" hidden>카드 사진 저장 (문자에 첨부할 때)</button>
+      <button class="btn ghost small" id="msReset">받을 사람·문구 다시 고르기</button>
+    </div>
+    <div id="msDone" class="mscard" style="gap:12px" hidden>
+      <strong style="font-size:18px">다 보냈어요</strong>
+      <p class="hint" id="msDoneText"></p>
+      <button class="btn primary" id="msDoneClose">닫기</button>
+    </div>
   </div>
 </div>
 <div class="navbar" id="navbar" role="navigation" aria-label="화면 이동" hidden>
@@ -1896,7 +2037,7 @@ $("lvDel").onclick = async () => {
 function showTab(name){
   navMark();
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab===name)));
-  ["make","box","lib","info","me"].forEach(n => { $("tab-"+n).hidden = n!==name; });
+  ["make","box","cust","lib","info","me"].forEach(n => { $("tab-"+n).hidden = n!==name; });
   window.scrollTo({top:0});
 }
 /* ---------- 이전 화면 · 처음으로 ---------- */
@@ -1941,7 +2082,7 @@ $("q").addEventListener("input", renderBox);
 /* ---------- 연결 ---------- */
 const hasClaude = !!(window.claude && window.claude.use);
 const downloadsP = hasClaude ? window.claude.use("downloads").catch(()=>null) : Promise.resolve(null);
-function offline(note){ boxNote = note; libNote = note; renderBox(); renderLib(); $("libUpload").hidden = true; $("who").textContent = "보관함 연결 안 됨"; }
+function offline(note){ boxNote = note; libNote = note; custNote = note; renderBox(); renderLib(); renderCust(); $("libUpload").hidden = true; $("who").textContent = "보관함 연결 안 됨"; }
 async function connectAI(){
   sampleFn = hasClaude ? await window.claude.use("sample").catch(()=>null) : null;
   if (!sampleFn){ $("btnAI").hidden = true; $("aiStatus").textContent = "AI 문구 쓰기는 claude.ai에서 열었을 때만 돼요."; }
@@ -1949,24 +2090,35 @@ async function connectAI(){
 // 깃허브 링크 등 claude.ai 밖에서 열었을 때: 보관함·내 정보를 이 기기 브라우저(localStorage)에 저장
 function localStore(){
   const K = "msgstudio.v1";
-  const read = () => { try { const j = JSON.parse(localStorage.getItem(K) || "{}"); return { profile: j.profile || {}, works: j.works || {} }; } catch { return { profile:{}, works:{} }; } };
+  const KEYS = ["works","customers","groups"];
+  const read = () => { let j = {}; try { j = JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch {}
+    const s = { profile: j.profile || {} }; KEYS.forEach(k => { s[k] = j[k] || {}; }); return s; };
   const write = s => { try { localStorage.setItem(K, JSON.stringify(s)); } catch(e){ const err = new Error("quota"); err.code = "quota_exceeded"; throw err; } };
-  const subs = { profile:[], works:[] };
-  const snapWorks = () => { const w = read().works; const docs = Object.keys(w).map(id => ({ id, data: () => w[id] }))
+  const subs = { profile:[], works:[], customers:[], groups:[] };
+  const snapOf = key => { const w = read()[key]; const docs = Object.keys(w).map(id => ({ id, data: () => w[id] }))
     .sort((a,b) => (b.data().updatedAt||0) - (a.data().updatedAt||0)); return { docs, metadata:{ fromCache:false } }; };
-  const emit = () => { const s = read(); subs.profile.forEach(f => f({ exists:true, data: () => s.profile })); subs.works.forEach(f => f(snapWorks())); };
-  const worksCol = {
-    add: async d => { const s = read(); const id = "w" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); s.works[id] = d; write(s); emit(); return { id }; },
-    doc: id => ({ set: async d => { const s = read(); s.works[id] = d; write(s); emit(); }, delete: async () => { const s = read(); delete s.works[id]; write(s); emit(); } }),
-    orderBy: () => ({ limit: () => ({ onSnapshot: f => { subs.works.push(f); f(snapWorks()); } }) })
-  };
-  const profileRef = { set: async d => { const s = read(); s.profile = d; write(s); emit(); },
+  const emit = key => { if (!key || key === "profile"){ const s = read(); subs.profile.forEach(f => f({ exists:true, data: () => s.profile })); }
+    (key ? [key] : KEYS).filter(k => k !== "profile").forEach(k => subs[k].forEach(f => f(snapOf(k)))); };
+  const newId = () => "w" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  // 브라우저 저장소를 db 모음처럼 쓰는 얇은 껍데기(add·addMany·doc.set/update/delete·orderBy().limit().onSnapshot)
+  const col = key => ({
+    add: async d => { const s = read(); const id = newId(); s[key][id] = d; write(s); emit(key); return { id }; },
+    addMany: async list => { const s = read(); list.forEach(d => { s[key][newId()] = d; }); write(s); emit(key); },
+    doc: id => ({
+      set: async d => { const s = read(); s[key][id] = d; write(s); emit(key); },
+      update: async d => { const s = read(); if (!s[key][id]) return; s[key][id] = { ...s[key][id], ...d }; write(s); emit(key); },
+      delete: async () => { const s = read(); delete s[key][id]; write(s); emit(key); } }),
+    orderBy: () => ({ limit: () => ({ onSnapshot: f => { subs[key].push(f); f(snapOf(key)); } }) })
+  });
+  const profileRef = { set: async d => { const s = read(); s.profile = d; write(s); emit("profile"); },
     onSnapshot: f => { subs.profile.push(f); f({ exists:true, data: () => read().profile }); } };
-  return { profileRef, worksCol };
+  return { profileRef, worksCol: col("works"), custCol: col("customers"), groupCol: col("groups") };
 }
 async function connect(){
   if (!hasClaude){
-    ({ profileRef, worksCol } = localStore());
+    ({ profileRef, worksCol, custCol, groupCol } = localStore());
+    $("custLead").textContent = "이름과 전화번호를 저장해 두면 그룹을 골라 고객마다 이름이 들어간 문자를 차례로 보낼 수 있어요. 명부는 지금 쓰는 이 휴대폰(또는 PC) 브라우저에만 저장돼요.";
+    watchCustomers();
     libNote = "자료실은 claude.ai 링크에서만 쓸 수 있어요."; renderLib(); $("libUpload").hidden = true;
     $("who").textContent = "이 기기에 저장";
     $("boxLead").textContent = "저장한 카드는 지금 쓰는 이 휴대폰(또는 PC) 브라우저에 보관돼요. 카드를 열어 고치거나 문구만 바로 복사할 수 있어요.";
@@ -1981,6 +2133,9 @@ async function connect(){
   profileRef = db.doc(`data/users/${uid}/profile`);
   worksCol = profileRef.collection("works");
   libCol = profileRef.collection("library");
+  custCol = profileRef.collection("customers");
+  groupCol = profileRef.collection("groups");
+  watchCustomers();
   assetsNs = await window.claude.use("assets").catch(()=>null);
   if (!assetsNs) $("libUpload").hidden = true;
   libCol.orderBy("createdAt","desc").limit(1000).onSnapshot(snap => {
@@ -2229,7 +2384,409 @@ document.querySelectorAll("#editTabs button").forEach(b => { b.onclick = () => {
   ["text","photo","deco","who"].forEach(p => { $("p-" + p).hidden = p !== b.dataset.p; });
 }; });
 
+/* ---------- 고객 명부 · 그룹 · 단체 문자 ----------
+   저장: claude.ai면 data/users/<id>/profile 아래 customers·groups 모음(폰·PC 공유), 깃허브판이면 이 기기 브라우저.
+   보내기: 단체방이 아니라 한 명씩 휴대폰 문자 앱을 이름 넣은 글로 열어 줌(받는 분끼리 번호가 안 보이게) */
+let customers = [], groups = [], custCol = null, groupCol = null;
+let custFilter = "all", custNote = "고객 명부를 불러오는 중이에요…", custSel = new Set();
+const GROUP_SUGGEST = ["이관 고객","신규 계약","VIP","가족·지인","모시기 후보","갱신 예정"];
+const digits = s => String(s || "").replace(/\D/g, "");
+function fmtPhone(s){
+  const d = digits(s);
+  if (/^02\d{7,8}$/.test(d)) return d.replace(/^(02)(\d{3,4})(\d{4})$/, "$1-$2-$3");
+  if (/^0\d{9,10}$/.test(d)) return d.replace(/^(0\d{2})(\d{3,4})(\d{4})$/, "$1-$2-$3");
+  return String(s || "").trim();
+}
+const phoneOk = s => /^0\d{8,10}$/.test(digits(s));
+const groupName = id => (groups.find(g => g.id === id) || {}).name || "";
+const custGroups = c => Array.isArray(c.groups) ? c.groups.filter(id => typeof id === "string") : [];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function smsTo(phone, text){ return "sms:" + digits(phone) + (text ? (IS_IOS ? "&" : "?") + "body=" + encodeURIComponent(text) : ""); }
+async function withRetry(fn){
+  for (let i = 0; ; i++){
+    try { return await fn(); }
+    catch (e){ const c = e && e.code; if (i >= 3 || !(c === "resource_exhausted" || c === "unavailable")) throw e; await sleep(700 * (i + 1) + Math.random() * 400); }
+  }
+}
+// 여러 건 쓰기: 한꺼번에 몰아 쓰면 막힐 수 있어 3건씩 차례로, 실패한 건 수를 돌려줌
+async function runPool(items, fn, onProgress, n = 3){
+  let i = 0, done = 0, fail = 0, lastErr = null;
+  const work = async () => { while (i < items.length){ const it = items[i++];
+    try { await withRetry(() => fn(it)); } catch (e){ fail++; lastErr = e; }
+    done++; if (onProgress) onProgress(done, items.length); } };
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, work));
+  return { fail, lastErr };
+}
+const errMsg = e => e && e.code === "quota_exceeded" ? "저장 공간이 가득 찼어요. 쓰지 않는 고객이나 카드를 지워 주세요." : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
+
+function watchCustomers(){
+  const timer = setTimeout(() => { if (!customers.length){ custNote = "고객 명부가 아직 응답하지 않아요. 인터넷 연결을 확인해 주세요."; renderCust(); } }, 10000);
+  custCol.orderBy("updatedAt", "desc").limit(1000).onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    custSel = new Set([...custSel].filter(id => customers.some(c => c.id === id)));
+    custNote = ""; renderCust();
+    if (!$("msSheet").hidden && !$("msSetup").hidden) renderMsSetup();
+  }, () => { clearTimeout(timer); custNote = "고객 명부를 불러오지 못했어요. 페이지를 다시 열어 주세요."; renderCust(); });
+  groupCol.orderBy("createdAt", "asc").limit(200).onSnapshot(snap => {
+    groups = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    renderCust();
+    if (!$("groupSheet").hidden) renderGroupSheet();
+    if (!$("custSheet").hidden) renderCsGroups();
+    if (!$("bulkSheet").hidden) renderBkGroups();
+    if (!$("pickGSheet").hidden) renderPickG();
+    if (!$("msSheet").hidden && !$("msSetup").hidden) renderMsSetup();
+  }, () => {});
+}
+
+/* 명부 화면 */
+function countLabel(text, n){ const s = document.createElement("span"); s.textContent = text; const b = document.createElement("b"); b.textContent = n; return [s, b]; }
+function inFilter(c){ const gs = custGroups(c); return custFilter === "all" || (custFilter === "none" ? !gs.length : gs.includes(custFilter)); }
+function visibleCustomers(){
+  const q = $("cq").value.trim().toLowerCase();
+  return customers.filter(c => inFilter(c) && (!q || [c.name, c.phone, digits(c.phone), c.memo, ...custGroups(c).map(groupName)].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "ko"));
+}
+function renderCust(){
+  $("custCount").textContent = customers.length ? `(${customers.length})` : "";
+  if (custFilter !== "all" && custFilter !== "none" && !groups.some(g => g.id === custFilter)) custFilter = "all";
+  const gc = $("groupChips"); gc.textContent = "";
+  const setF = f => () => { custFilter = f; renderCust(); };
+  gc.appendChild(chip(countLabel("전체", customers.length), custFilter === "all", setF("all")));
+  groups.forEach(g => gc.appendChild(chip(countLabel(g.name, customers.filter(c => custGroups(c).includes(g.id)).length), custFilter === g.id, setF(g.id))));
+  const none = customers.filter(c => !custGroups(c).length).length;
+  if (groups.length && none) gc.appendChild(chip(countLabel("그룹 없음", none), custFilter === "none", setF("none")));
+  const list = visibleCustomers();
+  const el = $("custList"); el.textContent = "";
+  const empty = $("custEmpty");
+  empty.hidden = !!list.length;
+  if (!list.length) empty.textContent = customers.length ? "이 조건에 맞는 고객이 없어요."
+    : (custCol ? (custNote || "아직 저장한 고객이 없어요. '+ 고객 추가'나 '여러 명 한 번에 넣기'로 시작해 보세요.") : custNote);
+  list.forEach(c => el.appendChild(custRow(c)));
+  $("selBar").hidden = !custSel.size;
+  $("selCount").textContent = `${custSel.size}명 선택`;
+  $("btnSelAll").textContent = list.length && list.every(c => custSel.has(c.id)) ? "보이는 고객 선택 풀기" : "보이는 고객 모두 선택";
+}
+function custRow(c){
+  const r = document.createElement("div"); r.className = "crow";
+  const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = custSel.has(c.id);
+  cb.setAttribute("aria-label", `${c.name || "이름 없음"} 선택`);
+  cb.onchange = () => { if (cb.checked) custSel.add(c.id); else custSel.delete(c.id); renderCust(); };
+  const main = document.createElement("div"); main.style.minWidth = "0";
+  const top = document.createElement("div"); top.className = "ctop";
+  const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = c.name || "이름 없음";
+  const ph = document.createElement("span"); ph.className = "ph"; ph.textContent = fmtPhone(c.phone);
+  top.append(nm, ph); main.append(top);
+  const gs = custGroups(c).map(groupName).filter(Boolean);
+  if (gs.length){ const t = document.createElement("div"); t.className = "gtags";
+    gs.forEach(n => { const s = document.createElement("span"); s.className = "gtag"; s.textContent = n; t.append(s); }); main.append(t); }
+  const sub = [c.memo, c.lastSentAt ? fmtDate(c.lastSentAt) + " 문자 보냄" : ""].filter(Boolean).join(" · ");
+  if (sub){ const m = document.createElement("div"); m.className = "memo"; m.textContent = sub; main.append(m); }
+  const acts = document.createElement("div"); acts.className = "acts";
+  const sms = document.createElement("a"); sms.className = "btn small"; sms.textContent = "문자"; sms.href = smsTo(c.phone, "");
+  acts.append(sms, btn("카드 만들기", () => cardFor(c)), btn("고치기", () => openCustSheet(c)));
+  r.append(cb, main, acts); return r;
+}
+function cardFor(c){
+  showTab("make"); showView("pick");
+  $("fOrder").value = c.name && /^[가-힣]{2,4}$/.test(c.name) ? c.name + "님 " : "";
+  $("fOrder").focus();
+  toast("어떤 카드인지 이어서 적고 '카드 6장 만들기'를 누르세요.");
+}
+$("cq").addEventListener("input", renderCust);
+$("btnSelAll").onclick = () => { const list = visibleCustomers(); const all = list.length && list.every(c => custSel.has(c.id));
+  list.forEach(c => all ? custSel.delete(c.id) : custSel.add(c.id)); renderCust(); };
+$("btnSelClear").onclick = () => { custSel.clear(); renderCust(); };
+$("btnSelDel").onclick = async () => {
+  const b = $("btnSelDel"), ids = [...custSel];
+  if (b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = `${ids.length}명 정말 지울까요?`;
+    setTimeout(() => { b.dataset.armed = ""; b.textContent = "지우기"; }, 4000); return; }
+  b.dataset.armed = ""; b.textContent = "지우기"; b.disabled = true;
+  const { fail } = await runPool(ids, id => custCol.doc(id).delete());
+  b.disabled = false; custSel.clear(); renderCust();
+  toast(fail ? `${fail}명은 지우지 못했어요. 다시 해 주세요.` : `${ids.length}명을 지웠어요.`);
+};
+
+/* 고객 추가·고치기 */
+let csEdit = null, csGroups = new Set();
+function openCustSheet(c){
+  if (!custCol){ toast(custNote || "고객 명부에 연결되지 않았어요."); return; }
+  csEdit = c || null;
+  csGroups = new Set(c ? custGroups(c) : (custFilter !== "all" && custFilter !== "none" ? [custFilter] : []));
+  $("csTitle").textContent = c ? "고객 정보 고치기" : "고객 추가";
+  $("csName").value = c ? c.name || "" : ""; $("csPhone").value = c ? fmtPhone(c.phone) : ""; $("csMemo").value = c ? c.memo || "" : "";
+  $("csNewGroup").value = ""; $("csStatus").textContent = "";
+  const del = $("csDel"); del.hidden = !c; del.dataset.armed = ""; del.textContent = "이 고객 지우기";
+  renderCsGroups(); $("custSheet").hidden = false; setTimeout(() => $("csName").focus(), 50);
+}
+function renderCsGroups(){
+  const box = $("csGroups"); box.textContent = "";
+  if (!groups.length){ const h = document.createElement("span"); h.className = "hint"; h.textContent = "아직 그룹이 없어요. 아래에서 만들 수 있어요."; box.append(h); }
+  groups.forEach(g => box.appendChild(chip(g.name, csGroups.has(g.id), () => { if (csGroups.has(g.id)) csGroups.delete(g.id); else csGroups.add(g.id); renderCsGroups(); })));
+}
+async function createGroup(name){
+  name = String(name || "").trim().slice(0, 20); if (!name) return null;
+  const ex = groups.find(g => g.name === name); if (ex) return ex.id;
+  if (!groupCol){ toast("고객 명부에 연결되지 않았어요."); return null; }
+  const now = Date.now(); const ref = await groupCol.add({ name, createdAt: now, updatedAt: now }); return ref.id;
+}
+$("csAddGroup").onclick = async () => {
+  try { const id = await createGroup($("csNewGroup").value); if (id){ csGroups.add(id); $("csNewGroup").value = ""; renderCsGroups(); } }
+  catch (e){ $("csStatus").textContent = errMsg(e); }
+};
+$("csSave").onclick = async () => {
+  const st = $("csStatus");
+  const name = $("csName").value.trim().replace(/님$/, "").slice(0, 20), phone = fmtPhone($("csPhone").value), memo = $("csMemo").value.trim().slice(0, 60);
+  if (!name){ st.textContent = "이름을 넣어 주세요."; $("csName").focus(); return; }
+  if (!phoneOk(phone)){ st.textContent = "전화번호를 확인해 주세요. 예: 010-1234-5678"; $("csPhone").focus(); return; }
+  const dup = customers.find(c => digits(c.phone) === digits(phone) && (!csEdit || c.id !== csEdit.id));
+  if (dup){ st.textContent = `이미 '${dup.name || "이름 없음"}' 이름으로 저장된 번호예요.`; return; }
+  const now = Date.now(), data = { name, phone, memo, groups: [...csGroups], updatedAt: now };
+  const b = $("csSave"); b.disabled = true;
+  try {
+    if (csEdit) await withRetry(() => custCol.doc(csEdit.id).update(data));
+    else await withRetry(() => custCol.add({ ...data, createdAt: now }));
+    $("custSheet").hidden = true; toast(csEdit ? "고쳤어요." : `${name}님을 저장했어요.`);
+  } catch (e){ st.textContent = errMsg(e); }
+  finally { b.disabled = false; }
+};
+$("csDel").onclick = async () => {
+  const b = $("csDel"); if (!csEdit) return;
+  if (b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "정말 지울까요?"; setTimeout(() => { b.dataset.armed = ""; b.textContent = "이 고객 지우기"; }, 4000); return; }
+  try { await custCol.doc(csEdit.id).delete(); custSel.delete(csEdit.id); $("custSheet").hidden = true; toast("지웠어요."); }
+  catch { $("csStatus").textContent = "지우지 못했어요. 다시 눌러 주세요."; }
+};
+$("csClose").onclick = () => { $("custSheet").hidden = true; };
+$("btnCustAdd").onclick = () => openCustSheet(null);
+
+/* 여러 명 한 번에 넣기 */
+const PHONE_RE = /(0\d{1,2})[\s.\-)]*(\d{3,4})[\s.\-]*(\d{4})/;
+let bkSel = new Set();
+function parseBulk(text){
+  const out = [], seen = new Set(customers.map(c => digits(c.phone))); let dup = 0, bad = 0;
+  String(text || "").split(/\r?\n/).forEach(line => {
+    if (!line.trim()) return;
+    const m = line.match(PHONE_RE); if (!m){ bad++; return; }
+    const phone = fmtPhone(m[1] + m[2] + m[3]);
+    const rest = (line.slice(0, m.index) + "\t" + line.slice(m.index + m[0].length)).split(/[\t,;|]+/)
+      .map(s => s.replace(/^["'\s]+|["'\s]+$/g, "")).filter(Boolean);
+    let ni = rest.findIndex(s => /^[가-힣A-Za-z][가-힣A-Za-z\s·]{0,19}$/.test(s));
+    if (ni < 0) ni = 0;
+    const name = String(rest[ni] || "").replace(/\s*님$/, "").slice(0, 20);
+    if (!name){ bad++; return; }
+    const d = digits(phone); if (seen.has(d)){ dup++; return; } seen.add(d);
+    out.push({ name, phone, memo: rest.filter((_, i) => i !== ni).join(" ").slice(0, 60) });
+  });
+  return { list: out, dup, bad };
+}
+function renderBkGroups(){
+  const box = $("bkGroups"); box.textContent = "";
+  if (!groups.length){ const h = document.createElement("span"); h.className = "hint"; h.textContent = "그룹이 없어요. '그룹 설정'에서 먼저 만들 수 있어요."; box.append(h); }
+  groups.forEach(g => box.appendChild(chip(g.name, bkSel.has(g.id), () => { if (bkSel.has(g.id)) bkSel.delete(g.id); else bkSel.add(g.id); renderBkGroups(); })));
+}
+function bkPreview(){
+  const { list, dup, bad } = parseBulk($("bkText").value);
+  const parts = [];
+  if (list.length) parts.push(`${list.length}명을 넣을 수 있어요 (예: ${list.slice(0, 3).map(c => c.name + " " + c.phone).join(", ")}${list.length > 3 ? " …" : ""})`);
+  if (dup) parts.push(`이미 있는 번호 ${dup}개는 건너뛰어요`);
+  if (bad) parts.push(`번호를 못 찾은 줄 ${bad}개(제목 줄 등)는 빼요`);
+  $("bkPreview").textContent = parts.join(" · ");
+  return list;
+}
+$("btnCustBulk").onclick = () => {
+  if (!custCol){ toast(custNote || "고객 명부에 연결되지 않았어요."); return; }
+  bkSel = new Set(custFilter !== "all" && custFilter !== "none" ? [custFilter] : []);
+  $("bkStatus").textContent = ""; renderBkGroups(); bkPreview(); $("bulkSheet").hidden = false;
+};
+$("bkText").addEventListener("input", bkPreview);
+$("bkFile").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (f.size > 2e6){ $("bkStatus").textContent = "파일이 너무 커요. 2MB 아래 파일을 골라 주세요."; return; }
+  const buf = await f.arrayBuffer();
+  let text; try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch { text = new TextDecoder("euc-kr").decode(buf); }  // 엑셀 한글 CSV는 보통 EUC-KR
+  $("bkText").value = text.replace(/^﻿/, ""); bkPreview();
+};
+$("bkGo").onclick = async () => {
+  const list = bkPreview(), st = $("bkStatus");
+  if (!list.length){ st.textContent = "넣을 고객이 없어요. 이름과 전화번호가 있는 줄을 붙여 넣어 주세요."; return; }
+  if (customers.length + list.length > 1000){ st.textContent = `명부에는 1000명까지 넣을 수 있어요. 지금 ${customers.length}명이 있어요.`; return; }
+  const now = Date.now(), gids = [...bkSel];
+  const docs = list.map((c, i) => ({ ...c, groups: gids, createdAt: now + i, updatedAt: now + i }));
+  const b = $("bkGo"); b.disabled = true;
+  try {
+    if (custCol.addMany){ await custCol.addMany(docs); }
+    else {
+      const { fail, lastErr } = await runPool(docs, d => custCol.add(d), (d, n) => { st.textContent = `넣는 중… ${d} / ${n}`; });
+      if (fail){ st.textContent = `${docs.length - fail}명은 넣었고 ${fail}명은 못 넣었어요. ${errMsg(lastErr)}`; return; }
+    }
+    $("bkText").value = ""; $("bulkSheet").hidden = true; toast(`${docs.length}명을 명부에 넣었어요.`);
+  } catch (e){ st.textContent = errMsg(e); }
+  finally { b.disabled = false; }
+};
+$("bkClose").onclick = () => { $("bulkSheet").hidden = true; };
+
+/* 그룹 설정 */
+function renderGroupSheet(){
+  const box = $("gsList"); box.textContent = "";
+  if (!groups.length){ const h = document.createElement("p"); h.className = "hint"; h.textContent = "아직 그룹이 없어요. 아래에서 만들어 보세요."; box.append(h); }
+  groups.forEach(g => {
+    const r = document.createElement("div"); r.className = "gsrow";
+    const inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 20; inp.value = g.name || ""; inp.setAttribute("aria-label", "그룹 이름");
+    inp.onchange = async () => { const v = inp.value.trim().slice(0, 20);
+      if (!v){ inp.value = g.name; return; }
+      if (groups.some(x => x.id !== g.id && x.name === v)){ $("gsStatus").textContent = "같은 이름의 그룹이 이미 있어요."; inp.value = g.name; return; }
+      try { await withRetry(() => groupCol.doc(g.id).update({ name: v, updatedAt: Date.now() })); $("gsStatus").textContent = "그룹 이름을 바꿨어요."; }
+      catch (e){ $("gsStatus").textContent = errMsg(e); } };
+    const n = document.createElement("span"); n.textContent = customers.filter(c => custGroups(c).includes(g.id)).length + "명";
+    const del = btn("지우기", async () => {
+      if (del.dataset.armed !== "1"){ del.dataset.armed = "1"; del.textContent = "정말요?"; setTimeout(() => { del.dataset.armed = ""; del.textContent = "지우기"; }, 4000); return; }
+      del.disabled = true; $("gsStatus").textContent = "그룹을 지우는 중이에요… (고객은 지워지지 않아요)";
+      const members = customers.filter(c => custGroups(c).includes(g.id));
+      const { fail } = await runPool(members, c => custCol.doc(c.id).update({ groups: custGroups(c).filter(x => x !== g.id), updatedAt: Date.now() }));
+      if (fail){ del.disabled = false; $("gsStatus").textContent = "일부 고객에서 그룹을 빼지 못했어요. 다시 눌러 주세요."; return; }
+      try { await groupCol.doc(g.id).delete(); $("gsStatus").textContent = `'${g.name}' 그룹을 지웠어요. 고객은 그대로 있어요.`; }
+      catch { del.disabled = false; $("gsStatus").textContent = "그룹을 지우지 못했어요. 다시 눌러 주세요."; }
+    });
+    r.append(inp, n, btn("보기", () => { custFilter = g.id; $("groupSheet").hidden = true; renderCust(); }), del);
+    box.append(r);
+  });
+  const sg = $("gsSuggest"); sg.textContent = "";
+  GROUP_SUGGEST.filter(s => !groups.some(g => g.name === s)).forEach(s => sg.appendChild(chip("+ " + s, false, () => makeGroupFromSheet(s))));
+}
+async function makeGroupFromSheet(name){
+  if (!String(name || "").trim()) { $("gsStatus").textContent = "그룹 이름을 넣어 주세요."; return; }
+  try { await createGroup(name); $("gsNew").value = ""; $("gsStatus").textContent = `'${String(name).trim()}' 그룹을 만들었어요.`; }
+  catch (e){ $("gsStatus").textContent = errMsg(e); }
+}
+$("btnGroupManage").onclick = () => {
+  if (!groupCol){ toast(custNote || "고객 명부에 연결되지 않았어요."); return; }
+  $("gsStatus").textContent = ""; renderGroupSheet(); $("groupSheet").hidden = false;
+};
+$("gsAdd").onclick = () => makeGroupFromSheet($("gsNew").value);
+$("gsNew").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); $("gsAdd").click(); } });
+$("gsClose").onclick = () => { $("groupSheet").hidden = true; };
+
+/* 고른 고객을 그룹에 넣기·빼기 */
+let pgMode = "add";
+function renderPickG(){
+  $("pgTitle").textContent = `선택한 ${custSel.size}명을 ${pgMode === "add" ? "어느 그룹에 넣을까요?" : "어느 그룹에서 뺄까요?"}`;
+  $("pgNewRow").hidden = pgMode !== "add";
+  const box = $("pgList"); box.textContent = "";
+  if (!groups.length){ const h = document.createElement("span"); h.className = "hint"; h.textContent = "그룹이 없어요. 아래에서 새로 만들어 넣을 수 있어요."; box.append(h); }
+  groups.forEach(g => box.appendChild(chip(g.name, false, () => applyGroup(g.id))));
+}
+async function applyGroup(gid){
+  const ids = [...custSel], st = $("pgStatus");
+  const targets = customers.filter(c => ids.includes(c.id) && (pgMode === "add") !== custGroups(c).includes(gid));
+  if (!targets.length){ $("pickGSheet").hidden = true; toast("바꿀 고객이 없어요."); return; }
+  const { fail } = await runPool(targets, c => custCol.doc(c.id).update({
+    groups: pgMode === "add" ? [...custGroups(c), gid] : custGroups(c).filter(x => x !== gid), updatedAt: Date.now() }),
+    (d, n) => { st.textContent = `바꾸는 중… ${d} / ${n}`; });
+  if (fail){ st.textContent = `${fail}명은 바꾸지 못했어요. 다시 눌러 주세요.`; return; }
+  $("pickGSheet").hidden = true;
+  toast(`${targets.length}명을 '${groupName(gid) || "새 그룹"}' ${pgMode === "add" ? "그룹에 넣었어요." : "그룹에서 뺐어요."}`);
+}
+function openPickG(mode){ pgMode = mode; $("pgNew").value = ""; $("pgStatus").textContent = ""; renderPickG(); $("pickGSheet").hidden = false; }
+$("btnSelAddG").onclick = () => openPickG("add");
+$("btnSelRmG").onclick = () => openPickG("remove");
+$("pgAdd").onclick = async () => { try { const id = await createGroup($("pgNew").value); if (id) await applyGroup(id); else $("pgStatus").textContent = "그룹 이름을 넣어 주세요."; } catch (e){ $("pgStatus").textContent = errMsg(e); } };
+$("pgClose").onclick = () => { $("pickGSheet").hidden = true; };
+
+/* 단체 문자: 그룹 고르기 → 문구 → 한 명씩 문자 앱 열기 */
+const ms = { pick: new Set(["all"]), only: null, exclude: new Set(), list: [], i: 0, opened: new Set(), fromCard: false };
+const MS_TEXT_KEY = "msgstudio.mstext";
+function msRecipients(){
+  const pool = ms.only ? customers.filter(c => ms.only.includes(c.id))
+    : customers.filter(c => ms.pick.has("all") || custGroups(c).some(id => ms.pick.has(id)));
+  return pool.filter(c => phoneOk(c.phone)).sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "ko"));
+}
+function msFill(tpl, c){ return tpl.split("{고객}").join(c && c.name ? c.name + "님" : "고객님").trim() + ($("msSign").checked ? signature(true) : ""); }
+function cardTemplate(){ const h = honor(); const t = state.msg.trim(); return h && t.includes(h) ? t.split(h).join("{고객}") : t; }
+function openMs({ fromCard = false, ids = null } = {}){
+  if (!custCol){ toast(custNote || "고객 명부에 연결되지 않았어요."); return; }
+  if (!customers.length){ toast("먼저 고객 명부에 고객을 넣어 주세요."); showTab("cust"); return; }
+  ms.fromCard = fromCard; ms.only = ids && ids.length ? ids : null; ms.exclude = new Set(); ms.opened = new Set();
+  if (!ms.only){ ms.pick = new Set([custFilter !== "all" && custFilter !== "none" ? custFilter : "all"]); }
+  let saved = ""; try { saved = localStorage.getItem(MS_TEXT_KEY) || ""; } catch {}
+  $("msText").value = fromCard && state.msg.trim() ? cardTemplate() : (saved || "{고객}, 안녕하세요.\n");
+  $("msSetup").hidden = false; $("msRun").hidden = true; $("msDone").hidden = true;
+  renderMsSetup(); $("msSheet").hidden = false;
+}
+function renderMsSetup(){
+  const gc = $("msGroups"); gc.textContent = "";
+  if (ms.only) gc.appendChild(chip(`고른 ${ms.only.length}명`, true, () => {}));
+  const toggle = id => () => {
+    ms.only = null;
+    if (id === "all") ms.pick = new Set(["all"]);
+    else { ms.pick.delete("all"); if (ms.pick.has(id)) ms.pick.delete(id); else ms.pick.add(id); if (!ms.pick.size) ms.pick.add("all"); }
+    ms.exclude = new Set(); renderMsSetup();
+  };
+  gc.appendChild(chip(countLabel("전체", customers.length), !ms.only && ms.pick.has("all"), toggle("all")));
+  groups.forEach(g => gc.appendChild(chip(countLabel(g.name, customers.filter(c => custGroups(c).includes(g.id)).length), !ms.only && ms.pick.has(g.id), toggle(g.id))));
+  const all = msRecipients(), go = all.filter(c => !ms.exclude.has(c.id));
+  $("msWhoSum").textContent = `받는 사람 ${go.length}명 (눌러서 확인·빼기)`;
+  const wl = $("msWhoList"); wl.textContent = "";
+  all.forEach(c => { const l = document.createElement("label"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !ms.exclude.has(c.id);
+    cb.onchange = () => { if (cb.checked) ms.exclude.delete(c.id); else ms.exclude.add(c.id); renderMsSetup(); };
+    const t = document.createElement("span"); t.textContent = `${c.name || "이름 없음"} · ${fmtPhone(c.phone)}`; l.append(cb, t); wl.append(l); });
+  const h = new Date().getHours(), night = h >= 21 || h < 8, w = $("msWarn");
+  w.className = "mswarn" + (night ? " night" : "");
+  w.textContent = (night ? "지금은 밤 시간이에요. 상품 안내·가입 권유 같은 광고성 문자는 밤 9시~아침 8시에 보낼 수 없어요(따로 동의받은 분 제외). 안부 인사는 괜찮아요. " : "")
+    + "광고성 문자라면 수신에 동의한 분께만, 맨 앞에 (광고)와 무료 수신거부 방법을 넣어 보내 주세요.";
+  msPreview();
+  $("msStart").disabled = !go.length;
+  $("msStart").textContent = go.length ? `${go.length}명에게 한 명씩 보내기 시작` : "받을 사람이 없어요";
+}
+function msPreview(){ const first = msRecipients().find(c => !ms.exclude.has(c.id)); $("msPrev").textContent = msFill($("msText").value, first || { name: "김하늘" }); }
+$("msText").addEventListener("input", msPreview);
+$("msSign").onchange = msPreview;
+$("msInsName").onclick = () => { const t = $("msText"), p = t.selectionStart ?? t.value.length; t.value = t.value.slice(0, p) + "{고객}" + t.value.slice(t.selectionEnd ?? p); t.focus(); msPreview(); };
+$("msStart").onclick = () => {
+  const tpl = $("msText").value.trim(); if (!tpl){ toast("보낼 문구를 넣어 주세요."); $("msText").focus(); return; }
+  if (!ms.fromCard){ try { localStorage.setItem(MS_TEXT_KEY, tpl); } catch {} }
+  ms.list = msRecipients().filter(c => !ms.exclude.has(c.id)); ms.i = 0; ms.opened = new Set();
+  if (!ms.list.length) return;
+  $("msSetup").hidden = true; $("msRun").hidden = false; $("msPhoto").hidden = !ms.fromCard;
+  $("msRunHint").textContent = matchMedia("(pointer:coarse)").matches
+    ? "'문자 열기'를 누르면 문자 앱에 번호와 글이 채워져요. 보내기를 누르고 이 화면으로 돌아오면 다음 분이 준비돼 있어요."
+    : "PC에서는 문자 앱이 열리지 않을 수 있어요. 휴대폰에서 이 화면을 열거나 '문구 복사'로 옮겨 보내세요.";
+  renderMsRun();
+};
+function renderMsRun(){
+  const c = ms.list[ms.i], text = msFill($("msText").value, c);
+  $("msPos").textContent = `${ms.i + 1} / ${ms.list.length}`;
+  $("msBar").style.width = (ms.opened.size / ms.list.length * 100) + "%";
+  $("msName").textContent = (c.name || "이름 없음") + (ms.opened.has(c.id) ? "  ✓ 문자 앱 열었음" : "");
+  $("msPhone").textContent = fmtPhone(c.phone);
+  $("msOne").textContent = text;
+  $("msOpen").href = smsTo(c.phone, text);
+  $("msBack").disabled = ms.i === 0;
+  $("msNext").textContent = ms.i === ms.list.length - 1 ? "마치기" : "다음 사람 →";
+}
+function msAdvance(){ if (ms.i < ms.list.length - 1){ ms.i++; renderMsRun(); } else msFinish(); }
+function msFinish(){
+  $("msRun").hidden = true; $("msDone").hidden = false;
+  $("msDoneText").textContent = `${ms.list.length}명 중 ${ms.opened.size}명에게 문자 앱을 열었어요. 고객 명부에 보낸 날짜가 남아요.`;
+}
+$("msOpen").onclick = () => {
+  const c = ms.list[ms.i]; if (!c) return;
+  ms.opened.add(c.id);
+  withRetry(() => custCol.doc(c.id).update({ lastSentAt: Date.now() })).catch(() => {});
+  setTimeout(msAdvance, 900);   // 문자 앱에서 돌아오면 다음 분이 준비돼 있게
+};
+$("msNext").onclick = msAdvance;
+$("msBack").onclick = () => { if (ms.i > 0){ ms.i--; renderMsRun(); } };
+$("msCopy").onclick = () => { const c = ms.list[ms.i]; if (c) copyText(msFill($("msText").value, c), `${c.name || "고객"}님 문구를 복사했어요.`); };
+$("msPhoto").onclick = saveImage;
+$("msReset").onclick = () => { $("msRun").hidden = true; $("msSetup").hidden = false; renderMsSetup(); };
+$("msClose").onclick = () => { $("msSheet").hidden = true; };
+$("msDoneClose").onclick = () => { $("msSheet").hidden = true; };
+$("btnBulkSend").onclick = () => openMs();
+$("btnSelSend").onclick = () => openMs({ ids: [...custSel] });
+$("btnSendMany").onclick = () => openMs({ fromCard: true });
+
 /* ---------- 시작 ---------- */
+renderCust();
 buildRel(); buildSits(); buildTones(); buildLayouts(); buildFinish(); buildFonts(); buildKickers(); buildEvents(); bindInputs(); refreshOptions(true);
 renderIssues(); renderBox(); renderLib(); updateContactHint(); loadBackgrounds(); render();
 if (document.fonts && document.fonts.load){
