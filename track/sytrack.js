@@ -183,16 +183,35 @@
       }
       return out;
     }
+    /* 창(모달)처럼 큰 고정 화면 안의 버튼·입력칸이 이동 단추 자리 밑에 있는지 몇 군데 찍어 봄 */
+    var ACT = 'button,a[href],input,select,textarea,label,[role=button],[onclick]';
+    function inFixed(el) {
+      for (var p = el; p && p !== b; p = p.parentElement) if (getComputedStyle(p).position === 'fixed') return true;
+      return false;
+    }
+    function under(a) {
+      var out = [], xs = [a.left + 6, (a.left + a.right) / 2, a.right - 6], ys = [a.top + 6, a.bottom - 6];
+      for (var i = 0; i < xs.length; i++) for (var j = 0; j < ys.length; j++) {
+        var es = document.elementsFromPoint ? document.elementsFromPoint(xs[i], ys[j]) : [], el = null;
+        for (var k = 0; k < es.length; k++) if (!bar.contains(es[k])) { el = es[k]; break; }
+        var act = el && el.closest && el.closest(ACT);
+        if (act && inFixed(act)) out.push(act.getBoundingClientRect());
+      }
+      return out;
+    }
     function hit(a, r) { return a.left < r.right + 4 && a.right > r.left - 4 && a.top < r.bottom + 4 && a.bottom > r.top - 4; }
     function setUp(v) { up = Math.max(0, Math.round(v)); document.documentElement.style.setProperty('--sy-lift', up + 'px'); place(); }
     function measure() {
-      var h = window.innerHeight, w = window.innerWidth, rs = shown(), n = 0, i;
+      /* 보이는 영역 기준(A4 폭처럼 페이지가 화면보다 넓어도 맞게) */
+      var vv = window.visualViewport, sc = vv ? vv.scale : 1;
+      var h = vv ? vv.offsetTop + vv.height : window.innerHeight, w = vv ? vv.width : window.innerWidth, rs = shown(), n = 0, i;
       /* 1) 화면 폭 대부분을 덮는 아래 막대 → 알약을 그 위로 */
       for (i = 0; i < rs.length; i++) if (rs[i].bottom >= h - 4 && rs[i].width >= w * 0.6) n = Math.max(n, h - rs[i].top);
-      bar.classList.remove('sy-split'); setUp(n);
+      bar.classList.remove('sy-split'); setUp(n * sc);
       /* 2) 그래도 알약 자리에 다른 막대·버튼이 걸리면 → 양쪽 구석 동그라미로 */
       var br = bar.getBoundingClientRect(), clash = false;
       for (i = 0; i < rs.length && !clash; i++) if (hit(br, rs[i])) clash = true;
+      if (!clash && under(br).length) clash = true;
       if (!clash) return;
       bar.classList.add('sy-split'); setUp(0);
       /* 구석에도 막대가 걸리면 걸린 막대 위로 한 칸씩 올림(막대가 겹겹이 있을 수 있어 몇 번 반복) */
@@ -200,11 +219,12 @@
       for (var t = 0; t < 5; t++) {
         var m = 0;
         for (var j = 0; j < bs.length; j++) {
-          var c = bs[j].getBoundingClientRect();
+          var c = bs[j].getBoundingClientRect(), us = under(c);
           for (i = 0; i < rs.length; i++) if (hit(c, rs[i])) m = Math.max(m, h - rs[i].top - 8);
+          for (i = 0; i < us.length; i++) m = Math.max(m, h - us[i].top - 8);
         }
-        if (m <= up) break;
-        setUp(m);
+        if (m * sc <= up) break;
+        setUp(m * sc);
       }
     }
     /* 화면이 확대·축소돼 있거나(보장 제안서처럼 A4 폭 페이지) 보이는 영역이 페이지 틀보다 작으면,
