@@ -69,6 +69,10 @@ nav button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font
   transition:background .3s var(--ease),color .3s var(--ease)}
 nav button:hover{color:var(--ink)}
 nav button[aria-selected="true"]{background:var(--ink);color:#FFF8EF;box-shadow:0 6px 16px -6px rgba(42,31,23,.55)}
+/* 영업자료 보내기 탭만 눈에 띄게: 평소 빨강 바탕, 고르면 진한 빨강 */
+nav button[data-tab="lib"]{background:#C8102E;color:#FFFFFF;font-weight:700}
+nav button[data-tab="lib"]:hover{color:#FFFFFF;background:#A90D26}
+nav button[data-tab="lib"][aria-selected="true"]{background:#8E0B20;color:#FFFFFF;box-shadow:0 6px 16px -6px rgba(142,11,32,.6)}
 
 /* 공통 표면 */
 .step,.hero,.empty,.item,.issue,.libitem{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
@@ -376,6 +380,10 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 /* 고객 명부 */
 .custtop{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .custtop .go{background:#22A652;border-color:#1E9449;color:#fff}
+.pcnote{display:none;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#FFF4D6;color:#6B4A00;font-size:14px;line-height:1.5}
+body.pc .pcnote{display:block}
+body.pc .mobonly{opacity:.55}
+body.pc .mobonly::after{content:" · 휴대폰에서";font-size:.8em;font-weight:600}
 .clist{display:flex;flex-direction:column;gap:10px}
 .crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);
   border-radius:18px;padding:12px 14px;box-shadow:var(--shadow-sm)}
@@ -456,9 +464,9 @@ a.sendbtn{text-decoration:none}
           <canvas id="card" width="1080" height="1350" aria-label="고객에게 보낼 사진 미리보기"></canvas>
           <div class="sendrow">
             <button class="sendbtn kakao" id="btnSendKakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.3-9-7.3z"/></svg>카톡으로 보내기</button>
-            <button class="sendbtn sms" id="btnSendSms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>문자로 보내기</button>
+            <button class="sendbtn sms mobonly" id="btnSendSms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>문자로 보내기</button>
           </div>
-          <button class="btn" id="btnSendMany" style="width:100%;margin-top:8px">고객 명부에서 여러 명에게 문자 보내기</button>
+          <button class="btn mobonly" id="btnSendMany" style="width:100%;margin-top:8px">고객 명부에서 여러 명에게 문자 보내기</button>
           <div class="actions">
             <button class="btn" id="btnSaveImg">사진 저장</button>
             <button class="btn" id="btnCopyMsg">문구 복사</button>
@@ -561,11 +569,13 @@ a.sendbtn{text-decoration:none}
       <h2>고객을 그룹으로 묶어 두고<br>한 번에 챙겨요</h2>
       <p id="custLead">이름과 전화번호를 저장해 두면 그룹을 골라 고객마다 이름이 들어간 문자를 차례로 보낼 수 있어요. 휴대폰과 PC에서 똑같이 보여요.</p>
     </div>
+    <p class="pcnote">PC에서는 문자를 보낼 수 없어요. 문자 보내기는 휴대폰에서 이 화면을 열어 주세요. 명부 정리와 엑셀 저장은 PC에서도 돼요.</p>
     <div class="custtop">
       <button class="btn primary" id="btnCustAdd">+ 고객 추가</button>
       <button class="btn" id="btnCustBulk">여러 명 한 번에 넣기</button>
       <button class="btn" id="btnGroupManage">그룹 설정</button>
-      <button class="btn go" id="btnBulkSend">단체 문자 보내기</button>
+      <button class="btn go mobonly" id="btnBulkSend">단체 문자 보내기</button>
+      <button class="btn" id="btnCustExport">엑셀로 저장</button>
     </div>
     <div class="toolbar">
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -577,7 +587,7 @@ a.sendbtn{text-decoration:none}
       <button class="btn small" id="btnSelAll"></button>
       <button class="btn small" id="btnSelAddG">그룹에 넣기</button>
       <button class="btn small" id="btnSelRmG">그룹에서 빼기</button>
-      <button class="btn small" id="btnSelSend">이 분들께 문자</button>
+      <button class="btn small mobonly" id="btnSelSend">이 분들께 문자</button>
       <button class="btn small" id="btnSelDel">지우기</button>
       <button class="btn small" id="btnSelClear">선택 취소</button>
     </div>
@@ -1675,6 +1685,21 @@ async function saveImage(){
    휴대폰: 휴대폰 공유창(카톡·문자 등)에 카드 사진 + 문구를 넘김. 카톡이 사진과 함께 온 글을 빼먹는 경우가 있어 문구는 미리 복사해 둠.
    공유창을 못 여는 곳(PC·claude.ai 안 등): 사진 저장 → 문구 복사 → 카톡/문자 열기 순서 창을 띄움 */
 const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_PC = !IS_IOS && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+if (IS_PC) document.body.classList.add("pc");
+// PC엔 문자(유심)가 없어서 sms: 링크가 열리지 않음 → 누르면 휴대폰에서 하라고 안내
+const PHONE_ONLY = 'a[href^="sms:"], #btnSendSms, #btnBulkSend, #btnSelSend, #btnSendMany';
+document.addEventListener("click", e => {
+  if (!IS_PC || !e.target.closest || !e.target.closest(PHONE_ONLY)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  showSheet("휴대폰에서만 돼요", "PC에는 문자 기능이 없어서 문자 보내기는 휴대폰에서만 돼요. 휴대폰에서 이 화면을 열고 같은 버튼을 눌러 주세요. 카카오톡은 PC에서도 '카톡으로 보내기'로 사진 저장·글 복사 후 보낼 수 있어요.");
+}, true);
+// 파일 저장: claude.ai면 저장 창, 깃허브판이면 바로 내려받기
+async function saveBlob(blob, name){
+  const dl = await downloadsP;
+  if (dl){ try { await dl.save({ filename: name, data: blob }); return true; } catch(e){ if (e && e.code === "declined") return false; } }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return true; } catch { return false; }
+}
 function smsHref(text){ return "sms:" + (IS_IOS ? "&" : "?") + "body=" + encodeURIComponent(text); }
 // kind: "kakao" | "sms" — 둘 다 휴대폰 공유창에 사진+글을 넘기고, 어느 앱을 고를지 안내만 다름.
 // 공유창이 없을 때: 카톡은 순서 안내 창, 문자는 글이 채워진 문자 앱을 바로 엶(사진은 저장 후 첨부)
@@ -1713,6 +1738,11 @@ async function sendPoster(){
   let blob = null; try { const r = await fetch(SCHOOL_POSTER.file); if (r.ok) blob = await r.blob(); } catch {}
   if (!blob){ toast("포스터를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요."); return; }
   const file = new File([blob], "보험스쿨_안내.png", { type: "image/png" });
+  if (IS_PC){
+    const saved = await saveBlob(blob, "보험스쿨_안내.png");
+    showSheet("보험스쿨 포스터", (saved ? "포스터를 저장했어요. " : "") + (copied ? "안내 글도 복사해 뒀어요. " : "") + "PC 카카오톡 대화방에 포스터를 끌어다 놓고 글은 붙여 넣으세요(Ctrl+V). 문자로 보내려면 휴대폰에서 이 버튼을 눌러 주세요.", { img: SCHOOL_POSTER.file, text });
+    return;
+  }
   if (navigator.canShare && navigator.share){
     let ok = false; try { ok = navigator.canShare({ files: [file] }); } catch {}
     if (ok){
@@ -2908,6 +2938,17 @@ $("msPhoto").onclick = saveImage;
 $("msReset").onclick = () => { $("msRun").hidden = true; $("msSetup").hidden = false; renderMsSetup(); };
 $("msClose").onclick = () => { $("msSheet").hidden = true; };
 $("msDoneClose").onclick = () => { $("msSheet").hidden = true; };
+// 명부를 엑셀에서 열리는 CSV로 저장(한글 깨짐 방지용 BOM). 이 파일은 '여러 명 한 번에 넣기'로 다시 넣을 수 있음
+$("btnCustExport").onclick = async () => {
+  if (!customers.length){ toast("저장할 고객이 아직 없어요."); return; }
+  const q = v => { const t = String(v == null ? "" : v); return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const rows = [["이름","전화번호","메모","그룹","마지막 문자"]].concat(customers.map(c => [c.name || "", fmtPhone(c.phone), c.memo || "",
+    custGroups(c).map(groupName).filter(Boolean).join(" / "), c.lastSentAt ? fmtDate(c.lastSentAt) : ""]));
+  const csv = "\uFEFF" + rows.map(r => r.map(q).join(",")).join("\r\n");
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const ok = await saveBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `고객명부_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.csv`);
+  if (ok) toast(`${customers.length}명을 엑셀 파일로 저장했어요.`);
+};
 $("btnBulkSend").onclick = () => openMs();
 $("btnSelSend").onclick = () => openMs({ ids: [...custSel] });
 $("btnSendMany").onclick = () => openMs({ fromCard: true });
