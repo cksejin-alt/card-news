@@ -488,3 +488,13 @@ table.lux tbody tr:last-child td{border-bottom:0}
 .share-tile.big .st-xp{font-size:17px}
 .share-tile.done .st-xp{color:var(--sage);background:rgba(156,195,166,.1);box-shadow:0 0 0 1px rgba(156,195,166,.28) inset;font-size:13px;font-weight:600}
 @media (max-width:760px){.share-tiles{grid-template-columns:1fr}.share-tile{flex-direction:row;align-items:center}.share-tile .st-xp{margin:0 0 0 auto;align-self:center;white-space:nowrap}}
+.share-rules{margin-top:14px;border-radius:var(--r-md);background:var(--glass);box-shadow:0 0 0 1px var(--line) inset;padding:4px 18px}
+.share-rules summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.share-rules summary::-webkit-details-marker{display:none}
+.share-rules summary::after{content:'＋';margin-left:auto;color:var(--mute)}
+.share-rules[open] summary::after{content:'－'}
+.share-rules .sr-steps{margin:4px 0 14px 18px;display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.share-rules .sr-rules{list-style:none;display:grid;gap:10px;margin-bottom:14px}
+.share-rules .sr-rules li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:var(--r-sm);background:rgba(255,255,255,.03);box-shadow:0 0 0 1px var(--line) inset;font-size:13.5px;line-height:1.5}
+.share-rules .sr-rules b{font-size:14.5px}
+.share-rules > p{padding-bottom:14px;line-height:1.6}

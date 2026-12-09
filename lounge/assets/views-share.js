@@ -15,6 +15,12 @@
     { kind: 'money', name: '돈되는 정보', icon: 'solar:wallet-money-linear', path: '/card-news/money-weekly/send.html', how: '이번 주 정보 링크를 보내면' },
     { kind: 'postal', name: '마음 배달 우체통', icon: 'solar:mailbox-linear', path: '/card-news/message-studio/', how: '인사 카드·문구를 만들어 보내면' }
   ];
+  // 인정 기준 설명 (link.js의 실제 판단과 같게 유지)
+  const RULES = [
+    { kind: 'plan', name: '보장 제안서', ok: '제안서를 만든 뒤 [고객에게 보낼 링크] → [링크 만들기]로 나온 결과 링크를 [공유하기]·[글+링크 복사]·[링크만 복사]로 보냈을 때', no: '인사 문구만 보내거나, 고객 화면 미리 보기·PDF만 만들면 인정 안 돼요' },
+    { kind: 'money', name: '돈되는 정보', ok: '자료를 고른 뒤 정보 링크를 공유하기·링크 복사·문장+링크 복사로 보냈을 때', no: '쇼츠 링크만 복사하면 인정 안 돼요' },
+    { kind: 'postal', name: '마음 배달 우체통', ok: '카드나 문구를 공유하기·복사·문자 열기로 보냈을 때', no: '공유창을 열었다가 취소하면 인정 안 돼요' }
+  ];
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 */ } };
 
@@ -40,7 +46,16 @@
           <span class="st-tx"><b>${t.name}</b><small>${t.how}</small></span>
           <span class="st-xp">${done ? `${ic('solar:check-circle-linear')} 이번 달 보냄` : `+${R[t.kind] || 0} <i>EXP</i>`}</span></a>`;
       }).join('')}</div>
-      <p class="small muted mt-8">${ic('solar:info-circle-linear', 'class="gold"')} 도구가 새 창으로 열려요. 거기서 카톡·문자로 보낸 뒤 라운지로 돌아오면 경험치가 들어와요. 경험치는 고객마다 자료별로 한 달에 한 번이에요.</p>
+      <details class="share-rules mt-12">
+        <summary>${ic('solar:question-circle-linear', 'class="gold"')} 점수는 이렇게 인정돼요</summary>
+        <ol class="sr-steps">
+          <li>위 타일을 눌러 도구를 열어요. <span class="muted">(스영툴에서 바로 연 도구는 점수가 안 들어가요)</span></li>
+          <li>도구에서 고객에게 보내요. 위쪽 띠가 <b>“✓ 라운지에 기록했어요”</b>로 바뀌면 인정된 거예요.</li>
+          <li>라운지로 돌아오면 경험치가 들어와요. <span class="muted">(같은 휴대폰·같은 브라우저에서)</span></li>
+        </ol>
+        <ul class="sr-rules">${RULES.map(r => `<li><b>${r.name} <span class="gold">+${R[r.kind] || 0}</span></b><span>${r.ok}</span><span class="muted">${r.no}</span></li>`).join('')}</ul>
+        <p class="small muted">· 같은 고객에게 같은 자료는 <b>한 달에 한 번</b> 점수가 들어가요. 두 번째부터는 기록만 남아요.<br>· 앱은 <b>공유창에서 보내기를 마친 것</b>과 <b>링크를 복사한 것</b>까지 확인해요. 복사한 뒤엔 꼭 카톡에 붙여 넣어 보내 주세요. 보낸 기록은 관리자 화면에도 남아요.</p>
+      </details>
     </section>`;
   };
 
