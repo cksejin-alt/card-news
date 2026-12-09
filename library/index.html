@@ -161,12 +161,21 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
 .rbar .rt{flex:1;min-width:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbar .rn{color:var(--gold2);font-weight:800;font-variant-numeric:tabular-nums}
 .x{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);font-size:20px}
-.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0;touch-action:pan-y pinch-zoom}
+.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0;touch-action:pan-x pan-y}
 .zb{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;font-weight:700;white-space:nowrap}
 .zb.on{background:var(--gold);color:#2a1a08}
 .stage.zoom{overflow:auto;display:block;padding:0;-webkit-overflow-scrolling:touch}
-.stage.zoom img{max-width:none;max-height:none;width:min(200%,1800px);margin:0 auto;border-radius:0;box-shadow:none}
+.stage.zoom img{max-width:none;max-height:none;width:min(calc(var(--zw,200) * 1%),2400px);margin:0 auto;border-radius:0;box-shadow:none;animation:none}
 .stage.zoom .nav{display:none}
+/* 확대 중 넘김 막대 */
+.zbar{display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#120c07;border-top:1px solid rgba(232,180,90,.25)}
+#reader.zooming .zbar{display:flex}
+.zbar button{flex:1;min-height:52px;border-radius:14px;background:rgba(255,255,255,.08);font-size:17px;font-weight:800}
+.zbar button.mid{flex:.8;font-size:15px;color:var(--gold2)}
+.zbar button.nx{background:var(--gold);color:#2a1a08}
+.zbar button:disabled{opacity:.3}
+/* 책 읽는 동안엔 스영툴 '이전 화면·처음으로' 막대가 넘김 버튼을 가리지 않게 숨김 (✕로 닫음) */
+body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !important}
 .stage img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.8);user-select:none;-webkit-user-drag:none}
 .stage img.turn{animation:turn .35s ease}
 @keyframes turn{from{opacity:.2;transform:translateX(var(--dx,30px)) rotateY(var(--ry,-8deg))}}
@@ -248,6 +257,11 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
     <img id="rimg" alt="">
     <button class="nav p" id="rprev" aria-label="앞 장">‹</button>
     <button class="nav n" id="rnext" aria-label="다음 장">›</button>
+  </div>
+  <div class="zbar" id="zbar">
+    <button type="button" id="zprev" aria-label="앞 장">‹ 앞 장</button>
+    <button type="button" class="mid" id="zoff">원래대로</button>
+    <button type="button" class="nx" id="znext" aria-label="다음 장">다음 장 ›</button>
   </div>
   <div class="prog"><i id="rprog"></i></div>
   <div class="rhint" id="rhint">옆으로 밀거나 ← → 키로 넘겨요 · 두 번 누르면 크게</div>
@@ -398,14 +412,28 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
   var reader = document.getElementById('reader'), img = document.getElementById('rimg');
 
   var zoomed = false, stageEl = document.getElementById('stage');
-  function setZoom(on) {
+  var ZOOM_DEFAULT = 200, ZOOM_MIN = 100, ZOOM_MAX = 300, zoomPct = ZOOM_DEFAULT;
+  // keepScroll: 손가락 확대 중엔 보던 곳을 유지 (맨 위로 보내지 않음)
+  function setZoom(on, pct, keepScroll) {
     zoomed = on;
+    if (on) { zoomPct = pct || zoomPct || ZOOM_DEFAULT; stageEl.style.setProperty('--zw', zoomPct); }
     stageEl.classList.toggle('zoom', on);
+    reader.classList.toggle('zooming', on);
     var zb = document.getElementById('rzoom');
     zb.classList.toggle('on', on);
     zb.textContent = on ? '↩ 원래대로' : '🔍 크게';
-    document.getElementById('rhint').textContent = on ? '손가락으로 움직여 읽어요 · 원래대로 누르면 다시 넘길 수 있어요' : '옆으로 밀거나 ← → 키로 넘겨요 · 두 번 누르면 크게';
-    stageEl.scrollTop = 0; stageEl.scrollLeft = 0;
+    document.getElementById('rhint').textContent = on ? '손가락으로 움직여 읽어요 · 아래 버튼으로 넘겨요 · 오므리면 원래대로' : '옆으로 밀거나 ← → 키로 넘겨요 · 두 번 누르거나 손가락으로 벌리면 크게';
+    if (!keepScroll) { stageEl.scrollTop = 0; stageEl.scrollLeft = 0; }
+    updateZbar();
+  }
+  function updateZbar() {
+    if (!cur) return;
+    document.getElementById('zprev').disabled = page <= 1;
+    document.getElementById('znext').disabled = page >= cur.pages;
+  }
+  // 브라우저 자체 확대(손가락)가 걸려 있는지 — 이때도 밀어서 넘기지 않음
+  function pageZoomed() {
+    return !!(window.visualViewport && window.visualViewport.scale > 1.05);
   }
   function openBook(id) {
     var b = byId(id); if (!b) return;
@@ -433,7 +461,8 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
     img.style.setProperty('--dx', (lastDir * 30) + 'px');
     img.style.setProperty('--ry', (lastDir * -8) + 'deg');
     img.src = src(b, page);
-    stageEl.scrollTop = 0;
+    stageEl.scrollTop = 0; stageEl.scrollLeft = 0;
+    updateZbar();
     img.alt = b.title + ' ' + page + '장';
     img.classList.add('turn');
     document.getElementById('rnum').textContent = page + ' / ' + b.pages;
@@ -474,9 +503,12 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
   document.addEventListener('input', function (e) {
     if (e.target.id === 'q') { query = e.target.value.trim(); renderShelves(); }
   });
-  document.getElementById('rprev').onclick = function () { go(-1); };
-  document.getElementById('rnext').onclick = function () { go(1); };
-  document.getElementById('rzoom').onclick = function () { setZoom(!zoomed); };
+  document.getElementById('rprev').onclick = function () { if (!pageZoomed()) go(-1); };
+  document.getElementById('rnext').onclick = function () { if (!pageZoomed()) go(1); };
+  document.getElementById('zprev').onclick = function () { go(-1); };
+  document.getElementById('znext').onclick = function () { go(1); };
+  document.getElementById('zoff').onclick = function () { setZoom(false); };
+  document.getElementById('rzoom').onclick = function () { setZoom(!zoomed, ZOOM_DEFAULT); };
   img.addEventListener('dblclick', function () { setZoom(!zoomed); });
   document.getElementById('rclose').onclick = function () { closeBook(false); };
   document.getElementById('gotOk').onclick = function () {
@@ -490,9 +522,40 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
   });
   var sx = null, sy = null;
   var stage = document.getElementById('stage');
-  stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  // 두 손가락 = 서재 안에서 확대/축소 (브라우저 확대 대신), 한 손가락 밀기 = 넘기기(확대 안 했을 때만)
+  var pinch = null, hadPinch = false;
+  function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+  stage.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) {
+      var r = img.getBoundingClientRect();
+      var mx = (e.touches[0].clientX + e.touches[1].clientX) / 2, my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      pinch = { d0: dist(e.touches), p0: zoomed ? zoomPct : 100,
+        fx: (mx - r.left) / r.width, fy: (my - r.top) / r.height, mx: mx, my: my };
+      hadPinch = true; sx = null;
+      return;
+    }
+    if (e.touches.length === 1) { hadPinch = false; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+  }, { passive: true });
+  stage.addEventListener('touchmove', function (e) {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    var pct = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, pinch.p0 * dist(e.touches) / pinch.d0));
+    if (pct < 105) { if (zoomed) setZoom(false); return; }
+    setZoom(true, Math.round(pct), true);
+    // 손가락 사이에 있던 곳이 그대로 손가락 사이에 오도록 스크롤 맞춤
+    var r = img.getBoundingClientRect();
+    stageEl.scrollLeft += (r.left + pinch.fx * r.width) - pinch.mx;
+    stageEl.scrollTop += (r.top + pinch.fy * r.height) - pinch.my;
+  }, { passive: false });
+  // 아이폰 사파리의 화면 전체 확대 막기 (서재 안 확대로 대신함)
+  stage.addEventListener('gesturestart', function (e) { e.preventDefault(); });
   stage.addEventListener('touchend', function (e) {
-    if (sx === null || zoomed || e.changedTouches.length > 1) { sx = null; return; }
+    if (pinch && e.touches.length < 2) {
+      pinch = null;
+      if (zoomed && zoomPct < 115) setZoom(false);
+      sx = null; return;
+    }
+    if (sx === null || zoomed || hadPinch || pageZoomed() || e.changedTouches.length > 1) { sx = null; return; }
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
     sx = null;
