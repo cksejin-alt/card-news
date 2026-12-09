@@ -774,7 +774,7 @@ body.dockOn .shareFab{bottom:calc(19px + env(safe-area-inset-bottom,0px));right:
   const box = document.getElementById('kakao'); box.hidden = false;
   const url = location.href.split('#')[0];
   const isAndroid = /Android/i.test(ua);
-  const go = () => { try { (window.top||window).location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url); } catch(e) {}
+  const go = () => { try { (window.top||window).location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(url); } catch(e) {}
     if (isAndroid) setTimeout(()=>{ try { (window.top||window).location.href = 'intent://' + url.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;end'; } catch(e){} }, 900); };
   // 처음 한 번 자동으로 시도 (막히면 버튼·주소 복사로)
   try { if (!sessionStorage.getItem('kkTried')) { sessionStorage.setItem('kkTried','1'); setTimeout(go, 300); } } catch(e) { setTimeout(go, 300); }

@@ -422,7 +422,7 @@ window.SURG_MAN = (n, short) => (short ? window.SURG_I18N.manShort(n) : window.S
 
   // 카톡 안에서 바깥 브라우저로 못 넘어갔을 때 직접 누르는 버튼
   const kb = $('kbarBtn');
-  if (kb) kb.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+  if (kb) kb.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href);
 
   function countUp(el) {
     const target = Number(el.dataset.count);

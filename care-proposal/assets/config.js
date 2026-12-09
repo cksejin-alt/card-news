@@ -8,7 +8,7 @@
   try {
     if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
     if (new URLSearchParams(location.search).get('inapp') === '1') return;
-    location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+    location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href);
   } catch (e) { /* 열지 못해도 카톡 안에서 그대로 보여준다 */ }
 })();
 

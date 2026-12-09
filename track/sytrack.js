@@ -14,6 +14,73 @@
  * 도구가 직접 남기고 싶을 때: window.sytrack('pick', '허리 디스크')
  * 빼고 싶은 영역: data-no-track · 이름을 정하고 싶을 때: data-track="이름" (data-track-act="pick" 처럼 동작도 지정 가능)
  */
+
+/* 앱 안의 인터넷 창(카톡·네이버·라인·밴드·인스타 등)에서 열리면 바깥 브라우저로 넘긴다 (2026-12-09 사용자 "카톡 안에서 열리는 것 없게, 가급적 한 브라우저")
+ * 안드로이드 = 크롬(intent://…package=com.android.chrome), 아이폰 카톡 = 기본 브라우저(openExternal), 라인 = openExternalBrowser=1
+ * 각 화면에 이미 카톡 넘기기 줄(openExternal)이 있으면 그 화면이 알아서 하므로 건너뜀 — 그 줄들도 같은 규칙(안드로이드는 크롬)으로 맞춰 둠
+ * 넘기기 싫으면 주소에 ?stay=1, 한 화면(경로)당 한 번만 시도 */
+(function () {
+  var ua = navigator.userAgent || '';
+  var KAKAO = /KAKAOTALK/i.test(ua);
+  var LINE = /\bLine\//.test(ua);
+  var ANDROID = /Android/i.test(ua);
+  if (!(KAKAO || LINE || /NAVER\(inapp|FBAN|FBAV|Instagram|BAND\/|DaumApps|; wv\)/i.test(ua))) return;
+  if (/[?&]stay=1\b/.test(location.search)) return;
+  var own = [].some.call(document.scripts, function (s) {
+    return /openExternal/.test(s.text) || /\/assets\/(site|config|kakao)\.js/.test(s.src);
+  });
+  if (own) return;
+  var key = 'sy.out:' + location.pathname;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { return; }
+
+  var url = location.href;
+  var m = ANDROID && url.match(/^(https?):\/\/([^#]*)$/);
+  var go = m ? 'intent://' + m[2] + '#Intent;scheme=' + m[1] + ';package=com.android.chrome;end'
+    : KAKAO ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url)
+    : LINE ? url.replace(/(#.*)?$/, function (h) { return (url.split('#')[0].indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1' + (h || ''); })
+    : null;
+  if (!go) return; /* 아이폰의 네이버·인스타 등은 바깥으로 넘길 방법이 없음 */
+
+  var left = false;
+  document.addEventListener('visibilitychange', function () { if (document.hidden) left = true; });
+  window.addEventListener('pagehide', function () { left = true; });
+  location.href = go;
+
+  var CLOSE = /iPad|iPhone|iPod/i.test(ua) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
+  var timer = setTimeout(function () {
+    if (left || document.hidden) { if (KAKAO) location.href = CLOSE; return; }
+    if (KAKAO && ANDROID) { /* 크롬으로 못 넘어갔으면 기본 브라우저로라도 */
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+      timer = setTimeout(function () { if (left || document.hidden) location.href = CLOSE; }, 1200);
+    }
+  }, 1200);
+
+  var lang = 'ko';
+  try { lang = localStorage.getItem('toolkit.lang') || 'ko'; } catch (e) { /* 저장소 불가 */ }
+  var MSG = {
+    ko: ['인터넷 창으로 여는 중이에요', '여기서 그냥 볼게요'],
+    zh: ['正在用浏览器打开', '就在这里看'],
+    vi: ['Đang mở bằng trình duyệt', 'Xem luôn ở đây'],
+    ru: ['Открываем в браузере', 'Остаться здесь']
+  }[lang] || ['인터넷 창으로 여는 중이에요', '여기서 그냥 볼게요'];
+  function show() {
+    var box = document.createElement('div');
+    box.setAttribute('style', 'position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f6f6f4;color:#18181b;font-family:Pretendard,system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .4s');
+    box.innerHTML = '<p style="margin:0;font-size:17px;font-weight:700;word-break:keep-all"></p>' +
+      '<button type="button" style="border:0;background:#fff;color:#52525b;font:inherit;font-size:14px;font-weight:600;padding:12px 20px;border-radius:9999px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 30px -14px rgba(0,0,0,.25)"></button>';
+    box.querySelector('p').textContent = MSG[0];
+    var b = box.querySelector('button');
+    b.textContent = MSG[1];
+    b.addEventListener('click', function () {
+      clearTimeout(timer);
+      box.style.opacity = '0';
+      setTimeout(function () { box.remove(); }, 400);
+    });
+    document.body.appendChild(box);
+  }
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
+
 (function () {
   var me = document.currentScript;
   var TOOL = (me && me.getAttribute('data-tool')) || '0';

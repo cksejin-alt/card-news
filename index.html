@@ -61,7 +61,7 @@
     };
     var msg = MSG[savedLang()] || MSG.ko;
 
-    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+    location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href);
     var closeUrl = /iPad|iPhone|iPod/i.test(ua) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
     var closer = setTimeout(function () { location.href = closeUrl; }, 900);
 
@@ -496,7 +496,7 @@
     var IN_KAKAO = /KAKAOTALK/i.test(navigator.userAgent);
     function openOutside(url) {
       if (!IN_KAKAO) return false;
-      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+      location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(url);
       return true;
     }
 

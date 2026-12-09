@@ -46,7 +46,7 @@
     if (tried || /[?&]stay=1/.test(location.search)) return false;
     try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* 기록 불가 */ }
     var abs = new URL(dest, location.href).toString();
-    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(abs);
+    location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(abs);
     var closeUrl = /iPad|iPhone|iPod/i.test(ua) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
     var timer = { id: setTimeout(function () { location.href = closeUrl; }, 900) };
     overlay(lang, onStay, timer);

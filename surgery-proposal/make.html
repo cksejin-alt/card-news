@@ -191,7 +191,7 @@
     // 카카오톡 안의 인터넷 창으로 열리면 휴대폰 기본 브라우저로 연다 (복사·공유·미리보기가 더 잘 동작)
     try {
       if (/KAKAOTALK/i.test(navigator.userAgent || '') && new URLSearchParams(location.search).get('inapp') !== '1') {
-        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
+        location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href);
       }
     } catch (e) { /* 그대로 진행 */ }
     const KEY = 'surgery-proposal-consultant';

@@ -33,7 +33,7 @@
     d.querySelector('button').onclick=function(){ d.remove(); };
     document.body.appendChild(d);
   });
-  location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);
+  location.href=(function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href.split('#')[0]);
   setTimeout(function(){ location.href=/iPad|iPhone|iPod/i.test(ua)?'kakaoweb://closeBrowser':'kakaotalk://inappbrowser/close'; },900);
 })();
 </script>

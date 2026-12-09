@@ -18,7 +18,7 @@
     vi: ['Đang mở bằng trình duyệt', 'Xem luôn trong KakaoTalk']
   }[lang] || ['인터넷 창으로 여는 중이에요', '카카오톡에서 그냥 볼게요'];
 
-  location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href);
   var closeUrl = /iPad|iPhone|iPod/i.test(ua) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
   var closer = setTimeout(function () { location.href = closeUrl; }, 900);
 
