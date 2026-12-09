@@ -412,6 +412,18 @@ body.pc .mobonly::after{content:" · 휴대폰에서";font-size:.8em;font-weight
 .msprog i{display:block;height:100%;background:#22A652;width:0;transition:width .4s var(--ease)}
 .mscard{display:flex;flex-direction:column;gap:6px}
 a.sendbtn{text-decoration:none}
+/* 내 정보 안 넣은 사람: 번쩍이는 알림 띠 */
+.mealert{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 4px;padding:13px 16px;border:2px solid #C8102E;border-radius:16px;
+  background:#FFF1F1;color:#8E0B20;font:inherit;font-size:15px;font-weight:800;text-align:left;cursor:pointer;animation:meBlink 1s steps(1,end) infinite}
+.mealert[hidden]{display:none}
+.mealert b{margin-left:auto;flex:none;background:#C8102E;color:#fff;padding:7px 14px;border-radius:999px;font-size:14px}
+.mealert i{font-style:normal;font-size:20px}
+@keyframes meBlink{0%{background:#FFF1F1;color:#8E0B20}50%{background:#C8102E;color:#fff}}
+@keyframes meBlinkBtn{0%{background:#FFF1F1;color:#C8102E}50%{background:#C8102E;color:#fff}}
+@keyframes meBlink2{50%{opacity:.35}}
+.mealert:hover{animation-play-state:paused}
+body.noprof nav button[data-tab="me"]:not([aria-selected="true"]){animation:meBlinkBtn 1s steps(1,end) infinite;font-weight:800}
+@media (prefers-reduced-motion:reduce){.mealert,body.noprof nav button[data-tab="me"]{animation:meBlink2 1.4s ease-in-out infinite!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
@@ -431,6 +443,7 @@ a.sendbtn{text-decoration:none}
     <button role="tab" data-tab="info" aria-selected="false">지난 돈되는 정보</button>
     <button role="tab" data-tab="me" aria-selected="false">내 정보</button>
   </nav>
+  <button type="button" class="mealert" id="meAlert" hidden><i aria-hidden="true">⚠</i><span>내 정보를 넣어 주셔야 해요! 이름·전화번호가 있어야 카드에 들어가요</span><b>지금 넣기</b></button>
 
   <section id="tab-make">
     <!-- ① 고르기: 한 줄 적거나 버튼 하나 → 완성 카드 6장 -->
@@ -1647,7 +1660,15 @@ function updateContactHint(){
   const has = profile.name || profile.phone;
   $("contactHint").textContent = has ? "" : "아직 이름·전화번호가 없어요. 위쪽 '내 정보'에서 한 번만 넣어 두세요.";
   $("who").textContent = has ? [profile.org, profile.name, profile.phone].filter(Boolean).join(" · ") : "내 정보를 넣어 주세요";
+  updateMeAlert();
 }
+function updateMeAlert(){
+  const missing = profileLoaded && (!profile.name || !profile.phone);
+  const onMe = !$("tab-me").hidden;
+  document.body.classList.toggle("noprof", missing);
+  $("meAlert").hidden = !missing || onMe;
+}
+$("meAlert").onclick = () => { showTab("me"); setTimeout(() => $(profile.name ? "pPhone" : "pName").focus(), 60); };
 
 /* ---------- 저장·복사 ---------- */
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>{t.hidden=true;},2600); }
@@ -1918,7 +1939,8 @@ function drawNamecard(){
   $("ncName").textContent = profile.name || "이름을 넣어 주세요";
   $("ncSub").textContent = [profile.org, profile.phone].filter(Boolean).join(" · ");
 }
-function afterProfile(){ drawNamecard(); updateContactHint(); renderIssues(); scheduleRender(); if (lv.item) drawLib(); }
+var profileLoaded = false;
+function afterProfile(){ profileLoaded = true; drawNamecard(); updateContactHint(); renderIssues(); scheduleRender(); if (lv.item) drawLib(); }
 $("btnProfile").onclick = async () => {
   const next = { org:$("pOrg").value.trim(), name:$("pName").value.trim(), phone:fmtPhone($("pPhone").value) };
   if (!profileRef){ profile = next; afterProfile(); $("profileStatus").textContent = "이 화면에만 적용했어요. 보관함에 연결되면 저장돼요."; return; }
@@ -2208,6 +2230,7 @@ function showTab(name){
   navMark();
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab===name)));
   ["make","box","cust","lib","info","me"].forEach(n => { $("tab-"+n).hidden = n!==name; });
+  if (profileLoaded) updateMeAlert();
   window.scrollTo({top:0});
 }
 /* ---------- 이전 화면 · 처음으로 ---------- */
