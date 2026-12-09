@@ -463,3 +463,12 @@ table.lux tbody tr:last-child td{border-bottom:0}
 .swap .msg,.msg.swap,.bubble.swap{animation:msg-swap .45s var(--ease,cubic-bezier(.2,.8,.2,1))}
 @keyframes msg-swap{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.reroll.go iconify-icon,.swap .msg,.msg.swap,.bubble.swap{animation:none}}
+
+/* 특별한 순간 문자 — 상황 묶음 */
+.moment-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.moment-groups{grid-template-columns:1fr}}
+.moment-group{padding:18px 18px 20px;border-radius:var(--r-lg,22px);background:var(--glass);box-shadow:0 0 0 1px var(--line) inset}
+.moment-group h3{font-size:17px;margin-top:4px}
+.moment-group .chip{position:relative;min-height:40px;padding:0 14px}
+.moment-group .chip iconify-icon{font-size:17px;color:var(--gold-2)}
+.rec-dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}

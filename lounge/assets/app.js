@@ -143,7 +143,7 @@
     const me = Store.me;
     const items = [['home', '라운지', 'solar:home-angle-2-linear'], ['customers', '고객', 'solar:users-group-two-rounded-linear'], ['add', '', 'solar:add-circle-linear'], ['activity', '내 기록', 'solar:chart-square-linear']];
     if (me.role === 'admin') items.push(['admin', '관리', 'solar:crown-minimalistic-linear']);
-    const top = (route === 'customer' || route === 'touch' || route === 'card') ? 'customers' : route;
+    const top = (route === 'customer' || route === 'touch' || route === 'card' || route === 'moment') ? 'customers' : route;
     return `
     <header class="topbar">
       <a class="brand" href="#/home" aria-label="라운지 홈">
@@ -242,7 +242,7 @@
   window.addEventListener('tc:loaded', (e) => {
     if (!e.detail) setTimeout(daily, 300);
     if (e.detail) { if (location.hash !== '#/login') location.hash = '#/login'; else render(); setTimeout(() => { const m = document.getElementById('loginMsg'); if (m) { m.hidden = false; m.textContent = e.detail; } }, 50); return; }
-    if (['home', 'customers', 'activity', 'admin', 'customer'].includes(parse().name)) render();
+    if (['home', 'customers', 'activity', 'admin', 'customer', 'moment'].includes(parse().name)) render();
   });
   document.addEventListener('DOMContentLoaded', async () => {
     $('#scrim').addEventListener('click', closeSheet);
