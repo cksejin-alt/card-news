@@ -233,6 +233,8 @@
     window.addEventListener('scroll', tick, { passive: true });
     /* 스크롤 뒤 미끄러져 올라오는 막대는 움직임이 끝난 뒤에 다시 잼 */
     document.addEventListener('transitionend', tick, true);
+    /* 스크롤과 상관없이 움직이는 막대(애니메이션 등)도 따라가도록 0.6초마다 가볍게 다시 잼 */
+    setInterval(function () { if (!document.hidden) tick(); }, 600);
     if (window.visualViewport) { visualViewport.addEventListener('resize', tick); visualViewport.addEventListener('scroll', tick); }
   })();
 })();
