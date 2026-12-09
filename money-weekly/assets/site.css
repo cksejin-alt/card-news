@@ -281,6 +281,9 @@ section { position: relative; }
   box-shadow: 0 20px 40px -18px rgba(27,42,74,.6); transition: transform .8s var(--spring);
 }
 .dock.show { transform: translate(-50%, 0); }
+/* 숨은 공유 막대가 화면 아래(보내기 버튼 뒤)에 걸쳐 보이지 않게 — 숨을 땐 투명·터치 안 됨 (2026-12-09) */
+.dock:not(.show) { opacity: 0; pointer-events: none; transition: transform .8s var(--spring), opacity .3s; }
+.dock.show { opacity: 1; transition: transform .8s var(--spring), opacity .3s; }
 .dock a, .dock button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 999px; font-weight: 700; font-size: 15px; color: #fff; transition: background .5s var(--spring); }
 .dock .pri { background: var(--green-d); }
 .dock button:hover, .dock a:hover { background: rgba(255,255,255,.1); }
@@ -584,7 +587,7 @@ section { position: relative; }
 @keyframes fcRing { 0% { box-shadow: 0 0 0 0 rgba(240,53,62,.55); } 70% { box-shadow: 0 0 0 16px rgba(240,53,62,0); } 100% { box-shadow: 0 0 0 0 rgba(240,53,62,0); } }
 .is-fc .dock { bottom: calc(90px + env(safe-area-inset-bottom)); }
 .is-fc body { padding-bottom: 96px; }
-@media (min-width: 960px) { .fc-send { left: auto; right: 32px; bottom: 32px; transform: none; width: auto; min-width: 320px; } .fc-send:active { transform: scale(.97); } }
+@media (min-width: 960px) { .fc-send { left: auto; right: 32px; bottom: 32px; transform: none; width: auto; min-width: 320px; } .fc-send:active { transform: scale(.97); } .is-fc .dock { bottom: 112px; } }
 @media (prefers-reduced-motion: reduce) { .fc-send, .fc-send::before { animation-duration: 3s; } }
 @media print { .fc-send { display: none !important; } }
 
