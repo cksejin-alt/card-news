@@ -138,6 +138,8 @@ textarea{resize:vertical;min-height:80px}
 .qgroup.recruit h3 .dot{background:#F2B866;width:10px;height:10px}
 .qgroup.recruit .chip{background:#FFF7EC;border-color:transparent;color:#3A2A20;font-weight:600}
 .qgroup.recruit .chip:hover{background:#FFE9C9}
+.qgroup.recruit .chip.poster{background:linear-gradient(180deg,#D6262F,#A8101A);color:#FFF3D6;font-weight:800;box-shadow:0 6px 14px -6px rgba(168,16,26,.8)}
+.qgroup.recruit .chip.poster:hover{background:linear-gradient(180deg,#E0323A,#B3121C)}
 #quickChips .chip{font-size:14px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 4px 14px}
 .sechead h2{margin:0;font-family:var(--f-head);font-size:22px;font-weight:700;letter-spacing:-.01em}
@@ -729,6 +731,9 @@ const SCHOOL = {
   P: "천안시 서북구 동서대로 129-12, 메리츠화재 6층 대교육장",
   G: "10시 전에 오시면 신세계상품권 5만 원",
 };
+// 보험스쿨 안내 포스터(school-poster/poster.html → school-poster.png). 이 날짜가 지나면 버튼이 저절로 사라짐(사용자 요청)
+const SCHOOL_POSTER = { file: "school-poster.png", until: "2026-12-16T23:59:59+09:00" };
+const posterOn = () => Date.now() <= new Date(SCHOOL_POSTER.until).getTime();
 const RECRUIT = [
   {id:"recruit-hello",    label:"오랜만의 안부",     img:"recruitp-02"},
   {id:"recruit-seed",     label:"요즘 내 일 이야기", img:"recruitp-01"},
@@ -1548,6 +1553,23 @@ async function sendCard(kind = "kakao"){
   }
   openSendSheet(text, copied);
 }
+// 보험스쿨 포스터를 그대로 보내기: 휴대폰 공유창(카톡·문자)에 포스터 + 짧은 안내 글. 공유창이 없으면 포스터를 크게 띄워 저장하게 함
+async function sendPoster(){
+  const text = `${SCHOOL.D} 보험스쿨 안내문 보내 드려요.\n장소는 ${SCHOOL.P}이에요. 주차는 되는데 자리가 금방 차서 조금 일찍 오시면 좋아요.\n${SCHOOL.G}도 챙겨 드려요.` + signature(true);
+  let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+  let blob = null; try { const r = await fetch(SCHOOL_POSTER.file); if (r.ok) blob = await r.blob(); } catch {}
+  if (!blob){ toast("포스터를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요."); return; }
+  const file = new File([blob], "보험스쿨_안내.png", { type: "image/png" });
+  if (navigator.canShare && navigator.share){
+    let ok = false; try { ok = navigator.canShare({ files: [file] }); } catch {}
+    if (ok){
+      toast("공유 창에서 카카오톡이나 메시지를 고르세요.");
+      try { await navigator.share({ files: [file], text }); toast(copied ? "보냈어요. 글이 안 보이면 입력칸을 길게 눌러 붙여 넣으세요." : "보냈어요."); return; }
+      catch (e){ if (e && e.name === "AbortError"){ if (copied) toast("안내 글은 복사해 뒀어요."); return; } }
+    }
+  }
+  showSheet("보험스쿨 포스터", (copied ? "안내 글은 복사해 뒀어요. " : "") + "포스터를 길게 눌러 저장한 뒤 카톡·문자로 보내세요. PC에서는 오른쪽 클릭 → 이미지 저장.", { img: SCHOOL_POSTER.file, text });
+}
 function openSendSheet(text, copied){
   let url = ""; try { url = canvas.toDataURL("image/jpeg", .85); } catch {}
   $("sendImg").hidden = !url; if (url) $("sendImg").src = url;
@@ -2193,6 +2215,7 @@ function buildQuick(){
     const h = document.createElement("h3"); const dot = document.createElement("span"); dot.className = "dot";
     const sm = document.createElement("small"); sm.textContent = g.sub; h.append(dot, g.title, sm);
     const chips = document.createElement("div"); chips.className = "chips";
+    if (g.cls === "recruit" && posterOn()) chips.appendChild(chip("보험스쿨 포스터 보내기", false, sendPoster, "poster"));
     g.items.forEach(lb => chips.appendChild(chip(lb, false, () => { $("fOrder").value = lb; makeCands(lb); })));
     card.append(h, chips); box.appendChild(card);
   });
