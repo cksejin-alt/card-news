@@ -1696,7 +1696,7 @@ document.addEventListener("click", e => {
 }, true);
 // 전화번호 칸: 숫자만 쳐도 010-0000-0000 꼴로 바로 바꿔 줌(지울 때는 건드리지 않음), 칸을 떠날 때 한 번 더 정리
 function liveTel(v){
-  const d = String(v || "").replace(/D/g, "").slice(0, 11), seoul = d.startsWith("02");
+  const d = digits(v).slice(0, 11), seoul = d.startsWith("02");
   const a = seoul ? 2 : 3, mid = d.length > (seoul ? 9 : 10) ? 4 : 3;
   if (d.length <= a) return d;
   if (d.length <= a + mid) return d.slice(0, a) + "-" + d.slice(a);
