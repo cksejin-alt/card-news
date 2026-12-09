@@ -198,7 +198,7 @@
     const $ = (id) => document.getElementById(id);
     try {
       if (/KAKAOTALK/i.test(navigator.userAgent || '') && new URLSearchParams(location.search).get('inapp') !== '1') {
-        location.href = (function(u){var m=/Android/i.test(navigator.userAgent)&&u.match(/^(https?):\/\/([^#]*)$/);return m?'intent://'+m[2]+'#Intent;scheme='+m[1]+';package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)})(location.href);
+        location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`;
       }
     } catch (e) { /* 그대로 진행 */ }
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -298,22 +298,22 @@
     }
 
     let timer = null; let lastLink = '';
-    // 쇼츠: 자료 id(2026-11-29-pension) → 쇼츠 id(pension). 쇼츠는 한국어판만 있음
+    // 쇼츠: 자료 id(2026-11-29-pension) → 쇼츠 id(pension). 고객 언어가 중·러·베면 그 언어 쇼츠(?l=, video/<id>.<언어>.mp4) (2026-12-09)
     const SHORTS = window.SY_SHORTS || {};
     const shortId = () => { const k = String(picked).replace(/^\d{4}-\d{1,2}-\d{1,2}-/, ''); return picked && SHORTS[k] ? k : ''; };
     function shortsLink(v) {
       const u = new URL('shorts.html', location.href); u.searchParams.set('s', shortId());
+      if (v.l) u.searchParams.set('l', v.l);
       if (v.c) u.searchParams.set('c', v.c); if (v.to) u.searchParams.set('to', v.to);
       return u.toString();
     }
     function drawShorts(v) {
-      const k = shortId(), can = !!k && !v.l;
+      const k = shortId(), can = !!k;
       $('copyShorts').disabled = !can; $('vid').classList.toggle('is-off', !can);
-      $('vid').href = can ? `video/${k}.mp4` : '#';
-      $('vid').download = can ? `돈되는정보_${String(SY_STRATEGY.ITEMS[k].tag).replace(/[^\p{L}\p{N}]+/gu, '')}.mp4` : '';
+      $('vid').href = can ? `video/${k}${v.l ? '.' + v.l : ''}.mp4` : '#';
+      $('vid').download = can ? `돈되는정보_${String(SY_STRATEGY.ITEMS[k].tag).replace(/[^\p{L}\p{N}]+/gu, '')}${v.l ? '_' + v.l : ''}.mp4` : '';
       $('shortsP').lastChild.textContent = !k ? (picked ? '이 자료는 아직 쇼츠가 없어요.' : '자료를 하나 고르면 쇼츠를 보낼 수 있어요.')
-        : v.l ? '쇼츠는 아직 한국어만 있어요. 고객 언어를 한국어로 바꾸면 보낼 수 있어요.'
-        : '금액이 움직이며 나오고 목소리로 읽어 주는 세로 영상이에요. 링크로 보내거나, 영상 파일을 받아 카톡에 바로 올릴 수 있어요. 영상 파일에는 고객 이름이 들어가지 않아요.';
+        : (v.l ? '고객 언어로 된 쇼츠가 나가요. ' : '') + '금액이 움직이며 나오고 목소리로 읽어 주는 세로 영상이에요. 링크로 보내거나, 영상 파일을 받아 카톡에 바로 올릴 수 있어요. 영상 파일에는 고객 이름이 들어가지 않아요.';
     }
     function render() {
       const v = state();

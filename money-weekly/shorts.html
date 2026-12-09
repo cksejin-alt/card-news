@@ -23,8 +23,9 @@
   <main class="stage" id="stage" aria-live="polite"></main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/shorts.money.js?v=7"></script>
-  <script src="assets/shorts.voice.js?v=3"></script>
-  <script src="../strategy/assets/shorts.js?v=31"></script>
+  <!-- 해설 목소리: ?l=zh|ru|vi 이면 그 언어 목소리(shorts.voice.<언어>.js), 아니면 한국어 -->
+  <script>(function () { var l = new URLSearchParams(location.search).get('l'); l = ['zh', 'ru', 'vi'].indexOf(l) > -1 ? '.' + l : ''; document.write('<script src="assets/shorts.voice' + l + '.js?v=4"><\/script>'); })();</script>
+  <script src="../strategy/assets/shorts.js?v=32"></script>
   <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="2" data-role="cust" defer></script>
 </body>
 </html>

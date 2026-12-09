@@ -663,6 +663,9 @@
       var b = DATA.ITEMS[id], t = tr.ITEMS[id]; if (!b || !t) return;
       ['tag', 'name', 'msg', 'hero', 'blocks'].forEach(function (k) { if (t[k]) b[k] = t[k]; });
     });
+    /* 다른 사이트(돈되는 정보)가 번역판 화면 문구도 바꿀 때 (2026-12-09) */
+    var ui = window.SY_SHORTS_UI_I18N && window.SY_SHORTS_UI_I18N[V.l];
+    if (ui) { Object.assign(L, ui); FOOT = L.foot; }
     return true;
   }
   function loadJs(src, cb) { var sc = document.createElement('script'); sc.src = src; sc.onload = function () { cb(true); }; sc.onerror = function () { cb(false); }; document.head.appendChild(sc); }
