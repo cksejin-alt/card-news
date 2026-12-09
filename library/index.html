@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1등만 보는 비밀서재</title>
+<meta name="description" content="1등 설계사들이 아침마다 몰래 꺼내 보는 교육자료 책장">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#140d08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스영툴 · 1등만 보는 비밀서재">
+<meta property="og:title" content="1등만 보는 비밀서재 🗝️">
+<meta property="og:description" content="열쇠를 받은 분만 문을 열 수 있어요. 1등 설계사들이 아침마다 몰래 꺼내 보는 담보별 비법서·요약본 책장">
+<meta property="og:image" content="https://cksejin-alt.github.io/card-news/library/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://cksejin-alt.github.io/card-news/library/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="door.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{
+  --bg:#140d08; --bg2:#1d140d; --wood1:#5a3a22; --wood2:#3b2415; --wood3:#24160c;
+  --gold:#e8b45a; --gold2:#f6d38c; --cream:#f5ead7; --muted:#bba98f; --red:#e11d38;
+  --serif:'Gowun Batang',serif; --sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(232,180,90,.16), transparent 60%),
+    radial-gradient(800px 500px at 100% 30%, rgba(225,29,56,.06), transparent 60%),
+    var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ── 비밀문 (첫 방문) ── */
+#door{position:fixed;inset:0;z-index:50;display:flex;perspective:1600px;background:#0b0705}
+#door .leaf{flex:1;position:relative;overflow:hidden;transform-origin:left center;transition:transform 1.3s cubic-bezier(.6,.05,.2,1), opacity 1.3s;background:#140d08}
+/* 디자이너 그림(비밀서재 문 + 황금 열쇠) 한 장을 두 문짝으로 나눠 붙임 */
+#door .leaf::before{content:"";position:absolute;top:0;bottom:0;width:200%;left:0;
+  background:url(door.jpg) 64% center/cover no-repeat}
+#door .leaf.r::before{left:-100%}
+@media (max-width:600px){#door .leaf::before{background-position:71% center}}
+#door .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.05) 50%,rgba(0,0,0,.55))}
+#door .leaf.r{transform-origin:right center}
+#door.open .leaf.l{transform:rotateY(-100deg);opacity:.2}
+#door.open .leaf.r{transform:rotateY(100deg);opacity:.2}
+#door.gone{display:none}
+#door .lock{position:absolute;left:50%;top:auto;bottom:9vh;transform:translateX(-50%);z-index:2;text-align:center;transition:opacity .4s;width:min(92vw,420px)}
+#door .lock .ttl{font-family:var(--serif);font-size:clamp(34px,9vw,56px);line-height:1.15;color:var(--gold2);text-shadow:0 4px 24px rgba(0,0,0,.85);margin-bottom:18px}
+#door .lock .ttl b{color:#ffe6a8}
+#door.open .lock{opacity:0}
+.lock .kh{width:118px;height:118px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 45%,#8a6122);
+  box-shadow:0 0 0 8px rgba(232,180,90,.18),0 0 60px rgba(232,180,90,.55);animation:pulse 2s ease-in-out infinite}
+.lock .kh span{font-size:52px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(232,180,90,.06),0 0 90px rgba(232,180,90,.75)}}
+.lock p{font-family:var(--serif);font-size:22px;color:var(--gold2);text-shadow:0 2px 8px #000}
+.lock small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+
+/* ── 머리 ── */
+header{padding:44px 0 20px;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1px solid rgba(232,180,90,.45);border-radius:99px;
+  color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.08em;background:rgba(232,180,90,.08)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+h1{font-family:var(--serif);font-weight:700;line-height:1.12;margin:18px 0 12px;font-size:clamp(40px,8.4vw,84px);letter-spacing:-.02em}
+h1 .one{color:var(--gold);text-shadow:0 0 40px rgba(232,180,90,.45)}
+h1 .s{display:block;background:linear-gradient(180deg,#fff7e6,#d9b675);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(15px,2.2vw,18px);line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.stat{padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:14px;color:var(--muted)}
+.stat b{color:var(--cream);font-size:18px;margin-right:3px}
+.me{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;align-items:center;gap:8px 12px;margin-top:16px;padding:10px 18px 10px 12px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(232,180,90,.2),rgba(232,180,90,.05));border:1px solid rgba(232,180,90,.35)}
+.me .keys{font-size:20px}
+.me b{color:var(--gold2)}
+.me .bar{width:110px;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.me .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .8s}
+
+/* ── 오늘의 1권 ── */
+.spot{margin:28px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding:22px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(232,180,90,.14),rgba(255,255,255,.02));border:1px solid rgba(232,180,90,.28);
+  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.spot .cv{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.6);cursor:pointer;transform:rotate(-1.2deg);transition:transform .35s}
+.spot .cv:hover{transform:rotate(0) scale(1.02)}
+.spot .cv img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.eyebrow{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.14em}
+.spot h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.25;margin:10px 0 8px}
+.spot p{color:var(--muted);line-height:1.6;font-size:16px}
+.cta{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:800;font-size:16px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1a08;box-shadow:0 10px 30px rgba(232,180,90,.35);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+
+/* ── 필터 ── */
+.tools{position:sticky;top:0;z-index:20;margin:26px -16px 0;padding:12px 16px;background:rgba(20,13,8,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.tools .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.tools .in::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:99px;font-size:14px;font-weight:700;color:var(--muted);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.chip.on{background:var(--gold);color:#2a1a08;border-color:var(--gold)}
+.search{flex:none;width:170px;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--cream);font:inherit;font-size:14px;outline:none}
+.search:focus{border-color:var(--gold)}
+
+/* ── 책장 ── */
+.tools .in.sub{margin-top:8px}
+.tools .in.sub .chip{padding:7px 12px;font-size:13px}
+.tools .in.sub .chip.on{background:rgba(232,180,90,.2);color:var(--gold2);border-color:var(--gold)}
+.room-h{display:flex;align-items:center;gap:14px;margin-top:48px;padding:18px 20px;border-radius:18px;
+  background:linear-gradient(90deg,rgba(232,180,90,.16),rgba(232,180,90,.02));border:1px solid rgba(232,180,90,.3)}
+.room-ic{font-size:34px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:rgba(0,0,0,.35)}
+.room-h h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);color:var(--gold2)}
+.room-h p{color:var(--muted);font-size:14px;margin-top:2px}
+.room-h em{margin-left:auto;font-style:normal;color:var(--gold);font-weight:800;font-size:14px;white-space:nowrap}
+.shelf{margin-top:34px}
+.shelf-h{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+.shelf-h h3{font-family:var(--serif);font-size:24px}
+.shelf-h span{color:var(--muted);font-size:14px}
+.shelf-h em{margin-left:auto;font-style:normal;font-size:13px;color:var(--gold)}
+.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 22px;scrollbar-width:thin;scrollbar-color:#5a3a22 transparent}
+.plank{height:18px;margin-top:-6px;border-radius:4px;position:relative;z-index:0;
+  background:linear-gradient(180deg,#8a5d36,var(--wood1) 30%,var(--wood2));
+  box-shadow:0 14px 26px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.12)}
+.book{flex:none;width:268px;scroll-snap-align:start;position:relative;z-index:1;cursor:pointer;text-align:left}
+.book .cv{position:relative;border-radius:4px 10px 10px 4px;overflow:hidden;background:#000;
+  box-shadow:0 18px 30px rgba(0,0,0,.65), 0 2px 0 rgba(255,255,255,.05);transform-origin:bottom center;transition:transform .35s cubic-bezier(.3,.7,.3,1.3), box-shadow .35s}
+.book .cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;
+  background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(255,255,255,.12) 45%,rgba(0,0,0,.25))}
+.book .cv img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.book:hover .cv,.book:focus-visible .cv{transform:translateY(-12px) rotate(-1.5deg);box-shadow:0 30px 40px rgba(0,0,0,.7),0 0 0 2px var(--gold)}
+.book .t{margin-top:12px;font-weight:800;font-size:16px;line-height:1.35}
+.book .h{margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.book .m{margin-top:8px;display:flex;gap:8px;font-size:12.5px;color:#9c8b72}
+.tag{position:absolute;z-index:3;top:10px;font-size:11.5px;font-weight:900;letter-spacing:.06em;padding:5px 9px;border-radius:6px}
+.tag.new{right:10px;background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(225,29,56,.5)}
+.tag.lim{left:20px;background:#E08A00;color:#fff;box-shadow:0 4px 12px rgba(224,138,0,.45)}
+.tag.sec{left:20px;top:auto;bottom:10px;background:rgba(0,0,0,.75);color:var(--gold2);border:1px solid var(--gold)}
+.stamp{position:absolute;z-index:3;right:10px;bottom:10px;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:900;
+  background:rgba(20,13,8,.85);color:var(--gold2);border:1px solid var(--gold)}
+.resume{position:absolute;z-index:3;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15)}
+.resume i{display:block;height:100%;background:var(--gold)}
+.book.pt{width:190px}
+.row{align-items:flex-start}
+.vol{position:absolute;z-index:3;left:14px;right:0;bottom:44px;padding:8px 10px 8px 12px;background:rgba(20,13,8,.88);border-left:4px solid var(--gold);color:#fff;font-weight:900;font-size:17px;line-height:1.2;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.vol b{display:block;color:var(--gold2);font-size:13px;letter-spacing:.06em}
+.book.pt .cv img{aspect-ratio:1/1.414}
+.spot .cv.pt{max-width:300px;width:100%;justify-self:center}
+.spot .cv.pt img{aspect-ratio:1/1.414}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-height:1.7}
+
+/* ── 읽기 창 ── */
+#reader{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:#080503}
+#reader.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.rbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rbar .rt{flex:1;min-width:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .rn{color:var(--gold2);font-weight:800;font-variant-numeric:tabular-nums}
+.x{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);font-size:20px}
+.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0;touch-action:pan-y pinch-zoom}
+.zb{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;font-weight:700;white-space:nowrap}
+.zb.on{background:var(--gold);color:#2a1a08}
+.stage.zoom{overflow:auto;display:block;padding:0;-webkit-overflow-scrolling:touch}
+.stage.zoom img{max-width:none;max-height:none;width:min(200%,1800px);margin:0 auto;border-radius:0;box-shadow:none}
+.stage.zoom .nav{display:none}
+.stage img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.8);user-select:none;-webkit-user-drag:none}
+.stage img.turn{animation:turn .35s ease}
+@keyframes turn{from{opacity:.2;transform:translateX(var(--dx,30px)) rotateY(var(--ry,-8deg))}}
+.nav{position:absolute;top:0;bottom:0;width:22%;display:flex;align-items:center;font-size:34px;color:rgba(255,255,255,.55)}
+.nav.p{left:0;justify-content:flex-start;padding-left:14px}
+.nav.n{right:0;justify-content:flex-end;padding-right:14px}
+.nav:hover{color:var(--gold2)}
+.prog{height:5px;background:rgba(255,255,255,.1)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.rhint{padding:10px 16px 14px;text-align:center;color:#7d6c56;font-size:13px}
+
+/* 열쇠 획득 */
+#got{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.6)}
+#got.on{display:grid}
+#got .card{text-align:center;padding:34px 30px;border-radius:24px;max-width:340px;margin:16px;
+  background:linear-gradient(180deg,#2b1d10,#1a110a);border:1px solid var(--gold);box-shadow:0 0 80px rgba(232,180,90,.35);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#got .k{font-size:64px;animation:spin 1s ease}
+@keyframes spin{from{transform:rotate(-200deg) scale(.3)}}
+#got h4{font-family:var(--serif);font-size:26px;margin:10px 0 6px;color:var(--gold2)}
+#got p{color:var(--muted);line-height:1.6}
+#got button{margin-top:18px}
+
+@media (max-width:760px){
+  header{padding-top:30px}
+  .spot{grid-template-columns:1fr;gap:16px;padding:16px}
+  .book{width:220px}
+  .book.pt{width:160px}
+  .row{gap:16px}
+  .search{width:130px}
+  .nav{width:30%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="door" aria-hidden="true">
+  <div class="leaf l"></div><div class="leaf r"></div>
+  <button class="lock" id="unlock" aria-label="비밀서재 들어가기">
+    <div class="ttl"><b>1등</b>만 보는<br>비밀서재</div>
+    <div class="kh"><span>🗝️</span></div>
+    <p>열쇠를 눌러 들어가세요</p>
+    <small>1등만 아는 책장이 열립니다</small>
+  </button>
+</div>
+
+<div class="wrap">
+  <header>
+    <span class="badge"><i></i>설계사 전용 · MEMBERS ONLY</span>
+    <h1><span class="one">1등</span>만 보는<span class="s">비밀서재</span></h1>
+    <p class="lead">1등 설계사들이 아침마다 몰래 꺼내 보는 책장.<br>한 권에 10분, 오늘 고객에게 꺼낼 이야기가 생깁니다.</p>
+    <div class="stats" id="stats"></div>
+    <div class="me" id="me"></div>
+  </header>
+
+  <section class="spot" id="spot"></section>
+
+  <div class="tools"><div class="in" id="chips"></div><div class="in sub" id="subchips"></div></div>
+
+  <main id="shelves"></main>
+
+  <footer>
+    책을 끝까지 넘기면 🔑 열쇠를 하나 받아요. 열쇠를 다 모으면 서재의 주인!<br>
+    내부 교육용 자료는 고객에게 그대로 보내지 마세요.
+  </footer>
+</div>
+
+<div id="reader" role="dialog" aria-modal="true" aria-label="책 읽기">
+  <div class="rbar">
+    <button class="x" id="rclose" aria-label="닫기">✕</button>
+    <div class="rt" id="rtitle"></div>
+    <button class="zb" id="rzoom">🔍 크게</button>
+    <div class="rn" id="rnum"></div>
+  </div>
+  <div class="stage" id="stage">
+    <img id="rimg" alt="">
+    <button class="nav p" id="rprev" aria-label="앞 장">‹</button>
+    <button class="nav n" id="rnext" aria-label="다음 장">›</button>
+  </div>
+  <div class="prog"><i id="rprog"></i></div>
+  <div class="rhint" id="rhint">옆으로 밀거나 ← → 키로 넘겨요 · 두 번 누르면 크게</div>
+</div>
+
+<div id="got"><div class="card">
+  <div class="k">🔑</div>
+  <h4 id="gotT">열쇠 획득!</h4>
+  <p id="gotP"></p>
+  <button class="cta" id="gotOk">다음 책 고르기</button>
+</div></div>
+
+<script src="books.js?v=14"></script>
+<script>
+(function () {
+  'use strict';
+  // until(마지막 날)이 지난 '이달 한정' 책은 자동으로 숨김
+  var BOOKS = (window.BOOKS || []).filter(function (b) { return !b.until || Date.now() <= new Date(b.until + 'T23:59:59').getTime(); }), SHELVES = window.SHELVES || [], ROOMS = window.ROOMS || [];
+  function shelfOf(b) { for (var i = 0; i < SHELVES.length; i++) if (SHELVES[i].key === b.shelf) return SHELVES[i]; return {}; }
+  var KEY = 'secretlib.v1';
+  var DAY = 86400000, NEW_DAYS = 7;
+
+  // ── 저장(읽은 책·이어 읽기) ──
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || { read: {}, pos: {} }; }
+    catch (e) { return { read: {}, pos: {} }; }
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  var state = load();
+  // 책을 요약본으로 바꿔 장 수가 줄면, 예전 '이어 읽기' 위치를 지운다
+  BOOKS.forEach(function (b) { if (state.pos[b.id] > b.pages) delete state.pos[b.id]; });
+
+  var RANKS = [
+    [0, '처음 온 손님'], [1, '견습 사서'], [3, '노하우 수집가'],
+    [6, '비밀 연구원'], [11, '서재의 주인'], [18, '1등 설계사']
+  ];
+  function rankOf(n) { var r = RANKS[0][1]; RANKS.forEach(function (x) { if (n >= x[0]) r = x[1]; }); return r; }
+  function readCount() { return BOOKS.filter(function (b) { return state.read[b.id]; }).length; }
+  function nextRank(n) { for (var i = 0; i < RANKS.length; i++) if (RANKS[i][0] > n) return RANKS[i]; return null; }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function src(b, p) { return 'books/' + b.id + '/' + pad(p) + '.jpg'; }
+  function mins(b) { return Math.max(3, Math.round(b.pages * 0.8)); }
+  function isNew(b) { return (Date.now() - new Date(b.date + 'T00:00:00').getTime()) < NEW_DAYS * DAY; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function byId(id) { for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i]; return null; }
+
+  // ── 머리 숫자 ──
+  function renderHead() {
+    var pages = BOOKS.reduce(function (a, b) { return a + b.pages; }, 0);
+    var fresh = BOOKS.filter(isNew).length;
+    document.getElementById('stats').innerHTML =
+      '<div class="stat"><b>' + BOOKS.length + '</b>권</div>' +
+      '<div class="stat"><b>' + pages.toLocaleString() + '</b>장의 노하우</div>' +
+      '<div class="stat">이번 주 새 책 <b>' + fresh + '</b>권</div>';
+    var n = readCount(), nx = nextRank(n);
+    document.getElementById('me').innerHTML =
+      '<span class="keys">🔑</span><span>내 열쇠 <b>' + n + '</b>/' + BOOKS.length + ' · <b>' + rankOf(n) + '</b></span>' +
+      '<span class="bar"><i style="width:' + Math.round(n / Math.max(1, BOOKS.length) * 100) + '%"></i></span>' +
+      (nx ? '<span style="color:var(--muted);font-size:13px">' + (nx[0] - n) + '권 더 → ' + nx[1] + '</span>' : '');
+  }
+
+  // ── 오늘의 1권: 안 읽은 책 중 가장 새 책 ──
+  function renderSpot() {
+    var list = BOOKS.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var b = list.filter(function (x) { return !state.read[x.id]; })[0] || list[0];
+    if (!b) return;
+    var pos = state.pos[b.id];
+    document.getElementById('spot').innerHTML =
+      '<div class="cv' + (b.portrait ? ' pt' : '') + '" data-open="' + b.id + '"><img src="' + src(b, 1) + '" alt="' + esc(b.title) + ' 표지"></div>' +
+      '<div><div class="eyebrow">TODAY · 오늘 꺼내 볼 1권</div>' +
+      '<h2>' + esc(b.title) + '</h2>' +
+      '<p>' + esc(b.hook) + '<br>' + b.pages + '장 · 약 ' + mins(b) + '분</p>' +
+      '<button class="cta" data-open="' + b.id + '">' + (pos ? pos + '장부터 이어 읽기' : '지금 펼쳐 보기') + ' →</button></div>';
+  }
+
+  // ── 필터 ──
+  var room = 'all', sub = 'all', query = '';
+  function chip(key, label, cur, attr) {
+    return '<button class="chip' + (key === cur ? ' on' : '') + '" ' + attr + '="' + key + '">' + label + '</button>';
+  }
+  function renderChips() {
+    var top = [['all', '전체']].concat(ROOMS.map(function (r) { return [r.key, r.icon + ' ' + r.name]; }));
+    var subs = [['all', '모두'], ['new', '🔥 새 책'], ['unread', '안 읽은 책']];
+    if (room !== 'all') subs = subs.concat(SHELVES.filter(function (x) { return x.room === room; })
+      .map(function (x) { return [x.key, x.icon + ' ' + x.name]; }));
+    document.getElementById('chips').innerHTML =
+      top.map(function (c) { return chip(c[0], c[1], room, 'data-room'); }).join('') +
+      '<input class="search" id="q" type="search" placeholder="책 찾기" value="' + esc(query) + '">';
+    document.getElementById('subchips').innerHTML = subs.map(function (c) { return chip(c[0], c[1], sub, 'data-sub'); }).join('');
+  }
+  function pass(b) {
+    if (room !== 'all' && shelfOf(b).room !== room) return false;
+    if (sub === 'new' && !isNew(b)) return false;
+    if (sub === 'unread' && state.read[b.id]) return false;
+    if (['all', 'new', 'unread'].indexOf(sub) < 0 && b.shelf !== sub) return false;
+    if (query) {
+      var hay = (b.title + ' ' + b.sub + ' ' + b.hook + ' ' + shelfOf(b).name).toLowerCase();
+      if (hay.indexOf(query.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+
+  function bookHtml(b) {
+    var read = state.read[b.id], pos = state.pos[b.id];
+    return '<button class="book' + (b.portrait ? ' pt' : '') + '" data-open="' + b.id + '">' +
+      '<div class="cv"><img loading="lazy" src="' + src(b, 1) + '" alt="' + esc(b.title) + ' 표지">' +
+      (isNew(b) ? '<span class="tag new">NEW</span>' : '') +
+      (b.until ? '<span class="tag lim">~' + (+b.until.slice(5, 7)) + '/' + (+b.until.slice(8)) + (shelfOf(b).room === 'money' ? ' 마감' : ' 한정') + '</span>' : '') +
+      (b.order ? '<span class="vol"><b>' + b.order + '부</b>' + esc(b.title.split('·').pop().trim()) + '</span>' : '') +
+      (read ? '<span class="stamp">🔑 읽음</span>' : '') +
+      (!read && pos ? '<span class="resume"><i style="width:' + Math.round(pos / b.pages * 100) + '%"></i></span>' : '') +
+      '</div>' +
+      '<div class="t">' + esc(b.title) + '</div>' +
+      '<div class="h">' + esc(b.hook) + '</div>' +
+      '<div class="m"><span>' + b.pages + '장</span><span>·</span><span>약 ' + mins(b) + '분</span>' +
+      (!read && pos ? '<span>·</span><span style="color:var(--gold)">' + pos + '장까지 읽음</span>' : '') + '</div>' +
+      '</button>';
+  }
+
+  function renderShelves() {
+    var html = '';
+    ROOMS.forEach(function (r) {
+      var inRoom = BOOKS.filter(function (b) { return shelfOf(b).room === r.key; });
+      var shown = inRoom.filter(pass);
+      if (!shown.length) return;
+      var rd = inRoom.filter(function (b) { return state.read[b.id]; }).length;
+      html += '<div class="room-h"><div class="room-ic">' + r.icon + '</div><div><h2>' + r.name + '</h2><p>' + r.hint +
+        ' · ' + inRoom.length + '권</p></div><em>' + rd + '/' + inRoom.length + ' 읽음</em></div>';
+    SHELVES.filter(function (s) { return s.room === r.key; }).forEach(function (s) {
+      var list = BOOKS.filter(function (b) { return b.shelf === s.key && pass(b); })
+        .sort(function (a, b) { var d = (a.order || 0) - (b.order || 0); return d || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0); });
+      if (!list.length) return;
+      var done = BOOKS.filter(function (b) { return b.shelf === s.key && state.read[b.id]; }).length;
+      var all = BOOKS.filter(function (b) { return b.shelf === s.key; }).length;
+      html += '<section class="shelf"><div class="shelf-h"><h3>' + s.icon + ' ' + s.name + '</h3><span>' + s.hint + '</span>' +
+        '<em>' + done + '/' + all + ' 읽음</em></div>' +
+        '<div class="row">' + list.map(bookHtml).join('') + '</div><div class="plank"></div></section>';
+    });
+    });
+    document.getElementById('shelves').innerHTML = html || '<div class="empty">찾는 책이 없어요. 다른 책장을 둘러보세요.</div>';
+  }
+
+  function renderAll() { renderHead(); renderSpot(); renderChips(); renderShelves(); }
+
+  // ── 읽기 창 ──
+  var cur = null, page = 1, lastDir = 1;
+  var reader = document.getElementById('reader'), img = document.getElementById('rimg');
+
+  var zoomed = false, stageEl = document.getElementById('stage');
+  function setZoom(on) {
+    zoomed = on;
+    stageEl.classList.toggle('zoom', on);
+    var zb = document.getElementById('rzoom');
+    zb.classList.toggle('on', on);
+    zb.textContent = on ? '↩ 원래대로' : '🔍 크게';
+    document.getElementById('rhint').textContent = on ? '손가락으로 움직여 읽어요 · 원래대로 누르면 다시 넘길 수 있어요' : '옆으로 밀거나 ← → 키로 넘겨요 · 두 번 누르면 크게';
+    stageEl.scrollTop = 0; stageEl.scrollLeft = 0;
+  }
+  function openBook(id) {
+    var b = byId(id); if (!b) return;
+    cur = b;
+    var pos = state.pos[b.id];
+    page = (!state.read[b.id] && pos && pos < b.pages) ? pos : 1;
+    document.getElementById('rtitle').textContent = b.title;
+    setZoom(false);
+    reader.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    show();
+    try { history.pushState({ book: id }, '', '#' + id); } catch (e) {}
+  }
+  function closeBook(fromPop) {
+    if (!cur) return;
+    reader.classList.remove('on');
+    document.body.style.overflow = '';
+    cur = null;
+    renderAll();
+    if (!fromPop) { try { history.back(); } catch (e) {} }
+  }
+  function show() {
+    var b = cur;
+    img.classList.remove('turn'); void img.offsetWidth;
+    img.style.setProperty('--dx', (lastDir * 30) + 'px');
+    img.style.setProperty('--ry', (lastDir * -8) + 'deg');
+    img.src = src(b, page);
+    stageEl.scrollTop = 0;
+    img.alt = b.title + ' ' + page + '장';
+    img.classList.add('turn');
+    document.getElementById('rnum').textContent = page + ' / ' + b.pages;
+    document.getElementById('rprog').style.width = (page / b.pages * 100) + '%';
+    // 다음 장 미리 받기
+    if (page < b.pages) { var pre = new Image(); pre.src = src(b, page + 1); }
+    if (page > (state.pos[b.id] || 0)) { state.pos[b.id] = page; save(state); }
+    if (page === b.pages && !state.read[b.id]) {
+      state.read[b.id] = Date.now(); save(state);
+      setTimeout(gotKey, 500);
+    }
+  }
+  function go(d) {
+    if (!cur) return;
+    var np = page + d;
+    if (np < 1 || np > cur.pages) return;
+    lastDir = d; page = np; show();
+  }
+  function gotKey() {
+    var n = readCount();
+    var prev = rankOf(n - 1), now = rankOf(n);
+    document.getElementById('gotT').textContent = prev !== now ? '새 칭호: ' + now + '!' : '열쇠 획득!';
+    var nx = nextRank(n);
+    document.getElementById('gotP').innerHTML = '열쇠 <b style="color:var(--gold2)">' + n + '</b>개째예요.<br>' +
+      (nx ? (nx[0] - n) + '권만 더 읽으면 “' + nx[1] + '”' : '서재의 모든 책을 읽었어요. 진짜 1등!');
+    document.getElementById('got').classList.add('on');
+  }
+
+  // ── 이벤트 ──
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]');
+    if (o) { openBook(o.getAttribute('data-open')); return; }
+    var r = e.target.closest('[data-room]');
+    if (r) { room = r.getAttribute('data-room'); sub = 'all'; renderChips(); renderShelves(); return; }
+    var f = e.target.closest('[data-sub]');
+    if (f) { sub = f.getAttribute('data-sub'); renderChips(); renderShelves(); }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'q') { query = e.target.value.trim(); renderShelves(); }
+  });
+  document.getElementById('rprev').onclick = function () { go(-1); };
+  document.getElementById('rnext').onclick = function () { go(1); };
+  document.getElementById('rzoom').onclick = function () { setZoom(!zoomed); };
+  img.addEventListener('dblclick', function () { setZoom(!zoomed); });
+  document.getElementById('rclose').onclick = function () { closeBook(false); };
+  document.getElementById('gotOk').onclick = function () {
+    document.getElementById('got').classList.remove('on'); closeBook(false);
+  };
+  document.addEventListener('keydown', function (e) {
+    if (!cur) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'Escape') closeBook(false);
+  });
+  var sx = null, sy = null;
+  var stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (sx === null || zoomed || e.changedTouches.length > 1) { sx = null; return; }
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    sx = null;
+  });
+  window.addEventListener('popstate', function () { if (cur) closeBook(true); });
+
+  // ── 비밀문 ──
+  var door = document.getElementById('door');
+  var seen = false;
+  try { seen = sessionStorage.getItem('secretlib.door') === '1'; } catch (e) {}
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || reduce || location.hash) door.classList.add('gone');
+  document.getElementById('unlock').onclick = function () {
+    door.classList.add('open');
+    try { sessionStorage.setItem('secretlib.door', '1'); } catch (e) {}
+    setTimeout(function () { door.classList.add('gone'); }, 1300);
+  };
+
+  renderAll();
+  if (location.hash && byId(location.hash.slice(1))) {
+    var id = location.hash.slice(1);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    openBook(id);
+  }
+})();
+</script>
+<script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="12" data-role="fc" defer></script>
+</body>
+</html>
