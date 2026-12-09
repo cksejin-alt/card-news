@@ -419,7 +419,7 @@ a.sendbtn{text-decoration:none}
     <button role="tab" data-tab="make" aria-selected="true">만들기</button>
     <button role="tab" data-tab="box" aria-selected="false">보관함 <span id="boxCount"></span></button>
     <button role="tab" data-tab="cust" aria-selected="false">고객 명부 <span id="custCount"></span></button>
-    <button role="tab" data-tab="lib" aria-selected="false">자료실 <span id="libCount"></span></button>
+    <button role="tab" data-tab="lib" aria-selected="false">영업자료 보내기 <span id="libCount"></span></button>
     <button role="tab" data-tab="info" aria-selected="false">지난 돈되는 정보</button>
     <button role="tab" data-tab="me" aria-selected="false">내 정보</button>
   </nav>
@@ -587,7 +587,7 @@ a.sendbtn{text-decoration:none}
 
   <section id="tab-lib" hidden>
     <div class="pagehead">
-      <span class="eyebrow">내 자료실</span>
+      <span class="eyebrow">영업자료 보내기</span>
       <h2>상품 안내 자료를<br>꺼내 쓰는 서재예요</h2>
       <p>올려 둔 이미지를 누르면 아래에 내 이름과 전화번호 띠를 붙여 바로 저장하거나 보낼 수 있어요.</p>
     </div>
@@ -609,7 +609,7 @@ a.sendbtn{text-decoration:none}
     </details>
     <div class="toolbar">
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="lq" placeholder="제목·분류·낱말로 찾기" aria-label="자료실에서 찾기"></label>
+        <input type="search" id="lq" placeholder="제목·분류·낱말로 찾기" aria-label="영업자료에서 찾기"></label>
       <div class="chips" id="libChips"></div>
     </div>
     <div class="libgrid" id="libGrid"></div>
@@ -1886,7 +1886,7 @@ $("btnProfile").onclick = async () => {
 };
 
 /* ---------- 자료실: 내가 올린 상품 안내 이미지 + 이름·번호 띠 ---------- */
-let assetsNs = null, libCol = null, libItems = [], libFilter = "all", libNote = "자료실을 불러오는 중이에요…";
+let assetsNs = null, libCol = null, libItems = [], libFilter = "all", libNote = "영업자료를 불러오는 중이에요…";
 const lv = { item:null, img:null, pos:"bottom", color:"red" };
 const LV_POS = [{id:"bottom",label:"아래에 붙이기"},{id:"top",label:"위에 붙이기"},{id:"none",label:"넣지 않기"}];
 const LV_COLORS = [{id:"red",label:"빨강",bg:"#C8102E",fg:"#FFFFFF",ac:"#FFE08A"},{id:"navy",label:"남색",bg:"#1B2A4A",fg:"#FFFFFF",ac:"#9FD3FF"},
@@ -1945,7 +1945,7 @@ async function uploadLib(){
       const code = e && e.code;
       $("libUpStatus").textContent = code==="too_large" ? `${f.name}: 20MB가 넘어요. 줄여서 올려 주세요.`
         : code==="unsupported_type" ? `${f.name}: PNG·JPG·WEBP 이미지만 올릴 수 있어요.`
-        : code==="quota_or_state" ? "자료실 저장 공간이 가득 찼어요." : `${f.name}: 올리지 못했어요. 다시 해 주세요.`;
+        : code==="quota_or_state" ? "영업자료 저장 공간이 가득 찼어요." : `${f.name}: 올리지 못했어요. 다시 해 주세요.`;
       break;
     }
   }
@@ -2246,7 +2246,7 @@ async function connect(){
     ({ profileRef, worksCol, custCol, groupCol } = localStore());
     $("custLead").textContent = "이름과 전화번호를 저장해 두면 그룹을 골라 고객마다 이름이 들어간 문자를 차례로 보낼 수 있어요. 명부는 지금 쓰는 이 휴대폰(또는 PC) 브라우저에만 저장돼요.";
     watchCustomers();
-    libNote = "자료실은 claude.ai 링크에서만 쓸 수 있어요."; renderLib(); $("libUpload").hidden = true;
+    libNote = "내가 올린 자료는 claude.ai 링크에서만 볼 수 있어요. 위의 고객 리플렛은 여기서 바로 쓸 수 있어요."; renderLib(); $("libUpload").hidden = true;
     $("who").textContent = "이 기기에 저장";
     $("boxLead").textContent = "저장한 카드는 지금 쓰는 이 휴대폰(또는 PC) 브라우저에 보관돼요. 카드를 열어 고치거나 문구만 바로 복사할 수 있어요.";
     const meHint = document.querySelector("#tab-me .hint"); if (meHint) meHint.textContent = "여기 넣은 이름과 전화번호가 모든 사진과 문구 아래에 자동으로 들어가요. 이 기기 브라우저에 저장돼요.";
@@ -2267,7 +2267,7 @@ async function connect(){
   if (!assetsNs) $("libUpload").hidden = true;
   libCol.orderBy("createdAt","desc").limit(1000).onSnapshot(snap => {
     libItems = snap.docs.map(d => ({ id:d.id, ...d.data() })); renderLib();
-  }, () => { libNote = "자료실을 불러오지 못했어요. 페이지를 다시 열어 주세요."; renderLib(); });
+  }, () => { libNote = "영업자료를 불러오지 못했어요. 페이지를 다시 열어 주세요."; renderLib(); });
   const timer = setTimeout(() => { boxNote = "보관함이 아직 응답하지 않아요. 인터넷 연결을 확인해 주세요."; renderBox(); }, 10000);
   profileRef.onSnapshot(snap => {
     const d = snap.exists ? snap.data() : {};
