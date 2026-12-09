@@ -1,6 +1,36 @@
 /* 번역 홈(vi) '이번 주 특집' 돌려 보이기 목록 — 자동 생성(scratchpad build-featured-lang.js). 번역 페이지 내용만 사용. 새 번역판 게시 때 다시 만든다. */
 window.MW_FEATURED_LANG = [
  {
+  "id": "2026-12-09-marriage",
+  "tag": "Thuế · Tiết kiệm thuế",
+  "end": "2026-12-31",
+  "h2html": "Đã đăng ký kết hôn?<br><span class=\"accent\">Khấu trừ thuế 500 nghìn won</span>",
+  "title": "Đăng ký kết hôn được khấu trừ thuế 500 nghìn won, bạn đã nhận chưa?",
+  "desc": "Đăng ký kết hôn năm 2024~2026: mỗi người 500 nghìn won, cả vợ và chồng tối đa 1 triệu won. Khi quyết toán thuế cuối năm chỉ cần 1 giấy chứng nhận quan hệ hôn nhân. Kiểm tra trong 30 giây xem bạn có thuộc diện không.",
+  "img": "../assets/issues/2026-12-09-marriage/marriage-hero.jpg",
+  "chip": [
+   "Khấu trừ mỗi người · nếu cả vợ và chồng đều nhận thì tối đa 1 triệu won",
+   "500 nghìn won"
+  ],
+  "stats": [
+   [
+    "Chỉ một người có thuế thu nhập",
+    "khấu trừ 500 nghìn",
+    "Người phối ngẫu không có thu nhập thì không có thuế để giảm"
+   ],
+   [
+    "Thuế thu nhập của một người là 300 nghìn won",
+    "khấu trừ 300 nghìn",
+    "Không giảm nhiều hơn số thuế phải nộp"
+   ],
+   [
+    "Cả hai cùng đi làm · mỗi người từ 500 nghìn won trở lên",
+    "khấu trừ 1 triệu",
+    "500 nghìn won + 500 nghìn won · vợ chồng mỗi người"
+   ]
+  ]
+ },
+ {
   "id": "2026-12-08-yearend",
   "tag": "Thuế · Tiết kiệm thuế",
   "end": "2026-12-18",
