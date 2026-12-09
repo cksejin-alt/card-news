@@ -148,7 +148,8 @@
 
   .icon-tile { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center;
     transition: transform .5s var(--ease); }
-  @media (max-width: 639px) { .icon-tile { width: 36px; height: 36px; border-radius: 12px; } }
+  @media (max-width: 639px) { .icon-tile { width: 28px; height: 28px; border-radius: 9px; }
+    .shell { padding: 4px; border-radius: 1.15rem; } .core { border-radius: calc(1.15rem - 4px); } }
   .shell:hover .icon-tile { transform: rotate(-6deg) scale(1.06); }
 
   .arrow-dot { transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
@@ -305,7 +306,7 @@
     </div>
 
     <!-- 인사 -->
-    <header class="mb-3 mt-3 flex flex-col gap-3 md:mb-10 md:mt-14 md:flex-row md:items-end md:justify-between">
+    <header class="mb-2.5 mt-2 flex flex-col gap-3 md:mb-10 md:mt-14 md:flex-row md:items-end md:justify-between">
       <div>
         <div class="reveal flex items-center justify-between gap-2" style="--i:1">
           <span class="inline-flex min-w-0 items-center gap-2 rounded-full bg-rose-tint px-3 py-1 text-[12px] font-bold text-rose">
@@ -324,7 +325,7 @@
             </div>
           </div>
         </div>
-        <h1 class="reveal mt-2 text-[27px] font-bold sm:mt-3 sm:text-3xl leading-snug tracking-tight md:text-5xl" style="--i:2">
+        <h1 class="reveal mt-1.5 text-[23px] font-bold sm:mt-3 sm:text-3xl leading-snug tracking-tight md:text-5xl" style="--i:2">
           <span id="greet"></span>
           <span class="text-zinc-400" data-i18n="ask"></span>
         </h1>
@@ -341,8 +342,8 @@
     </a>
     <section class="reveal mb-2.5 sm:mb-4" style="--i:3" id="feature" aria-label="feature"></section>
 
-    <!-- 도구 1~8: 같은 크기 (9번은 위 배너) -->
-    <section class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-4" aria-label="tools" id="tools"></section>
+    <!-- 도구: 모두 같은 크기 (9번은 위 배너). 휴대폰은 3칸 작은 타일로 한 화면에 -->
+    <section class="grid auto-rows-fr grid-cols-3 gap-2 sm:auto-rows-auto sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-4" aria-label="tools" id="tools"></section>
 
     <footer class="reveal mt-auto flex items-center justify-center gap-2 pt-10 text-center text-sm text-zinc-400" style="--i:10">
       <iconify-icon icon="solar:star-linear" width="16"></iconify-icon>
@@ -367,9 +368,9 @@
       { key: '7', url: 'https://cksejin-alt.github.io/card-news/surgery-proposal/make.html', icon: 'solar:health-bold-duotone', tone: 'bg-teal-50 text-teal-600' },
       { key: '8', url: 'https://cksejin-alt.github.io/chachacha/#plan', icon: 'solar:confetti-minimalistic-bold-duotone', tone: 'bg-orange-50 text-orange-600' },
       { key: '9', url: 'https://cksejin-alt.github.io/card-news/strategy/make.html', icon: 'solar:lightbulb-bolt-bold-duotone', tone: 'bg-indigo-50 text-indigo-600', banner: true },
-      { key: '10', url: 'https://cksejin-alt.github.io/card-news/unse/', icon: 'solar:moon-stars-bold-duotone', tone: 'bg-purple-50 text-purple-600', wide: true },
-      { key: '11', url: 'https://cksejin-alt.github.io/card-news/message-studio/', icon: 'solar:mailbox-bold-duotone', tone: 'bg-red-50 text-red-500', wide: true },
-      { key: '12', url: 'https://cksejin-alt.github.io/card-news/library/', icon: 'solar:key-minimalistic-square-2-bold-duotone', tone: 'bg-amber-100 text-amber-800', wide: true }
+      { key: '10', url: 'https://cksejin-alt.github.io/card-news/unse/', icon: 'solar:moon-stars-bold-duotone', tone: 'bg-purple-50 text-purple-600' },
+      { key: '11', url: 'https://cksejin-alt.github.io/card-news/message-studio/', icon: 'solar:mailbox-bold-duotone', tone: 'bg-red-50 text-red-500' },
+      { key: '12', url: 'https://cksejin-alt.github.io/card-news/library/', icon: 'solar:key-minimalistic-square-2-bold-duotone', tone: 'bg-amber-100 text-amber-800' }
     ];
 
     /* 화면 문구 4개 언어 */
@@ -539,16 +540,16 @@
       return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
     }
 
-    /* 휴대폰에서 가로 두 칸을 쓰는 카드: 아이콘 · 이름 · 화살표 한 줄 (한 화면에 9개가 다 들어가게) */
-    function wideRow(t, name) {
+    /* 휴대폰 타일: 모든 도구가 같은 크기 (3칸) — 아이콘·번호 위, 이름 아래 (한 화면에 다 들어가게) */
+    function mobileTile(t, name) {
       return '' +
-        '<div class="flex items-center gap-2.5 sm:hidden">' +
-          '<div class="icon-tile shrink-0 ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="24"></iconify-icon></div>' +
-          '<div class="min-w-0 flex-1">' +
-            '<span class="font-display text-xs font-bold tracking-[0.18em] text-rose">' + (t.key.length < 2 ? '0' : '') + t.key + '</span>' +
-            '<h2 class="text-[15px] font-bold leading-tight tracking-tight">' + esc(name[0]) + '</h2>' +
+        '<div class="flex h-full flex-col sm:hidden">' +
+          '<div class="flex items-start justify-between gap-1">' +
+            '<div class="icon-tile shrink-0 ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="18"></iconify-icon></div>' +
+            '<span class="font-display text-[11px] font-bold tracking-[0.1em] text-rose">' + (t.key.length < 2 ? '0' : '') + t.key + '</span>' +
           '</div>' +
-          '</div>';
+          '<h2 class="mt-auto line-clamp-2 break-keep pt-1 text-[12px] font-bold leading-[1.2] tracking-tight">' + esc(name[0]) + '</h2>' +
+        '</div>';
     }
 
     function cardHtml(t, i, txt) {
@@ -558,8 +559,8 @@
         : '<span class="recent-tag rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">' + esc(txt.recent) + '</span>';
       return '' +
         '<a class="shell' + '' + '" data-tool="' + t.key + '" href="' + t.url + '" target="_blank" rel="noopener">' +
-          '<div class="core flex ' + (t.wide ? '' : 'min-h-[108px] ') + 'flex-col p-3 sm:min-h-[220px] sm:p-6 lg:min-h-[260px]">' +
-            (t.wide ? wideRow(t, name) + '<div class="hidden flex-1 flex-col sm:flex">' : '') +
+          '<div class="core flex flex-col p-2 sm:min-h-[220px] sm:p-6 lg:min-h-[260px]">' +
+            mobileTile(t, name) + '<div class="hidden flex-1 flex-col sm:flex">' +
             '<div class="flex items-start justify-between gap-2">' +
               '<div class="icon-tile ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="26"></iconify-icon></div>' +
               '<span class="kbd hidden md:inline">' + t.key + '</span>' +
@@ -580,7 +581,7 @@
                 '<iconify-icon icon="solar:arrow-right-up-linear" width="17"></iconify-icon>' +
               '</span>' +
             '</div>' +
-            (t.wide ? '</div>' : '') +
+            '</div>' +
           '</div>' +
         '</a>';
     }
