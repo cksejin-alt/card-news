@@ -59,7 +59,11 @@
     <div id="heroBadge"></div>
     <p class="hero-sub" id="heroSub"></p>
   </section>
-  <section class="card">
+  <section class="card todo">
+    <div class="row-between"><h2>오늘 해야 할 일</h2><span class="muted" id="todoLabel"></span></div>
+    <ul class="todo-list" id="todoList"></ul>
+  </section>
+  <section class="card" id="touchCard">
     <div class="row-between">
       <h2>오늘의 퀘스트</h2>
       <span class="muted" id="todayLabel"></span>
@@ -73,6 +77,15 @@
       <button type="button" class="touch" data-type="방문"><span aria-hidden="true">🚶</span>방문<small data-n="방문">0</small></button>
     </div>
     <button type="button" class="link" id="undoBtn">잘못 눌렀어요 (하나 빼기)</button>
+  </section>
+  <section class="card" id="studyCard">
+    <div class="row-between"><h2>📚 오늘의 공부</h2><span class="muted small">1등만 보는 비밀서재</span></div>
+    <div class="count"><b id="stCnt">0</b><span> / <span id="stGoal">1</span>개</span></div>
+    <div class="gauge study" id="stGauge"><i id="stBar"></i></div>
+    <p class="cheer" id="stCheer"></p>
+    <ul class="book-list" id="stList"></ul>
+    <a class="ghost wide lib-link" href="../library/?quest=1">서재에서 다른 책 고르기 ›</a>
+    <p class="muted small">한 장을 3초 넘게 보면 읽은 걸로 쳐요. 기록은 이 휴대폰에 남아요.</p>
   </section>
   <section class="card">
     <div class="row-between"><h2>이번 주</h2><span class="muted" id="weekLabel"></span></div>
@@ -127,6 +140,7 @@
     <p>Lv10부터는 승인된 체결도 필요해요. Lv10~19는 1건, Lv20~29는 2건, Lv30부터는 3건이에요.</p>
     <p>못 채운 주는 레벨이 그대로예요. 한 주 동안 터치가 0번이면 1단계 내려가요.</p>
     <p>Lv10·20·30·40·50에 오르면 본부장님 선물이 있어요 🎁</p>
+    <p>📚 공부 퀘스트: 하루에 서재 책 <b>1개</b>는 꼭 봐요. 짧은 책은 끝까지, 긴 책은 10장이 1개예요. (레벨과는 따로 쌓여요)</p>
   </div>
   <button type="button" class="ghost wide" id="logoutBtn">로그아웃</button>
   <button type="button" class="ghost wide" id="practiceReset" hidden>연습 기록 모두 지우기</button>
@@ -148,6 +162,8 @@
 <script src="api.js"></script>
 <script src="badge.js"></script>
 <script src="ui.js"></script>
+<script src="../library/books.js"></script>
+<script src="study.js"></script>
 <script src="quest.js"></script>
 <script src="deals.js"></script>
 <script src="admin.js"></script>

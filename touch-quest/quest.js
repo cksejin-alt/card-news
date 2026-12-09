@@ -45,11 +45,14 @@ var Quest = (function () {
   }
 
   function renderWeek(s) {
-    var w = s.week;
+    var w = s.week, studyDays = 0;
     $('#weekLabel').textContent = UI.mdLabel(w.start).replace(/ \(.\)/, '') + ' ~';
     $('#week').innerHTML = w.days.map(function (d) {
       var cls = 'day' + (d.met ? ' met' : '') + (d.date === s.today ? ' today' : '') + (d.date > s.today ? ' future' : '');
-      return '<div class="' + cls + '">' + UI.dow(d.date) + '<b>' + (d.met ? '✓' : d.count || '·') + '</b></div>';
+      var studied = Study.unitsOn(d.date) >= Study.GOAL;
+      if (studied) studyDays++;
+      return '<div class="' + cls + '">' + UI.dow(d.date) + '<b>' + (d.met ? '✓' : d.count || '·') + '</b>' +
+        '<i class="sd">' + (studied ? '📚' : '') + '</i></div>';
     }).join('');
     var rows = [];
     var daysOk = w.daysMet >= TQ.DAYS_TO_LEVEL_UP;
@@ -61,16 +64,54 @@ var Quest = (function () {
     }
     if (s.leveledThisWeek) rows.push('<li><span>이번 주 레벨업</span><span class="ok">완료! 다음 주에 또 도전 🔥</span></li>');
     else if (s.me.level >= TQ.MAX_LEVEL) rows.push('<li><span>최고 레벨</span><span class="ok">전설 달성 🏆</span></li>');
+    rows.push('<li><span>📚 공부한 날</span><span>' + studyDays + '일</span></li>');
     $('#conds').innerHTML = rows.join('');
   }
   function cond(label, value, ok) {
     return '<li><span>' + label + '</span><span class="' + (ok ? 'ok' : '') + '">' + value + (ok ? ' ✓' : '') + '</span></li>';
   }
 
+  // 오늘 해야 할 일 — 퀘스트를 늘릴 때 여기에 한 줄 추가 (target = 누르면 이동할 카드)
+  var TODO = [
+    { icon: '📞', name: '고객 터치', unit: '번', target: '#touchCard', hint: '전화·카톡·방문 누르기',
+      progress: function (s, st) { return [s.todayCount, s.goal]; } },
+    { icon: '📚', name: '보험 공부', unit: '개', target: '#studyCard', hint: '서재 책 읽기',
+      progress: function (s, st) { return [st.done, st.goal]; } }
+  ];
+  function renderTodo(s, st) {
+    var doneCount = 0;
+    $('#todoList').innerHTML = TODO.map(function (q, i) {
+      var p = q.progress(s, st), ok = p[0] >= p[1];
+      if (ok) doneCount++;
+      var pct = Math.min(100, Math.round(p[0] / p[1] * 100));
+      return '<li><button type="button" class="todo-row' + (ok ? ' ok' : '') + '" data-todo="' + i + '">' +
+        '<span class="ti" aria-hidden="true">' + (ok ? '✅' : q.icon) + '</span>' +
+        '<span class="tt"><b>' + q.name + ' ' + p[1] + q.unit + '</b><small>' + (ok ? '완료!' : q.hint) + '</small>' +
+        '<i class="tbar"><i style="width:' + pct + '%"></i></i></span>' +
+        '<span class="tn">' + p[0] + '/' + p[1] + '</span><span class="go" aria-hidden="true">›</span></button></li>';
+    }).join('');
+    $('#todoLabel').textContent = doneCount === TODO.length ? '모두 완료 🎉' : doneCount + ' / ' + TODO.length + ' 완료';
+  }
+  function goTodo(i) {
+    var el = $(TODO[i].target);
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+
+  var lastState = null;
   function render(s, celebrate) {
+    lastState = s;
     renderHero(s, celebrate);
     renderToday(s);
+    var st = Study.render();
+    renderTodo(s, st);
     renderWeek(s);
+  }
+  // 서재에서 돌아오면 공부 기록을 다시 읽는다 (서버는 다시 안 부름)
+  function refreshStudy() {
+    if (!lastState || $('#v-quest').hidden) return;
+    renderTodo(lastState, Study.render());
+    renderWeek(lastState);
   }
 
   function load() { return API.call('state').then(function (s) { render(s, false); return s; }); }
@@ -98,6 +139,12 @@ var Quest = (function () {
   function init() {
     UI.$all('.touch').forEach(function (b) { b.addEventListener('click', function () { onTouch(b); }); });
     $('#undoBtn').addEventListener('click', onUndo);
+    $('#todoList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-todo]');
+      if (b) goTodo(Number(b.getAttribute('data-todo')));
+    });
+    window.addEventListener('pageshow', refreshStudy);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshStudy(); });
   }
 
   return { init: init, load: load, resetLevel: function () { shownLevel = 0; } };

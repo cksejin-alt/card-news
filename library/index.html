@@ -176,6 +176,13 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
 .zbar button:disabled{opacity:.3}
 /* 책 읽는 동안엔 스영툴 '이전 화면·처음으로' 막대가 넘김 버튼을 가리지 않게 숨김 (✕로 닫음) */
 body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !important}
+/* 오늘의 공부 완료 알림 */
+#stoast{position:fixed;left:50%;top:70px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;
+  padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,#3a2810,#22170b);border:1px solid var(--gold);
+  color:#fff;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 10px 40px rgba(232,180,90,.35);transition:.35s}
+#stoast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#stoast b{color:var(--gold2)}
+#stoast a{margin-left:6px;color:var(--gold2);text-decoration:underline}
 .stage img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.8);user-select:none;-webkit-user-drag:none}
 .stage img.turn{animation:turn .35s ease}
 @keyframes turn{from{opacity:.2;transform:translateX(var(--dx,30px)) rotateY(var(--ry,-8deg))}}
@@ -309,6 +316,54 @@ body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !import
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function byId(id) { for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i]; return null; }
 
+  // ── 오늘의 공부 기록 (터치 퀘스트 📚 카드가 같은 기록을 읽음) ──
+  // 한 장을 3초 넘게 보면 '읽은 장'. 짧은 책(15장 이하)은 오늘 모든 장을 읽으면 1개, 긴 책은 10장마다 1개.
+  var STUDY_KEY = 'secretlib.study', STUDY_DWELL_MS = 3000, SHORT_MAX = 15, LONG_UNIT = 10, STUDY_KEEP_DAYS = 60;
+  var fromQuest = /[?&]quest=1/.test(location.search), studyTimer = null;
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function loadStudy() {
+    try { var s = JSON.parse(localStorage.getItem(STUDY_KEY)); if (s && s.days) return s; } catch (e) {}
+    return { v: 1, days: {} };
+  }
+  function saveStudy(s) {
+    var keys = Object.keys(s.days).sort();
+    while (keys.length > STUDY_KEEP_DAYS) delete s.days[keys.shift()];
+    try { localStorage.setItem(STUDY_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function unitsFor(b, pages) {
+    return b.pages <= SHORT_MAX ? (pages.length >= b.pages ? 1 : 0) : Math.floor(pages.length / LONG_UNIT);
+  }
+  function dayUnits(day) {
+    return Object.keys(day || {}).reduce(function (a, k) { return a + (day[k].u || 0); }, 0);
+  }
+  function markStudied(b, p) {
+    var s = loadStudy(), d = today();
+    var day = s.days[d] || (s.days[d] = {});
+    var rec = day[b.id] || (day[b.id] = { p: [], u: 0 });
+    if (rec.p.indexOf(p) >= 0) return;
+    rec.p.push(p);
+    var u = unitsFor(b, rec.p), gained = u > rec.u;
+    rec.u = u;
+    saveStudy(s);
+    if (gained) studyToast(dayUnits(day));
+  }
+  function armStudy() {
+    clearTimeout(studyTimer);
+    var b = cur, p = page;
+    studyTimer = setTimeout(function () { if (cur === b && page === p) markStudied(b, p); }, STUDY_DWELL_MS);
+  }
+  function studyToast(n) {
+    var el = document.getElementById('stoast');
+    if (!el) { el = document.createElement('div'); el.id = 'stoast'; document.body.appendChild(el); }
+    el.innerHTML = '📚 오늘의 공부 <b>' + n + '개</b> 완료!' +
+      (fromQuest ? ' <a href="../touch-quest/">퀘스트로 ›</a>' : '');
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 4500);
+  }
+
   // ── 머리 숫자 ──
   function renderHead() {
     var pages = BOOKS.reduce(function (a, b) { return a + b.pages; }, 0);
@@ -440,6 +495,8 @@ body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !import
     cur = b;
     var pos = state.pos[b.id];
     page = (!state.read[b.id] && pos && pos < b.pages) ? pos : 1;
+    // 퀘스트에서 온 짧은 책은 처음부터 (오늘 전부 읽어야 1개라서)
+    if (fromQuest && b.pages <= SHORT_MAX) page = 1;
     document.getElementById('rtitle').textContent = b.title;
     setZoom(false);
     reader.classList.add('on');
@@ -463,6 +520,7 @@ body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !import
     img.src = src(b, page);
     stageEl.scrollTop = 0; stageEl.scrollLeft = 0;
     updateZbar();
+    armStudy();
     img.alt = b.title + ' ' + page + '장';
     img.classList.add('turn');
     document.getElementById('rnum').textContent = page + ' / ' + b.pages;

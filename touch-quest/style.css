@@ -82,6 +82,45 @@ button { font: inherit; cursor:pointer; color: inherit; }
 .touch.pop { animation: pop .35s ease-out; }
 @keyframes pop { 50% { transform: scale(1.08); } }
 
+/* 오늘 해야 할 일 */
+.todo { background: linear-gradient(180deg,#1b2048,var(--card)); }
+.todo-list { list-style:none; margin: 4px 0 0; padding:0; display:grid; gap: 10px; }
+.todo-row { width:100%; display:flex; align-items:center; gap: 12px; text-align:left; padding: 12px 12px 12px 14px; min-height: 68px;
+  border-radius: 16px; border:1px solid var(--line); background: var(--card2); transition: transform .08s; }
+.todo-row:active { transform: scale(.98); }
+.todo-row .ti { font-size: 28px; flex:none; }
+.todo-row .tt { flex:1; min-width:0; display:flex; flex-direction:column; gap: 2px; }
+.todo-row .tt b { font-size: 17px; }
+.todo-row .tt small { color: var(--muted); font-size: 13px; }
+.tbar { display:block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow:hidden; margin-top: 4px; }
+.tbar i { display:block; height:100%; border-radius: 3px; background: linear-gradient(90deg,#2fbf71,#6ef0a8); transition: width .5s; }
+.todo-row .tn { font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+.todo-row .go { color: var(--muted); font-size: 24px; }
+.todo-row.ok { border-color: #8a6a1a; background: #2a2410; }
+.todo-row.ok .tbar i { background: linear-gradient(90deg,#e0a32a,#ffe38a); }
+.todo-row.ok .tt small { color: #ffe08a; font-weight: 700; }
+.card.flash { animation: flash 1.2s ease-out 1; }
+@keyframes flash { 0%,40% { box-shadow: 0 0 0 3px var(--gold), 0 0 30px rgba(255,209,102,.45); } 100% { box-shadow: none; } }
+#touchCard, #studyCard { scroll-margin-top: 12px; }
+
+/* 오늘의 공부 */
+.gauge.study { height: 14px; }
+.gauge.study i { background: linear-gradient(90deg,#7a5cff,#b9a6ff); }
+.gauge.study.done i { background: linear-gradient(90deg,#e0a32a,#ffe38a); }
+.book-list { list-style:none; margin: 0 0 4px; padding:0; display:grid; gap: 8px; }
+.book-row { display:flex; align-items:center; gap: 12px; padding: 8px 10px; border-radius: 14px; border:1px solid var(--line);
+  background: var(--card2); color: var(--text); text-decoration:none; min-height: 72px; }
+.book-row img { width: 44px; height: 60px; object-fit: cover; border-radius: 6px; flex:none; background:#0003; }
+.book-row .bt { flex:1; min-width:0; display:flex; flex-direction:column; }
+.book-row .bt b { font-size: 15px; line-height: 1.35; overflow:hidden; text-overflow: ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.book-row .bt small { color: var(--muted); font-size: 12px; }
+.book-row .bt em { font-style: normal; font-size: 12px; color: #b9a6ff; font-weight: 700; }
+.book-row .go { color: var(--muted); font-size: 22px; }
+.book-row.ok { border-color: #8a6a1a; }
+.book-row.ok .go, .book-row.ok .bt em { color: var(--gold); }
+.lib-link { display:block; text-align:center; text-decoration:none; padding-top: 12px; color: var(--text); }
+.day .sd { display:block; font-style:normal; font-size: 12px; height: 16px; line-height: 16px; }
+
 /* 이번 주 */
 .week { display:grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 5px; }
 .day { text-align:center; border:1px solid var(--line); border-radius: 10px; padding: 6px 0; font-size: 13px; color: var(--muted); }
