@@ -363,6 +363,11 @@ body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .copybox{font-size:13px;min-height:140px}
 .sheet .box.wide{max-width:580px}
 #lvCanvas{width:100%;height:auto;border-radius:10px;background:var(--line);display:block;box-shadow:0 2px 4px rgba(60,35,15,.12),0 20px 40px -16px rgba(60,35,15,.45)}
+.leafwrap{margin:0 0 26px}
+.leafwrap h3{font-family:var(--f-head);font-size:19px;margin:0 0 4px}
+.leafwrap .hint{margin:0 0 14px}
+.libitem.leaf .mat{background:linear-gradient(160deg,#DCE3EE,#C9D3E2)}
+.libitem.leaf span.new{color:#fff;background:#C8102E}
 .lvstage{border-radius:18px;padding:14px;background:linear-gradient(160deg,#EADBC6,#E2CDB2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 #lvTitle{font-family:var(--f-head);font-size:18px}
 #sheetTitle{font-family:var(--f-head);font-size:18px}
@@ -586,6 +591,11 @@ a.sendbtn{text-decoration:none}
       <h2>상품 안내 자료를<br>꺼내 쓰는 서재예요</h2>
       <p>올려 둔 이미지를 누르면 아래에 내 이름과 전화번호 띠를 붙여 바로 저장하거나 보낼 수 있어요.</p>
     </div>
+    <div class="leafwrap" id="leafWrap" hidden>
+      <h3>고객 리플렛 <span id="leafCount" class="hint"></span></h3>
+      <p class="hint">A4 양면 안내지예요. 누르면 뒷면 '담당·연락처' 칸에 내 이름과 전화번호가 들어가요. 그대로 저장·인쇄하거나 카톡으로 보내세요.</p>
+      <div class="libgrid" id="leafGrid"></div>
+    </div>
     <details class="step libup" id="libUpload" style="margin:0 0 18px">
       <summary>자료 올리기</summary>
       <p class="hint">상품 안내·보상 사례 같은 이미지를 올려 두면, 고를 때 아래에 내 이름·전화번호 띠를 붙여 저장하거나 보낼 수 있어요. 이미지 내용은 가리지 않아요.</p>
@@ -632,13 +642,15 @@ a.sendbtn{text-decoration:none}
     <div class="row" style="justify-content:space-between"><strong id="lvTitle"></strong><button class="btn small" id="lvClose">닫기</button></div>
     <div class="lvstage"><canvas id="lvCanvas" aria-label="내 이름·전화번호를 붙인 자료 미리보기"></canvas></div>
     <div>
-      <div class="hint" style="margin-bottom:6px">내 이름·전화번호 띠</div>
+      <div class="hint" style="margin-bottom:6px" id="lvPosLabel">내 이름·전화번호 띠</div>
       <div class="chips" id="lvPos"></div>
       <div class="chips" id="lvColor" style="margin-top:6px"></div>
     </div>
     <div class="actions">
       <button class="btn primary" id="lvSave">사진 저장</button>
       <button class="btn" id="lvCopy">보낼 문구 복사</button>
+      <button class="btn" id="lvShare" hidden>카톡·문자로 보내기</button>
+      <button class="btn" id="lvPrint" hidden>인쇄하기</button>
       <button class="btn" id="lvEdit">제목·분류 고치기</button>
     </div>
     <div id="lvEditBox" class="step" hidden>
@@ -647,7 +659,7 @@ a.sendbtn{text-decoration:none}
       <div class="field"><label for="lvG">찾을 때 쓸 낱말</label><input type="text" id="lvG"></div>
       <div class="row"><button class="btn primary small" id="lvEditSave">저장</button><button class="btn small" id="lvDel">이 자료 지우기</button></div>
     </div>
-    <p class="hint">출력하려면 '사진 저장'으로 받은 뒤 휴대폰·PC의 사진 앱에서 인쇄하세요.</p>
+    <p class="hint" id="lvFootHint">출력하려면 '사진 저장'으로 받은 뒤 휴대폰·PC의 사진 앱에서 인쇄하세요.</p>
   </div>
 </div>
 <div class="sheet" id="custSheet" hidden>
@@ -1941,10 +1953,10 @@ async function uploadLib(){
   if (ok){ $("libUpStatus").textContent = `${ok}장 올렸어요.`; $("lFiles").value = ""; $("lTitle").value = ""; toast(`자료 ${ok}장을 올렸어요.`); }
 }
 $("btnLibUp").onclick = uploadLib;
-$("lq").addEventListener("input", renderLib);
+$("lq").addEventListener("input", () => { renderLib(); renderLeaflets(); });
 
 function openLib(i){
-  lv.item = i; lv.img = null; $("lvTitle").textContent = String(i.title||"");
+  lv.item = i; lv.img = null; leafMode(false); $("lvTitle").textContent = String(i.title||"");
   $("lvEditBox").hidden = true; buildLvChips(); $("libSheet").hidden = false;
   const img = new Image();
   img.onload = () => { if (lv.item === i){ lv.img = img; drawLib(); } };
@@ -1954,6 +1966,11 @@ function openLib(i){
 }
 function buildLvChips(){
   const p = $("lvPos"); p.textContent = "";
+  if (lv.item && lv.item.leaf){
+    $("lvColor").textContent = "";
+    [[0,"앞면"],[1,"뒷면 (내 이름·번호)"]].forEach(([n,label]) => p.appendChild(chip(label, lv.page===n, () => { lv.page = n; buildLvChips(); drawLib(); })));
+    return;
+  }
   LV_POS.forEach(o => p.appendChild(chip(o.label, lv.pos===o.id, () => { lv.pos = o.id; buildLvChips(); drawLib(); })));
   const c = $("lvColor"); c.textContent = "";
   if (lv.pos === "none") return;
@@ -1961,6 +1978,7 @@ function buildLvChips(){
 }
 // 원본 이미지는 그대로 두고, 위나 아래에 이름·번호 띠를 덧붙임
 function drawLib(){
+  if (lv.item && lv.item.leaf){ paintLeafPage($("lvCanvas"), lv.page); return; }
   const img = lv.img; if (!img) return;
   const c = $("lvCanvas"), x = c.getContext("2d");
   const W2 = Math.min(img.naturalWidth, 2000), s = W2 / img.naturalWidth, H2 = Math.round(img.naturalHeight * s);
@@ -1993,6 +2011,17 @@ function fitFontOn(x, text, w, size, maxW, min){
 }
 $("lvClose").onclick = () => { $("libSheet").hidden = true; lv.item = null; };
 $("lvSave").onclick = async () => {
+  if (lv.item && lv.item.leaf){
+    if (!profile.name && !profile.phone) toast("'내 정보'에 이름·번호를 넣으면 연락칸에 들어가요.");
+    const blobs = await leafBlobs(); if (!blobs){ toast("아직 불러오는 중이에요."); return; }
+    const dl = await downloadsP;
+    if (dl){ try { for (const [n,b] of blobs.entries()) await dl.save({filename:leafName(n), data:b}); toast("앞·뒷면 사진을 저장했어요."); return; }
+      catch(e){ if (e && e.code==="declined") return; } }
+    if (!hasClaude){ blobs.forEach((b, n) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = leafName(n); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); });
+      toast("앞·뒷면 사진 2장을 저장했어요."); return; }
+    showSheet("사진 저장", "지금 보이는 면이에요. 길게 눌러 저장하고, 위에서 다른 면을 골라 한 번 더 저장하세요.", {img: $("lvCanvas").toDataURL("image/png")});
+    return;
+  }
   if (!lv.img){ toast("아직 불러오는 중이에요."); return; }
   if (lv.pos !== "none" && !profile.name && !profile.phone) toast("'내 정보'에 이름·번호를 넣으면 띠가 생겨요.");
   const c = $("lvCanvas");
@@ -2008,6 +2037,7 @@ $("lvSave").onclick = async () => {
   showSheet("사진 저장", "사진을 길게 눌러 '이미지 저장'을 고르세요. PC에서는 오른쪽 클릭 → 이미지를 다른 이름으로 저장.", {img:url});
 };
 $("lvCopy").onclick = () => {
+  if (lv.item && lv.item.leaf){ copyText(leafText(), "보낼 문구를 복사했어요. 사진 2장과 함께 보내세요."); return; }
   const t = String(lv.item ? lv.item.title : "");
   copyText(`${t} 자료 보내드려요.\n궁금한 점 있으면 편하게 물어보세요.${signature(true)}`, "보낼 문구를 복사했어요. 사진과 함께 보내세요.");
 };
@@ -2031,6 +2061,103 @@ $("lvDel").onclick = async () => {
     if (assetsNs) await assetsNs.delete(i.assetId).catch(()=>{});
     $("libSheet").hidden = true; lv.item = null; toast("지웠어요.");
   } catch { toast("지우지 못했어요. 다시 눌러 주세요."); }
+};
+
+/* ---------- 고객 리플렛: 리플렛팀이 만든 A4 양면 안내지 + 뒷면 연락칸에 내 이름·번호 ---------- */
+// leaflets/leaflets.json = [{id,title,date,pages:[앞면jpg,뒷면jpg],slots:[{page,x,y,w,h} 담당, 연락처]}] (리플렛팀\tools\to_mailbox.py가 만듦)
+let leaflets = [];
+async function loadLeaflets(){
+  try { const r = await fetch("leaflets/leaflets.json", {cache:"no-cache"}); if (r.ok){ const j = await r.json(); if (Array.isArray(j)) leaflets = j; } } catch {}
+  renderLeaflets();
+}
+function renderLeaflets(){
+  const q = $("lq").value.trim().toLowerCase();
+  const list = leaflets.filter(l => !q || [l.title, "리플렛", l.date].join(" ").toLowerCase().includes(q));
+  $("leafWrap").hidden = !list.length;
+  $("leafCount").textContent = leaflets.length ? `${leaflets.length}개` : "";
+  const g = $("leafGrid"); g.textContent = "";
+  const newest = leaflets.length ? leaflets[0].date : "";
+  list.forEach((l, k) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "libitem leaf"; b.style.setProperty("--i", Math.min(k, 12));
+    const mat = document.createElement("div"); mat.className = "mat";
+    const img = document.createElement("img"); img.alt = ""; img.loading = "lazy"; img.src = String(l.pages && l.pages[0] || "");
+    mat.appendChild(img);
+    const t = document.createElement("b"); t.textContent = String(l.title || "리플렛");
+    const c = document.createElement("span"); c.textContent = l.date === newest ? "새 리플렛 · 양면" : `${String(l.date||"").slice(5).replace("-","/")} · 양면`;
+    if (l.date === newest) c.className = "new";
+    b.append(mat, t, c); b.onclick = () => openLeaf(l);
+    g.appendChild(b);
+  });
+}
+function leafMode(on){
+  ["lvShare","lvPrint"].forEach(id => $(id).hidden = !on);
+  $("lvEdit").hidden = on; $("lvEditBox").hidden = true;
+  $("lvPosLabel").textContent = on ? "볼 면 (이름·번호는 뒷면 연락칸에 들어가요)" : "내 이름·전화번호 띠";
+  $("lvSave").textContent = on ? "앞·뒷면 사진 저장" : "사진 저장";
+  $("lvFootHint").textContent = on ? "인쇄는 A4 양면(짧은 쪽 넘기기)으로 하세요. 저장한 사진은 휴대폰·PC 사진 앱에서도 인쇄할 수 있어요."
+    : "출력하려면 '사진 저장'으로 받은 뒤 휴대폰·PC의 사진 앱에서 인쇄하세요.";
+}
+function openLeaf(l){
+  lv.item = { title: String(l.title||"리플렛"), leaf: l }; lv.imgs = [null, null]; lv.img = null; lv.page = 1;
+  $("lvTitle").textContent = lv.item.title; leafMode(true); buildLvChips(); $("libSheet").hidden = false;
+  const c = $("lvCanvas"); c.width = 1240; c.height = 1754; c.getContext("2d").clearRect(0,0,1240,1754);
+  (l.pages||[]).slice(0,2).forEach((src, n) => {
+    const img = new Image();
+    img.onload = () => { if (lv.item && lv.item.leaf === l){ lv.imgs[n] = img; if (n === lv.page) drawLib(); } };
+    img.onerror = () => toast("리플렛 그림을 불러오지 못했어요.");
+    img.src = String(src);
+  });
+}
+// 한 면을 그리고, 그 면에 연락칸이 있으면 밑줄 위에 이름·번호를 써 넣음
+function paintLeafPage(c, n){
+  const img = lv.imgs[n]; if (!img) return false;
+  const W = img.naturalWidth, H = img.naturalHeight, x = c.getContext("2d");
+  c.width = W; c.height = H; x.drawImage(img, 0, 0, W, H);
+  const slots = (lv.item.leaf.slots||[]).filter(s => s.page === n);
+  const who = [profile.org, profile.name].filter(Boolean).join(" ");
+  const vals = [ [who, profile.name], [profile.phone, profile.phone] ];
+  x.textBaseline = "alphabetic"; x.textAlign = "left"; x.fillStyle = "#14213D";
+  slots.forEach((s, k) => {
+    const [full, short] = vals[(lv.item.leaf.slots||[]).indexOf(s)] || vals[k] || [];
+    if (!full && !short) return;
+    const sx = s.x*W + W*0.004, sw = s.w*W - W*0.008, sy = (s.y + s.h)*H - H*0.0035, size = Math.round(s.h*H*0.82);
+    // 소속까지 넣으면 글씨가 너무 작아질 땐 이름만
+    let text = full, f = fitFontOn(x, full, 800, size, sw, Math.round(size*0.78));
+    x.font = f; if ((!full || x.measureText(full).width > sw) && short){ text = short; f = fitFontOn(x, short, 800, size, sw, 10); }
+    x.font = f; x.fillText(text, sx, sy);
+  });
+  return true;
+}
+async function leafBlobs(){
+  const out = [];
+  for (const n of [0,1]){
+    const c = document.createElement("canvas");
+    if (!paintLeafPage(c, n)) return null;
+    out.push(await new Promise(r => c.toBlob(r, "image/png")));
+  }
+  return out;
+}
+const leafName = n => `${lv.item.title.replace(/[\\/:*?"<>|]/g,"")}_${n ? "뒷면" : "앞면"}${profile.name ? "_"+profile.name : ""}.png`;
+function leafText(){ return `${lv.item.title} 안내지 보내드려요. 앞·뒤 두 장이에요.\n궁금한 점 있으면 편하게 물어보세요.${signature(true)}`; }
+$("lvShare").onclick = async () => {
+  if (!lv.imgs[0] || !lv.imgs[1]){ toast("아직 불러오는 중이에요."); return; }
+  if (!profile.name && !profile.phone) toast("'내 정보'에 이름·번호를 넣으면 연락칸에 들어가요.");
+  const blobs = await leafBlobs(); if (!blobs){ toast("아직 불러오는 중이에요."); return; }
+  const files = blobs.map((b, n) => new File([b], leafName(n), {type:"image/png"}));
+  try { await navigator.clipboard.writeText(leafText()); } catch {}
+  try {
+    if (navigator.canShare && navigator.canShare({files})){ await navigator.share({files, text: leafText()}); return; }
+  } catch(e){ if (e && e.name === "AbortError") return; }
+  toast("이 화면에선 바로 보내기가 안 돼요. 사진 저장 후 카톡에서 보내세요. (문구는 복사해 뒀어요)");
+};
+$("lvPrint").onclick = async () => {
+  if (!lv.imgs[0] || !lv.imgs[1]){ toast("아직 불러오는 중이에요."); return; }
+  const urls = [];
+  for (const n of [0,1]){ const c = document.createElement("canvas"); paintLeafPage(c, n); urls.push(c.toDataURL("image/jpeg", .92)); }
+  let w = null; try { w = window.open("", "_blank"); } catch {}
+  if (!w){ toast("인쇄 창을 열 수 없어요. '앞·뒷면 사진 저장' 후 인쇄해 주세요."); return; }
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>${lv.item.title.replace(/[<&]/g,"")}</title><style>@page{size:A4;margin:0}html,body{margin:0}img{width:210mm;height:297mm;display:block;break-after:page}</style>${urls.map(u=>`<img src="${u}">`).join("")}<script>window.onload=()=>setTimeout(()=>print(),300)<\/script>`);
+  w.document.close();
 };
 
 /* ---------- 탭 ---------- */
@@ -2788,7 +2915,7 @@ $("btnSendMany").onclick = () => openMs({ fromCard: true });
 /* ---------- 시작 ---------- */
 renderCust();
 buildRel(); buildSits(); buildTones(); buildLayouts(); buildFinish(); buildFonts(); buildKickers(); buildEvents(); bindInputs(); refreshOptions(true);
-renderIssues(); renderBox(); renderLib(); updateContactHint(); loadBackgrounds(); render();
+renderIssues(); renderBox(); renderLib(); loadLeaflets(); updateContactHint(); loadBackgrounds(); render();
 if (document.fonts && document.fonts.load){
   Promise.all(['400 90px "Gowun Dodum"','400 90px "Jua"','800 90px "Nanum Myeongjo"','700 90px "Gowun Batang"',
     '400 40px "Noto Sans KR"','500 40px "Noto Sans KR"','700 40px "Noto Sans KR"'].map(f => document.fonts.load(f)))
