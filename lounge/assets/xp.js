@@ -1,7 +1,7 @@
 /* 하루 한 번 접속 경험치 — 입장하면 메달 위로 "+EXP"가 팡팡팡 터지는 연출
-   레벨: 최대 100, 올라갈수록 많이 — Lv.L→L+1에 25 + ⌊1.5×(L-1)⌋ EXP (Lv.1→2 25, Lv.99→100 172, 합계 약 9,700 ≈ 꾸준히 하면 6개월). */
+   레벨: 최대 100, 올라갈수록 많이 — Lv.L→L+1에 80 + ⌊0.4×(L-1)⌋ EXP (Lv.1→2 80 — 고객 한 명(+70)만으로는 안 오름, Lv.99→100 119, 합계 9,821 ≈ 꾸준히 하면 6개월). */
 (function () {
-  const MAX = 100, needOf = (L) => 25 + Math.floor(1.5 * (L - 1));
+  const MAX = 100, needOf = (L) => 80 + Math.floor(0.4 * (L - 1));
   // 경험치 규칙 (서버 Code.gs의 XP_RULES와 같게 유지)
   const XP_RULES = { customer: 50, complete: 20, custPerDay: 10, step: [0, 15, 10, 25, 20, 10], good: 5 };
   const kstDay = (t) => new Date(Number(t) + 9 * 36e5).toISOString().slice(0, 10);
