@@ -134,8 +134,8 @@
     <section>
       ${window.XP && me.id ? (() => { const xp = me.xp || 0, lv = TC.levelOf(xp), t = TC.tierOf(lv); return `
       <a class="lv-strip reveal" href="levels.html" aria-label="내 멤버십 레벨">${TC.medal(lv, 64, { lite: true })}
-        <span class="lv-txt"><span class="lv-k">${t.en} Membership</span><b>${t.name} Lv.${lv}</b><span class="lv-bar"><i style="width:${TC.progressOf(xp) * 100}%"></i></span><span class="lv-n">${xp} EXP · 다음 레벨까지 ${lv >= 50 ? 0 : TC.XP_PER_LEVEL - (xp % TC.XP_PER_LEVEL)}</span></span></a>
-      ${lv < 50 ? (() => { const need = TC.XP_PER_LEVEL - (xp % TC.XP_PER_LEVEL), per = TC.XP_RULES.customer + TC.XP_RULES.complete, k = Math.max(1, Math.ceil(need / per)); return `
+        <span class="lv-txt"><span class="lv-k">${t.en} Membership</span><b>${t.name} Lv.${lv}</b><span class="lv-bar"><i style="width:${TC.progressOf(xp) * 100}%"></i></span><span class="lv-n">${xp} EXP · ${lv >= TC.LEVEL_MAX ? '최고 레벨' : '다음 레벨까지 ' + TC.levelInfo(xp).left}</span></span></a>
+      ${lv < TC.LEVEL_MAX ? (() => { const need = TC.levelInfo(xp).left, per = TC.XP_RULES.customer + TC.XP_RULES.complete, k = Math.max(1, Math.ceil(need / per)); return `
       <a class="tempt tempt-home reveal" href="#/add"><span class="tempt-big">+<b>${per}</b><small>EXP</small></span>
         <span class="tempt-txt"><b>고객 ${k}명만 등록하면 Lv.${lv + 1}!</b><span class="small">이관고객 한 분 = 최대 +${per} EXP · 지금 바로 모시기</span></span>${ic('solar:arrow-right-linear', 'class="tempt-go"')}</a>`; })() : ''}`; })() : ''}
       <div class="eyebrow reveal">${fmtDate(new Date())} · Concierge</div>

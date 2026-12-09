@@ -1,7 +1,7 @@
 /* 하루 한 번 접속 경험치 — 입장하면 메달 위로 "+EXP"가 팡팡팡 터지는 연출
-   레벨 계산은 임시(100 EXP마다 1레벨). 규칙이 정해지면 TC.levelOf만 바꾸면 됨. */
+   레벨: 최대 100, 올라갈수록 많이 — Lv.L→L+1에 50 + 5×(L-1) EXP (Lv.1→2 50, Lv.99→100 540, 합계 29,205). */
 (function () {
-  const PER = 100;
+  const MAX = 100, needOf = (L) => 50 + 5 * (L - 1);
   // 경험치 규칙 (서버 Code.gs의 XP_RULES와 같게 유지)
   const XP_RULES = { customer: 50, complete: 20, custPerDay: 10, step: [0, 15, 10, 25, 20, 10], good: 5 };
   const kstDay = (t) => new Date(Number(t) + 9 * 36e5).toISOString().slice(0, 10);
@@ -20,8 +20,14 @@
     if (t.result === 'good') g.push({ label: '반갑게 응대 보너스', n: XP_RULES.good });
     return g;
   }
-  const levelOf = (xp) => Math.min(50, 1 + Math.floor((Number(xp) || 0) / PER));
-  const progressOf = (xp) => levelOf(xp) >= 50 ? 1 : ((Number(xp) || 0) % PER) / PER;
+  function levelInfo(xp) {
+    let lv = 1, rest = Math.max(0, Number(xp) || 0);
+    while (lv < MAX && rest >= needOf(lv)) { rest -= needOf(lv); lv++; }
+    const need = lv >= MAX ? 0 : needOf(lv);
+    return { lv, into: rest, need, left: need ? need - rest : 0 };
+  }
+  const levelOf = (xp) => levelInfo(xp).lv;
+  const progressOf = (xp) => { const i = levelInfo(xp); return i.need ? i.into / i.need : 1; };
   const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
   function confetti(host, n = 26) {
@@ -102,6 +108,6 @@
     setTimeout(() => el.remove(), 1900);
   }
 
-  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, XP_PER_LEVEL: PER, XP_RULES, customerAward, touchAward });
+  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, levelInfo, LEVEL_MAX: MAX, XP_RULES, customerAward, touchAward });
   window.XP = { show, pop };
 })();

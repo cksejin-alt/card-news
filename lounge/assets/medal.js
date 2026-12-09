@@ -2,17 +2,17 @@
 (function () {
   const TIERS = [
     { min: 1, key: 'welcome', name: '웰컴', en: 'Welcome', icon: 'solar:key-bold', note: '라운지에 첫발을 들인 분' },
-    { min: 10, key: 'silver', name: '실버', en: 'Silver', icon: 'solar:letter-bold', note: '꾸준히 안부를 전하는 분' },
-    { min: 20, key: 'gold', name: '골드', en: 'Gold', icon: 'solar:star-bold', note: '고객이 먼저 찾는 분' },
-    { min: 30, key: 'platinum', name: '플래티넘', en: 'Platinum', icon: 'mdi:diamond-stone', note: '관계를 단단히 지키는 분' },
-    { min: 40, key: 'black', name: '블랙', en: 'Black', icon: 'solar:crown-minimalistic-bold', note: '라운지의 얼굴' },
-    { min: 50, key: 'prestige', name: '프레스티지', en: 'Prestige', icon: 'solar:crown-bold', note: '단 한 단계 위의 이름' }
+    { min: 20, key: 'silver', name: '실버', en: 'Silver', icon: 'solar:letter-bold', note: '꾸준히 안부를 전하는 분' },
+    { min: 40, key: 'gold', name: '골드', en: 'Gold', icon: 'solar:star-bold', note: '고객이 먼저 찾는 분' },
+    { min: 60, key: 'platinum', name: '플래티넘', en: 'Platinum', icon: 'mdi:diamond-stone', note: '관계를 단단히 지키는 분' },
+    { min: 80, key: 'black', name: '블랙', en: 'Black', icon: 'solar:crown-minimalistic-bold', note: '라운지의 얼굴' },
+    { min: 100, key: 'prestige', name: '프레스티지', en: 'Prestige', icon: 'solar:crown-bold', note: '단 한 단계 위의 이름' }
   ];
   const tierOf = (lv) => TIERS.slice().reverse().find(t => lv >= t.min) || TIERS[0];
   const rank = (t) => TIERS.indexOf(t);
 
   function medal(lv, size = 104, opt = {}) {
-    lv = Math.max(1, Math.min(50, Math.floor(lv) || 1));
+    lv = Math.max(1, Math.min(100, Math.floor(lv) || 1));
     const t = tierOf(lv), r = rank(t);
     const pts = [[6, 10, 0], [86, 16, .9], [12, 82, 1.5], [88, 78, .4], [48, -6, 1.1], [-4, 46, .7]];
     const sparks = pts.slice(0, [2, 3, 4, 4, 5, 6][r]).map(([x, y, d]) => `<i class="m-spark" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');

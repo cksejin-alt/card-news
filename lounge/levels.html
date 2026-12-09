@@ -42,7 +42,7 @@
     <div id="heroMedal"></div>
     <div style="flex:1;min-width:0">
       <div class="eyebrow">My Membership</div>
-      <h2 style="font-size:22px;margin-top:6px">최세진 님 · <span style="color:var(--gold-2)">골드 Lv.24</span></h2>
+      <h2 style="font-size:22px;margin-top:6px">최세진 님 · <span style="color:var(--gold-2)">골드 Lv.48</span></h2>
       <p style="color:var(--ink-2);font-size:14px;margin-top:4px">다음 레벨까지 38% 남았어요</p>
       <div class="bar"><i></i></div>
       <button class="btn btn-gold sm" id="demo" style="margin-top:16px">레벨업 장면 보기</button>
@@ -51,19 +51,19 @@
 
   <div class="name-row"><span id="mini"></span><b>최세진</b><span style="color:var(--mute);font-size:13px">천안본부 · 이름 옆 작은 마크</span></div>
 </main>
-<script src="assets/medal.js?v=18"></script>
+<script src="assets/medal.js?v=21"></script>
 <script>
-  const ranges = ['Lv.1~9', 'Lv.10~19', 'Lv.20~29', 'Lv.30~39', 'Lv.40~49', 'Lv.50'];
-  const show = [5, 10, 20, 30, 40, 50];
+  const ranges = ['Lv.1~19', 'Lv.20~39', 'Lv.40~59', 'Lv.60~79', 'Lv.80~99', 'Lv.100'];
+  const show = [5, 20, 40, 60, 80, 100];
   document.getElementById('grid').innerHTML = TC.TIERS.map((t, i) => `
     <button type="button" class="lv-card ${t.key}" aria-label="${t.name} 레벨업 장면 보기">${TC.medal(show[i], 100)}
       <span class="en">${t.en}</span><b>${t.name}</b><span class="rg">${ranges[i]}</span><span class="nt">${t.note}</span></button>`).join('');
   document.querySelectorAll('.lv-card').forEach(c => c.addEventListener('click', () => TC.medalLevelUp(c.querySelector('.medal'))));
-  document.getElementById('heroMedal').innerHTML = TC.medal(24, 132);
-  document.getElementById('mini').innerHTML = TC.medal(24, 26, { mini: true });
-  let lv = 24;
+  document.getElementById('heroMedal').innerHTML = TC.medal(48, 132);
+  document.getElementById('mini').innerHTML = TC.medal(48, 26, { mini: true });
+  let lv = 48;
   document.getElementById('demo').addEventListener('click', () => {
-    lv = lv >= 50 ? 9 : lv === 29 ? 30 : lv < 29 ? 29 : lv + 1;
+    lv = lv >= 100 ? 19 : [19, 39, 59, 79, 99].includes(lv) ? lv + 1 : Math.min(100, [19, 39, 59, 79, 99].find(x => x > lv));
     const box = document.getElementById('heroMedal');
     box.innerHTML = TC.medal(lv, 132); TC.medalLevelUp(box.querySelector('.medal'));
     const t = TC.tierOf(lv); document.querySelector('.hero h2 span').textContent = `${t.name} Lv.${lv}`;
