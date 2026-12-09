@@ -1,0 +1,75 @@
+/* 하루 한 번 접속 경험치 — 입장하면 메달 위로 "+EXP"가 팡팡팡 터지는 연출
+   레벨 계산은 임시(100 EXP마다 1레벨). 규칙이 정해지면 TC.levelOf만 바꾸면 됨. */
+(function () {
+  const PER = 100;
+  const levelOf = (xp) => Math.min(50, 1 + Math.floor((Number(xp) || 0) / PER));
+  const progressOf = (xp) => levelOf(xp) >= 50 ? 1 : ((Number(xp) || 0) % PER) / PER;
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+  function confetti(host, n = 26) {
+    const cols = ['#FFD86A', '#FFF6D8', '#F0C860', '#FFFFFF', '#E8B4C8', '#BFE6FF'];
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('i'), a = Math.PI * 2 * i / n + Math.random() * .4, r = 90 + Math.random() * 110;
+      d.className = 'xp-bit';
+      d.style.cssText = `--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r - 40}px;--rot:${Math.random() * 720 - 360}deg;background:${cols[i % cols.length]};animation-delay:${Math.random() * .15}s`;
+      host.appendChild(d); setTimeout(() => d.remove(), 1700);
+    }
+  }
+
+  async function show(res, me) {
+    if (!res || res.already || !res.gains?.length) return;
+    const before = res.before || 0, lv0 = levelOf(before);
+    const ov = document.createElement('div');
+    ov.className = 'xp-ov';
+    ov.innerHTML = `
+      <div class="xp-box" role="dialog" aria-label="오늘의 접속 경험치">
+        <div class="xp-eyebrow">Daily Welcome</div>
+        <h2 class="xp-title">${UI.esc(me.name || '')} 님, 오늘도 <em>어서 오세요</em></h2>
+        <div class="xp-stage"><div class="xp-medal">${TC.medal(lv0, 150)}</div><div class="xp-pops"></div></div>
+        <div class="xp-total"><b class="xp-num">+0</b><span>EXP</span></div>
+        <div class="xp-lv"><span class="xp-lvname">${TC.tierOf(lv0).name} Lv.${lv0}</span><span class="xp-now">${before} EXP</span></div>
+        <div class="xp-bar"><i style="width:${progressOf(before) * 100}%"></i></div>
+        <ul class="xp-list"></ul>
+        <button class="btn btn-gold block xp-go" type="button">라운지로 입장</button>
+      </div>`;
+    document.body.appendChild(ov);
+    const $ = (s) => ov.querySelector(s);
+    const close = () => { ov.classList.add('out'); setTimeout(() => ov.remove(), 400); };
+    $('.xp-go').addEventListener('click', close);
+    ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+    requestAnimationFrame(() => ov.classList.add('in'));
+    await wait(650);
+
+    let xp = before, sum = 0;
+    for (const g of res.gains) {   // 팡! 팡! 팡!
+      xp += g.n; sum += g.n;
+      const pop = document.createElement('div');
+      pop.className = 'xp-pop'; pop.innerHTML = `<b>+${g.n}</b><span>${UI.esc(g.label)}</span>`;
+      $('.xp-pops').appendChild(pop); setTimeout(() => pop.remove(), 1500);
+      const m = $('.xp-medal .medal');
+      m.querySelectorAll('.m-burst,.m-wave').forEach(x => { x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); });
+      $('.xp-medal').classList.remove('bump'); void $('.xp-medal').offsetWidth; $('.xp-medal').classList.add('bump');
+      confetti($('.xp-stage'), 18);
+      try { navigator.vibrate?.(18); } catch (e) { /* 진동 없음 */ }
+      $('.xp-num').textContent = '+' + sum;
+      $('.xp-now').textContent = xp + ' EXP';
+      $('.xp-bar i').style.width = (levelOf(xp) > levelOf(xp - g.n) ? 100 : progressOf(xp) * 100) + '%';
+      const li = document.createElement('li'); li.innerHTML = `<span>${UI.esc(g.label)}</span><b>+${g.n}</b>`; $('.xp-list').appendChild(li);
+      await wait(720);
+    }
+    const lv1 = levelOf(xp);
+    if (lv1 > lv0) {   // 레벨업!
+      $('.xp-medal').innerHTML = TC.medal(lv1, 150);
+      TC.medalLevelUp($('.xp-medal .medal'));
+      confetti($('.xp-stage'), 34);
+      $('.xp-lvname').textContent = `${TC.tierOf(lv1).name} Lv.${lv1}`;
+      $('.xp-title').innerHTML = `<em>LEVEL UP!</em> Lv.${lv1} 달성`;
+      ov.classList.add('lvup');
+      await wait(300); $('.xp-bar i').style.width = progressOf(xp) * 100 + '%';
+    }
+    $('.xp-total').classList.add('done');
+  }
+
+  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, XP_PER_LEVEL: PER });
+  window.XP = { show };
+})();

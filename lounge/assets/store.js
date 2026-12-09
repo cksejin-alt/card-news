@@ -68,6 +68,16 @@
     remote: false,
     boot() { return Promise.resolve(); },
     event() { /* 시안: 기록 안 함 */ },
+    checkin() {   // 시안: 이 기기에만 저장
+      const kst = (t) => new Date(t + 9 * 36e5).toISOString().slice(0, 10), today = kst(Date.now()), yest = kst(Date.now() - 864e5);
+      const m = db.me, before = m.xp || 0;
+      if (m.xpDay === today) return Promise.resolve({ already: true, xp: before, gains: [] });
+      const streak = m.xpDay === yest ? (m.streak || 0) + 1 : 1;
+      const gains = [{ label: '오늘의 출석', n: 10 }, { label: `연속 ${streak}일 접속`, n: Math.min(streak, 7) * 2 }, { label: '행운 보너스', n: 1 + Math.floor(Math.random() * 10) }];
+      const xp = before + gains.reduce((a, g) => a + g.n, 0);
+      db.me = { ...m, xp, xpDay: today, streak }; save();
+      return Promise.resolve({ already: false, before, xp, streak, gains });
+    },
     get me() { return db.me; },
     get session() { return db.session; },
     login(branch, name, id) {
@@ -133,7 +143,7 @@
     let loading = false, pending = false;
     const PROFILE = 'tc.me.v1';   // 이름·본부·직급만 저장 (고객정보는 저장 안 함)
     function loadProfile() { try { const p = JSON.parse(localStorage.getItem(PROFILE) || 'null'); return p && p.id ? p : null; } catch (e) { return null; } }
-    function saveProfile(m) { try { if (m) localStorage.setItem(PROFILE, JSON.stringify({ id: m.id, name: m.name, branch: m.branch, role: m.role, title: m.title || '', signName: m.signName || '', phone: m.phone || '' })); else localStorage.removeItem(PROFILE); } catch (e) { /* 저장 불가 */ } }
+    function saveProfile(m) { try { if (m) localStorage.setItem(PROFILE, JSON.stringify({ id: m.id, name: m.name, branch: m.branch, role: m.role, title: m.title || '', signName: m.signName || '', phone: m.phone || '', xp: m.xp || 0, xpDay: m.xpDay || '', streak: m.streak || 0 })); else localStorage.removeItem(PROFILE); } catch (e) { /* 저장 불가 */ } }
     const done = (err) => window.dispatchEvent(new CustomEvent('tc:loaded', { detail: err ? err.message : '' }));
     // 시트가 숫자로 바꿔 0이 빠진 번호(1029851010)를 010-2985-1010 으로 되돌려 보여 줌
     const fixPhone = (o) => o && o.phone ? { ...o, phone: (window.UI?.fmtPhone || (x => x))(/^1\d{9}$/.test(String(o.phone).replace(/\D/g, '')) ? '0' + String(o.phone).replace(/\D/g, '') : o.phone) } : o;
@@ -197,6 +207,11 @@
       setUserStatus(id, status) {
         users = users.map(u => u.id === id ? { ...u, status } : u);
         call('setStatus', { uid: id, status }).then(r => { users = r.users; window.UI?.render?.(); }).catch(e => say(e.message));
+      },
+      async checkin() {   // 하루 한 번 접속 경험치 (서버가 날짜 확인)
+        const r = await call('checkin');
+        if (!r.already) { me = { ...me, xp: r.xp, streak: r.streak, xpDay: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10) }; saveProfile(me); }
+        return r;
       },
       event(name, detail) { if (token) call('event', { name, detail: String(detail || '').slice(0, 100) }).catch(() => {}); },
       reset() { /* 시트 모드에서는 지우지 않음 */ }

@@ -222,10 +222,21 @@
     reveal(app);
     countUp(app);
     V.after?.[r.name]?.(r.args, app);
+    if (r.name !== 'login') setTimeout(daily, 400);
   }
   window.addEventListener('hashchange', render);
   // 뒤에서 받아 온 고객 정보로 화면 다시 그리기 (글 쓰는 중인 화면은 건드리지 않음)
+  // 하루 한 번: 입장하면 경험치 팡팡팡
+  let dailyDone = false;
+  function daily() {
+    if (dailyDone || !Store.session || Store.loading || !Store.checkin || !window.XP) return;
+    const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+    if (Store.me.xpDay === today) return;
+    dailyDone = true;
+    Store.checkin().then(r => { if (r && !r.already) { XP.show(r, Store.me); if (parse().name === 'home') setTimeout(render, 200); } }).catch(() => { dailyDone = false; });
+  }
   window.addEventListener('tc:loaded', (e) => {
+    if (!e.detail) setTimeout(daily, 300);
     if (e.detail) { if (location.hash !== '#/login') location.hash = '#/login'; else render(); setTimeout(() => { const m = document.getElementById('loginMsg'); if (m) { m.hidden = false; m.textContent = e.detail; } }, 50); return; }
     if (['home', 'customers', 'activity', 'admin', 'customer'].includes(parse().name)) render();
   });
