@@ -32,6 +32,8 @@ window.BOOKS = [
     title: '상해·질병 입원치료비', sub: '한눈에 요약 · 2일 입원에 최대 100만원', hook: '지급표·사례·보험료·첫마디까지 7장으로' },
   { id: 'dec2612',    shelf: 'month', date: '2026-12-02', until: '2026-12-31', pages: 6, inner: true, portrait: true,
     title: '12월 신담보·전략담보 특집', sub: '한눈에 요약 · 신담보 무기 7개', hook: '1월이면 오르고 줄어듭니다 · 6장' },
+  { id: 'bibeop4',    shelf: 'care', date: '2026-12-09', pages: 11, inner: true, portrait: true,
+    title: '비법서 4권 · 간병·치매 특집', sub: '레켐비·표적치매약물허가치료비·간병인 지원일당', hook: '치매는 진단 이후가 더 깁니다 · 18회 치료비 2,950만' },
   { id: 'bibeop3',    shelf: 'bh', date: '2026-12-09', pages: 11, inner: true, portrait: true,
     title: '비법서 3권 · 뇌·심장 특집', sub: '통합2대·11대순환계·특순통치, 그리고 1월 변화', hook: '진단은 한 번, 치료는 해마다 · 응급실 3시간 8,520만' },
   { id: 'bibeop2',    shelf: 'cancer', date: '2026-12-09', pages: 24, inner: true, portrait: true,
