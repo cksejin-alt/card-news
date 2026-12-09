@@ -105,6 +105,14 @@
       db.me = { ...db.me, xp }; save();
       if (gains.length) setTimeout(() => window.XP?.pop({ before, xp, gains }, db.me), 400);
     },
+    shares() { return (db.shares || []).slice(); },
+    addShare(s) {   // 스영툴 자료 보냄 (보장 제안서·돈되는 정보·우체통) → 경험치
+      const gains = window.TC?.shareAward ? TC.shareAward(s, db.shares) : [];
+      db.shares = [...(db.shares || []), { id: s.cid + '-' + s.kind + '-' + Date.now(), cid: s.cid, kind: s.kind, at: Date.now() }];
+      const before = db.me.xp || 0, xp = before + gains.reduce((a, g) => a + g.n, 0);
+      db.me = { ...db.me, xp }; save();
+      return Promise.resolve({ before, xp, gains });
+    },
     users() { return db.users.slice(); },
     adminCustomers() {   // 시안: 내 고객만 (담당자 = 나)
       const ts = db.touches;
@@ -136,7 +144,7 @@
     const TOKEN = 'tc.token.v1';
     let token = null;
     try { token = localStorage.getItem(TOKEN); } catch (e) { token = null; }
-    let me = null, customers = [], touches = [], users = [], feed = [];
+    let me = null, customers = [], touches = [], shares = [], users = [], feed = [];
     const say = (msg) => window.UI?.toast?.(msg, 'solar:danger-triangle-linear');
 
     async function call(action, payload = {}) {
@@ -161,7 +169,7 @@
     // 시트가 숫자로 바꿔 0이 빠진 번호(1029851010)를 010-2985-1010 으로 되돌려 보여 줌
     const fixPhone = (o) => o && o.phone ? { ...o, phone: (window.UI?.fmtPhone || (x => x))(/^1\d{9}$/.test(String(o.phone).replace(/\D/g, '')) ? '0' + String(o.phone).replace(/\D/g, '') : o.phone) } : o;
     const fixAll = (d) => d && { ...d, ...(d.customers && { customers: d.customers.map(fixPhone) }), ...(d.users && { users: d.users.map(fixPhone) }), ...(d.me && { me: fixPhone(d.me) }), ...(d.user && { user: fixPhone(d.user) }) };
-    function fill(d) { d = fixAll(d); saveProfile(d.me); me = d.me; customers = d.customers || []; touches = d.touches || []; users = d.users || []; feed = d.feed || []; }
+    function fill(d) { d = fixAll(d); saveProfile(d.me); me = d.me; customers = d.customers || []; touches = d.touches || []; shares = d.shares || []; users = d.users || []; feed = d.feed || []; }
     const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
     return {
@@ -190,7 +198,7 @@
       register(f) { return call('register', f); },
       get me() { return me || { id: '', name: '', branch: '', role: 'fc', phone: '' }; },
       get session() { return me && (token || pending) ? { token } : null; },
-      logout() { call('logout').catch(() => {}); clearToken(); me = null; customers = []; touches = []; users = []; feed = []; },
+      logout() { call('logout').catch(() => {}); clearToken(); me = null; customers = []; touches = []; shares = []; users = []; feed = []; },
       setMe(patch) {
         me = { ...me, ...patch }; saveProfile(me);
         clearTimeout(this._t); this._t = setTimeout(() => call('setMe', patch).catch(e => say(e.message)), 800);
@@ -215,6 +223,14 @@
           if (saved.award?.gains?.length) { me = { ...me, xp: saved.award.xp }; saveProfile(me); window.XP?.pop(saved.award, me); }
         })
           .catch(e => { touches = touches.filter(x => x.id !== tmp.id); say('기록이 저장되지 않았어요: ' + e.message); });
+      },
+      shares() { return shares.slice(); },
+      addShare(s) {   // 서버가 한 달 한 번 규칙으로 경험치를 정함
+        return call('addShare', { s }).then(saved => {
+          shares = [...shares, { id: saved.id, cid: saved.cid, kind: saved.kind, at: saved.at }];
+          if (saved.award?.gains?.length) { me = { ...me, xp: saved.award.xp }; saveProfile(me); }
+          return saved.award || { gains: [] };
+        });
       },
       users() { return users.slice(); },
       feed() { return feed.slice(); },

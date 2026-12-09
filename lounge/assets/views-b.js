@@ -49,6 +49,7 @@
       </div></div>
     </section>
     ${V.momentStrip ? V.momentStrip(c) : ''}
+    ${V.shareStrip ? V.shareStrip(c) : ''}
 
     <section class="section grid-2">
       <div class="card reveal"><h3 style="font-size:17px;margin-bottom:14px">고객 정보</h3>

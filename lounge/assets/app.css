@@ -472,3 +472,19 @@ table.lux tbody tr:last-child td{border-bottom:0}
 .moment-group .chip{position:relative;min-height:40px;padding:0 14px}
 .moment-group .chip iconify-icon{font-size:17px;color:var(--gold-2)}
 .rec-dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* 스영툴 자료 보내고 경험치 (views-share.js) */
+.share-tiles{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.share-tile{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--r-lg);background:var(--glass);box-shadow:0 0 0 1px var(--line) inset;transition:transform .2s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.share-tile:hover{box-shadow:0 0 0 1px var(--line-gold) inset}
+.share-tile:active{transform:scale(.97)}
+.share-tile.big{background:linear-gradient(150deg,rgba(216,184,120,.16),rgba(216,184,120,.04));box-shadow:0 0 0 1px var(--line-gold) inset}
+.share-tile .st-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;font-size:22px;color:var(--gold-2);background:var(--gold-a14)}
+.share-tile .st-tx{display:flex;flex-direction:column;gap:2px}
+.share-tile .st-tx b{font-size:16px;font-weight:600}
+.share-tile .st-tx small{font-size:13px;color:var(--mute);line-height:1.45}
+.share-tile .st-xp{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:700;color:var(--gold-ink);background:linear-gradient(140deg,#F1DFB5,var(--gold))}
+.share-tile .st-xp i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em}
+.share-tile.big .st-xp{font-size:17px}
+.share-tile.done .st-xp{color:var(--sage);background:rgba(156,195,166,.1);box-shadow:0 0 0 1px rgba(156,195,166,.28) inset;font-size:13px;font-weight:600}
+@media (max-width:760px){.share-tiles{grid-template-columns:1fr}.share-tile{flex-direction:row;align-items:center}.share-tile .st-xp{margin:0 0 0 auto;align-self:center;white-space:nowrap}}

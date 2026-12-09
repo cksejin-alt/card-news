@@ -3,7 +3,16 @@
 (function () {
   const MAX = 100, needOf = (L) => 40 + Math.floor(1.2 * (L - 1));
   // 경험치 규칙 (서버 Code.gs의 XP_RULES와 같게 유지)
-  const XP_RULES = { customer: 50, complete: 20, custPerDay: 10, step: [0, 15, 10, 25, 20, 10], good: 5 };
+  const XP_RULES = { customer: 50, complete: 20, custPerDay: 10, step: [0, 15, 10, 25, 20, 10], good: 5,
+    share: { plan: 50, money: 20, postal: 20 } };   // 스영툴 자료 보냄: 같은 고객·같은 자료는 한 달에 한 번
+  const SHARE_NAMES = { plan: '보장 제안서', money: '돈되는 정보', postal: '마음 배달 우체통' };
+  const kstMonth = (t) => kstDay(t).slice(0, 7);
+  // 이번 달에 이 고객에게 이 자료를 이미 보냈는지
+  const sharedThisMonth = (cid, kind, shares) => (shares || []).some(x => x.cid === cid && x.kind === kind && kstMonth(x.at) === kstMonth(Date.now()));
+  function shareAward(s, shares) {
+    if (!XP_RULES.share[s.kind] || sharedThisMonth(s.cid, s.kind, shares)) return [];
+    return [{ label: SHARE_NAMES[s.kind] + ' 보냄', n: XP_RULES.share[s.kind] }];
+  }
   const kstDay = (t) => new Date(Number(t) + 9 * 36e5).toISOString().slice(0, 10);
   // 미리 계산(화면 안내·시안용): 고객 등록
   function customerAward(c, mine) {
@@ -108,6 +117,6 @@
     setTimeout(() => el.remove(), 1900);
   }
 
-  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, levelInfo, LEVEL_MAX: MAX, XP_RULES, customerAward, touchAward });
+  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, levelInfo, LEVEL_MAX: MAX, XP_RULES, customerAward, touchAward, shareAward, sharedThisMonth, SHARE_NAMES });
   window.XP = { show, pop };
 })();
