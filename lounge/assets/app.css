@@ -453,3 +453,13 @@ table.lux tbody tr:last-child td{border-bottom:0}
 .btn-kakao{color:#191600;background:linear-gradient(140deg,#FFF06B,#FEE500 55%,#E8CF00);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 12px 28px -14px rgba(254,229,0,.55)}
 .btn-kakao:hover{box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 16px 36px -12px rgba(254,229,0,.7)}
 .btn-kakao iconify-icon{font-size:18px}
+
+/* 문구 '다른 문구 보기' — 누르면 아이콘이 돌고 문구가 살짝 떠오르며 바뀜 */
+.reroll-row{align-items:center;gap:10px;flex-wrap:wrap}
+.reroll{border-color:var(--line-gold,rgba(216,184,120,.4));color:var(--gold-2,#E9D3A0)}
+.reroll iconify-icon{font-size:17px}
+.reroll.go iconify-icon{animation:reroll-spin .55s var(--ease,cubic-bezier(.2,.8,.2,1))}
+@keyframes reroll-spin{to{transform:rotate(360deg)}}
+.swap .msg,.msg.swap,.bubble.swap{animation:msg-swap .45s var(--ease,cubic-bezier(.2,.8,.2,1))}
+@keyframes msg-swap{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reroll.go iconify-icon,.swap .msg,.msg.swap,.bubble.swap{animation:none}}

@@ -93,10 +93,29 @@
     <div class="eyebrow reveal">Step ${step} of 5</div>
     <h1 class="hero-title reveal">${title}</h1><p class="lead reveal">${sub}</p>`;
 
+  /* 문구 서랍(TC_MSGS, msgs.js) — 섞어 두고 '다른 문구' 누를 때마다 다음 것을 꺼냄 (한 바퀴 돌기 전엔 안 겹침) */
+  const MSGS = () => window.TC_MSGS || {};
+  const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const deck = (pool, fallback) => {
+    const list = shuffle((Array.isArray(pool) && pool.length ? pool : [fallback]).filter(Boolean));
+    return { list, at: 0, get text() { return this.list[this.at % this.list.length] || ''; }, next() { this.at++; } };
+  };
+  const cur = (m) => m.d ? m.d.text : m.text;
+  const poolSize = (texts) => texts.reduce((n, m) => n + (m.d ? m.d.list.length : 1), 0);
+  const seasonOf = (d = new Date()) => ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][d.getMonth()];
+  const S1 = ['formal', 'light', 'warm', 'review'];
+  const step1Texts = (band, k) => ((k.sms || {})[band] || []).map((m, i) => ({ title: m.title, d: deck(MSGS().step1?.[band]?.[S1[i]], m.text) }));
+  const rerollBtn = (id = 'reroll') => `<button type="button" class="btn btn-ghost sm plain reroll" id="${id}">${ic('solar:refresh-linear')} 다른 문구 보기</button>`;
+  const spin = (btn, box) => {
+    btn?.classList.remove('go'); void btn?.offsetWidth; btn?.classList.add('go');
+    box?.classList.remove('swap'); void box?.offsetWidth; box?.classList.add('swap');
+  };
+
   const msgBlock = (texts, c, me) => `
     <div class="bento mt-24">
-      <div class="span-7 stack gap-12" id="msgList">${texts.map((m, i) => `
-        <div class="msg-card reveal ${i === 0 ? 'sel' : ''}" data-i="${i}"><div class="label"><span>${esc(m.title)}</span><span class="check">${ic('solar:check-read-linear')}</span></div><div class="msg">${esc(TC.fill(m.text, c, me))}</div></div>`).join('')}</div>
+      <div class="span-7 stack gap-12" id="msgList">
+        <div class="row between reroll-row"><span class="small muted">문구 <b class="gold">${poolSize(texts)}</b>개 준비 · 누를 때마다 새 문구</span>${rerollBtn()}</div>${texts.map((m, i) => `
+        <div class="msg-card reveal ${i === 0 ? 'sel' : ''}" data-i="${i}"><div class="label"><span>${esc(m.title)}</span><span class="check">${ic('solar:check-read-linear')}</span></div><div class="msg">${esc(TC.fill(cur(m), c, me))}</div></div>`).join('')}</div>
       <div class="span-5 reveal"><div style="position:sticky;top:100px" class="stack gap-16">
         <div class="phone-preview"><div class="screen"><div class="to">받는 사람 · ${esc(c.name)} ${esc(c.phone || '')}</div><div class="bubble" id="bubble"></div></div></div>
         <textarea class="input" id="msgEdit" aria-label="보낼 문구 고치기"></textarea>
@@ -108,9 +127,15 @@
   function bindMsg(root, c, texts, extra = () => '') {
     const me = Store.me;
     let i = 0;
-    const set = () => { const t = TC.fill(texts[i].text, c, me) + extra(); $('#msgEdit', root).value = t; sync(); };
+    const set = () => { const t = TC.fill(cur(texts[i]), c, me) + extra(); $('#msgEdit', root).value = t; sync(); };
     const sync = () => { const v = $('#msgEdit', root).value; $('#bubble', root).textContent = v; $('#sendMsg', root).href = smsHref(c.phone, v); };
+    const paint = () => $$('#msgList .msg-card', root).forEach((card, j) => { card.querySelector('.msg').textContent = TC.fill(cur(texts[j]), c, me); });
+    $('#reroll', root)?.addEventListener('click', e => {
+      texts.forEach(m => m.d?.next()); paint(); set();
+      spin(e.currentTarget, $('#msgList', root)); $('#bubble', root).classList.remove('swap'); void $('#bubble', root).offsetWidth; $('#bubble', root).classList.add('swap');
+    });
     $('#msgList', root).addEventListener('click', e => { const card = e.target.closest('.msg-card'); if (!card) return; i = +card.dataset.i; $$('#msgList .msg-card', root).forEach(x => x.classList.toggle('sel', x === card)); set(); });
+    paint();
     $('#msgEdit', root).addEventListener('input', sync);
     $('#copyMsg', root).addEventListener('click', () => copy($('#msgEdit', root).value));
     $('#kakaoMsg', root).addEventListener('click', () => UI.kakao($('#msgEdit', root).value));
@@ -118,9 +143,24 @@
     return set;
   }
 
+  // 4·5단계 문구 한 장: '다른 문구 보기'로 바꾸면 카톡·복사·문자 버튼도 같이 바뀜
+  function bindOne(root, c, pool, fallback) {
+    const box = $('#oneMsg', root); if (!box) return;
+    const d = deck(pool, fallback), core = box.closest('.core');
+    const paint = () => {
+      const t = TC.fill(d.text, c, Store.me);
+      box.textContent = t;
+      core.querySelectorAll('[data-kakao]').forEach(b => { b.dataset.kakao = t; });
+      core.querySelectorAll('[data-copy]').forEach(b => { b.dataset.copy = t; });
+      core.querySelectorAll('[data-sms]').forEach(a => { a.href = smsHref(c.phone, t); });
+    };
+    paint();
+    $('#reroll1', root)?.addEventListener('click', e => { d.next(); paint(); spin(e.currentTarget, box); });
+  }
+
   // 2단계 문자: 1차가 통화였으면 '감사' 먼저, 아니면 '다시 인사' 먼저
-  function followTexts(prev) {
-    const all = TC.FOLLOW.texts || [];
+  function followTexts(prev, band) {
+    const all = (TC.FOLLOW.texts || []).map(t => ({ ...t, d: deck(MSGS().step2?.[band]?.[t.key], t.text) }));
     const first = prev?.method === 'call' && prev?.result !== 'miss' ? 'thanks' : 'again';
     return [...all.filter(t => t.key === first), ...all.filter(t => t.key !== first)];
   }
@@ -135,8 +175,8 @@
       return head(c, 1, title, `라운지 분석: 이 고객은 <b class="gold">${TC.METHODS[rec].label}</b>로 시작하는 게 좋아요. ${esc(a.first.why)}`) + `
       <div class="seg mt-32 reveal" id="mode"><button data-v="sms" class="${rec === 'sms' ? 'on' : ''}">${ic('solar:chat-round-dots-linear')} 문자${rec === 'sms' ? ' · 추천' : ''}</button><button data-v="call" class="${rec === 'call' ? 'on' : ''}">${ic('solar:phone-calling-linear')} 전화${rec === 'call' ? ' · 추천' : ''}</button></div>
       <div id="pane-sms" ${rec === 'sms' ? '' : 'hidden'}>
-        <div class="row wrap gap-8 mt-24 reveal"><span class="small muted">추천 문자 ${((k.sms || {})[band] || []).length}개 · 고르면 오른쪽에 바로 들어가요</span><button class="chip" id="hook">${ic('solar:add-circle-linear')} ${esc(TC.mainProduct(c))} 한 줄 덧붙이기</button></div>
-        ${msgBlock((k.sms || {})[band] || [], c, me)}
+        <div class="row wrap gap-8 mt-24 reveal"><span class="small muted">상황별 추천 문자 4가지 · 고르면 오른쪽에 바로 들어가요</span><button class="chip" id="hook">${ic('solar:add-circle-linear')} ${esc(TC.mainProduct(c))} 한 줄 덧붙이기</button></div>
+        ${msgBlock(step1Texts(band, k), c, me)}
       </div>
       <div id="pane-call" ${rec === 'call' ? '' : 'hidden'}>${callPane(c, me, band, k)}</div>
       ${logger()}`;
@@ -148,8 +188,8 @@
       return head(c, 2, title, prev ? `1차는 <b class="gold">${TC.METHODS[prev.method].label}</b>로 했고 반응은 “${TC.RESULTS[prev.result].label}”이었어요. 이번엔 <b class="gold">${TC.METHODS[rec].label}</b>로 바꿔 다가가면 기억에 남아요.` : '1차 터치 기록이 아직 없어요. 1단계를 먼저 해도 좋아요.') + `
       <div class="seg mt-32 reveal" id="mode"><button data-v="sms" class="${rec === 'sms' ? 'on' : ''}">${ic('solar:chat-round-dots-linear')} 문자${rec === 'sms' ? ' · 추천' : ''}</button><button data-v="call" class="${rec === 'call' ? 'on' : ''}">${ic('solar:phone-calling-linear')} 전화${rec === 'call' ? ' · 추천' : ''}</button></div>
       <div id="pane-sms" ${rec === 'sms' ? '' : 'hidden'}>
-        <div class="row wrap gap-8 mt-24 reveal"><span class="small muted">두 번째 문자 ${followTexts(prev).length}개 · 고르면 오른쪽에 바로 들어가요</span></div>
-        ${msgBlock(followTexts(prev), c, me)}
+        <div class="row wrap gap-8 mt-24 reveal"><span class="small muted">상황별 두 번째 문자 4가지 · 고르면 오른쪽에 바로 들어가요</span></div>
+        ${msgBlock(followTexts(prev, band), c, me)}
       </div>
       <div id="pane-call" ${rec === 'call' ? '' : 'hidden'}>
         <div class="bezel gold-edge mt-24 reveal"><div class="core"><div class="eyebrow">Call script</div><h2 style="font-size:20px;margin:6px 0 16px">${esc(f.title)}</h2><div class="msg">${esc(TC.fill(f.text, c, me))}</div>
@@ -178,14 +218,14 @@
       return head(c, 4, title, '보장을 새로 권하는 단계가 아니라, 이미 가입한 내용을 고객이 잘 알도록 돕는 단계예요.') + `
       <div class="seg mt-32 reveal" id="mode"><button class="on" data-v="call">전화로</button><button data-v="sms">문자로</button><button data-v="visit">만나서</button></div>
       <div class="grid-2 mt-24">${talks.map(x => `<div class="card reveal"><span class="tag gold">${esc(x.p)}</span><p class="mt-16" style="font-size:15px">${esc(x.t.point)}</p><ul class="list-dot mt-16">${x.t.check.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}</div>
-      <div class="bezel mt-24 reveal"><div class="core"><div class="eyebrow">Message</div><h2 style="font-size:18px;margin:6px 0 14px">점검 안내 문자</h2><div class="msg">${esc(msg)}</div>
-        <div class="row gap-8 mt-16"><button class="btn btn-kakao sm plain" data-kakao="${esc(msg)}">${ic('simple-icons:kakaotalk')} 카톡</button><button class="btn btn-ghost sm plain" data-copy="${esc(msg)}">복사</button><a class="btn btn-gold sm plain" href="${smsHref(c.phone, msg)}">문자 앱 열기</a></div></div></div>
+      <div class="bezel mt-24 reveal"><div class="core"><div class="eyebrow">Message</div><div class="row between" style="margin:6px 0 14px"><h2 style="font-size:18px">점검 안내 문자</h2>${rerollBtn('reroll1')}</div><div class="msg" id="oneMsg">${esc(msg)}</div>
+        <div class="row gap-8 mt-16"><button class="btn btn-kakao sm plain" data-kakao="${esc(msg)}">${ic('simple-icons:kakaotalk')} 카톡</button><button class="btn btn-ghost sm plain" data-copy="${esc(msg)}">복사</button><a class="btn btn-gold sm plain" href="${smsHref(c.phone, msg)}" data-sms>문자 앱 열기</a></div></div></div>
       ${logger()}`;
     }
     const msg = TC.fill(TC.SEASON[band], c, me);
     return head(c, 5, title, '보험 이야기 없이 안부만 전하는 연락이 “내 담당자”라는 느낌을 만듭니다.') + `
-      <div class="bezel gold-edge mt-32 reveal"><div class="core"><div class="eyebrow">Season's greeting</div><div class="msg mt-16">${esc(msg)}</div>
-        <div class="row wrap gap-8 mt-16"><button class="btn btn-kakao sm plain" data-kakao="${esc(msg)}">${ic('simple-icons:kakaotalk')} 카톡</button><button class="btn btn-ghost sm plain" data-copy="${esc(msg)}">복사</button><a class="btn btn-ghost sm plain" href="${smsHref(c.phone, msg)}">문자 앱 열기</a>
+      <div class="bezel gold-edge mt-32 reveal"><div class="core"><div class="row between"><div class="eyebrow">Season's greeting</div>${rerollBtn('reroll1')}</div><div class="msg mt-16" id="oneMsg">${esc(msg)}</div>
+        <div class="row wrap gap-8 mt-16"><button class="btn btn-kakao sm plain" data-kakao="${esc(msg)}">${ic('simple-icons:kakaotalk')} 카톡</button><button class="btn btn-ghost sm plain" data-copy="${esc(msg)}">복사</button><a class="btn btn-ghost sm plain" href="${smsHref(c.phone, msg)}" data-sms>문자 앱 열기</a>
           <a class="btn btn-gold sm" href="#/card/${c.id}/season">사진 안부 카드 만들기<span class="ico">${ic('solar:gallery-wide-linear')}</span></a></div></div></div>
       ${logger('안부를 전했다면 기록해 주세요')}`;
   };
@@ -242,13 +282,13 @@
     if (step === 1) {
       const k = K(), band = TC.ageBand(c.age);
       let hook = false;
-      const setText = bindMsg(root, c, (k.sms || {})[band] || [], () => hook ? '\n' + (k.productHooks?.[TC.mainProduct(c)] || '') : '');
+      const setText = bindMsg(root, c, step1Texts(band, k), () => hook ? '\n' + (k.productHooks?.[TC.mainProduct(c)] || '') : '');
       $('#hook', root).addEventListener('click', e => { hook = !hook; e.currentTarget.classList.toggle('on', hook); setText(); });
       $('#mode', root).addEventListener('change', e => { $('#pane-sms', root).hidden = e.detail !== 'sms'; $('#pane-call', root).hidden = e.detail !== 'call'; setMethod(e.detail); UI.reveal(root); });
     }
     if (step === 2) {
       const prev = Store.touches().filter(t => t.cid === c.id && t.step === 1).sort((x, y) => y.at - x.at)[0];
-      bindMsg(root, c, followTexts(prev));
+      bindMsg(root, c, followTexts(prev, TC.ageBand(c.age)));
       $('#cp2', root)?.addEventListener('click', () => copy(TC.fill(TC.FOLLOW.sms.text, c, Store.me)));
       $('#mode', root).addEventListener('change', e => { $('#pane-sms', root).hidden = e.detail !== 'sms'; $('#pane-call', root).hidden = e.detail !== 'call'; setMethod(e.detail); UI.reveal(root); });
     }
@@ -264,6 +304,8 @@
     }
     if (step === 4) $('#mode', root).addEventListener('change', e => setMethod(e.detail === 'visit' ? 'visit' : e.detail === 'sms' ? 'sms' : 'call'));
     if (step === 4) setMethod('call');
+    if (step === 4) bindOne(root, c, MSGS().step4?.[TC.ageBand(c.age)], $('#oneMsg', root)?.textContent);
+    if (step === 5) bindOne(root, c, MSGS().season?.[seasonOf()]?.[TC.ageBand(c.age)], TC.SEASON[TC.ageBand(c.age)]);
     bindLogger(root, c, step, () => method);
   };
 
