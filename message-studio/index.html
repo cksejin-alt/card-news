@@ -712,6 +712,27 @@ const RENEWAL = [
   {id:"renewal-autopay", label:"자동이체 확인 부탁",img:"photo-28"},
 ];
 RENEWAL.forEach(t => EVENTS.push({ ...t, when:"갱신", m:[] }));
+// 새 식구 모시기(리쿠르팅) 묶음 — 문구 phrases-recruit.json(사람이 쓴 말투, 수입·압박 표현 금지)
+// 보험스쿨 일정: 매달 여기만 바꾸면 문구 속 {D}{T}{S}{P}{G}가 모두 바뀜
+const SCHOOL = {
+  D: "12월 16일(수)",
+  W: "수요일",
+  T: "오전 10시부터 오후 1시까지",
+  S: "메리츠화재 6층 대교육장",
+  P: "천안시 서북구 동서대로 129-12, 메리츠화재 6층 대교육장",
+  G: "10시 전에 오시면 신세계상품권 5만 원",
+};
+const RECRUIT = [
+  {id:"recruit-hello",    label:"오랜만의 안부",     img:"recruitp-02"},
+  {id:"recruit-seed",     label:"요즘 내 일 이야기", img:"recruitp-01"},
+  {id:"recruit-invite",   label:"보험스쿨 초대",     img:"recruitp-08"},
+  {id:"recruit-confirm",  label:"참석 확정 안내",    img:"recruitp-09"},
+  {id:"recruit-remind",   label:"전날 알림",         img:"recruitp-10"},
+  {id:"recruit-thanks",   label:"와 주셔서 감사",    img:"recruitp-15"},
+  {id:"recruit-decline",  label:"못 오신다고 할 때", img:"recruitp-06"},
+  {id:"recruit-followup", label:"며칠 뒤 커피 한잔", img:"recruitp-13"},
+];
+RECRUIT.forEach(t => EVENTS.push({ ...t, when:"새 식구 모시기", m:[] }));
 // 행사도 상황 목록(SIT)에 넣어 문구·색을 그대로 씀. 기존 christmas는 그대로 두고 덮어쓰지 않음
 EVENTS.forEach(e => { if (!SIT[e.id]) SIT[e.id] = { id:e.id, label:e.label, ink:"#2B2622", accent: e.solemn ? "#5B5752" : "#A8782E", c1:"#5B5049", c2:"#9C8C7E", event:true }; });
 // 말투: 사진 속 큰 제목 글꼴도 말투 따라 바뀜
@@ -815,7 +836,13 @@ const bgImgs = {};
 
 /* ---------- 문구 ---------- */
 function honor(){ const n = state.customer.trim(); return n ? n + "님" : "고객님"; }
-function fill(text){ return String(text||"").replaceAll("{N}", honor()); }
+function fill(text){
+  let t = String(text||"");
+  for (const k in SCHOOL) t = t.replaceAll("{" + k + "}", SCHOOL[k]);
+  // 모시기 문구는 이름을 안 넣었으면 "고객님" 대신 앞 호칭을 지움(후보자는 고객이 아님)
+  if (String(state.sit||"").startsWith("recruit") && !state.customer.trim()) t = t.replace(/\{N\},\s*/g, "").replaceAll("{N}", "");
+  return t.replaceAll("{N}", honor());
+}
 function signature(show = state.showContact){
   const who = [profile.org, profile.name].filter(Boolean).join(" ");
   if (!show || (!who && !profile.phone)) return "";
@@ -1952,7 +1979,7 @@ async function loadPhrases(){
     if (j && typeof j === "object") { PHRASES = Object.assign(PHRASES || {}, j); refreshOptions(!state.editingId && !state.touched && state.picked==="lib0"); }
   } catch {}
   try {   // 이관 고객 문구
-    for (const fn of ["phrases-transfer.json", "phrases-contract.json", "phrases-claim.json", "phrases-renewal.json"]){
+    for (const fn of ["phrases-transfer.json", "phrases-contract.json", "phrases-claim.json", "phrases-renewal.json", "phrases-recruit.json"]){
       const r3 = await fetch(fn).catch(() => null);
       if (r3 && r3.ok){ const j3 = await r3.json(); if (j3 && typeof j3 === "object") PHRASES = Object.assign(PHRASES || {}, j3); }
     }
@@ -1993,6 +2020,10 @@ const KEYMAP = [
 ];
 // 이관 고객 말은 일반 말보다 먼저 알아봄(예: '이관 감사'가 그냥 '감사'로 가지 않게)
 KEYMAP.unshift(
+  [/보험스쿨.*(확정|갈게|오신다|참석)|참석 확정|주차/,"recruit-confirm"],[/전날|내일 뵙/,"recruit-remind"],
+  [/보험스쿨.*(감사|고마)|와 주셔서|와줘서/,"recruit-thanks"],[/못 오|거절|관심 없/,"recruit-decline"],[/커피 한잔|며칠 뒤/,"recruit-followup"],
+  [/보험스쿨|초대|설명회/,"recruit-invite"],[/내 일 이야기|일 이야기|요즘 하는 일/,"recruit-seed"],
+  [/모시기|리쿠르팅|도입|후보|설계사.*(제안|권유)|새 식구/,"recruit-hello"],
   [/자동이체|계좌/,"renewal-autopay"],[/갱신.*(완료|마무리)/,"renewal-done"],[/보험료.*(변동|달라|인상)|갱신.*보험료/,"renewal-premium"],[/갱신.*(보장|확인|점검)/,"renewal-check"],[/갱신/,"renewal-notice"],
   [/쾌유|회복|빨리 나/,"claim-getwell"],[/지급 완료|지급됐|처리 끝/,"claim-paid"],[/접수/,"claim-received"],[/청구.*(가능|되는지)|되는지 확인/,"claim-check"],
   [/서류/,"claim-docs"],[/청구|보험금/,"claim-guide"],
@@ -2012,9 +2043,10 @@ function parseReq(text){
   const nm = t.match(/([가-힣]{2,4})\s?님/); const customer = nm && nm[1] !== "고객" ? nm[1] : null;
   return { text:t, sit: sit || MONTH_DEFAULT[new Date().getMonth()+1], tone, customer };
 }
-const REAL_CATS = ["photo","event","greetp","transferp","contractp","claimp","renewalp"];
+const REAL_CATS = ["photo","event","greetp","transferp","contractp","claimp","renewalp","recruitp"];
 function photoCatOf(sit){
   const inG = arr => arr.some(t => t.id === sit);
+  if (inG(RECRUIT)) return "recruitp";
   if (inG(TRANSFER)) return "transferp";
   if (inG(CONTRACT)) return "contractp";
   if (inG(CLAIM)) return "claimp";
@@ -2143,6 +2175,7 @@ function buildQuick(){
   const groups = [
     { title: m + "월에 보내기 좋은", sub: "이번 달 행사", items: now, cls: "now" },
     { title: "기본 인사", sub: "언제든", items: ["안부 인사", "감사 인사", "생일 축하", "보장 점검", "돈되는 정보"] },
+    { title: "새 식구 모시기", sub: "후보자에게 · 보험스쿨 " + SCHOOL.D, items: RECRUIT.map(t => t.label) },
     { title: "이관 고객", sub: "새로 맡은 고객", items: TRANSFER.map(t => t.label) },
     { title: "신규 계약", sub: "가입 감사·안부", items: CONTRACT.map(t => t.label) },
     { title: "보험금 청구", sub: "안내·쾌유", items: CLAIM.map(t => t.label) },
