@@ -195,12 +195,17 @@
       for (i = 0; i < rs.length && !clash; i++) if (hit(br, rs[i])) clash = true;
       if (!clash) return;
       bar.classList.add('sy-split'); setUp(0);
-      var bs = bar.querySelectorAll('button'), m = 0;
-      for (var j = 0; j < bs.length; j++) {
-        var c = bs[j].getBoundingClientRect();
-        for (i = 0; i < rs.length; i++) if (hit(c, rs[i])) m = Math.max(m, h - rs[i].top - 8);
+      /* 구석에도 막대가 걸리면 걸린 막대 위로 한 칸씩 올림(막대가 겹겹이 있을 수 있어 몇 번 반복) */
+      var bs = bar.querySelectorAll('button');
+      for (var t = 0; t < 5; t++) {
+        var m = 0;
+        for (var j = 0; j < bs.length; j++) {
+          var c = bs[j].getBoundingClientRect();
+          for (i = 0; i < rs.length; i++) if (hit(c, rs[i])) m = Math.max(m, h - rs[i].top - 8);
+        }
+        if (m <= up) break;
+        setUp(m);
       }
-      if (m) setUp(m);
     }
     /* 화면이 확대·축소돼 있거나(보장 제안서처럼 A4 폭 페이지) 보이는 영역이 페이지 틀보다 작으면,
      * 보이는 영역의 아래에 같은 크기로 붙인다 */
