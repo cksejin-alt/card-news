@@ -13,7 +13,27 @@
   var LINK = 'tc.link.v1', SENT = 'tc.sent.v1', SS = 'tc.link';
   function read(k, store) { try { return JSON.parse((store || localStorage).getItem(k) || 'null'); } catch (e) { return null; } }
 
-  var m = location.search.match(/[?&]tcl=([a-z0-9]{6,24})/), ctx = read(SS, sessionStorage);
+  var BASE = /github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin;
+
+  // ── 고객 쪽: 보장 제안서(plan-tool/?s=짧은 번호)·돈되는 정보(?tco=표) 링크가 고객 휴대폰에서 열림 → 서버에 '열람' 알림
+  //    (사용자 "보장제안서랑 돈되는 정보만 고객이 링크를 열었을 때로") 보내는 건 링크 표뿐, 고객 정보는 안 보냄
+  var Q = location.search, mt = Q.match(/[?&]tco=([a-z0-9]{6,24})/), ms = /\/plan-tool\//.test(location.pathname) && Q.match(/[?&]s=([A-Za-z0-9]{5,12})/);
+  var openRef = mt ? 'n:' + mt[1] : ms ? 's:' + ms[1] : '';
+  if (openRef && !/[?&]tcl=/.test(Q) && !read(SS, sessionStorage)) { opened(openRef); return; }
+  function opened(ref) {
+    try { if (localStorage.getItem('tc.me.v1') || localStorage.getItem('tc.token.v1')) return; } catch (e) { /* 저장소 막힘 */ }   // 라운지를 쓰는 설계사 기기에서 연 건(미리 보기) 빼기
+    try { if (sessionStorage.getItem('tc.opened.' + ref)) return; sessionStorage.setItem('tc.opened.' + ref, '1'); } catch (e) { /* 저장소 막힘 */ }
+    var s = document.createElement('script');
+    s.src = BASE + '/lounge/assets/config.js?v=1';
+    s.onload = function () {
+      var api = ((window.TC_CONFIG || {}).API_URL || '').trim();
+      if (api) fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'opened', ref: ref }), keepalive: true }).catch(function () {});
+    };
+    document.head.appendChild(s);
+  }
+
+  // ── 설계사 쪽: 라운지에서 연 도구
+  var m = Q.match(/[?&]tcl=([a-z0-9]{6,24})/), ctx = read(SS, sessionStorage);
   if (m) {   // 새 표가 있으면 그 표와 맞는 것만 씀 (예전 고객 정보가 섞이지 않게)
     var l = read(LINK);
     ctx = l && l.n === m[1] && Date.now() - l.at < 6 * 36e5 ? l : null;
@@ -24,21 +44,43 @@
   }
   if (!ctx || !ctx.n || !ctx.cid || Date.now() - ctx.at > 6 * 36e5) return;
 
-  var XP = { plan: 50, money: 20, postal: 20 };
-  var NAME = { plan: '보장 제안서', money: '돈되는 정보', postal: '마음 배달 우체통' };
-  var HOW = { plan: '결과 링크를 만들어 공유·복사하면', money: '정보 링크를 공유·복사하면', postal: '카드나 문구를 보내면' };
+  var XP = { plan: 50, money: 20, postal: 20, unse: 10 };
+  var NAME = { plan: '보장 제안서', money: '돈되는 정보', postal: '마음 배달 우체통', unse: '오늘의 운세' };
+  var HOW = { plan: '결과 링크를 보내고 고객이 열면', money: '정보 링크를 보내고 고객이 열면', postal: '카드나 문구를 보내면', unse: '운세 결과를 보내면' };
+  var OPEN = { plan: 1, money: 1 };   // 고객이 열어야 경험치
+  var note = '';
+
+  // 보장 제안서의 짧은 링크 번호 (go.bojang-plan.workers.dev/<번호>#열쇠) — 고객이 열면 plan-tool/?s=<번호>로 옴
+  function planSid() { var x = String(window.LINK || '').match(/workers\.dev\/([A-Za-z0-9]{5,12})(?:[?#]|$)/); return x ? x[1] : ''; }
+  // 돈되는 정보 링크에 열람 표(tco) 붙이기
+  function tag(text) {
+    if (ctx.kind !== 'money' || typeof text !== 'string' || text.indexOf('tco=') >= 0) return text;
+    return text.replace(/(money-weekly\/[^\s]*?ref=kakao-\d+)/g, '$1&tco=' + ctx.n);
+  }
 
   function okFor(text) {
     text = String(text || '');
-    if (ctx.kind === 'plan') return !!(window.LINK && text.indexOf(window.LINK) >= 0);
+    if (ctx.kind === 'plan') {
+      if (!(window.LINK && text.indexOf(window.LINK) >= 0)) return false;
+      if (!planSid()) { note = '짧은 링크가 아니라 고객 열람을 확인할 수 없어요 · 링크를 다시 만들어 주세요'; paint(); return false; }
+      return true;
+    }
     if (ctx.kind === 'money') return /money-weekly\/[^\s]*ref=kakao-/.test(text);
+    if (ctx.kind === 'unse') return /\[(오늘의 사주|오늘의 타로|띠별 오늘의 운세)\]|\[그림\]/.test(text);   // 운세 글·운세 그림 공유
     return ctx.kind === 'postal';
   }
+  // 운세의 [문자로 보내기]는 링크가 아니라 주소 이동으로 문자 앱을 열어서, 결과가 화면에 나와 있을 때 누른 것만 인정
+  if (ctx.kind === 'unse') document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#bSms'), r = document.getElementById('result');
+    if (b && r && r.classList.contains('on')) record('[오늘의 사주] 문자');
+  }, true);
   var sent = false;
   function record(text) {
     if (sent || !okFor(text)) return;
     // 보낸 건마다 따로 키 → 여러 도구 탭이 동시에 남겨도 서로 덮어쓰지 않음
-    try { localStorage.setItem(SENT + '.' + ctx.n, JSON.stringify({ n: ctx.n, cid: ctx.cid, kind: ctx.kind, uid: ctx.uid, at: Date.now() })); } catch (e) { return; }
+    var ref = ctx.kind === 'plan' ? 's:' + planSid() : ctx.kind === 'money' ? 'n:' + ctx.n : '';
+    try { localStorage.setItem(SENT + '.' + ctx.n, JSON.stringify({ n: ctx.n, cid: ctx.cid, kind: ctx.kind, uid: ctx.uid, ref: ref, at: Date.now() })); } catch (e) { return; }
+    note = '';
     sent = true;
     paint();
   }
@@ -54,7 +96,7 @@
     var C = window.Clipboard && Clipboard.prototype;
     if (C && C.writeText) {
       var w = C.writeText;
-      C.writeText = function (t) { var p = w.apply(this, arguments); Promise.resolve(p).then(function () { copied(t); }, function () {}); return p; };
+      C.writeText = function (t) { t = tag(t); var p = w.call(this, t); Promise.resolve(p).then(function () { copied(t); }, function () {}); return p; };
     }
   } catch (e) { /* 감시 못 함 */ }
   try {
@@ -62,7 +104,8 @@
       var sh = navigator.share;
       navigator.share = function (d) {
         sharing = true; clearTimeout(copyTimer);
-        var p = sh.apply(navigator, arguments);
+        if (d && ctx.kind === 'money') { d = Object.assign({}, d); if (d.text) d.text = tag(d.text); if (d.url) d.url = tag(d.url); }
+        var p = sh.call(navigator, d);
         Promise.resolve(p).then(function () { sharing = false; record(((d && d.text) || '') + ' ' + ((d && d.url) || '') + (d && d.files && d.files.length ? ' [그림]' : '')); },
           function () { sharing = false; });
         return p;
@@ -72,6 +115,8 @@
   try {
     var ex = document.execCommand;
     document.execCommand = function (cmd) {
+      var el = document.activeElement;   // 복사 직전 글 상자의 링크에 열람 표를 붙임
+      if (String(cmd).toLowerCase() === 'copy' && el && 'value' in el && ctx.kind === 'money') { var v = tag(el.value); if (v !== el.value) { el.value = v; try { el.select(); } catch (e) { /* 그대로 */ } } }
       var r = ex.apply(document, arguments);
       if (r && String(cmd).toLowerCase() === 'copy') { var a = document.activeElement; copied(a && 'value' in a ? a.value : String(window.getSelection() || '')); }
       return r;
@@ -94,7 +139,8 @@
     }
     bar.innerHTML = '';
     var t = document.createElement('span');
-    t.textContent = sent ? '✓ 라운지에 기록했어요 · 라운지로 돌아가면 +' + XP[ctx.kind] + ' EXP'
+    t.textContent = note ? note
+      : sent ? (OPEN[ctx.kind] ? '✓ 라운지에 기록했어요 · 고객이 링크를 열면 +' : '✓ 라운지에 기록했어요 · 라운지로 돌아가면 +') + XP[ctx.kind] + ' EXP'
       : '이관고객 라운지 · ' + NAME[ctx.kind] + ' ' + HOW[ctx.kind] + ' +' + XP[ctx.kind] + ' EXP';
     bar.appendChild(t);
     var b = document.createElement('button');

@@ -4,7 +4,7 @@
   const { $, $$, esc, ic, fmtShort, ago, toast, sheet, closeSheet } = window.UI;
   const V = window.Views;
   const baseView = V.admin, baseAfter = V.after.admin;
-  const ACT = { login: '라운지 입장', register: '가입', addCustomer: '고객 등록', addTouch: '터치 기록', setStatus: '계정 관리', reassign: '고객 이관', 'card-save': '카드 저장', 'card-share': '카드 보내기', copy: '문구 복사', open: '열람', share: '자료 보냄' };
+  const ACT = { login: '라운지 입장', register: '가입', addCustomer: '고객 등록', addTouch: '터치 기록', setStatus: '계정 관리', reassign: '고객 이관', 'card-save': '카드 저장', 'card-share': '카드 보내기', copy: '문구 복사', open: '열람', share: '자료 보냄', opened: '고객 열람' };
   const label = (s) => String(s).replace(/\b(sms|call|gift|letter|policy|visit|check|season)\b/g, m => TC.METHODS[m]?.label || m);
   const time = (ms) => { const d = new Date(ms); return `${fmtShort(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   const lastTouchCell = (last) => last ? `${TC.METHODS[last.method]?.label} · <span class="tag ${TC.RESULTS[last.result]?.tone || ''}">${TC.RESULTS[last.result]?.label}</span> <span class="muted">${fmtShort(last.at)}</span>` : '<span class="due late">아직 없음</span>';

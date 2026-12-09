@@ -108,10 +108,12 @@
     shares() { return (db.shares || []).slice(); },
     addShare(s) {   // 스영툴 자료 보냄 (보장 제안서·돈되는 정보·우체통) → 경험치
       const gains = window.TC?.shareAward ? TC.shareAward(s, db.shares) : [];
-      db.shares = [...(db.shares || []), { id: s.cid + '-' + s.kind + '-' + Date.now(), cid: s.cid, kind: s.kind, at: Date.now() }];
+      const open = !!window.TC?.SHARE_OPEN_KINDS?.[s.kind];   // 시안: 보장 제안서·돈되는 정보는 '열람 대기'로만 남음
+      if (open && (db.shares || []).some(x => x.ref && x.ref === s.ref)) return Promise.resolve({ gains: [], status: 'sent' });
+      db.shares = [...(db.shares || []), { id: s.cid + '-' + s.kind + '-' + Date.now(), cid: s.cid, kind: s.kind, at: Date.now(), ref: s.ref || '', status: open ? 'sent' : 'done', xp: gains[0]?.n || 0 }];
       const before = db.me.xp || 0, xp = before + gains.reduce((a, g) => a + g.n, 0);
       db.me = { ...db.me, xp }; save();
-      return Promise.resolve({ before, xp, gains });
+      return Promise.resolve({ before, xp, gains, status: open ? 'sent' : 'done' });
     },
     users() { return db.users.slice(); },
     adminCustomers() {   // 시안: 내 고객만 (담당자 = 나)
@@ -227,9 +229,10 @@
       shares() { return shares.slice(); },
       addShare(s) {   // 서버가 한 달 한 번 규칙으로 경험치를 정함
         return call('addShare', { s }).then(saved => {
-          shares = [...shares, { id: saved.id, cid: saved.cid, kind: saved.kind, at: saved.at }];
+          const row = { id: saved.id, cid: saved.cid, kind: saved.kind, at: saved.at, status: saved.status, openedAt: saved.openedAt, xp: saved.xp };
+          shares = [...shares.filter(x => x.id !== row.id), row];
           if (saved.award?.gains?.length) { me = { ...me, xp: saved.award.xp }; saveProfile(me); }
-          return saved.award || { gains: [] };
+          return { ...(saved.award || { gains: [] }), status: saved.status };
         });
       },
       users() { return users.slice(); },

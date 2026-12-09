@@ -4,13 +4,18 @@
   const MAX = 100, needOf = (L) => 40 + Math.floor(1.2 * (L - 1));
   // 경험치 규칙 (서버 Code.gs의 XP_RULES와 같게 유지)
   const XP_RULES = { customer: 50, complete: 20, custPerDay: 10, step: [0, 15, 10, 25, 20, 10], good: 5,
-    share: { plan: 50, money: 20, postal: 20 } };   // 스영툴 자료 보냄: 같은 고객·같은 자료는 한 달에 한 번
-  const SHARE_NAMES = { plan: '보장 제안서', money: '돈되는 정보', postal: '마음 배달 우체통' };
+    share: { plan: 50, money: 20, postal: 20, unse: 10 } };   // 스영툴 자료 보냄: 같은 고객·같은 자료는 한 달에 한 번
+  const SHARE_NAMES = { plan: '보장 제안서', money: '돈되는 정보', postal: '마음 배달 우체통', unse: '오늘의 운세' };
   const kstMonth = (t) => kstDay(t).slice(0, 7);
-  // 이번 달에 이 고객에게 이 자료를 이미 보냈는지
-  const sharedThisMonth = (cid, kind, shares) => (shares || []).some(x => x.cid === cid && x.kind === kind && kstMonth(x.at) === kstMonth(Date.now()));
+  // 보장 제안서·돈되는 정보는 고객이 링크를 열었을 때 경험치 (서버 OPEN_KINDS와 같게)
+  const OPEN_KINDS = { plan: 1, money: 1 };
+  // 이번 달에 이 고객·이 자료로 경험치를 받았는지 (열람형은 열린 것만)
+  const sharedThisMonth = (cid, kind, shares) => (shares || []).some(x => x.cid === cid && x.kind === kind &&
+    (OPEN_KINDS[kind] ? x.status === 'opened' && kstMonth(x.openedAt) === kstMonth(Date.now()) : kstMonth(x.at) === kstMonth(Date.now())));
+  // 보냈지만 고객이 아직 안 연 것
+  const shareWaiting = (cid, kind, shares) => (shares || []).some(x => x.cid === cid && x.kind === kind && x.status === 'sent');
   function shareAward(s, shares) {
-    if (!XP_RULES.share[s.kind] || sharedThisMonth(s.cid, s.kind, shares)) return [];
+    if (!XP_RULES.share[s.kind] || OPEN_KINDS[s.kind] || sharedThisMonth(s.cid, s.kind, shares)) return [];
     return [{ label: SHARE_NAMES[s.kind] + ' 보냄', n: XP_RULES.share[s.kind] }];
   }
   const kstDay = (t) => new Date(Number(t) + 9 * 36e5).toISOString().slice(0, 10);
@@ -117,6 +122,6 @@
     setTimeout(() => el.remove(), 1900);
   }
 
-  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, levelInfo, LEVEL_MAX: MAX, XP_RULES, customerAward, touchAward, shareAward, sharedThisMonth, SHARE_NAMES });
+  window.TC = Object.assign(window.TC || {}, { levelOf, progressOf, levelInfo, LEVEL_MAX: MAX, XP_RULES, customerAward, touchAward, shareAward, sharedThisMonth, shareWaiting, SHARE_OPEN_KINDS: OPEN_KINDS, SHARE_NAMES });
   window.XP = { show, pop };
 })();

@@ -327,12 +327,15 @@
 })();
 
 /* 이관고객 라운지 연결 (2026-12-09 사용자 "보장제안서·돈되는 정보·우체통 활용 시 점수"): 라운지에서 ?tcl= 을 붙여 연 화면에서만 lounge/link.js 를 불러
- * 공유·복사로 보낸 것을 라운지 경험치로 넘김. 주소에 tcl 이 없고 이 탭이 라운지에서 열린 적도 없으면 아무것도 안 함 */
+ * 공유·복사로 보낸 것을 라운지 경험치로 넘김. 고객이 받은 보장 제안서(plan-tool/?s=)·돈되는 정보(?tco=) 링크가 열리면 '열람'을 알림
+ * (사용자 "보장제안서랑 돈되는 정보만 고객이 링크를 열었을 때로"). 그 밖의 화면에서는 아무것도 안 함 */
 (function () {
   try {
-    if (!/[?&]tcl=/.test(location.search) && !sessionStorage.getItem('tc.link')) return;
+    var q = location.search;
+    var mine = /[?&](tcl|tco)=/.test(q) || (/\/plan-tool\//.test(location.pathname) && /[?&]s=/.test(q));
+    if (!mine && !sessionStorage.getItem('tc.link')) return;
     var s = document.createElement('script');
-    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/lounge/link.js?v=2';
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/lounge/link.js?v=3';
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();
