@@ -4,7 +4,7 @@
  */
 var MockServer = (function () {
   var PREFIX = 'tq_mock_';
-  var TABLES = ['Members', 'Sessions', 'Days', 'Deals', 'Gifts', 'Weeks'];
+  var TABLES = ['Members', 'Sessions', 'Days', 'Deals', 'Gifts', 'Weeks', 'Monthly'];
   var DELAY_MS = 150;
   var memory = {}; // localStorage를 못 쓰는 환경용
 
@@ -70,7 +70,7 @@ var MockServer = (function () {
       TQ.weekDates(week).filter(function (d) { return d < today; }).forEach(function (date, k) {
         var goal = TQ.goalFor(p[4]), count = (i + k) % 3 === 0 ? 0 : goal + ((i + k) % 2);
         if (!count) return;
-        store.insert('Days', { date: date, code: p[0], count: count, goal: goal, met: count >= goal, '전화': count, '카톡': 0, '방문': 0 });
+        store.insert('Days', { date: date, code: p[0], count: count, goal: goal, met: count >= goal, '우체통': count, '돈되는정보': 0, '운세': 0 });
       });
       if (p[3] === 'member' && i % 2 === 0) {
         store.insert('Deals', { id: 'D' + randomHex(6), code: p[0], name: p[1], hq: p[2], date: today, product: '운전자보험',

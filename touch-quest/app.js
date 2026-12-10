@@ -61,7 +61,7 @@
       if (!f.code) throw new Error('코드번호를 적어주세요.');
       var bad = TQ.validatePin(f.pin);
       if (bad) throw new Error(bad);
-      return API.call('login', { code: f.code, pin: f.pin }).then(function (r) { enter(r.me); });
+      return API.call('login', { code: f.code, pin: f.pin }).then(function (r) { enter(r.me, r.state); });
     });
     UI.bindForm($('#f-signup'), function (f) {
       var bad = TQ.validateSignup(f);
@@ -69,7 +69,7 @@
       if (f.pin !== f.pin2) throw new Error('비밀번호 확인이 달라요.');
       return API.call('signup', { hq: f.hq, name: f.name, code: f.code, pin: f.pin }).then(function (r) {
         UI.toast(r.me.name + '님 환영해요! 첫 퀘스트를 시작해 볼까요?');
-        enter(r.me);
+        enter(r.me, r.state);
       });
     });
     $('#authBadge').replaceChildren(Badge.make(50, { size: 'lite', px: 110 }));

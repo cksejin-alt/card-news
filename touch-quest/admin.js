@@ -33,6 +33,16 @@ var Admin = (function () {
     }).join('');
   }
 
+  // 오늘 터치 시간 기록 (펼쳐 보기) — 서버 Days.log
+  var ICON = { '우체통': '💌', '돈되는정보': '💰', '운세': '🔮' };
+  function touchLog(m) {
+    var log = m.todayLog || [];
+    if (!log.length) return '';
+    return '<details class="tlog"><summary>오늘 터치 시간 보기 (' + log.length + ')</summary><div>' +
+      log.map(function (x) { return '<span>' + UI.esc(x.t) + ' ' + (ICON[x.type] || '') + UI.esc(x.type) + '</span>'; }).join('') +
+      '</div></details>';
+  }
+
   function renderMembers() {
     var el = $('#a-members');
     if (!data.members.length) { el.innerHTML = '<li class="empty">아직 가입한 사람이 없어요</li>'; return; }
@@ -41,8 +51,8 @@ var Admin = (function () {
       return '<li><div class="member"><div data-mini="' + i + '"></div><div class="info">' +
         '<div class="li-head"><b>' + UI.esc(m.name) + chip + '</b><span>Lv.' + m.level + '</span></div>' +
         '<div class="stat"><span>오늘 ' + m.todayCount + '터치</span><span>이번 주 ' + m.daysMet + '/5일</span>' +
-        '<span>승인 체결 ' + m.approvedDeals + '</span>' + (m.pendingDeals ? '<span>대기 ' + m.pendingDeals + '</span>' : '') + '</div>' +
-        '</div></div><div class="actions">' + roleButtons(m) +
+        '<span>승인 체결 ' + m.approvedDeals + '</span>' + '<span>이번 달 수정P ' + (m.monthP === null || m.monthP === undefined ? '—' : UI.won(m.monthP)) + '</span>' + (m.pendingDeals ? '<span>대기 ' + m.pendingDeals + '</span>' : '') + '</div>' +
+        '</div></div>' + touchLog(m) + '<div class="actions">' + roleButtons(m) +
         (m.role !== 'super' || data.myRole === 'super' ? '<button type="button" data-reset="' + UI.esc(m.code) + '" data-name="' + UI.esc(m.name) + '">비번 초기화</button>' : '') +
         '</div></li>';
     }).join('');

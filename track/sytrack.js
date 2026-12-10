@@ -339,3 +339,15 @@
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();
+
+/* 오늘의 터치 퀘스트 연결 (2026-12-10 사용자 "우체통·돈되는 정보·운세에서 실제로 만들어서 발송하면 카운팅", "보장제안서는 고객에게 발송까지"):
+ * 이 기기에 퀘스트 로그인(tq_token)이 있고 네 도구 화면일 때만 touch-quest/sent.js 를 불러 '보낸 것'을 +1 로 기록. 그 밖에는 아무것도 안 함 */
+(function () {
+  try {
+    if (!/\/(plan-tool|message-studio|money-weekly|unse)\//.test(location.pathname)) return;
+    if (!localStorage.getItem('tq_token')) return;
+    var s = document.createElement('script');
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/sent.js?v=1';
+    document.head.appendChild(s);
+  } catch (e) { /* 저장소 막힘 */ }
+})();

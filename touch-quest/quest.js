@@ -1,11 +1,13 @@
-/* 퀘스트 화면: 오늘 게이지, 터치 버튼, 이번 주 */
+/* 퀘스트 화면: 내 마크, 12월 기네스 수정P, 오늘 할 일, 고객 터치(세 도구에서 보낸 것), 보장 제안서, 공부, 이번 주 */
 var Quest = (function () {
   var $ = UI.$;
   var shownLevel = 0;
   var CHEERS = [
-    [0, '첫 터치로 오늘 퀘스트를 시작해요'], [1, '좋아요, 시동 걸렸어요!'], [0.3, '벌써 30%! 흐름 탔어요'],
-    [0.5, '절반 왔어요. 이대로 쭉!'], [0.7, '70% 돌파! 거의 다 왔어요'], [0.99, '마지막 한 분만 더!'], [1, '오늘 퀘스트 완료! 🎉']
+    [0, '첫 고객에게 보내며 오늘 퀘스트를 시작해요'], [1, '좋아요, 시동 걸렸어요!'], [0.3, '벌써 30%! 흐름 탔어요'],
+    [0.5, '절반 왔어요. 이대로 쭉!'], [0.7, '70% 돌파! 거의 다 왔어요'], [0.99, '마지막 한 분만 더!'], [1, '오늘 고객 터치 완료! 🎉']
   ];
+  var ICON = { '우체통': '💌', '돈되는정보': '💰', '운세': '🔮', '제안서': '📑' };
+  var NAME = { '우체통': '우체통', '돈되는정보': '돈되는 정보', '운세': '운세', '제안서': '보장 제안서' };
 
   function cheerFor(count, goal) {
     if (count >= goal) return count > goal ? '목표 넘었어요! +' + (count - goal) + ' 보너스 🔥' : CHEERS[6][1];
@@ -16,16 +18,46 @@ var Quest = (function () {
     return msg;
   }
 
+  // ── 내 마크 (작게, 옆에 이름·레벨) ──
+  var HERO_PX = 84;
   function renderHero(s, celebrate) {
     var lv = s.me.level;
     if (lv !== shownLevel) {
-      $('#heroBadge').replaceChildren(Badge.make(lv, { size: 'full', px: 150 }));
-      $('#topMini').replaceChildren(Badge.make(lv, { size: 'mini', px: 40 }));
+      $('#heroBadge').replaceChildren(Badge.make(lv, { size: 'full', px: HERO_PX }));
       shownLevel = lv;
     }
     var tier = TQ.tierOf(lv).name;
     $('#heroSub').textContent = 'Lv.' + lv + ' ' + tier + (lv >= TQ.MAX_LEVEL ? ' · 최고 레벨!' : '');
     if (celebrate) Badge.celebrate($('#heroBadge').firstChild, [[$('#banner'), 'go'], [$('.hero'), 'shake']]);
+  }
+
+  // ── 12월 기네스 · 이번 달 수정P ──
+  // 응원 문구는 날짜마다 돌아감 (사용자 "이번달은 기네스 도전의 달, 다들 기네스에 도전하도록 화이팅")
+  var GUINNESS = [
+    '12월은 기네스 도전의 달! 오늘 한 건이 기록이 돼요 🏆',
+    '내 이름을 기네스에 올리는 달, 지금 시작이에요 🔥',
+    '어제의 나를 넘으면 그게 기네스예요. 화이팅! 💪',
+    '한 해의 마지막 달, 가장 빛나는 숫자를 만들어요 ✨',
+    '포기하지 않는 사람이 기네스를 써요. 오늘도 한 걸음!',
+    '리그 1등은 오늘 움직인 사람이 가져가요 🥇',
+    '고객 한 분 한 분이 기네스로 가는 계단이에요',
+    '12월의 땀은 1월의 자랑이 돼요. 끝까지 달려요! 🏃',
+    '지금 이 순간에도 기록은 쌓이고 있어요. 기네스 가즈아! 🚀',
+    '천안의 기네스, 바로 당신 차례예요 👑',
+    '마지막 스퍼트! 기네스는 끝까지 가는 사람의 것 🏁',
+    '오늘의 수정P가 내일의 기네스예요. 힘내요! 💰',
+    '모두가 함께 도전하는 기네스의 달, 우리 같이 해내요 🙌',
+    '한 통의 연락이 기록을 바꿔요. 오늘도 기네스 도전! 📈'
+  ];
+  function guinnessCheer(date) { return GUINNESS[(Number(date.slice(8, 10)) - 1) % GUINNESS.length]; }
+  function renderMp(s) {
+    var month = s.month || (s.today || '').slice(0, 7);
+    $('#mpMonth').textContent = month ? Number(month.slice(5, 7)) + '월' : '';
+    $('#mpCheer').textContent = guinnessCheer(s.today);
+    var has = s.monthP !== null && s.monthP !== undefined;
+    $('#mpValue').textContent = has ? UI.won(s.monthP) : '아직 안 적었어요';
+    $('#mpValue').classList.toggle('empty', !has);
+    $('#f-mp button').textContent = has ? '고치기' : '적기';
   }
 
   function renderToday(s) {
@@ -40,7 +72,9 @@ var Quest = (function () {
     g.classList.toggle('done', pct >= 100);
     $('#cheer').textContent = cheerFor(s.todayCount, s.goal);
     $('#todayLabel').textContent = UI.mdLabel(s.today);
-    TQ.TOUCH_TYPES.forEach(function (k) { $('[data-n="' + k + '"]').textContent = s.todayByType[k] || 0; });
+    TQ.TOUCH_TYPES.forEach(function (k) { $('[data-n="' + k + '"]').textContent = (s.todayByType || {})[k] || 0; });
+    var pd = s.todayPlan || 0, pg = s.planGoal || TQ.PLAN_GOAL;
+    $('#planLabel').textContent = pd >= pg ? '오늘 ' + pd + '건 보냄 ✓' : '오늘 ' + pd + ' / ' + pg + '건';
   }
 
   function renderWeek(s) {
@@ -70,10 +104,12 @@ var Quest = (function () {
     return '<li><span>' + label + '</span><span class="' + (ok ? 'ok' : '') + '">' + value + (ok ? ' ✓' : '') + '</span></li>';
   }
 
-  // 오늘 해야 할 일 — 퀘스트를 늘릴 때 여기에 한 줄 추가 (target = 누르면 이동할 카드)
+  // ── 오늘 해야 할 일 — 퀘스트를 늘릴 때 여기에 한 줄 추가 (target = 누르면 이동할 카드) ──
   var TODO = [
-    { icon: '📞', name: '고객 터치', unit: '번', target: '#touchCard', hint: '전화·카톡·방문 누르기',
-      progress: function (s, st) { return [s.todayCount, s.goal]; } },
+    { icon: '💌', name: '고객 터치', unit: '번', target: '#touchCard', hint: '우체통·돈되는 정보·운세 보내기',
+      progress: function (s) { return [s.todayCount, s.goal]; } },
+    { icon: '📑', name: '보장 제안서', unit: '건', target: '#planCard', hint: '만들고 고객에게 보내기',
+      progress: function (s) { return [s.todayPlan || 0, s.planGoal || TQ.PLAN_GOAL]; } },
     { icon: '📚', name: '보험 공부', unit: '개', target: '#studyCard', hint: '서재 책 읽기',
       progress: function (s, st) { return [st.done, st.goal]; } }
   ];
@@ -97,21 +133,30 @@ var Quest = (function () {
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   }
 
-  var lastState = null;
+  // ── 오늘 보낸 기록 (서버 Days.log — 본부장 관리자 화면에서도 보임) ──
+  var LOG_SHOW = 5, logOpen = false;
+  function renderLog(s) {
+    var items = (s.todayLog || []).slice().reverse();
+    var shown = logOpen ? items : items.slice(0, LOG_SHOW);
+    $('#logList').innerHTML = shown.map(function (x) {
+      return '<li><time>' + UI.esc(x.t) + '</time><span>' + (ICON[x.type] || '•') + ' ' + UI.esc(NAME[x.type] || x.type) + '</span>' +
+        '<span class="lk ok">보냄 ✓</span></li>';
+    }).join('');
+    $('#logEmpty').hidden = items.length > 0;
+    $('#logMore').hidden = items.length <= LOG_SHOW;
+    $('#logMore').textContent = logOpen ? '접기' : '모두 보기 (' + items.length + ')';
+  }
+
+  var lastState = null, lastFetch = 0;
   function render(s, celebrate) {
     lastState = s;
     renderHero(s, celebrate);
+    renderMp(s);
     renderToday(s);
     var st = Study.render();
     renderTodo(s, st);
     renderWeek(s);
     renderLog(s);
-  }
-  // 서재에서 돌아오면 공부 기록을 다시 읽는다 (서버는 다시 안 부름)
-  function refreshStudy() {
-    if (!lastState || $('#v-quest').hidden) return;
-    renderTodo(lastState, Study.render());
-    renderWeek(lastState);
   }
 
   // 서버 응답이 2~4초 걸려서: 이 폰에 남긴 지난 화면을 먼저 보여주고, 새 값이 오면 바꾼다
@@ -126,111 +171,75 @@ var Quest = (function () {
     } catch (e) { return null; }
   }
   function clearCache() {
-    try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(LOG_KEY); } catch (e) { /* 무시 */ }
+    try { ['tq_state_cache', 'tq_touch_log', 'tq_sent_q'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* 무시 */ }
   }
 
-  // pre = 이미 받아 둔 state (앱 시작 때 받은 것) → 서버를 다시 부르지 않음
+  // 도구에서 보냈는데 저장 못 한 것(sent.js 'tq_sent_q')을 다시 보낸다
+  var SENT_Q = 'tq_sent_q', flushing = false;
+  function readQ() { try { return JSON.parse(localStorage.getItem(SENT_Q) || '[]'); } catch (e) { return []; } }
+  function dropFromQ(sid) {
+    try { localStorage.setItem(SENT_Q, JSON.stringify(readQ().filter(function (x) { return x.sid !== sid; }))); } catch (e) { /* 무시 */ }
+  }
+  // 하나씩 보내고, 서버가 받은 것만 큐에서 뺀다 (sid가 같으면 서버가 두 번 세지 않음)
+  function flushSent() {
+    var q = readQ();
+    if (flushing || !q.length) return Promise.resolve(null);
+    flushing = true;
+    var chain = Promise.resolve(null);
+    q.forEach(function (item) {
+      chain = chain.then(function (prev) {
+        return API.call('touch', { type: item.type, date: item.date, sid: item.sid })
+          .then(function (s) { dropFromQ(item.sid); return s; })
+          .catch(function () { return prev; });   // 실패한 것은 큐에 남겨 다음에
+      });
+    });
+    return chain.then(function (s) { flushing = false; return s; }, function () { flushing = false; return null; });
+  }
+
+  // pre = 이미 받아 둔 state (로그인·앱 시작 때 받은 것) → 서버를 다시 부르지 않음
   function load(pre, code) {
-    if (pre) { render(pre, false); saveCache(pre); return Promise.resolve(pre); }
-    var old = code && cachedFor(code);
-    if (old) render(old, false);
-    return API.call('state').then(function (s) { if (!pending) { render(s, false); saveCache(s); } return s; });
-  }
-
-  // ── 오늘 한 터치 기록 (이 폰에 시간까지 남김 = 내가 한 증거) ──
-  var LOG_KEY = 'tq_touch_log', LOG_SHOW = 5, ICON = { '전화': '📞', '카톡': '💬', '방문': '🚶' };
-  function readLog(s) {
-    try {
-      var l = JSON.parse(localStorage.getItem(LOG_KEY));
-      if (l && l.code === s.me.code && l.date === s.today) return l;
-    } catch (e) { /* 새로 시작 */ }
-    return { code: s.me.code, date: s.today, items: [] };
-  }
-  function writeLog(l) { try { localStorage.setItem(LOG_KEY, JSON.stringify(l)); } catch (e) { /* 무시 */ } }
-  function hhmm(d) { return (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes(); }
-  var logOpen = false;
-  function renderLog(s) {
-    var l = readLog(s), items = l.items.slice().reverse();
-    var shown = logOpen ? items : items.slice(0, LOG_SHOW);
-    var unlogged = Math.max(0, s.todayCount - l.items.filter(function (x) { return x.st !== 'fail'; }).length);
-    $('#logList').innerHTML = shown.map(function (x) {
-      var mark = x.st === 'ok' ? '<span class="lk ok">저장됨 ✓</span>' : x.st === 'fail' ? '<span class="lk bad">저장 못함</span>' : '<span class="lk">저장 중…</span>';
-      return '<li' + (x.st === 'fail' ? ' class="fail"' : '') + '><time>' + x.t + '</time><span>' + (ICON[x.type] || '') + ' ' + x.type + '</span>' + mark + '</li>';
-    }).join('') + (unlogged ? '<li class="old"><span>기록 시작 전 터치 ' + unlogged + '번</span></li>' : '');
-    $('#logEmpty').hidden = items.length > 0 || unlogged > 0;
-    $('#logMore').hidden = items.length <= LOG_SHOW;
-    $('#logMore').textContent = logOpen ? '접기' : '모두 보기 (' + items.length + ')';
-  }
-
-  // ── 터치: 누르면 바로 +1, 서버 저장은 뒤에서 차례로 ──
-  var queue = Promise.resolve(), pending = 0;
-  function bump(s, type, d) {
-    s.todayCount = Math.max(0, s.todayCount + d);
-    s.todayByType[type] = Math.max(0, (s.todayByType[type] || 0) + d);
-  }
-  function plusOne(btn) {
-    var f = document.createElement('b');
-    f.className = 'plus1'; f.textContent = '+1';
-    btn.appendChild(f);
-    setTimeout(function () { f.remove(); }, 900);
-    if (navigator.vibrate) navigator.vibrate(30);
-  }
-
-  function onTouch(btn) {
-    if (!lastState) { UI.toast('잠시만요, 불러오는 중이에요'); return; }
-    var type = btn.getAttribute('data-type');
-    btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
-    plusOne(btn);
-    // 1) 화면 먼저: 숫자·게이지·기록
-    bump(lastState, type, 1);
-    var l = readLog(lastState), item = { id: Date.now() + '' + Math.random(), t: hhmm(new Date()), type: type, st: 'wait' };
-    l.items.push(item); writeLog(l);
-    renderToday(lastState); renderTodo(lastState, Study.render()); renderLog(lastState);
-    // 2) 서버 저장 (앞 터치가 끝난 뒤 차례로)
-    pending++;
-    queue = queue.then(function () {
-      return API.call('touch', { type: type }).then(function (s) {
-        setItem(item.id, 'ok');
-        pending--;
-        if (!pending || s.leveledUp) { render(s, s.leveledUp); saveCache(s); }
-        if (s.leveledUp) UI.toast('레벨업! Lv.' + s.me.level + (s.giftLevel ? ' · 본부장님 선물 대상이에요 🎁' : ''));
-      }).catch(function (e) {
-        pending--;
-        setItem(item.id, 'fail');
-        bump(lastState, type, -1);
-        renderToday(lastState); renderTodo(lastState, Study.render()); renderLog(lastState);
-        UI.toast('저장 못 했어요: ' + e.message + ' 다시 눌러 주세요');
+    lastFetch = Date.now();
+    var first;
+    if (pre) { render(pre, false); saveCache(pre); first = Promise.resolve(pre); }
+    else {
+      var old = code && cachedFor(code);
+      if (old) render(old, false);
+      first = API.call('state').then(function (s) { render(s, false); saveCache(s); return s; });
+    }
+    return first.then(function (s) {
+      return flushSent().then(function (after) {
+        if (after) { render(after, after.leveledUp); saveCache(after); return after; }
+        return s;
       });
     });
   }
-  function setItem(id, st) {
-    if (!lastState) return;
-    var l = readLog(lastState);
-    l.items.forEach(function (x) { if (x.id === id) x.st = st; });
-    writeLog(l);
-    renderLog(lastState);
+  // 도구·서재에서 돌아오면 새로 받아 온다 (보낸 것이 +1 되어 있도록)
+  var REFRESH_GAP_MS = 4000;
+  function refresh() {
+    if (!lastState || $('#v-quest').hidden) return;
+    renderTodo(lastState, Study.render());
+    renderWeek(lastState);
+    if (Date.now() - lastFetch > REFRESH_GAP_MS) load(null, lastState.me.code).catch(function () { /* 다음에 */ });
   }
 
-  function onUndo() {
-    var types = TQ.TOUCH_TYPES.filter(function (k) { return Number($('[data-n="' + k + '"]').textContent) > 0; });
-    if (!types.length) { UI.toast('오늘 뺄 터치가 없어요'); return; }
-    var type = types.length === 1 ? types[0] : window.prompt('어느 것을 하나 뺄까요? (' + types.join(' / ') + ')', types[types.length - 1]);
-    if (!type) return;
-    if (types.indexOf(type.trim()) < 0) { UI.toast('전화, 카톡, 방문 중에서 적어주세요'); return; }
-    type = type.trim();
-    API.call('undoTouch', { type: type }).then(function (s) {
-      // 기록에서도 그 종류의 마지막 것을 지움
-      var l = readLog(s);
-      for (var i = l.items.length - 1; i >= 0; i--) if (l.items[i].type === type && l.items[i].st !== 'fail') { l.items.splice(i, 1); break; }
-      writeLog(l);
-      render(s, false); saveCache(s); UI.toast(type + ' 하나 뺐어요');
-    })
-      .catch(function (e) { UI.toast(e.message); });
+  // ── 수정P 적기: 동전 소리 + 돈·폭죽 팡팡 ──
+  function initMp() {
+    UI.bindForm($('#f-mp'), function (f) {
+      var p = String(f.p || '').replace(/[,\s원]/g, '');
+      if (!/^\d+$/.test(p)) throw new Error('수정P를 숫자로 적어주세요.');
+      MoneyFx.prime();   // 아이폰은 누른 순간에 소리를 열어 둬야 함
+      return API.call('setMonthP', { p: Number(p) }).then(function (s) {
+        render(s, false); saveCache(s);
+        $('#f-mp').reset();
+        MoneyFx.celebrate($('#mpCard'), UI.won(s.monthP));
+      });
+    });
   }
 
   function init() {
-    UI.$all('.touch').forEach(function (b) { b.addEventListener('click', function () { onTouch(b); }); });
-    $('#undoBtn').addEventListener('click', onUndo);
+    try { CONFIG.API_URL ? localStorage.setItem('tq_api', CONFIG.API_URL) : localStorage.removeItem('tq_api'); } catch (e) { /* 무시 */ }
+    try { localStorage.removeItem('tq_touch_log'); } catch (e) { /* 예전 기록 정리 */ }
+    initMp();
     $('#logMore').addEventListener('click', function () { logOpen = !logOpen; if (lastState) renderLog(lastState); });
     // 아래로 내려가면 '오늘 할 일'로 돌아가는 버튼이 뜸
     var toTodo = $('#toTodo'), todoCard = $('.todo');
@@ -242,8 +251,8 @@ var Quest = (function () {
       var b = e.target.closest('[data-todo]');
       if (b) goTodo(Number(b.getAttribute('data-todo')));
     });
-    window.addEventListener('pageshow', refreshStudy);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshStudy(); });
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
   }
 
   return { init: init, load: load, clearCache: clearCache, resetLevel: function () { shownLevel = 0; } };

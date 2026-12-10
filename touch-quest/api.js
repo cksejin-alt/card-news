@@ -1,4 +1,4 @@
-/* 서버 부르기. API.call('touch', {type:'전화'}) → data (실패하면 Error(한국어 메시지)) */
+/* 서버 부르기. API.call('touch', {type:'우체통'}) → data (실패하면 Error(한국어 메시지)) */
 var API = (function () {
   var TOKEN_KEY = 'tq_token';
   var RELOGIN_MSG = '다시 로그인해 주세요.';

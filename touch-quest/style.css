@@ -45,11 +45,14 @@ button { font: inherit; cursor:pointer; color: inherit; }
 .top .muted { font-size: 13px; }
 
 /* 대표 마크 */
-.hero { position:relative; text-align:center; padding: 50px 16px 18px; overflow:hidden;
-  background: radial-gradient(circle at 50% 35%, #23295a 0%, var(--card) 62%); }
+.hero { position:relative; display:flex; align-items:center; gap: 14px; padding: 14px 16px; overflow:hidden;
+  background: radial-gradient(circle at 18% 50%, #23295a 0%, var(--card) 60%); }
 .hero.shake { animation: shake .45s ease-in-out 1; }
-.hero-sub { margin: 56px 0 0; font-size: 16px; }
-.banner { position:absolute; left:0; right:0; top:12px; font-size: 32px; font-weight: 900; letter-spacing: 3px; opacity:0;
+#heroBadge { flex: none; width: 96px; height: 96px; display:grid; place-items:center; }
+.hero-info { min-width: 0; }
+.hero-info b { display:block; font-size: 19px; }
+.hero-sub { margin: 4px 0 0; font-size: 15px; color: var(--gold); font-weight: 800; }
+.banner { position:absolute; left:0; right:0; top:8px; font-size: 26px; font-weight: 900; letter-spacing: 3px; opacity:0;
   background: linear-gradient(90deg,#fff6c9,#ffd166,#ff8fb1,#8fe8ff,#fff6c9); background-size: 300% 100%;
   -webkit-background-clip:text; background-clip:text; color: transparent; pointer-events:none; z-index: 2;
   filter: drop-shadow(0 0 10px rgba(255,214,102,.7)); }
@@ -124,6 +127,41 @@ button { font: inherit; cursor:pointer; color: inherit; }
 .to-todo { position:fixed; left:50%; transform: translateX(-50%); bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 11;
   border: 1px solid #8a6a1a; background: rgba(42,36,16,.96); color: var(--gold); font-weight: 800; font-size: 15px;
   padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+
+/* 관리자: 오늘 터치 시간 */
+.tlog { margin-top: 8px; font-size: 14px; }
+.tlog summary { color: var(--blue); cursor: pointer; padding: 4px 0; }
+.tlog div { display:flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tlog span { background: var(--card2); border:1px solid var(--line); border-radius: 8px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
+
+/* 12월 기네스 · 수정P */
+.mp { background: linear-gradient(160deg,#3a2a08 0%,#1d1a33 55%,var(--card) 100%); border-color:#8a6a1a; }
+.mp h2 { color: var(--gold); }
+.mp-cheer { margin: 2px 0 12px; font-size: 16px; font-weight: 700; color: #fff1c7; min-height: 24px; }
+.mp-amount { display:flex; align-items:baseline; justify-content:space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.mp-amount span { color: var(--muted); font-size: 14px; }
+.mp-amount b { font-size: 26px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.mp-amount b.empty { font-size: 15px; color: var(--muted); }
+.mp-form { display:grid; grid-template-columns: 1fr auto; gap: 8px; }
+.mp-form input { font: inherit; font-size: 17px; color: var(--text); background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 48px; min-width: 0; }
+.mp-form .primary { width: auto; padding: 0 20px; min-height: 48px; }
+.mp-form .err { grid-column: 1 / -1; margin: 0; min-height: 0; }
+
+/* 고객 터치 = 세 도구 */
+.how { margin: 0 0 10px; }
+.tools { display:grid; gap: 8px; }
+.tool { display:grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; column-gap: 10px; align-items:center;
+  padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card2); color: var(--text); text-decoration:none; }
+.tool:active { transform: scale(.98); }
+.tool span { grid-row: 1 / 3; font-size: 28px; text-align:center; }
+.tool b { font-size: 16px; }
+.tool small { grid-column: 2; color: var(--muted); font-size: 13px; }
+.tool em { grid-row: 1 / 3; grid-column: 3; font-style: normal; font-weight: 900; font-size: 20px; color: var(--green); min-width: 36px; text-align: right; }
+.tool em::after { content: ' ›'; color: var(--muted); font-size: 18px; font-weight: 400; }
+
+/* 보장 제안서 */
+.plan-steps { margin: 4px 0 12px; padding-left: 22px; color: #d6d9ea; font-size: 15px; line-height: 1.8; }
+.plan-go { display:flex; align-items:center; justify-content:center; text-decoration:none; }
 
 /* 오늘의 공부 */
 .gauge.study { height: 14px; }

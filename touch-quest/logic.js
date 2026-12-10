@@ -8,7 +8,10 @@ var TQ = (function () {
   var DAYS_TO_LEVEL_UP = 5;
   var GIFT_LEVELS = [10, 20, 30, 40, 50];
   var HQ_LIST = ['천안본부', '천안다솔본부', '천안탑본부', '천안가람본부'];
-  var TOUCH_TYPES = ['전화', '카톡', '방문'];
+  // 고객 터치 = 이 세 도구에서 고객에게 실제로 보낸 것 (2026-12-10 사용자 결정, 전화·카톡·방문 버튼은 없앰)
+  var TOUCH_TYPES = ['우체통', '돈되는정보', '운세'];
+  // 보장 제안서: 결과 링크를 고객에게 보내면 '오늘 할 일' 1건 (터치 개수와는 따로)
+  var PLAN_TYPE = '제안서', PLAN_GOAL = 1;
   var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
   var DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -99,7 +102,7 @@ var TQ = (function () {
 
   return {
     MAX_LEVEL: MAX_LEVEL, DAYS_TO_LEVEL_UP: DAYS_TO_LEVEL_UP, GIFT_LEVELS: GIFT_LEVELS,
-    HQ_LIST: HQ_LIST, TOUCH_TYPES: TOUCH_TYPES,
+    HQ_LIST: HQ_LIST, TOUCH_TYPES: TOUCH_TYPES, PLAN_TYPE: PLAN_TYPE, PLAN_GOAL: PLAN_GOAL,
     goalFor: goalFor, dealsNeededFor: dealsNeededFor, todayKST: todayKST, addDays: addDays,
     weekStartOf: weekStartOf, weekDates: weekDates, canLevelUp: canLevelUp,
     levelAfterIdleCheck: levelAfterIdleCheck, isGiftLevel: isGiftLevel, tierOf: tierOf,

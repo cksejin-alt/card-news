@@ -71,7 +71,8 @@ function createServer(store, deps) {
     var m = { code: f.code, name: f.name, hq: f.hq, role: 'member', level: 1, pinHash: hashPin(salt, f.pin), salt: salt,
       failCount: 0, lockUntil: '', lastLevelUpWeek: '', createdAt: nowIso() };
     store.insert('Members', m);
-    return { token: newSession(f.code), me: publicMe(m) };
+    // state까지 같이 보내서 화면이 서버를 한 번 더 부르지 않게 (응답 한 번에 2~4초라서)
+    return { token: newSession(f.code), me: publicMe(m), state: state(m) };
   }
 
   function login(req) {
@@ -87,7 +88,7 @@ function createServer(store, deps) {
       fail(fails >= MAX_FAILS ? MSG.locked : MSG.wrongLogin);
     }
     store.update('Members', byCode(m.code), { failCount: 0, lockUntil: '' });
-    return { token: newSession(m.code), me: publicMe(m) };
+    return { token: newSession(m.code), me: publicMe(m), state: state(m) };
   }
   function byCode(code) { var c = up(code); return function (r) { return up(r.code) === c; }; }
 
@@ -135,7 +136,9 @@ function createServer(store, deps) {
     return {
       me: publicMe(fresh), today: t,
       goal: row ? num(row.goal) : TQ.goalFor(level),
-      todayCount: row ? num(row.count) : 0, todayByType: byType,
+      todayCount: row ? num(row.count) : 0, todayByType: byType, todayLog: parseLog(row && row.log),
+      todayPlan: row ? num(row[TQ.PLAN_TYPE]) : 0, planGoal: TQ.PLAN_GOAL,
+      month: t.slice(0, 7), monthP: monthP(fresh.code, t.slice(0, 7)),
       week: {
         start: w,
         days: TQ.weekDates(w).map(function (date) {
@@ -150,26 +153,65 @@ function createServer(store, deps) {
     };
   }
 
-  function changeTouch(m, type, delta) {
-    if (TQ.TOUCH_TYPES.indexOf(type) < 0) fail('터치 종류를 다시 골라주세요.');
-    var t = today(), row = dayRow(m.code, t);
+  // ---------- 터치 시간 기록 (Days.log = "10:12 우체통, 10:15 운세") ----------
+  var LOG_SEP = ', ';
+  function kstTime() {
+    var d = new Date(deps.now().getTime() + 9 * 3600000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+  }
+  function parseLog(s) {
+    return String(s || '').split(LOG_SEP).filter(Boolean).map(function (x) {
+      var i = x.indexOf(' ');
+      return { t: x.slice(0, i), type: x.slice(i + 1) };
+    });
+  }
+  function logWith(s, type, delta) {
+    var items = parseLog(s);
+    if (delta > 0) items.push({ t: kstTime(), type: type });
+    else for (var i = items.length - 1; i >= 0; i--) if (items[i].type === type) { items.splice(i, 1); break; }
+    return items.map(function (x) { return x.t + ' ' + x.type; }).join(LOG_SEP);
+  }
+
+  // type: 고객 터치 3종(TQ.TOUCH_TYPES) 또는 보장 제안서 발송(TQ.PLAN_TYPE).
+  // 제안서는 '오늘 할 일' 따로 — 터치 개수·하루 목표 달성(met)에는 안 들어감
+  // date: 그 터치가 실제로 있었던 날 (도구에서 보냈는데 저장 못 해 나중에 다시 보낸 것은 그날로)
+  // sid : 보낸 것마다 붙는 고유 번호 — 같은 번호가 다시 오면(응답만 끊겨 재전송) 한 번만 셈. Days.sids에 그날 것만 보관
+  function changeTouch(m, type, delta, date, sid) {
+    var isPlan = type === TQ.PLAN_TYPE;
+    if (!isPlan && TQ.TOUCH_TYPES.indexOf(type) < 0) fail('터치 종류를 다시 골라주세요.');
+    var t = date || today(), row = dayRow(m.code, t);
+    if (row && sid && String(row.sids || '').split(',').indexOf(sid) >= 0) return;
     if (!row) {
       if (delta < 0) return;
-      row = { date: t, code: up(m.code), count: 0, goal: TQ.goalFor(num(m.level) || 1), met: false };
-      TQ.TOUCH_TYPES.forEach(function (k) { row[k] = 0; });
+      row = { date: t, code: up(m.code), count: 0, goal: TQ.goalFor(num(m.level) || 1), met: false, log: '', sids: '' };
+      TQ.TOUCH_TYPES.concat(TQ.PLAN_TYPE).forEach(function (k) { row[k] = 0; });
       store.insert('Days', row);
     }
     var typeCount = num(row[type]) + delta;
     if (typeCount < 0) return;
-    var count = Math.max(0, num(row.count) + delta);
-    var patch = { count: count, met: count >= num(row.goal) };
+    var patch = { log: logWith(row.log, type, delta) };
+    if (sid) patch.sids = (row.sids ? row.sids + ',' : '') + sid;
+    if (!isPlan) {
+      var count = Math.max(0, num(row.count) + delta);
+      patch.count = count;
+      patch.met = count >= num(row.goal);
+    }
     patch[type] = typeCount;
     var c = up(m.code);
     store.update('Days', function (d) { return up(d.code) === c && d.date === t; }, patch);
   }
 
+  var BACKFILL_DAYS = 2; // 다시 보낸 기록은 이틀 전까지만 그날로 인정
+  var SID_RE = /^[A-Za-z0-9_-]{6,40}$/;
   function touch(m, req) {
-    changeTouch(m, req.type, 1);
+    var date = null, t = today();
+    if (req.date !== undefined && req.date !== null && req.date !== '') {
+      date = String(req.date);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > t || date < TQ.addDays(t, -BACKFILL_DAYS)) return state(m); // 너무 오래된 것은 조용히 버림
+    }
+    var sid = req.sid && SID_RE.test(String(req.sid)) ? String(req.sid) : '';
+    changeTouch(m, req.type, 1, date, sid);
     var lv = tryLevelUp(m.code, thisWeek());
     var s = state(m);
     s.leveledUp = lv.leveledUp;
@@ -177,6 +219,23 @@ function createServer(store, deps) {
     return s;
   }
   function undoTouch(m, req) { changeTouch(m, req.type, -1); return state(m); }
+
+  // ---------- 이번 달 수정P (본인이 적음, 시트 Monthly: month | code | name | hq | p | updatedAt) ----------
+  var MAX_P = 1000000000;
+  function thisMonth() { return today().slice(0, 7); }
+  function monthP(code, month) {
+    var c = up(code);
+    var r = store.all('Monthly').filter(function (x) { return up(x.code) === c && x.month === month; })[0];
+    return r ? num(r.p) : null;
+  }
+  function setMonthP(m, req) {
+    var p = Math.round(Number(String(req.p == null ? '' : req.p).replace(/[,\s원]/g, '')));
+    if (!isFinite(p) || p < 0 || p > MAX_P) fail('수정P를 숫자로 적어주세요.');
+    var mo = thisMonth(), c = up(m.code), row = { p: p, updatedAt: nowIso(), name: m.name, hq: m.hq };
+    var n = store.update('Monthly', function (x) { return up(x.code) === c && x.month === mo; }, row);
+    if (!n) store.insert('Monthly', Object.assign({ month: mo, code: c }, row));
+    return state(m);
+  }
 
   // ---------- 체결 ----------
   function publicDeal(d) {
@@ -231,7 +290,7 @@ function createServer(store, deps) {
     var members = store.all('Members').filter(function (x) { return x.hq === hq; }).map(function (x) {
       var st = weekStats(x.code, w), row = dayRow(x.code, t);
       return { code: up(x.code), name: x.name, role: x.role || 'member', level: num(x.level) || 1,
-        todayCount: row ? num(row.count) : 0, daysMet: st.daysMet, approvedDeals: st.approvedDeals,
+        todayCount: row ? num(row.count) : 0, todayLog: parseLog(row && row.log), monthP: monthP(x.code, t.slice(0, 7)), daysMet: st.daysMet, approvedDeals: st.approvedDeals,
         pendingDeals: st.pendingDeals, weekTouches: st.touches };
     });
     members.sort(function (a, b) { return b.level - a.level || String(a.name).localeCompare(String(b.name), 'ko'); });
@@ -330,7 +389,7 @@ function createServer(store, deps) {
   // ---------- 요청 처리 ----------
   var PUBLIC = { signup: signup, login: login };
   var PRIVATE = { state: state, touch: touch, undoTouch: undoTouch, submitDeal: submitDeal, myDeals: myDeals,
-    changePin: changePin, adminOverview: adminOverview, reviewDeal: reviewDeal, resetPin: resetPin,
+    setMonthP: setMonthP, changePin: changePin, adminOverview: adminOverview, reviewDeal: reviewDeal, resetPin: resetPin,
     setRole: setRole, giftDone: giftDone };
   var READ_ONLY = { state: true, myDeals: true, adminOverview: true };
 

@@ -38,7 +38,7 @@ var UI = (function () {
       btn.textContent = '잠시만요…';
       Promise.resolve().then(function () { return handler(formData(form)); })
         .catch(function (err) { errEl.textContent = err.message || '잠시 후 다시 해주세요.'; })
-        .finally(function () { btn.disabled = false; btn.textContent = label; });
+        .finally(function () { btn.disabled = false; if (btn.textContent === '잠시만요…') btn.textContent = label; });
     });
   }
 

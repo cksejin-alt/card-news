@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://cksejin-alt.github.io/card-news/touch-quest/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="badge.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="badge.css?v=20261210">
+<link rel="stylesheet" href="style.css?v=20261210">
 </head>
 <body>
 <div id="practice" class="practice" hidden>연습 모드 · 기록이 이 기기에만 저장돼요</div>
@@ -50,39 +50,65 @@
 
 <!-- 퀘스트 -->
 <main id="v-quest" class="view" hidden>
-  <header class="top">
-    <div id="topMini"></div>
-    <div><b id="topName"></b><span class="muted" id="topHq"></span></div>
-  </header>
+  <!-- 내 마크 (작게) -->
   <section class="hero card">
     <div class="banner" id="banner">LEVEL UP!</div>
     <div id="heroBadge"></div>
-    <p class="hero-sub" id="heroSub"></p>
+    <div class="hero-info">
+      <b id="topName"></b><span class="muted small" id="topHq"></span>
+      <p class="hero-sub" id="heroSub"></p>
+    </div>
   </section>
+
+  <!-- 이번 달 수정P · 기네스 응원 -->
+  <section class="card mp" id="mpCard">
+    <div class="row-between"><h2>🏆 12월 기네스 도전</h2><span class="muted small" id="mpMonth"></span></div>
+    <p class="mp-cheer" id="mpCheer"></p>
+    <div class="mp-amount"><span>이번 달 내 수정P</span><b id="mpValue">아직 안 적었어요</b></div>
+    <form id="f-mp" class="mp-form" novalidate>
+      <input name="p" inputmode="numeric" autocomplete="off" placeholder="수정P 금액 (원)" aria-label="이번 달 수정P">
+      <button class="primary" type="submit">적기</button>
+      <p class="err" data-err></p>
+    </form>
+  </section>
+
   <section class="card todo">
     <div class="row-between"><h2>오늘 해야 할 일</h2><span class="muted" id="todoLabel"></span></div>
     <ul class="todo-list" id="todoList"></ul>
   </section>
+
+  <!-- 고객 터치 = 세 도구에서 실제로 보낸 것 -->
   <section class="card" id="touchCard">
     <div class="row-between">
-      <h2>오늘의 퀘스트</h2>
+      <h2>오늘의 고객 터치</h2>
       <span class="muted" id="todayLabel"></span>
     </div>
     <div class="count"><b id="cnt">0</b><span> / <span id="goal">3</span> 터치</span></div>
     <div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="gauge"><i id="bar"></i><span id="pct">0%</span></div>
     <p class="cheer" id="cheer" aria-live="polite"></p>
-    <div class="touches">
-      <button type="button" class="touch" data-type="전화"><span aria-hidden="true">📞</span>전화<small data-n="전화">0</small></button>
-      <button type="button" class="touch" data-type="카톡"><span aria-hidden="true">💬</span>카톡<small data-n="카톡">0</small></button>
-      <button type="button" class="touch" data-type="방문"><span aria-hidden="true">🚶</span>방문<small data-n="방문">0</small></button>
+    <p class="muted small how">아래 도구에 들어가서 <b>고객에게 실제로 보내면</b> 저절로 +1 돼요.</p>
+    <div class="tools">
+      <a class="tool" href="../message-studio/?tq=1" data-type="우체통"><span aria-hidden="true">💌</span><b>마음 배달 우체통</b><small>카드·문구 보내기</small><em data-n="우체통">0</em></a>
+      <a class="tool" href="../money-weekly/send.html?tq=1" data-type="돈되는정보"><span aria-hidden="true">💰</span><b>돈되는 정보</b><small>정보 링크 보내기</small><em data-n="돈되는정보">0</em></a>
+      <a class="tool" href="../unse/?tq=1" data-type="운세"><span aria-hidden="true">🔮</span><b>오늘의 운세</b><small>운세 보내기</small><em data-n="운세">0</em></a>
     </div>
-    <button type="button" class="link" id="undoBtn">잘못 눌렀어요 (하나 빼기)</button>
     <div class="log">
-      <div class="row-between"><h3>오늘 한 터치</h3><button type="button" class="link" id="logMore" hidden></button></div>
+      <div class="row-between"><h3>오늘 보낸 기록</h3><button type="button" class="link" id="logMore" hidden></button></div>
       <ul class="log-list" id="logList"></ul>
-      <p class="muted small" id="logEmpty">아직 없어요. 버튼을 누르면 시간과 함께 여기 남아요.</p>
+      <p class="muted small" id="logEmpty">아직 없어요. 도구에서 고객에게 보내면 시간과 함께 여기 남아요.</p>
     </div>
   </section>
+
+  <!-- 보장 제안서 -->
+  <section class="card" id="planCard">
+    <div class="row-between"><h2>📑 보장 제안서</h2><span class="muted small" id="planLabel"></span></div>
+    <ol class="plan-steps">
+      <li>보장 제안서 만들기</li><li>PDF·가입제안서 넣기</li><li>결과 링크를 <b>고객에게 보내기</b></li>
+    </ol>
+    <a class="primary plan-go" href="https://cksejin-alt.github.io/plan-tool/?tq=1">보장 제안서 만들러 가기 ›</a>
+    <p class="muted small">마지막에 결과 링크를 보내면 오늘 할 일이 체크돼요.</p>
+  </section>
+
   <section class="card" id="studyCard">
     <div class="row-between"><h2>📚 오늘의 공부</h2><span class="muted small">1등만 보는 비밀서재</span></div>
     <div class="count"><b id="stCnt">0</b><span> / <span id="stGoal">1</span>개</span></div>
@@ -145,6 +171,7 @@
     <p>Lv10부터는 승인된 체결도 필요해요. Lv10~19는 1건, Lv20~29는 2건, Lv30부터는 3건이에요.</p>
     <p>못 채운 주는 레벨이 그대로예요. 한 주 동안 터치가 0번이면 1단계 내려가요.</p>
     <p>Lv10·20·30·40·50에 오르면 본부장님 선물이 있어요 🎁</p>
+    <p>💌 고객 터치는 <b>마음 배달 우체통·돈되는 정보·오늘의 운세</b>에서 고객에게 실제로 보내면 저절로 +1 돼요. 📑 보장 제안서는 결과 링크까지 보내면 오늘 할 일 완료예요.</p>
     <p>📚 공부 퀘스트: 하루에 서재 책 <b>1개</b>는 꼭 봐요. 짧은 책은 끝까지, 긴 책은 10장이 1개예요. (레벨과는 따로 쌓여요)</p>
   </div>
   <button type="button" class="ghost wide" id="logoutBtn">로그아웃</button>
@@ -161,18 +188,19 @@
 <button type="button" class="to-todo" id="toTodo" hidden>▲ 오늘 할 일</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js"></script>
-<script src="logic.js"></script>
-<script src="server.js"></script>
-<script src="mock.js"></script>
-<script src="api.js"></script>
-<script src="badge.js"></script>
-<script src="ui.js"></script>
+<script src="config.js?v=20261210"></script>
+<script src="logic.js?v=20261210"></script>
+<script src="server.js?v=20261210"></script>
+<script src="mock.js?v=20261210"></script>
+<script src="api.js?v=20261210"></script>
+<script src="badge.js?v=20261210"></script>
+<script src="ui.js?v=20261210"></script>
 <script src="../library/books.js"></script>
-<script src="study.js"></script>
-<script src="quest.js"></script>
-<script src="deals.js"></script>
-<script src="admin.js"></script>
-<script src="app.js"></script>
+<script src="study.js?v=20261210"></script>
+<script src="quest.js?v=20261210"></script>
+<script src="money-fx.js?v=20261210"></script>
+<script src="deals.js?v=20261210"></script>
+<script src="admin.js?v=20261210"></script>
+<script src="app.js?v=20261210"></script>
 </body>
 </html>
