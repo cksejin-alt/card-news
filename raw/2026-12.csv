@@ -3711,3 +3711,4 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-11,1,금,hub_click,0,fc,,card,12 ,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
 2026-12-11,1,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-12-11,1,금,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-11,4,금,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
