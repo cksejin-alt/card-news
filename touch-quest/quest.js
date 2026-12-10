@@ -170,6 +170,13 @@ var Quest = (function () {
       return c && c.code === code && c.s && c.s.today === Study.today() ? c.s : null;
     } catch (e) { return null; }
   }
+  // 앱 시작 때 서버를 기다리지 않고 바로 그릴 오늘 화면 (누구 것인지는 cache.code)
+  function cachedToday() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE_KEY));
+      return c && c.s && c.s.me && c.s.me.code === c.code && c.s.today === Study.today() ? c.s : null;
+    } catch (e) { return null; }
+  }
   function clearCache() {
     try { ['tq_state_cache', 'tq_touch_log', 'tq_sent_q'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* 무시 */ }
   }
@@ -261,5 +268,5 @@ var Quest = (function () {
     document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
   }
 
-  return { init: init, load: load, clearCache: clearCache, resetLevel: function () { shownLevel = 0; } };
+  return { init: init, load: load, clearCache: clearCache, cachedToday: cachedToday, resetLevel: function () { shownLevel = 0; } };
 })();

@@ -31,6 +31,8 @@
   try {
     if (/[?&]tq=1\b/.test(Q)) {
       sessionStorage.setItem('tq.from', '1');
+      // 퀘스트에서 바로 왔으면 '뒤로'가 가장 빠름 (퀘스트 화면이 그대로 남아 있음)
+      if (/\/touch-quest\//.test(document.referrer)) sessionStorage.setItem('tq.hist', String(history.length));
       var u = new URL(location.href); u.searchParams.delete('tq'); history.replaceState(history.state, '', u.href);
     }
   } catch (e) { /* 그대로 */ }
@@ -144,6 +146,10 @@
     var b = document.createElement('a');
     b.id = 'tqBack'; b.href = QUEST; b.textContent = '🎯 퀘스트로';
     b.setAttribute('data-no-track', '');
+    b.addEventListener('click', function (e) {
+      var h = ''; try { h = sessionStorage.getItem('tq.hist') || ''; } catch (er) { /* 없음 */ }
+      if (h && String(history.length) === h) { e.preventDefault(); history.back(); }
+    });
     b.setAttribute('style', 'position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:2147481000;padding:9px 14px;border-radius:999px;background:#151933;color:#ffd166;border:1px solid #8a6a1a;font:800 13px/1 Pretendard,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)');
     document.body.appendChild(b);
   }

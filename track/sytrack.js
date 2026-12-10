@@ -347,7 +347,7 @@
     if (!/\/(plan-tool|message-studio|money-weekly|unse)\//.test(location.pathname)) return;
     if (!localStorage.getItem('tq_token')) return;
     var s = document.createElement('script');
-    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/sent.js?v=1';
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/sent.js?v=2';
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();

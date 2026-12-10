@@ -103,6 +103,10 @@
     initAuth(); initMe(); Quest.init(); Deals.init(); Admin.init();
     UI.$all('#tabs button').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-go')); }); });
     if (!API.getToken()) { toAuth(); return; }
+    // 도구에서 돌아올 때: 저장해 둔 오늘 화면을 바로 보여 주고, 새 숫자는 퀘스트 화면이 뒤에서 받아 옴
+    // (사용자 "퀘스트로 돌아갈때 엄청 느려요")
+    var cached = Quest.cachedToday();
+    if (cached) { enter(cached.me, null); return; }
     API.call('state').then(function (s) { enter(s.me, s); }).catch(function () { toAuth(); });
   }
 
