@@ -3728,5 +3728,30 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-11,6,금,hub_click,0,fc,,card,12 ,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
 2026-12-11,6,금,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
 2026-12-11,6,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-11,7,금,pageview,0,fc,,visit,스영툴 첫 화면,2,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-11,7,금,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
 2026-12-11,7,금,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-11,7,금,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
+2026-12-11,7,금,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-11,7,금,action,9,fc,ko,pick,#-#종 수술비 (체증형),1,sy9/fc/ko/pick/#-#종 수술비 (체증형),스영툴 9 이달의 전략 제안 · 설계사 · pick · #-#종 수술비 (체증형)
+2026-12-11,7,금,action,9,fc,ko,pick,암통합치료비,1,sy9/fc/ko/pick/암통합치료비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 암통합치료비
+2026-12-11,7,금,action,9,fc,ko,share,카톡용 영상 받기,1,sy9/fc/ko/share/카톡용 영상 받기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡용 영상 받기
+2026-12-11,7,금,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-11,7,금,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-11,8,금,pageview,0,fc,,visit,스영툴 첫 화면,3,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-11,8,금,open,1,fc,ko,open,page,2,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-11,8,금,open,1,fc,ru,open,page,1,sy1/fc/ru/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-11,8,금,open,1,fc,vi,open,page,1,sy1/fc/vi/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-11,8,금,open,1,fc,zh,open,page,1,sy1/fc/zh/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-11,8,금,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-11,8,금,action,11,fc,ko,click,통합#대질환진단비,1,sy11/fc/ko/click/통합#대질환진단비,스영툴 11  · 설계사 · click · 통합#대질환진단비
+2026-12-11,8,금,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-11,8,금,action,11,fc,ko,pick,뒷면 (내 이름·번호),1,sy11/fc/ko/pick/뒷면 (내 이름·번호),스영툴 11  · 설계사 · pick · 뒷면 (내 이름·번호)
+2026-12-11,8,금,action,11,fc,ko,pick,보험스쿨 초대,1,sy11/fc/ko/pick/보험스쿨 초대,스영툴 11  · 설계사 · pick · 보험스쿨 초대
+2026-12-11,8,금,action,11,fc,ko,pick,앞면,1,sy11/fc/ko/pick/앞면,스영툴 11  · 설계사 · pick · 앞면
+2026-12-11,8,금,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-11,8,금,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
+2026-12-11,8,금,open,6,fc,ko,open,page,1,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
+2026-12-11,8,금,hub_click,0,fc,,card,11 ,2,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-11,8,금,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-11,8,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
