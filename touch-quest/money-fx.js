@@ -101,7 +101,7 @@ var MoneyFx = (function () {
       d.style.left = (Math.random() * 100) + 'vw';
       d.style.fontSize = (22 + Math.random() * 24) + 'px';
       d.style.setProperty('--d', (1.4 + Math.random() * 1.4).toFixed(2) + 's');
-      d.style.setProperty('--w', (Math.random() * 1.2).toFixed(2) + 's');
+      d.style.setProperty('--w', (Math.random() * 0.5).toFixed(2) + 's');   // 돈도 거의 바로 쏟아짐
       d.style.setProperty('--x', ((Math.random() - 0.5) * 120).toFixed(0) + 'px');
       d.style.setProperty('--r', ((Math.random() - 0.5) * 1080).toFixed(0) + 'deg');
       layer.appendChild(d);
@@ -124,7 +124,7 @@ var MoneyFx = (function () {
     }
     (function frame(now) {
       var t = now - start;
-      while (fired < BURSTS && t > fired * 380 + 150) { burst(); fired++; }
+      while (fired < BURSTS && t >= fired * 380) { burst(); fired++; }   // 첫 폭죽은 누르자마자
       c.clearRect(0, 0, W, H);
       c.globalCompositeOperation = 'lighter';
       parts.forEach(function (p) {

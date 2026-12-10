@@ -228,10 +228,16 @@ var Quest = (function () {
       var p = String(f.p || '').replace(/[,\s원]/g, '');
       if (!/^\d+$/.test(p)) throw new Error('수정P를 숫자로 적어주세요.');
       MoneyFx.prime();   // 아이폰은 누른 순간에 소리를 열어 둬야 함
-      return API.call('setMonthP', { p: Number(p) }).then(function (s) {
+      // 서버를 기다리지 않고 바로 팡팡 (사용자 "바로 터져야되요"), 저장은 뒤에서
+      var before = lastState;
+      if (before) renderMp(Object.assign({}, before, { monthP: Number(p) }));
+      $('#f-mp').reset();
+      MoneyFx.celebrate($('#mpCard'), UI.won(Number(p)));
+      API.call('setMonthP', { p: Number(p) }).then(function (s) {
         render(s, false); saveCache(s);
-        $('#f-mp').reset();
-        MoneyFx.celebrate($('#mpCard'), UI.won(s.monthP));
+      }).catch(function (err) {
+        if (before) renderMp(before);
+        $('#f-mp [data-err]').textContent = ((err && err.message) || '저장 못 했어요.') + ' 다시 적어주세요.';
       });
     });
   }
