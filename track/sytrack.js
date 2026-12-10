@@ -335,7 +335,7 @@
     var mine = /[?&](tcl|tco)=/.test(q) || (/\/plan-tool\//.test(location.pathname) && /[?&]s=/.test(q));
     if (!mine && !sessionStorage.getItem('tc.link')) return;
     var s = document.createElement('script');
-    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/lounge/link.js?v=3';
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/lounge/link.js?v=4';
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();

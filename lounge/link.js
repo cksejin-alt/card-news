@@ -33,10 +33,12 @@
   }
 
   // ── 설계사 쪽: 라운지에서 연 도구
-  var m = Q.match(/[?&]tcl=([a-z0-9]{6,24})/), ctx = read(SS, sessionStorage);
+  // tcl = 표[.자료.고객번호] — 카톡 안 브라우저→크롬처럼 저장 공간이 달라져도 주소만으로 고객·자료를 알 수 있게
+  var m = Q.match(/[?&]tcl=([a-z0-9]{6,24})(?:\.(plan|money|postal|unse)\.([A-Za-z0-9_-]{2,32}))?/), ctx = read(SS, sessionStorage);
   if (m) {   // 새 표가 있으면 그 표와 맞는 것만 씀 (예전 고객 정보가 섞이지 않게)
     var l = read(LINK);
-    ctx = l && l.n === m[1] && Date.now() - l.at < 6 * 36e5 ? l : null;
+    ctx = l && l.n === m[1] && Date.now() - l.at < 6 * 36e5 ? l
+      : m[2] ? { n: m[1], kind: m[2], cid: m[3], uid: '', at: Date.now() } : null;   // 저장 공간이 달라도 띠·돌아가기는 나오게
     try { if (ctx) sessionStorage.setItem(SS, JSON.stringify(ctx)); else sessionStorage.removeItem(SS); } catch (e) { /* 저장 불가 */ }
     try {   // 주소에서 tcl을 지워 복사·전달되지 않게
       var u = new URL(location.href); u.searchParams.delete('tcl'); history.replaceState(history.state, '', u.href);
@@ -127,8 +129,14 @@
     if (a) { var h = a.getAttribute('href') || ''; try { h = decodeURIComponent(h); } catch (er) { /* 그대로 */ } record(h); }
   }, true);
 
-  // 위쪽 작은 띠: 라운지에서 왔다는 표시 + 경험치 안내
-  var bar;
+  // 위쪽 작은 띠: 라운지에서 왔다는 표시 + 경험치 안내 + 늘 보이는 '← 라운지로' (사용자 "다시 vip라운지로 돌아오는 버튼이 없어서 못 돌아와요")
+  // 안내 글은 10초 뒤 접혀 버튼만 남음(도구 화면을 덜 가리게), 버튼을 누르면 그 고객 화면으로 돌아감
+  var bar, folded = false;
+  setTimeout(function () { if (!sent && !note) { folded = true; paint(); } }, 10000);
+  function goLounge() {
+    var url = BASE + '/lounge/#/customer/' + encodeURIComponent(ctx.cid);
+    location.href = url;   // 창을 닫지 않고 이 창에서 라운지로 (닫으면 뒤에 라운지가 없을 때 갈 곳을 잃음)
+  }
   function paint() {
     if (!document.body) return;
     if (!bar) {
@@ -142,17 +150,21 @@
     t.textContent = note ? note
       : sent ? (OPEN[ctx.kind] ? '✓ 라운지에 기록했어요 · 고객이 링크를 열면 +' : '✓ 라운지에 기록했어요 · 라운지로 돌아가면 +') + XP[ctx.kind] + ' EXP'
       : '이관고객 라운지 · ' + NAME[ctx.kind] + ' ' + HOW[ctx.kind] + ' +' + XP[ctx.kind] + ' EXP';
-    bar.appendChild(t);
+    t.style.cursor = 'pointer';
+    t.onclick = function () { folded = !folded; paint(); };   // 글을 누르면 접기·펴기
+    var small = folded && !sent && !note;
+    if (!small) bar.appendChild(t);
+    t.style.flex = '1'; t.style.minWidth = '0';
+    // 펼침: 화면 폭에 맞춘 띠 / 접힘: 오른쪽 위 버튼만
+    bar.style.left = small ? 'auto' : '10px'; bar.style.right = '10px'; bar.style.transform = 'none'; bar.style.maxWidth = '560px';
+    if (!small && window.innerWidth > 600) { bar.style.left = '50%'; bar.style.right = 'auto'; bar.style.transform = 'translateX(-50%)'; bar.style.width = 'min(560px, calc(100vw - 20px))'; } else bar.style.width = 'auto';
+    bar.style.padding = small ? '6px' : '8px 8px 8px 16px';
     var b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('style', 'border:0;border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer;white-space:nowrap;' + (sent ? 'background:linear-gradient(140deg,#F1DFB5,#D8B878);color:#1A1408' : 'background:rgba(255,255,255,.08);color:#C9C3B8'));
-    b.textContent = sent ? '라운지로' : '✕';
-    b.setAttribute('aria-label', sent ? '라운지로 돌아가기' : '안내 닫기');
-    b.onclick = function () {
-      if (!sent) { bar.style.display = 'none'; return; }
-      try { window.close(); } catch (e) { /* 닫기 불가 */ }
-      setTimeout(function () { location.href = location.origin + (/github\.io$/.test(location.hostname) ? '/card-news' : '') + '/lounge/'; }, 250);
-    };
+    b.setAttribute('style', 'border:0;border-radius:999px;padding:9px 16px;font:700 14px/1 Pretendard,system-ui,sans-serif;cursor:pointer;white-space:nowrap;background:linear-gradient(140deg,#F1DFB5,#D8B878);color:#1A1408');
+    b.textContent = '← 라운지로';
+    b.setAttribute('aria-label', '이관고객 라운지로 돌아가기');
+    b.onclick = goLounge;
     bar.appendChild(b);
     bar.style.display = 'flex';
   }

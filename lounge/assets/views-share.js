@@ -28,11 +28,11 @@
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 */ } };
 
   // 게시본은 같은 주소의 도구로. 웹카드뉴스 폴더를 통째로 띄운 로컬 시험(/lounge/)도 같은 주소로. 그 밖(시안 서버)은 게시본 주소로
-  function toolUrl(t, n) {
+  function toolUrl(t, n, cid) {
     const u = /github\.io$/.test(location.hostname) ? new URL(t.path, location.origin)
       : /\/lounge\//.test(location.pathname) ? new URL(t.path.replace('/card-news', ''), location.origin)
       : new URL(t.path, GH);
-    u.searchParams.set('tcl', n);
+    u.searchParams.set('tcl', n + '.' + t.kind + '.' + cid);   // 표.자료.고객번호 (카톡→크롬처럼 저장 공간이 달라도 도구가 돌아갈 곳을 앎)
     return u.href;
   }
 
@@ -73,7 +73,7 @@
     if (!t || !Store.me?.id) { e.preventDefault(); return; }
     const n = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     write(LINK, { n, cid: a.dataset.cid, kind: t.kind, uid: Store.me.id, at: Date.now() });
-    a.href = toolUrl(t, n);
+    a.href = toolUrl(t, n, a.dataset.cid);
   }, true);
 
   // 도구에서 보낸 기록을 서버에 올리고 경험치 연출
@@ -91,7 +91,7 @@
   let busy = false;
   async function collect() {
     if (busy || !Store.session || Store.loading || !Store.addShare || !Store.me?.id) return;
-    const uid = Store.me.id, mine = pending().filter(x => x.uid === uid && Store.customer(x.cid));
+    const uid = Store.me.id, mine = pending().filter(x => (x.uid === uid || !x.uid) && Store.customer(x.cid));   // uid 없음 = 주소만으로 연 도구 (내 고객일 때만)
     if (!mine.length) return;
     busy = true;
     const gains = [];
