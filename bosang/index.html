@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>보상 지식 찾기</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FBF1F2">
+  <meta name="description" content="고객이 '이거 보험금 나와요?' 물을 때, 상황을 검색하면 답과 고객용 안내 문구가 바로 나와요. 컨설턴트 전용 페이지예요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="보상 지식 찾기 · 스영툴">
+  <meta property="og:description" content="상황을 검색하면 보상 답·표·주의할 점과 고객 안내 문구가 바로 (컨설턴트 전용)">
+  <meta property="og:image" content="https://cksejin-alt.github.io/card-news/og.png">
+  <meta property="og:url" content="https://cksejin-alt.github.io/card-news/bosang/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <style>
+    :root {
+      --ink: #1F1416; --text2: #5A4549; --mute: #8E7A7E; --paper: #FFF8F9; --sand: #FBF1F2;
+      --line: rgba(150,20,40,.12); --red: #E5262F; --red-d: #C8141E; --pink: #FDE3E7;
+      --warn-bg: #FFF4E0; --warn-ink: #7A4B00;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; } /* 휴대폰에서 화면 폭이 넓어지는 것 막기 */
+    body { margin: 0; font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; color: var(--ink); word-break: keep-all; font-size: 16px; min-height: 100dvh;
+      background: radial-gradient(80% 60% at 90% 0%, #FFFAFB, rgba(255,250,251,0) 60%), radial-gradient(60% 50% at 0% 100%, rgba(242,120,140,.2), rgba(242,120,140,0) 65%), var(--sand); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 96px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--red-d); background: rgba(229,38,47,.12); }
+    h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -.035em; margin: 14px 0 6px; line-height: 1.25; }
+    .sub { margin: 0 0 22px; color: var(--text2); font-size: 16.5px; line-height: 1.6; }
+
+    .search { position: relative; margin-bottom: 12px; }
+    .search iconify-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--mute); }
+    .search input { width: 100%; font: inherit; font-size: 18px; padding: 17px 48px 17px 52px; border: 0; border-radius: 20px; background: #fff;
+      box-shadow: inset 0 0 0 1.5px var(--line), 0 16px 30px -22px rgba(150,30,50,.4); color: var(--ink); }
+    .search input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--red), 0 16px 30px -22px rgba(150,30,50,.4); }
+    .search .clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; font-size: 22px; color: var(--mute); cursor: pointer; padding: 8px; display: none; }
+    .search.has .clear { display: block; }
+
+    .hints { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; font-size: 14px; color: var(--mute); align-items: center; }
+    .hints button { border: 0; font: inherit; font-size: 14px; padding: 5px 11px; border-radius: 999px; background: #fff; color: var(--text2); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cats button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; border: 0; font: inherit; font-size: 15px; font-weight: 700; padding: 10px 15px; border-radius: 999px;
+      background: rgba(120,20,40,.06); color: var(--text2); cursor: pointer; transition: all .35s var(--ease); }
+    .cats button.is-on { background: var(--ink); color: #fff; }
+    .cats .n { font-size: 12.5px; opacity: .7; }
+
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: start; }
+    .list { display: grid; gap: 8px; }
+    .item { display: flex; gap: 12px; align-items: flex-start; text-align: left; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 15px 16px; border-radius: 18px;
+      background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: transform .4s var(--ease), box-shadow .3s var(--ease); }
+    .item:hover { transform: translateY(-2px); }
+    .item:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .item.is-on { box-shadow: inset 0 0 0 2px var(--red), 0 16px 30px -20px rgba(200,20,30,.5); }
+    .item .ic { flex: 0 0 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--pink); color: var(--red-d); font-size: 21px; }
+    .item b { display: block; font-size: 16.5px; line-height: 1.4; letter-spacing: -.02em; }
+    .item span { display: block; margin-top: 3px; font-size: 14px; color: var(--text2); line-height: 1.5; }
+    .empty { padding: 28px 18px; border-radius: 18px; background: #fff; color: var(--text2); line-height: 1.6; box-shadow: inset 0 0 0 1px var(--line); }
+
+    .detail { position: sticky; top: 16px; border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -30px rgba(150,30,50,.3), inset 0 0 0 1px var(--line); padding: clamp(20px, 3vw, 30px); max-height: calc(100dvh - 32px); overflow: auto; }
+    .detail .back { display: none; }
+    .d-cat { font-size: 13.5px; font-weight: 700; color: var(--red-d); }
+    .detail h2 { font-size: clamp(21px, 2.6vw, 26px); line-height: 1.35; letter-spacing: -.03em; margin: 6px 0 14px; }
+    .answer { display: flex; gap: 10px; padding: 15px 16px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; line-height: 1.55; }
+    .answer iconify-icon { flex: 0 0 auto; font-size: 22px; color: #FF8A92; margin-top: 1px; }
+    .blk { margin-top: 18px; }
+    .blk h3 { display: flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--text2); margin: 0 0 8px; }
+    .blk h3 iconify-icon { color: var(--red-d); font-size: 18px; }
+    .blk ul { margin: 0; padding-left: 20px; line-height: 1.65; font-size: 15.5px; }
+    .blk li + li { margin-top: 4px; }
+    table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.45; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+    th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    @media (max-width: 860px) { th, td { padding: 9px 8px; font-size: 14px; } .detail { max-width: 100vw; } }
+    tr:last-child td { border-bottom: 0; }
+    th { background: var(--paper); font-size: 13.5px; color: var(--text2); font-weight: 700; }
+    td:first-child { font-weight: 700; }
+    .tbl-wrap { overflow-x: auto; }
+    .warn { padding: 13px 15px; border-radius: 14px; background: var(--warn-bg); color: var(--warn-ink); font-size: 15px; line-height: 1.6; }
+    .warn b { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .warn p { margin: 0; }
+    .warn p + p { margin-top: 6px; }
+
+    .send { margin-top: 22px; padding: 16px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+    .send h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .send h3 iconify-icon { color: var(--red-d); font-size: 19px; }
+    .send textarea { width: 100%; min-height: 120px; font: inherit; font-size: 15.5px; line-height: 1.6; padding: 12px 14px; border: 0; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); resize: vertical; color: var(--ink); }
+    .send textarea:focus { outline: 2px solid var(--red); }
+    .me { display: flex; gap: 6px; margin: 8px 0 10px; }
+    .me input { flex: 1; min-width: 0; font: inherit; font-size: 14.5px; padding: 10px 12px; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .btns { display: flex; gap: 8px; }
+    .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; font: inherit; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 14px; cursor: pointer; transition: transform .3s var(--ease); }
+    .btn:active { transform: scale(.97); }
+    .btn.pri { background: var(--red); color: #fff; box-shadow: 0 14px 26px -14px rgba(229,38,47,.8); }
+    .btn.sec { background: #FEE500; color: #191600; }
+    .lock { display: flex; gap: 8px; align-items: flex-start; margin-top: 22px; padding: 14px 15px; border-radius: 14px; background: #EEF0F6; color: #2C3550; font-size: 15px; line-height: 1.6; }
+    .lock iconify-icon { flex: 0 0 auto; font-size: 20px; margin-top: 1px; }
+    .item .lk { display: inline-block; margin-left: 6px; font-size: 11.5px; font-weight: 700; color: #2C3550; background: #E3E7F1; padding: 1px 7px; border-radius: 999px; vertical-align: 2px; }
+    .src { margin-top: 16px; font-size: 13px; color: var(--mute); line-height: 1.6; }
+
+    .note { margin-top: 28px; font-size: 13.5px; color: var(--mute); line-height: 1.7; text-align: center; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; transition: all .4s var(--ease); pointer-events: none; z-index: 50; }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .detail { position: fixed; inset: 0; z-index: 40; border-radius: 0; max-height: none; padding: 16px 16px 100px; transform: translateX(100%); transition: transform .45s var(--ease); box-shadow: none; }
+      .detail.open { transform: none; }
+      .detail .back { display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(120,20,40,.06); font: inherit; font-size: 15px; font-weight: 700; color: var(--text2); padding: 9px 14px 9px 10px; border-radius: 999px; margin-bottom: 12px; cursor: pointer; }
+      .detail { overscroll-behavior: contain; } /* body 에 overflow:hidden 을 걸면 휴대폰에서 화면 폭이 넓어져 버림 */
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill"><iconify-icon icon="solar:shield-check-bold"></iconify-icon>컨설턴트 전용 · 보상 지식</span>
+  <h1>"이거 보험금 나와요?"<br>물어보면 여기서 찾으세요</h1>
+  <p class="sub">상황을 검색하면 답·표·주의할 점과 <b>고객에게 보낼 문구</b>가 함께 나와요.</p>
+
+  <div class="search" id="searchBox">
+    <iconify-icon icon="solar:magnifer-linear"></iconify-icon>
+    <input id="q" type="search" placeholder="예: 도수치료, 해지, 가족이 대신, 백내장" autocomplete="off" enterkeyhint="search">
+    <button class="clear" id="clear" aria-label="검색어 지우기"><iconify-icon icon="solar:close-circle-bold"></iconify-icon></button>
+  </div>
+  <div class="hints" id="hints">자주 찾는 말</div>
+  <div class="cats" id="cats" role="tablist"></div>
+
+  <div class="grid">
+    <div class="list" id="list"></div>
+    <article class="detail" id="detail" aria-live="polite"></article>
+  </div>
+
+  <p class="note" id="note"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="data-cards.js"></script>
+<script src="data-3min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA = window.BOSANG || [], CATS = window.BOSANG_CATS || [];
+  // 3분 보상지식(data-3min.js) — 고객 문구(msg)가 없는 설계사 참고 항목
+  if (window.BOSANG_INTERNAL) DATA = DATA.concat(window.BOSANG_INTERNAL);
+  (window.BOSANG_EXTRA_CATS || []).forEach(function (c) {
+    var at = CATS.findIndex(function (x) { return x.id === c.after; });
+    CATS = CATS.slice(0, at + 1).concat([c], CATS.slice(at + 1));
+  });
+  var HINTS = ['청구 기간', '해지', '가족이 대신', '도수치료', '백내장', '암 진단', '교통사고', '서명'];
+  var ME_KEY = 'bosang.me';
+  var state = { cat: 'all', q: '', id: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var mobile = window.matchMedia('(max-width: 860px)');
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ''); }
+  function catOf(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return CATS[0]; }
+  function hay(it) { return norm([it.title, it.a, (it.tags || []).join(' '), (it.points || []).join(' ')].join(' ')); }
+
+  // 검색 점수: 제목 10 · 검색어 칸 5 · 한 줄 답 2 · 나머지 1.
+  // 말하듯 쓴 말("해지했는데")은, 그 낱말이 어디에도 통째로 없을 때만 앞 두 글자("해지")로 찾음.
+  var FIELDS = [['title', 10], ['tags', 5], ['a', 2], ['points', 1], ['table', 1], ['warn', 1]];
+  function fieldText(it, f) {
+    var v = it[f];
+    if (!v) return '';
+    if (f === 'table') return norm(v.head.join(' ') + ' ' + v.rows.map(function (r) { return r.join(' '); }).join(' '));
+    return norm(Array.isArray(v) ? v.join(' ') : v);
+  }
+  function wordScore(it, w) {
+    var s = 0;
+    FIELDS.forEach(function (f) { if (fieldText(it, f[0]).indexOf(w) !== -1) s += f[1]; });
+    return s;
+  }
+  function words() {
+    var pool = DATA.filter(function (it) { return state.cat === 'all' || it.cat === state.cat; });
+    return state.q.split(/\s+/).filter(Boolean).map(function (raw) {
+      var w = norm(raw);
+      var whole = pool.some(function (it) { return wordScore(it, w) > 0; });
+      if (!whole && w.length > 2) w = w.slice(0, 2);
+      // 흔한 말("실비")은 가볍게, 드문 말("해지")은 무겁게
+      var df = pool.filter(function (it) { return wordScore(it, w) > 0; }).length || 1;
+      return { w: w, idf: Math.log(1 + pool.length / df) };
+    });
+  }
+  var WORDS = [];
+  function score(it) {
+    if (state.cat !== 'all' && it.cat !== state.cat) return 0;
+    if (!state.q) return 1;
+    return WORDS.reduce(function (s, x) { return s + wordScore(it, x.w) * x.idf; }, 0);
+  }
+
+  function renderCats() {
+    $('cats').innerHTML = CATS.map(function (c) {
+      var n = c.id === 'all' ? DATA.length : DATA.filter(function (d) { return d.cat === c.id; }).length;
+      return '<button role="tab" data-cat="' + c.id + '" class="' + (state.cat === c.id ? 'is-on' : '') + '" aria-selected="' + (state.cat === c.id) + '">' +
+        '<iconify-icon icon="' + c.icon + '"></iconify-icon>' + esc(c.name) + ' <span class="n">' + n + '</span></button>';
+    }).join('');
+  }
+
+  function renderList() {
+    WORDS = state.q ? words() : [];
+    var rows = DATA.map(function (it, i) { return { it: it, s: score(it), i: i }; })
+      .filter(function (r) { return r.s > 0; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; })
+      .map(function (r) { return r.it; });
+    if (!rows.length) {
+      $('list').innerHTML = '<div class="empty"><b>"' + esc(state.q) + '"</b>에 맞는 내용이 아직 없어요.<br>다른 말로 찾아보시거나, 이 내용이 필요하면 본부에 알려 주세요. 계속 채워 가고 있어요.</div>';
+      return rows;
+    }
+    $('list').innerHTML = rows.map(function (it) {
+      return '<button class="item' + (it.id === state.id ? ' is-on' : '') + '" data-id="' + it.id + '">' +
+        '<span class="ic"><iconify-icon icon="' + catOf(it.cat).icon + '"></iconify-icon></span>' +
+        '<span><b>' + esc(it.title) + '</b><span>' + esc(it.a) + '</span></span></button>';
+    }).join('');
+    return rows;
+  }
+
+  function tableHtml(t) {
+    return '<div class="tbl-wrap"><table><thead><tr>' + t.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      t.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function listHtml(arr) { return '<ul>' + arr.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'; }
+
+  function getMe() { try { return JSON.parse(localStorage.getItem(ME_KEY)) || {}; } catch (e) { return {}; } }
+  function setMe(m) { try { localStorage.setItem(ME_KEY, JSON.stringify(m)); } catch (e) { /* 저장 안 되는 브라우저 — 무시 */ } }
+
+  function buildMsg(it) {
+    var me = getMe(), sign = '';
+    if (me.name || me.tel) sign = '\n\n— 메리츠화재 ' + (me.name || '') + (me.tel ? ' ' + me.tel : '');
+    return '[' + it.title + ']\n' + it.msg + '\n\n※ 가입 시기·약관에 따라 다를 수 있어요.' + sign;
+  }
+
+  function renderDetail() {
+    var it = DATA.filter(function (d) { return d.id === state.id; })[0];
+    var box = $('detail');
+    if (!it) {
+      box.innerHTML = '<div class="d-cat">사용 방법</div><h2>왼쪽에서 상황을 고르세요</h2>' +
+        '<div class="blk">' + listHtml(['고객이 물어본 말 그대로 검색해 보세요. (예: "실비 해지했는데")', '답 아래 <고객에게 보낼 문구>를 고쳐서 카톡으로 바로 보내면 돼요.', '내 이름·연락처를 한 번 넣어 두면 문구 끝에 자동으로 붙어요.']) + '</div>';
+      return;
+    }
+    var me = getMe(), h = '';
+    h += '<button class="back" id="back"><iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>목록으로</button>';
+    h += '<div class="d-cat">' + esc(catOf(it.cat).name) + '</div><h2>' + esc(it.title) + '</h2>';
+    h += '<div class="answer"><iconify-icon icon="solar:check-circle-bold"></iconify-icon><span>' + esc(it.a) + '</span></div>';
+    if (it.table) h += '<div class="blk">' + tableHtml(it.table) + '</div>';
+    if (it.points) h += '<div class="blk"><h3><iconify-icon icon="solar:lightbulb-bold"></iconify-icon>알아둘 것</h3>' + listHtml(it.points) + '</div>';
+    if (it.docs) h += '<div class="blk"><h3><iconify-icon icon="solar:clipboard-list-bold"></iconify-icon>준비 서류</h3>' + listHtml(it.docs) + '</div>';
+    if (it.warn) h += '<div class="blk warn"><b><iconify-icon icon="solar:danger-triangle-bold"></iconify-icon>주의</b>' + it.warn.map(function (w) { return '<p>' + esc(w) + '</p>'; }).join('') + '</div>';
+    if (it.msg) h += '<div class="send"><h3><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon>고객에게 보낼 문구 <small style="font-weight:500;color:var(--mute)">(고쳐서 보내도 돼요)</small></h3>' +
+      '<textarea id="msg">' + esc(buildMsg(it)) + '</textarea>' +
+      '<div class="me"><input id="meName" placeholder="내 이름" value="' + esc(me.name || '') + '"><input id="meTel" placeholder="연락처" inputmode="tel" value="' + esc(me.tel || '') + '"></div>' +
+      '<div class="btns"><button class="btn pri" id="copy"><iconify-icon icon="solar:copy-bold"></iconify-icon>문구 복사</button>' +
+      '<button class="btn sec" id="share"><iconify-icon icon="solar:share-bold"></iconify-icon>바로 보내기</button></div></div>';
+    h += '<div class="src">' + (it.check ? '<b style="color:var(--warn-ink)">※ 예전 기준일 수 있어요 — ' + esc(it.check) + '</b><br>' : '') + '출처: ' + esc(it.src) + '<br>보험사·가입 시기·약관에 따라 다를 수 있어요. 최종 지급 여부는 보험사 심사로 정해집니다.</div>';
+    box.innerHTML = h;
+    box.scrollTop = 0;
+  }
+
+  function select(id) {
+    state.id = id;
+    renderList(); renderDetail();
+    if (mobile.matches && id) { $('detail').classList.add('open'); document.body.classList.add('lock'); history.pushState({ d: id }, ''); }
+  }
+  function closeDetail() { $('detail').classList.remove('open'); document.body.classList.remove('lock'); }
+
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.tm); toast.tm = setTimeout(function () { el.classList.remove('on'); }, 1800); }
+
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : no(new Error('copy failed')); } catch (e) { no(e); } finally { document.body.removeChild(ta); }
+    });
+  }
+
+  function refresh() {
+    var rows = renderList();
+    if (!mobile.matches && rows.length && !rows.some(function (r) { return r.id === state.id; })) { state.id = rows[0].id; renderList(); }
+    renderDetail();
+  }
+
+  // 이벤트
+  $('cats').addEventListener('click', function (e) { var b = e.target.closest('button[data-cat]'); if (!b) return; state.cat = b.dataset.cat; renderCats(); refresh(); });
+  $('list').addEventListener('click', function (e) { var b = e.target.closest('.item'); if (b) select(b.dataset.id); });
+  $('q').addEventListener('input', function () { state.q = this.value.trim(); $('searchBox').classList.toggle('has', !!this.value); refresh(); });
+  $('clear').addEventListener('click', function () { $('q').value = ''; state.q = ''; $('searchBox').classList.remove('has'); refresh(); $('q').focus(); });
+  $('hints').insertAdjacentHTML('beforeend', HINTS.map(function (h) { return '<button data-h="' + esc(h) + '">' + esc(h) + '</button>'; }).join(''));
+  $('hints').addEventListener('click', function (e) { var b = e.target.closest('button[data-h]'); if (!b) return; $('q').value = b.dataset.h; $('q').dispatchEvent(new Event('input')); });
+
+  $('detail').addEventListener('click', function (e) {
+    if (e.target.closest('#back')) { history.back(); return; }
+    if (e.target.closest('#copy')) {
+      copyText($('msg').value).then(function () { toast('복사했어요. 카톡에 붙여넣기 하세요'); }, function () { toast('복사가 안 돼요. 글자를 길게 눌러 복사해 주세요'); });
+    }
+    if (e.target.closest('#share')) {
+      var t = $('msg').value;
+      if (navigator.share) { navigator.share({ text: t }).catch(function () { /* 사용자가 취소 */ }); }
+      else copyText(t).then(function () { toast('복사했어요. 카톡에 붙여넣기 하세요'); }, function () { toast('복사가 안 돼요. 글자를 길게 눌러 복사해 주세요'); });
+    }
+  });
+  $('detail').addEventListener('input', function (e) {
+    if (e.target.id !== 'meName' && e.target.id !== 'meTel') return;
+    setMe({ name: $('meName').value.trim(), tel: $('meTel').value.trim() });
+    var it = DATA.filter(function (d) { return d.id === state.id; })[0];
+    if (it) $('msg').value = buildMsg(it);
+  });
+  window.addEventListener('popstate', function () { if ($('detail').classList.contains('open')) closeDetail(); });
+
+  $('note').textContent = '지금 ' + DATA.length + '개 · ' + (window.BOSANG_UPDATED || '') + ' 기준 · 계속 채워 가는 중이에요';
+  renderCats();
+  if (!mobile.matches && DATA.length) state.id = DATA[0].id;
+  refresh();
+})();
+</script>
+<script src="riders.js"></script>
+<script src="lex.js"></script>
+<script src="tabs.js"></script>
+<script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="13" data-role="fc" defer></script>
+</body>
+</html>
