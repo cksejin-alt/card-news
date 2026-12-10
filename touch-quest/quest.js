@@ -57,8 +57,12 @@ var Quest = (function () {
     var has = s.monthP !== null && s.monthP !== undefined;
     $('#mpValue').textContent = has ? UI.won(s.monthP) : '아직 안 적었어요';
     $('#mpValue').classList.toggle('empty', !has);
-    $('#f-mp button').textContent = has ? '고치기' : '적기';
+    // 적어 둔 값이 있으면 입력칸 대신 "어제보다 늘었나요?" — [수정하기]를 눌러야 칸이 열림
+    $('#mpAsk').hidden = !has || mpEditing;
+    $('#f-mp').hidden = has && !mpEditing;
+    $('#f-mp button').textContent = has ? '저장' : '적기';
   }
+  var mpEditing = false;
 
   function renderToday(s) {
     var pct = Math.min(100, Math.round(s.todayCount / s.goal * 100));
@@ -231,18 +235,27 @@ var Quest = (function () {
 
   // ── 수정P 적기: 동전 소리 + 돈·폭죽 팡팡 ──
   function initMp() {
+    $('#mpEdit').addEventListener('click', function () {
+      mpEditing = true;
+      if (lastState) renderMp(lastState);
+      var input = $('#f-mp [name=p]');
+      if (lastState && lastState.monthP != null) input.value = Number(lastState.monthP).toLocaleString('ko-KR');
+      input.focus(); input.select();
+    });
     UI.bindForm($('#f-mp'), function (f) {
       var p = String(f.p || '').replace(/[,\s원]/g, '');
       if (!/^\d+$/.test(p)) throw new Error('수정P를 숫자로 적어주세요.');
       MoneyFx.prime();   // 아이폰은 누른 순간에 소리를 열어 둬야 함
       // 서버를 기다리지 않고 바로 팡팡 (사용자 "바로 터져야되요"), 저장은 뒤에서
       var before = lastState;
+      mpEditing = false;
       if (before) renderMp(Object.assign({}, before, { monthP: Number(p) }));
       $('#f-mp').reset();
       MoneyFx.celebrate($('#mpCard'), UI.won(Number(p)));
       API.call('setMonthP', { p: Number(p) }).then(function (s) {
         render(s, false); saveCache(s);
       }).catch(function (err) {
+        mpEditing = true;
         if (before) renderMp(before);
         $('#f-mp [data-err]').textContent = ((err && err.message) || '저장 못 했어요.') + ' 다시 적어주세요.';
       });
