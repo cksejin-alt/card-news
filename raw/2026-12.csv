@@ -3178,7 +3178,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-10,7,목,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-10,7,목,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
 2026-12-10,7,목,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-10,8,목,pageview,0,fc,,visit,스영툴 첫 화면,4,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-10,8,목,action,12,fc,ko,click,NEW,1,sy12/fc/ko/click/NEW,스영툴 12  · 설계사 · click · NEW
 2026-12-10,8,목,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-10,8,목,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-10,8,목,action,12,fc,ko,click,앞 장,1,sy12/fc/ko/click/앞 장,스영툴 12  · 설계사 · click · 앞 장
+2026-12-10,8,목,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
 2026-12-10,8,목,open,6,cust,ko,open,page,1,sy6/cust/ko/open/page,스영툴 6 운전자보험 제안서 · 고객 · open · page
 2026-12-10,8,목,action,6,fc,ko,copy,카톡 보낼 문장 + 링크 복사,1,sy6/fc/ko/copy/카톡 보낼 문장 + 링크 복사,스영툴 6 운전자보험 제안서 · 설계사 · copy · 카톡 보낼 문장 + 링크 복사
 2026-12-10,8,목,action,7,cust,ko,click,내 수술로 계산해보기,1,sy7/cust/ko/click/내 수술로 계산해보기,스영툴 7 수술비 제안서 · 고객 · click · 내 수술로 계산해보기
@@ -3189,4 +3194,88 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-10,8,목,open,7,cust,ko,open,page,1,sy7/cust/ko/open/page,스영툴 7 수술비 제안서 · 고객 · open · page
 2026-12-10,8,목,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
 2026-12-10,8,목,action,7,fc,ko,share,카톡으로 보내기,1,sy7/fc/ko/share/카톡으로 보내기,스영툴 7 수술비 제안서 · 설계사 · share · 카톡으로 보내기
+2026-12-10,8,목,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2026-12-10,8,목,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
+2026-12-10,9,목,pageview,0,fc,,visit,스영툴 첫 화면,5,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-10,9,목,action,1,fc,ko,nav,prev,1,sy1/fc/ko/nav/prev,스영툴 1 보장 제안서 · 설계사 · nav · prev
+2026-12-10,9,목,open,1,fc,ko,open,page,7,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-10,9,목,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-10,9,목,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-10,9,목,open,11,fc,ko,open,page,4,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-10,9,목,action,12,fc,ko,click,NEW,1,sy12/fc/ko/click/NEW,스영툴 12  · 설계사 · click · NEW
+2026-12-10,9,목,action,12,fc,ko,click,↩ 원래대로,1,sy12/fc/ko/click/↩ 원래대로,스영툴 12  · 설계사 · click · ↩ 원래대로
+2026-12-10,9,목,action,12,fc,ko,click,다음 장,4,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-10,9,목,action,12,fc,ko,click,다음 책 고르기,3,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-10,9,목,action,12,fc,ko,click,비밀서재 들어가기,6,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-10,9,목,action,12,fc,ko,click,앞 장,1,sy12/fc/ko/click/앞 장,스영툴 12  · 설계사 · click · 앞 장
+2026-12-10,9,목,action,12,fc,ko,click,지금 펼쳐 보기,4,sy12/fc/ko/click/지금 펼쳐 보기,스영툴 12  · 설계사 · click · 지금 펼쳐 보기
+2026-12-10,9,목,action,12,fc,ko,click,🔍 크게,1,sy12/fc/ko/click/🔍 크게,스영툴 12  · 설계사 · click · 🔍 크게
+2026-12-10,9,목,action,12,fc,ko,nav,home,1,sy12/fc/ko/nav/home,스영툴 12  · 설계사 · nav · home
+2026-12-10,9,목,open,12,fc,ko,open,page,7,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-10,9,목,open,2,cust,ko,open,page,4,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-10,9,목,open,2,fc,ko,open,page,1,sy2/fc/ko/open/page,스영툴 2 돈되는 정보 · 설계사 · open · page
+2026-12-10,9,목,action,3,cust,ko,click,#년 뒤,1,sy3/cust/ko/click/#년 뒤,스영툴 3 간병인보험 제안서 · 고객 · click · #년 뒤
+2026-12-10,9,목,action,3,cust,ko,click,#안 더 알아보기,1,sy3/cust/ko/click/#안 더 알아보기,스영툴 3 간병인보험 제안서 · 고객 · click · #안 더 알아보기
+2026-12-10,9,목,action,3,cust,ko,click,간병인 사용일당,2,sy3/cust/ko/click/간병인 사용일당,스영툴 3 간병인보험 제안서 · 고객 · click · 간병인 사용일당
+2026-12-10,9,목,action,3,cust,ko,click,간병인 사용일당(체증형),1,sy3/cust/ko/click/간병인 사용일당(체증형),스영툴 3 간병인보험 제안서 · 고객 · click · 간병인 사용일당(체증형)
+2026-12-10,9,목,action,3,cust,ko,click,간병인보험 제안서,1,sy3/cust/ko/click/간병인보험 제안서,스영툴 3 간병인보험 제안서 · 고객 · click · 간병인보험 제안서
+2026-12-10,9,목,action,3,cust,ko,click,보험료,1,sy3/cust/ko/click/보험료,스영툴 3 간병인보험 제안서 · 고객 · click · 보험료
+2026-12-10,9,목,action,3,cust,ko,click,일반병원,1,sy3/cust/ko/click/일반병원,스영툴 3 간병인보험 제안서 · 고객 · click · 일반병원
+2026-12-10,9,목,open,3,cust,ko,open,page,11,sy3/cust/ko/open/page,스영툴 3 간병인보험 제안서 · 고객 · open · page
+2026-12-10,9,목,action,3,fc,ko,click,갱신형,4,sy3/fc/ko/click/갱신형,스영툴 3 간병인보험 제안서 · 설계사 · click · 갱신형
+2026-12-10,9,목,action,3,fc,ko,click,세만기 (납입 후 만기까지 보장),3,sy3/fc/ko/click/세만기 (납입 후 만기까지 보장),스영툴 3 간병인보험 제안서 · 설계사 · click · 세만기 (납입 후 만기까지 보장)
+2026-12-10,9,목,open,3,fc,ko,open,page,8,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-10,9,목,action,3,fc,ko,share,카톡으로 보내기,2,sy3/fc/ko/share/카톡으로 보내기,스영툴 3 간병인보험 제안서 · 설계사 · share · 카톡으로 보내기
+2026-12-10,9,목,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-10,9,목,open,4,fc,ko,open,page,2,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-10,9,목,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-10,9,목,action,5,fc,ko,click,#° 둘러보기,1,sy5/fc/ko/click/#° 둘러보기,스영툴 5 미팅 장소 추천 · 설계사 · click · #° 둘러보기
+2026-12-10,9,목,action,5,fc,ko,click,그 밖의 후보 #곳 펼치기,1,sy5/fc/ko/click/그 밖의 후보 #곳 펼치기,스영툴 5 미팅 장소 추천 · 설계사 · click · 그 밖의 후보 #곳 펼치기
+2026-12-10,9,목,action,5,fc,ko,click,대구,1,sy5/fc/ko/click/대구,스영툴 5 미팅 장소 추천 · 설계사 · click · 대구
+2026-12-10,9,목,action,5,fc,ko,click,더몰트하우스 천안성성점,1,sy5/fc/ko/click/더몰트하우스 천안성성점,스영툴 5 미팅 장소 추천 · 설계사 · click · 더몰트하우스 천안성성점
+2026-12-10,9,목,action,5,fc,ko,click,사진·#°,1,sy5/fc/ko/click/사진·#°,스영툴 5 미팅 장소 추천 · 설계사 · click · 사진·#°
+2026-12-10,9,목,action,5,fc,ko,click,신라스테이 천안 카페(뷔페),1,sy5/fc/ko/click/신라스테이 천안 카페(뷔페),스영툴 5 미팅 장소 추천 · 설계사 · click · 신라스테이 천안 카페(뷔페)
+2026-12-10,9,목,action,5,fc,ko,click,위치·주차,1,sy5/fc/ko/click/위치·주차,스영툴 5 미팅 장소 추천 · 설계사 · click · 위치·주차
+2026-12-10,9,목,action,5,fc,ko,click,장소 고르기,3,sy5/fc/ko/click/장소 고르기,스영툴 5 미팅 장소 추천 · 설계사 · click · 장소 고르기
+2026-12-10,9,목,action,5,fc,ko,click,천안,1,sy5/fc/ko/click/천안,스영툴 5 미팅 장소 추천 · 설계사 · click · 천안
+2026-12-10,9,목,action,5,fc,ko,click,큰댁한정식,1,sy5/fc/ko/click/큰댁한정식,스영툴 5 미팅 장소 추천 · 설계사 · click · 큰댁한정식
+2026-12-10,9,목,open,5,fc,ko,open,page,7,sy5/fc/ko/open/page,스영툴 5 미팅 장소 추천 · 설계사 · open · page
+2026-12-10,9,목,action,5,fc,ko,out,#° 로드뷰로 외부 둘러보기,2,sy5/fc/ko/out/#° 로드뷰로 외부 둘러보기,스영툴 5 미팅 장소 추천 · 설계사 · out · #° 로드뷰로 외부 둘러보기
+2026-12-10,9,목,action,5,fc,ko,pick,고객 미팅 카페,2,sy5/fc/ko/pick/고객 미팅 카페,스영툴 5 미팅 장소 추천 · 설계사 · pick · 고객 미팅 카페
+2026-12-10,9,목,action,5,fc,ko,pick,노트북 상담,1,sy5/fc/ko/pick/노트북 상담,스영툴 5 미팅 장소 추천 · 설계사 · pick · 노트북 상담
+2026-12-10,9,목,action,5,fc,ko,pick,사진·#D,1,sy5/fc/ko/pick/사진·#D,스영툴 5 미팅 장소 추천 · 설계사 · pick · 사진·#D
+2026-12-10,9,목,action,5,fc,ko,pick,성성동,1,sy5/fc/ko/pick/성성동,스영툴 5 미팅 장소 추천 · 설계사 · pick · 성성동
+2026-12-10,9,목,action,5,fc,ko,pick,쌍용동,2,sy5/fc/ko/pick/쌍용동,스영툴 5 미팅 장소 추천 · 설계사 · pick · 쌍용동
+2026-12-10,9,목,action,5,fc,ko,pick,자체 주차 확인된 곳만 보기,3,sy5/fc/ko/pick/자체 주차 확인된 곳만 보기,스영툴 5 미팅 장소 추천 · 설계사 · pick · 자체 주차 확인된 곳만 보기
+2026-12-10,9,목,action,5,fc,ko,pick,조용한 상담,2,sy5/fc/ko/pick/조용한 상담,스영툴 5 미팅 장소 추천 · 설계사 · pick · 조용한 상담
+2026-12-10,9,목,action,5,fc,ko,pick,차로 오는 고객,3,sy5/fc/ko/pick/차로 오는 고객,스영툴 5 미팅 장소 추천 · 설계사 · pick · 차로 오는 고객
+2026-12-10,9,목,action,5,fc,ko,pick,천안역 원도심,1,sy5/fc/ko/pick/천안역 원도심,스영툴 5 미팅 장소 추천 · 설계사 · pick · 천안역 원도심
+2026-12-10,9,목,action,5,fc,ko,pick,회식,1,sy5/fc/ko/pick/회식,스영툴 5 미팅 장소 추천 · 설계사 · pick · 회식
+2026-12-10,9,목,action,6,fc,ko,click,#만원 (기준),1,sy6/fc/ko/click/#만원 (기준),스영툴 6 운전자보험 제안서 · 설계사 · click · #만원 (기준)
+2026-12-10,9,목,action,6,fc,ko,nav,home,1,sy6/fc/ko/nav/home,스영툴 6 운전자보험 제안서 · 설계사 · nav · home
+2026-12-10,9,목,open,6,fc,ko,open,page,7,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
+2026-12-10,9,목,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2026-12-10,9,목,open,8,fc,ko,open,page,2,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
+2026-12-10,9,목,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-10,9,목,action,9,cust,ko,pick,driver,1,sy9/cust/ko/pick/driver,스영툴 9 이달의 전략 제안 · 고객 · pick · driver
+2026-12-10,9,목,open,9,fc,ko,open,page,2,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-10,9,목,action,9,fc,ko,pick,간병인 사용일당,1,sy9/fc/ko/pick/간병인 사용일당,스영툴 9 이달의 전략 제안 · 설계사 · pick · 간병인 사용일당
+2026-12-10,9,목,action,9,fc,ko,pick,간병인 지원일당,1,sy9/fc/ko/pick/간병인 지원일당,스영툴 9 이달의 전략 제안 · 설계사 · pick · 간병인 지원일당
+2026-12-10,9,목,action,9,fc,ko,pick,변호사 보내주는 운전자보험,1,sy9/fc/ko/pick/변호사 보내주는 운전자보험,스영툴 9 이달의 전략 제안 · 설계사 · pick · 변호사 보내주는 운전자보험
+2026-12-10,9,목,action,9,fc,ko,pick,상해·질병 입원치료비,1,sy9/fc/ko/pick/상해·질병 입원치료비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 상해·질병 입원치료비
+2026-12-10,9,목,action,9,fc,ko,pick,순환계통합치료비 (순.통.치),1,sy9/fc/ko/pick/순환계통합치료비 (순.통.치),스영툴 9 이달의 전략 제안 · 설계사 · pick · 순환계통합치료비 (순.통.치)
+2026-12-10,9,목,action,9,fc,ko,pick,암진단및치료비 (암.치.단.비),1,sy9/fc/ko/pick/암진단및치료비 (암.치.단.비),스영툴 9 이달의 전략 제안 · 설계사 · pick · 암진단및치료비 (암.치.단.비)
+2026-12-10,9,목,action,9,fc,ko,pick,특정순환계질환 통합치료비 · #월 변화,1,sy9/fc/ko/pick/특정순환계질환 통합치료비 · #월 변화,스영툴 9 이달의 전략 제안 · 설계사 · pick · 특정순환계질환 통합치료비 · #월 변화
+2026-12-10,9,목,hub_click,0,fc,,card,1 보장 제안서,6,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
+2026-12-10,9,목,hub_click,0,fc,,card,10 ,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
+2026-12-10,9,목,hub_click,0,fc,,card,11 ,2,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-10,9,목,hub_click,0,fc,,card,12 ,7,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
+2026-12-10,9,목,hub_click,0,fc,,card,2 돈되는 정보,2,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-10,9,목,hub_click,0,fc,,card,3 간병인보험 제안서,7,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
+2026-12-10,9,목,hub_click,0,fc,,card,4 수수료 계산기,2,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2026-12-10,9,목,hub_click,0,fc,,card,5 미팅 장소 추천,7,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
+2026-12-10,9,목,hub_click,0,fc,,card,6 운전자보험 제안서,7,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-10,9,목,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
+2026-12-10,9,목,hub_click,0,fc,,card,8 모임 코스 짜기,2,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
+2026-12-10,9,목,hub_click,0,fc,,card,9 ,2,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-10,9,목,hub_click,0,fc,,card,guinness ,3,sytool-click-guinness,스영툴 · 12월 기네스 배너
