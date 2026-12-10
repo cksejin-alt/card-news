@@ -3712,3 +3712,5 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-11,1,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-12-11,1,금,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-11,4,금,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
+2026-12-11,5,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-11,5,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
