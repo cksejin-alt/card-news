@@ -208,3 +208,20 @@ html.lowfx .medal .m-spark:nth-of-type(n+3){display:none}
 .xp-float small{margin-top:8px;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:700;color:#1A1408;background:linear-gradient(90deg,#E8C77E,#FFF6D8,#E8C77E)}
 .xp-float .xp-bit{top:30%}
 @keyframes xp-float{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.2)}30%{transform:translate(-50%,-60%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-140%) scale(.95)}}
+
+/* 폰에서 경험치 창이 화면보다 커서 아래 버튼을 못 누름 (사용자 "경험치 나오는 부분이 너무 커서 좀더 작게") → 작게 + 넘치면 창 안에서 스크롤 */
+.xp-ov{place-items:start center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.xp-box{margin:auto 0;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:520px),(max-height:820px){
+  .xp-box{padding:18px 16px 14px;border-radius:22px}
+  .xp-eyebrow{font-size:11px}
+  .xp-title{font-size:17px;margin-top:6px}
+  .xp-stage{height:150px;margin-top:2px}
+  .xp-stage .xp-medal{zoom:.68}
+  .xp-total b{font-size:30px}
+  .xp-lv{margin-top:8px;font-size:13.5px}
+  .xp-bar{height:9px;margin-top:6px}
+  .xp-list{margin:10px 0 12px;min-height:0;gap:4px}
+  .xp-list li{padding:6px 12px;font-size:13.5px;border-radius:10px}
+  .xp-go{min-height:46px}
+}
