@@ -176,6 +176,12 @@ footer{margin:60px 0 40px;text-align:center;color:#7d6c56;font-size:13px;line-he
 .zbar button:disabled{opacity:.3}
 /* 책 읽는 동안엔 스영툴 '이전 화면·처음으로' 막대가 넘김 버튼을 가리지 않게 숨김 (✕로 닫음) */
 body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !important}
+/* 퀘스트에서 온 사람: 돌아가기 버튼 */
+#toQuest{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:35;
+  padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:rgba(34,23,11,.96);color:var(--gold2);
+  font-weight:800;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.6);white-space:nowrap}
+body:has(#reader.on) #toQuest{display:none}
+body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
 /* 오늘의 공부 완료 알림 */
 #stoast{position:fixed;left:50%;top:70px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;
   padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,#3a2810,#22170b);border:1px solid var(--gold);
@@ -354,6 +360,16 @@ body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !import
     clearTimeout(studyTimer);
     var b = cur, p = page;
     studyTimer = setTimeout(function () { if (cur === b && page === p) markStudied(b, p); }, STUDY_DWELL_MS);
+  }
+  // 퀘스트에서 들어왔으면 아래에 '퀘스트로 돌아가기' 버튼 (뒤로 가기면 퀘스트 화면이 그대로 남아 있어 빠름)
+  if (fromQuest) {
+    var tq = document.createElement('button');
+    tq.id = 'toQuest'; tq.type = 'button'; tq.textContent = '🎯 퀘스트로 돌아가기';
+    tq.onclick = function () {
+      if (//touch-quest//.test(document.referrer) && history.length > 1) history.back();
+      else location.href = '../touch-quest/';
+    };
+    document.body.appendChild(tq);
   }
   function studyToast(n) {
     var el = document.getElementById('stoast');

@@ -103,6 +103,28 @@ button { font: inherit; cursor:pointer; color: inherit; }
 @keyframes flash { 0%,40% { box-shadow: 0 0 0 3px var(--gold), 0 0 30px rgba(255,209,102,.45); } 100% { box-shadow: none; } }
 #touchCard, #studyCard { scroll-margin-top: 12px; }
 
+/* 터치 +1 · 오늘 한 터치 기록 */
+.touch { position: relative; }
+.plus1 { position:absolute; top: 6px; right: 10px; font-size: 20px; font-weight: 900; color: #6ef0a8; pointer-events:none;
+  animation: plus1 .9s ease-out forwards; text-shadow: 0 0 10px rgba(110,240,168,.7); }
+@keyframes plus1 { from { opacity:1; transform: translateY(0) scale(.8); } 30% { transform: translateY(-8px) scale(1.25); } to { opacity:0; transform: translateY(-28px); } }
+.log { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.log h3 { font-size: 15px; margin: 0; }
+.log .link { padding: 0; margin: 0; }
+.log-list { list-style:none; margin: 8px 0 0; padding: 0; }
+.log-list li { display:flex; align-items:center; gap: 10px; padding: 7px 2px; border-bottom: 1px dashed var(--line); font-size: 15px; animation: logIn .35s ease-out; }
+.log-list time { font-variant-numeric: tabular-nums; color: var(--muted); width: 46px; }
+.log-list li > span:first-of-type { flex: 1; }
+.log-list .lk { font-size: 12px; color: var(--muted); }
+.log-list .lk.ok { color: var(--green); font-weight: 700; }
+.log-list .lk.bad { color: var(--red); font-weight: 700; }
+.log-list li.fail > span:first-of-type { text-decoration: line-through; opacity: .6; }
+.log-list li.old { color: var(--muted); font-size: 13px; }
+@keyframes logIn { from { opacity: 0; transform: translateY(-6px); background: rgba(110,240,168,.15); } }
+.to-todo { position:fixed; left:50%; transform: translateX(-50%); bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 11;
+  border: 1px solid #8a6a1a; background: rgba(42,36,16,.96); color: var(--gold); font-weight: 800; font-size: 15px;
+  padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+
 /* 오늘의 공부 */
 .gauge.study { height: 14px; }
 .gauge.study i { background: linear-gradient(90deg,#7a5cff,#b9a6ff); }

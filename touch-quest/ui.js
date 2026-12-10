@@ -34,9 +34,11 @@ var UI = (function () {
       e.preventDefault();
       errEl.textContent = '';
       btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = '잠시만요…';
       Promise.resolve().then(function () { return handler(formData(form)); })
         .catch(function (err) { errEl.textContent = err.message || '잠시 후 다시 해주세요.'; })
-        .finally(function () { btn.disabled = false; });
+        .finally(function () { btn.disabled = false; btn.textContent = label; });
     });
   }
 

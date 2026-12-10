@@ -4,7 +4,8 @@
   var me = null;
   var VIEWS = ['auth', 'quest', 'deals', 'admin', 'me'];
   var ADMIN_ROLES = ['admin', 'head', 'super'];
-  var LOADERS = { quest: function () { return Quest.load(); }, deals: function () { return Deals.load(); },
+  var pendingState = null; // 앱 시작 때 이미 받은 state — 퀘스트 화면에서 서버를 한 번 더 부르지 않게
+  var LOADERS = { quest: function () { var p = pendingState; pendingState = null; return Quest.load(p, me && me.code); }, deals: function () { return Deals.load(); },
     admin: function () { return Admin.load(); },
     me: function () { renderMe(); return API.call('state').then(function (s) { setMe(s.me); renderMe(); }); } };
 
@@ -13,6 +14,7 @@
     $('#tabs').hidden = name === 'auth';
     UI.$all('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-go') === name); });
     window.scrollTo(0, 0);
+    if (name !== 'quest') $('#toTodo').hidden = true;
     var loader = LOADERS[name];
     if (loader) Promise.resolve(loader()).catch(function (e) { UI.toast(e.message); });
   }
@@ -32,9 +34,10 @@
     $('#meBadge').replaceChildren(Badge.make(me.level, { size: 'mini', px: 56 }));
   }
 
-  function enter(m) {
+  function enter(m, s) {
     setMe(m);
     Quest.resetLevel();
+    pendingState = s || null;
     show('quest');
   }
 
@@ -81,6 +84,7 @@
     $('#logoutBtn').addEventListener('click', function () {
       API.call('logout').catch(function () { /* 이미 끊긴 세션이어도 화면은 로그아웃 */ });
       API.setToken('');
+      Quest.clearCache();
       toAuth();
     });
     $('#practiceReset').addEventListener('click', function () {
@@ -99,12 +103,12 @@
     initAuth(); initMe(); Quest.init(); Deals.init(); Admin.init();
     UI.$all('#tabs button').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-go')); }); });
     if (!API.getToken()) { toAuth(); return; }
-    API.call('state').then(function (s) { enter(s.me); }).catch(function () { toAuth(); });
+    API.call('state').then(function (s) { enter(s.me, s); }).catch(function () { toAuth(); });
   }
 
   // 퀘스트 화면에서 레벨이 바뀌면 상단/내 정보도 맞춘다
   var origLoad = Quest.load;
-  Quest.load = function () { return origLoad().then(function (s) { if (s && s.me) setMe(s.me); return s; }); };
+  Quest.load = function (pre, code) { return origLoad(pre, code).then(function (s) { if (s && s.me) setMe(s.me); return s; }); };
 
   start();
 })();
