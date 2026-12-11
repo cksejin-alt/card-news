@@ -1766,6 +1766,7 @@ async function sendKakaoPC(){
   render();
   let url = ""; try { url = canvas.toDataURL("image/jpeg", .85); } catch {}
   $("pkImg").src = url;
+  if (KAKAO_JS_KEY) preUploadCard();
   const ok = await copyCardImage();
   $("pkHint").innerHTML = ok
     ? "카드 사진을 <b>복사해 뒀어요.</b> PC 카카오톡에서 보낼 분 대화방을 열고 <b>Ctrl+V</b> 하세요."
@@ -1788,15 +1789,23 @@ function loadKakao(){
   });
   return kakaoP;
 }
+// 창이 열릴 때 미리 사진을 카카오에 올려 둠 → 버튼 누르면 바로 카카오 창이 떠서 팝업 차단을 피함
+let kakaoUpload = null;
+function preUploadCard(){
+  kakaoUpload = Promise.all([loadKakao(), cardBlob()])
+    .then(([K, blob]) => K.Share.uploadImage({ file: [new File([blob], "card.png", { type: "image/png" })] }))
+    .then(up => up.infos.original.url);
+  kakaoUpload.catch(() => { kakaoUpload = null; });
+  return kakaoUpload;
+}
 async function sendKakaoFriends(){
   const btn = $("pkFriendBtn"); btn.disabled = true; btn.textContent = "카카오 여는 중…";
   try {
     render();
     const msg = fullMessage();
     copyText(msg, "문구도 복사해 뒀어요.");
-    const [K, blob] = await Promise.all([loadKakao(), cardBlob()]);
-    const up = await K.Share.uploadImage({ file: [new File([blob], "card.png", { type: "image/png" })] });
-    const img = up.infos.original.url;
+    const K = await loadKakao();
+    const img = await (kakaoUpload || preUploadCard());
     const lines = msg.split("\n").map(s => s.trim()).filter(Boolean);
     const view = KAKAO_SITE + "view.html?img=" + encodeURIComponent(img);
     K.Share.sendDefault({
