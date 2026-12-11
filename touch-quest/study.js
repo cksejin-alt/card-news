@@ -20,9 +20,27 @@ var Study = (function () {
     return (window.BOOKS || []).filter(function (b) { return !b.until || now <= new Date(b.until + 'T23:59:59').getTime(); });
   }
   function dayRecord(date) { var s = read(STUDY_KEY); return (s && s.days && s.days[date]) || {}; }
-  function unitsOn(date) {
-    var day = dayRecord(date);
-    return Object.keys(day).reduce(function (a, k) { return a + (day[k].u || 0); }, 0);
+  // 이 기기에서 그날 한 것 {책id: 개수}
+  function localMap(date) {
+    var day = dayRecord(date), o = {};
+    Object.keys(day).forEach(function (k) { if (day[k].u > 0) o[k] = day[k].u; });
+    return o;
+  }
+  // 휴대폰·PC 합치기 (사용자 "휴대폰에서 한거랑 PC에서 한거랑 합산해주세요"): 서버 기록과 이 기기 기록 중 책마다 큰 값
+  function mergedMap(date, server) {
+    var o = Object.assign({}, server || {}), l = localMap(date);
+    Object.keys(l).forEach(function (k) { o[k] = Math.max(o[k] || 0, l[k]); });
+    return o;
+  }
+  function sum(o) { return Object.keys(o).reduce(function (a, k) { return a + (o[k] || 0); }, 0); }
+  // 그날 공부 개수: 서버가 아는 개수(serverUnits)와 이 기기 개수 중 큰 값
+  function unitsOn(date, serverUnits) { return Math.max(sum(localMap(date)), serverUnits || 0); }
+  // 서버보다 이 기기가 더 많이 한 책이 있으면 그것만 → 서버로 보냄. 없으면 null
+  function unsynced(s) {
+    if (!s) return null;
+    var srv = s.todayStudy || {}, l = localMap(s.today), out = {}, any = false;
+    Object.keys(l).forEach(function (k) { if (l[k] > (srv[k] || 0)) { out[k] = l[k]; any = true; } });
+    return any ? out : null;
   }
   function today() { return localDate(new Date()); }
 
@@ -49,8 +67,9 @@ var Study = (function () {
     return (rec.u ? rec.u + '개 완료 · ' : '') + '오늘 ' + n + '장';
   }
 
-  function render() {
-    var done = unitsOn(today());
+  function render(s) {
+    var merged = mergedMap(today(), s && s.today === today() ? s.todayStudy : null);
+    var done = sum(merged);
     var pct = Math.min(100, Math.round(done / GOAL * 100));
     $('#stCnt').textContent = done;
     $('#stGoal').textContent = GOAL;
@@ -61,7 +80,7 @@ var Study = (function () {
       : '책 한 권만 읽어도 오늘 공부 끝이에요';
     var list = picks(), day = dayRecord(today());
     $('#stList').innerHTML = list.length ? list.map(function (b) {
-      var rec = day[b.id], ok = rec && rec.u > 0;
+      var rec = day[b.id], ok = merged[b.id] > 0;
       return '<li><a class="book-row' + (ok ? ' ok' : '') + '" href="' + LIB + '?quest=1#' + encodeURIComponent(b.id) + '">' +
         '<img src="' + LIB + 'books/' + encodeURIComponent(b.id) + '/01.jpg" alt="" loading="lazy">' +
         '<span class="bt"><b>' + UI.esc(b.title) + '</b><small>' + UI.esc(ruleText(b)) + '</small>' +
@@ -78,5 +97,5 @@ var Study = (function () {
     UI.toast('📚 오늘의 공부 완료! 잘했어요');
   }
 
-  return { GOAL: GOAL, render: render, unitsOn: unitsOn, today: today };
+  return { GOAL: GOAL, render: render, unitsOn: unitsOn, unsynced: unsynced, today: today };
 })();

@@ -87,7 +87,8 @@ function createServer(store, deps) {
       store.update('Members', byCode(m.code), patch);
       fail(fails >= MAX_FAILS ? MSG.locked : MSG.wrongLogin);
     }
-    store.update('Members', byCode(m.code), { failCount: 0, lockUntil: '' });
+    // 틀린 기록이 있을 때만 지움 (매번 시트에 쓰면 로그인이 느려짐)
+    if (num(m.failCount) || m.lockUntil) store.update('Members', byCode(m.code), { failCount: 0, lockUntil: '' });
     return { token: newSession(m.code), me: publicMe(m), state: state(m) };
   }
   function byCode(code) { var c = up(code); return function (r) { return up(r.code) === c; }; }
@@ -138,13 +139,14 @@ function createServer(store, deps) {
       goal: row ? num(row.goal) : TQ.goalFor(level),
       todayCount: row ? num(row.count) : 0, todayByType: byType, todayLog: parseLog(row && row.log),
       todayPlan: row ? num(row[TQ.PLAN_TYPE]) : 0, planGoal: TQ.PLAN_GOAL,
+      todayStudy: parseStudy(row && row.study),
       month: t.slice(0, 7), monthP: monthP(fresh.code, t.slice(0, 7)),
       week: {
         start: w,
         days: TQ.weekDates(w).map(function (date) {
           var d = byDate[date];
-          return d ? { date: date, count: num(d.count), goal: num(d.goal), met: isTrue(d.met) }
-                   : { date: date, count: 0, goal: null, met: false };
+          return d ? { date: date, count: num(d.count), goal: num(d.goal), met: isTrue(d.met), study: studyUnits(d.study) }
+                   : { date: date, count: 0, goal: null, met: false, study: 0 };
         }),
         daysMet: st.daysMet, approvedDeals: st.approvedDeals, pendingDeals: st.pendingDeals
       },
@@ -184,9 +186,7 @@ function createServer(store, deps) {
     if (row && sid && String(row.sids || '').split(',').indexOf(sid) >= 0) return;
     if (!row) {
       if (delta < 0) return;
-      row = { date: t, code: up(m.code), count: 0, goal: TQ.goalFor(num(m.level) || 1), met: false, log: '', sids: '' };
-      TQ.TOUCH_TYPES.concat(TQ.PLAN_TYPE).forEach(function (k) { row[k] = 0; });
-      store.insert('Days', row);
+      row = newDayRow(m, t);
     }
     var typeCount = num(row[type]) + delta;
     if (typeCount < 0) return;
@@ -200,6 +200,45 @@ function createServer(store, deps) {
     patch[type] = typeCount;
     var c = up(m.code);
     store.update('Days', function (d) { return up(d.code) === c && d.date === t; }, patch);
+  }
+
+  function newDayRow(m, t) {
+    var row = { date: t, code: up(m.code), count: 0, goal: TQ.goalFor(num(m.level) || 1), met: false, log: '', sids: '', study: '' };
+    TQ.TOUCH_TYPES.concat(TQ.PLAN_TYPE).forEach(function (k) { row[k] = 0; });
+    store.insert('Days', row);
+    return row;
+  }
+
+  // ---------- 보험 공부 (서재 읽기) — 휴대폰·PC 기록을 아이디로 합침 (사용자 "휴대폰에서 한거랑 PC에서 한거랑 합산해주세요") ----------
+  // Days.study = "책id:개수,책id:개수" — 책마다 기기들 중 가장 많이 한 개수를 남김 (같은 책을 두 기기에서 읽어도 두 번 세지 않음)
+  var BOOK_RE = /^[A-Za-z0-9_-]{1,40}$/, MAX_UNITS = 50, MAX_BOOKS = 80;
+  function parseStudy(s) {
+    var o = {};
+    String(s || '').split(',').forEach(function (x) {
+      var i = x.lastIndexOf(':');
+      if (i > 0) o[x.slice(0, i)] = num(x.slice(i + 1));
+    });
+    return o;
+  }
+  function studyText(o) { return Object.keys(o).sort().map(function (k) { return k + ':' + o[k]; }).join(','); }
+  function studyUnits(s) { var o = parseStudy(s); return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); }
+  function study(m, req) {
+    var t = today(), date = String(req.date || t);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > t || date < TQ.addDays(t, -BACKFILL_DAYS)) return state(m);
+    var units = req.units && typeof req.units === 'object' ? req.units : {};
+    var row = dayRow(m.code, date), cur = parseStudy(row && row.study), changed = false;
+    Object.keys(units).slice(0, MAX_BOOKS).forEach(function (id) {
+      var u = Math.floor(num(units[id]));
+      if (!BOOK_RE.test(id) || u < 1) return;
+      u = Math.min(u, MAX_UNITS);
+      if (u > (cur[id] || 0)) { cur[id] = u; changed = true; }
+    });
+    if (changed) {
+      if (!row) newDayRow(m, date);
+      var c = up(m.code);
+      store.update('Days', function (d) { return up(d.code) === c && d.date === date; }, { study: studyText(cur) });
+    }
+    return state(m);
   }
 
   var BACKFILL_DAYS = 2; // 다시 보낸 기록은 이틀 전까지만 그날로 인정
@@ -388,7 +427,7 @@ function createServer(store, deps) {
 
   // ---------- 요청 처리 ----------
   var PUBLIC = { signup: signup, login: login };
-  var PRIVATE = { state: state, touch: touch, undoTouch: undoTouch, submitDeal: submitDeal, myDeals: myDeals,
+  var PRIVATE = { state: state, touch: touch, undoTouch: undoTouch, study: study, submitDeal: submitDeal, myDeals: myDeals,
     setMonthP: setMonthP, changePin: changePin, adminOverview: adminOverview, reviewDeal: reviewDeal, resetPin: resetPin,
     setRole: setRole, giftDone: giftDone };
   var READ_ONLY = { state: true, myDeals: true, adminOverview: true };

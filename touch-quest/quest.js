@@ -86,7 +86,7 @@ var Quest = (function () {
     $('#weekLabel').textContent = UI.mdLabel(w.start).replace(/ \(.\)/, '') + ' ~';
     $('#week').innerHTML = w.days.map(function (d) {
       var cls = 'day' + (d.met ? ' met' : '') + (d.date === s.today ? ' today' : '') + (d.date > s.today ? ' future' : '');
-      var studied = Study.unitsOn(d.date) >= Study.GOAL;
+      var studied = Study.unitsOn(d.date, d.study) >= Study.GOAL;   // 휴대폰·PC 합친 서버 기록도 봄
       if (studied) studyDays++;
       return '<div class="' + cls + '">' + UI.dow(d.date) + '<b>' + (d.met ? '✓' : d.count || '·') + '</b>' +
         '<i class="sd">' + (studied ? '📚' : '') + '</i></div>';
@@ -157,7 +157,7 @@ var Quest = (function () {
     renderHero(s, celebrate);
     renderMp(s);
     renderToday(s);
-    var st = Study.render();
+    var st = Study.render(s);
     renderTodo(s, st);
     renderWeek(s);
     renderLog(s);
@@ -219,16 +219,24 @@ var Quest = (function () {
     }
     return first.then(function (s) {
       return flushSent().then(function (after) {
-        if (after) { render(after, after.leveledUp); saveCache(after); return after; }
-        return s;
+        if (after) { render(after, after.leveledUp); saveCache(after); s = after; }
+        return syncStudy(s);
       });
     });
+  }
+  // 이 기기에서 서재 공부한 것을 아이디로 서버에 올려 휴대폰·PC를 합친다
+  function syncStudy(s) {
+    var units = Study.unsynced(s);
+    if (!units) return Promise.resolve(s);
+    return API.call('study', { date: s.today, units: units })
+      .then(function (after) { render(after, false); saveCache(after); return after; })
+      .catch(function () { return s; });   // 못 올리면 다음에 다시
   }
   // 도구·서재에서 돌아오면 새로 받아 온다 (보낸 것이 +1 되어 있도록)
   var REFRESH_GAP_MS = 4000;
   function refresh() {
     if (!lastState || $('#v-quest').hidden) return;
-    renderTodo(lastState, Study.render());
+    renderTodo(lastState, Study.render(lastState));
     renderWeek(lastState);
     if (Date.now() - lastFetch > REFRESH_GAP_MS) load(null, lastState.me.code).catch(function () { /* 다음에 */ });
   }
