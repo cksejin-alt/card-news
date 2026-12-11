@@ -781,6 +781,18 @@ body.noprof nav button[data-tab="me"]:not([aria-selected="true"]){animation:meBl
     <p class="hint">대화창에서 저장한 사진을 보내고, 입력칸을 길게 눌러 문구를 붙여 넣으세요. 문자는 글이 미리 채워져 열려요.</p>
   </div>
 </div>
+<div class="sheet" id="pcKakaoSheet" hidden>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><strong class="sstitle">PC 카카오톡으로 보내기</strong><button class="btn small" id="pkClose">닫기</button></div>
+    <p class="hint" id="pkHint">카드 사진을 복사해 뒀어요.</p>
+    <img id="pkImg" alt="보낼 카드 미리보기" class="sendimg">
+    <ol class="sendsteps">
+      <li><button class="btn primary" id="pkImgBtn">① 사진 복사</button><span>PC 카톡에서 친구 대화방을 열고 <b>Ctrl+V</b> → 전송</span></li>
+      <li><button class="btn" id="pkTextBtn">② 문구 복사</button><span>같은 대화방에 다시 <b>Ctrl+V</b> → 전송</span></li>
+    </ol>
+    <p class="hint">PC 카카오톡이 켜져 있어야 해요. 카톡 창에서 친구(또는 채팅)를 고른 뒤 붙여 넣으면 돼요.</p>
+  </div>
+</div>
 <div class="toast" id="toast" hidden></div>
 <div class="sheet" id="sheet" hidden>
   <div class="box">
@@ -1737,7 +1749,31 @@ async function saveBlob(blob, name){
 function smsHref(text){ return "sms:" + (IS_IOS ? "&" : "?") + "body=" + encodeURIComponent(text); }
 // kind: "kakao" | "sms" — 둘 다 휴대폰 공유창에 사진+글을 넘기고, 어느 앱을 고를지 안내만 다름.
 // 공유창이 없을 때: 카톡은 순서 안내 창, 문자는 글이 채워진 문자 앱을 바로 엶(사진은 저장 후 첨부)
+// PC 카톡: 공유창이 카톡을 못 고르니, 사진을 클립보드에 넣어 카톡 대화방에 Ctrl+V로 붙이게 함
+function cardBlob(){ return new Promise(r => { try { canvas.toBlob(r, "image/png"); } catch { r(null); } }); }
+async function copyCardImage(){
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) return false;
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": cardBlob() })]);
+    return true;
+  } catch { return false; }
+}
+async function sendKakaoPC(){
+  render();
+  let url = ""; try { url = canvas.toDataURL("image/jpeg", .85); } catch {}
+  $("pkImg").src = url;
+  const ok = await copyCardImage();
+  $("pkHint").innerHTML = ok
+    ? "카드 사진을 <b>복사해 뒀어요.</b> PC 카카오톡에서 보낼 분 대화방을 열고 <b>Ctrl+V</b> 하세요."
+    : "이 창에서는 사진 복사가 막혀 있어요. 아래 사진에 <b>오른쪽 클릭 → 이미지 복사</b> 후 카톡 대화방에 Ctrl+V 하세요.";
+  $("pcKakaoSheet").hidden = false;
+}
+$("pkImgBtn").onclick = async () => { render(); toast(await copyCardImage() ? "사진을 복사했어요. 카톡 대화방에 Ctrl+V 하세요." : "사진 복사가 막혀 있어요. 사진에 오른쪽 클릭 → 이미지 복사를 써 주세요."); };
+$("pkTextBtn").onclick = () => copyText(fullMessage(), "문구를 복사했어요. 카톡 대화방에 Ctrl+V 하세요.");
+$("pkClose").onclick = () => { $("pcKakaoSheet").hidden = true; };
+$("pcKakaoSheet").addEventListener("click", e => { if (e.target === $("pcKakaoSheet")) $("pcKakaoSheet").hidden = true; });
 async function sendCard(kind = "kakao"){
+  if (kind === "kakao" && IS_PC) return sendKakaoPC();
   render();
   const text = fullMessage();
   const blobP = new Promise(r => { try { canvas.toBlob(r, "image/png"); } catch { r(null); } });
