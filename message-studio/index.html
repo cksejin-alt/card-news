@@ -795,6 +795,7 @@ body.noprof nav button[data-tab="me"]:not([aria-selected="true"]){animation:meBl
       <li><button class="btn" id="pkTextBtn">② 문구 복사</button><span>같은 대화방에 다시 <b>Ctrl+V</b> → 전송</span></li>
     </ol>
     <p class="hint">PC 카카오톡이 켜져 있어야 해요. 카톡 창에서 친구(또는 채팅)를 고른 뒤 붙여 넣으면 돼요.</p>
+    <p class="hint" id="pkGhNote" hidden>카카오 친구 목록에서 바로 보내기는 깃허브판(cksejin-alt.github.io/card-news/message-studio)에서만 돼요.</p>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -1766,7 +1767,7 @@ async function sendKakaoPC(){
   render();
   let url = ""; try { url = canvas.toDataURL("image/jpeg", .85); } catch {}
   $("pkImg").src = url;
-  if (KAKAO_JS_KEY) preUploadCard();
+  if (KAKAO_OK) preUploadCard();
   const ok = await copyCardImage();
   $("pkHint").innerHTML = ok
     ? "카드 사진을 <b>복사해 뒀어요.</b> PC 카카오톡에서 보낼 분 대화방을 열고 <b>Ctrl+V</b> 하세요."
@@ -1819,7 +1820,10 @@ async function sendKakaoFriends(){
     toast("카카오 연결이 안 됐어요. 위 '사진 복사' 방식으로 보내 주세요.");
   } finally { btn.disabled = false; btn.textContent = "카카오 친구 목록에서 보내기"; }
 }
-$("pkFriendRow").hidden = !KAKAO_JS_KEY;
+// claude.ai판은 바깥 연결이 막혀 카카오를 못 부름 → 버튼 숨기고 깃허브판 안내
+const KAKAO_OK = !!KAKAO_JS_KEY && location.hostname === "cksejin-alt.github.io";
+$("pkFriendRow").hidden = !KAKAO_OK;
+$("pkGhNote").hidden = KAKAO_OK;
 $("pkFriendBtn").onclick = sendKakaoFriends;
 $("pkImgBtn").onclick = async () => { render(); toast(await copyCardImage() ? "사진을 복사했어요. 카톡 대화방에 Ctrl+V 하세요." : "사진 복사가 막혀 있어요. 사진에 오른쪽 클릭 → 이미지 복사를 써 주세요."); };
 $("pkTextBtn").onclick = () => copyText(fullMessage(), "문구를 복사했어요. 카톡 대화방에 Ctrl+V 하세요.");
