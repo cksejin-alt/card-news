@@ -53,11 +53,15 @@
     var now = Date.now();
     if (now - last < GAP_MS) return;   // 복사 후 바로 공유 같은 겹침은 한 번만
     last = now;
-    if (!TOKEN) { toast('이 브라우저에서 퀘스트에 로그인하면 +1 돼요'); return; }
-    // sid: 같은 것을 두 번 세지 않게, date: 나중에 다시 보내도 그날로 기록되게
+    // 로그인이 없어도 버리지 않고 남겨 둠 → 이 브라우저에서 퀘스트에 로그인하면 퀘스트 화면이 보내서 +1 (사용자 "실제로 고객터치도 했는데 안한거로 떠요")
+    if (!TOKEN) { writeQ(readQ().concat(newItem(now))); toast('보냈어요! 이 브라우저에서 퀘스트에 로그인하면 +1 돼요'); return; }
+    send(newItem(now));
+  }
+  // sid: 같은 것을 두 번 세지 않게, date: 나중에 다시 보내도 그날로 기록되게
+  function newItem(now) {
     var d = new Date(now), pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    send({ type: TYPE, at: now, date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()),
-      sid: now.toString(36) + Math.random().toString(36).slice(2, 10) });
+    return { type: TYPE, at: now, date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()),
+      sid: now.toString(36) + Math.random().toString(36).slice(2, 10) };
   }
 
   function readQ() { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } }

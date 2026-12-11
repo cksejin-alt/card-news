@@ -180,7 +180,8 @@ body:has(#reader.on) #syNav, body:has(#reader.on) .sy-split{display:none !import
 #toQuest{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:35;
   padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:rgba(34,23,11,.96);color:var(--gold2);
   font-weight:800;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.6);white-space:nowrap}
-body:has(#reader.on) #toQuest{display:none}
+/* 책을 읽는 중에도 보이게 (사용자 "휴대폰에서는 보험서재가도 다시 퀘스트로 돌아가기가 안보여요") — 아래 안내줄 바로 위 */
+body:has(#reader.on) #toQuest{z-index:45;bottom:calc(54px + env(safe-area-inset-bottom,0px));padding:9px 16px;font-size:14px}
 body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
 /* 오늘의 공부 완료 알림 */
 #stoast{position:fixed;left:50%;top:70px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;
