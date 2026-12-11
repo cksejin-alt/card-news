@@ -366,7 +366,7 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
     var tq = document.createElement('button');
     tq.id = 'toQuest'; tq.type = 'button'; tq.textContent = '🎯 퀘스트로 돌아가기';
     tq.onclick = function () {
-      if (//touch-quest//.test(document.referrer) && history.length > 1) history.back();
+      if (document.referrer.indexOf('/touch-quest/') >= 0 && history.length > 1) history.back();
       else location.href = '../touch-quest/';
     };
     document.body.appendChild(tq);
