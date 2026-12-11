@@ -345,9 +345,11 @@
 (function () {
   try {
     if (!/\/(plan-tool|message-studio|money-weekly|unse)\//.test(location.pathname)) return;
-    if (!localStorage.getItem('tq_token')) return;
+    // 로그인이 없어도 퀘스트에서 들어왔으면(?tq=1) 불러서 '🎯 퀘스트로' 버튼은 보이게 (사용자 "다시 퀘스트로 돌아가는 버튼이 안보여요")
+    var fromQuest = /[?&]tq=1\b/.test(location.search) || sessionStorage.getItem('tq.from') === '1';
+    if (!localStorage.getItem('tq_token') && !fromQuest) return;
     var s = document.createElement('script');
-    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/sent.js?v=2';
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/sent.js?v=3';
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();

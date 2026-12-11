@@ -20,8 +20,8 @@
     : /\/unse\//.test(P) ? '운세' : '';
   if (!TYPE) return;
   function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  // 로그인이 없어도 '🎯 퀘스트로' 버튼은 보임 (카톡→크롬으로 넘어오면 크롬엔 로그인이 없을 수 있음). 세기는 로그인 있을 때만
   var TOKEN = get('tq_token'), API = get('tq_api');
-  if (!TOKEN) return;
 
   var QUEST = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/';
   var QKEY = 'tq_sent_q', GAP_MS = 10000, COPY_WAIT_MS = 1500;
@@ -53,6 +53,7 @@
     var now = Date.now();
     if (now - last < GAP_MS) return;   // 복사 후 바로 공유 같은 겹침은 한 번만
     last = now;
+    if (!TOKEN) { toast('이 브라우저에서 퀘스트에 로그인하면 +1 돼요'); return; }
     // sid: 같은 것을 두 번 세지 않게, date: 나중에 다시 보내도 그날로 기록되게
     var d = new Date(now), pad = function (n) { return (n < 10 ? '0' : '') + n; };
     send({ type: TYPE, at: now, date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()),
