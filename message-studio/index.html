@@ -786,6 +786,10 @@ body.noprof nav button[data-tab="me"]:not([aria-selected="true"]){animation:meBl
     <div class="row" style="justify-content:space-between"><strong class="sstitle">PC 카카오톡으로 보내기</strong><button class="btn small" id="pkClose">닫기</button></div>
     <p class="hint" id="pkHint">카드 사진을 복사해 뒀어요.</p>
     <img id="pkImg" alt="보낼 카드 미리보기" class="sendimg">
+    <div id="pkFriendRow" hidden>
+      <button class="btn primary" id="pkFriendBtn" style="width:100%;background:#FEE500;color:#191600;border-color:#E6CF00;font-weight:800">카카오 친구 목록에서 보내기</button>
+      <p class="hint" style="margin:6px 0 2px">카카오 창에서 친구·채팅방을 골라 바로 보내요. 사진은 카드 모양으로 가요. 아니면 아래처럼 붙여 넣어 보내세요.</p>
+    </div>
     <ol class="sendsteps">
       <li><button class="btn primary" id="pkImgBtn">① 사진 복사</button><span>PC 카톡에서 친구 대화방을 열고 <b>Ctrl+V</b> → 전송</span></li>
       <li><button class="btn" id="pkTextBtn">② 문구 복사</button><span>같은 대화방에 다시 <b>Ctrl+V</b> → 전송</span></li>
@@ -1768,6 +1772,46 @@ async function sendKakaoPC(){
     : "이 창에서는 사진 복사가 막혀 있어요. 아래 사진에 <b>오른쪽 클릭 → 이미지 복사</b> 후 카톡 대화방에 Ctrl+V 하세요.";
   $("pcKakaoSheet").hidden = false;
 }
+// 카카오 친구 목록에서 바로 보내기(카카오톡 공유). 키가 비어 있으면 버튼이 숨고 위 복사 방식만 씀.
+// 자바스크립트 키는 원래 웹페이지에 공개되는 값(등록한 사이트 주소에서만 작동)이라 여기 적어도 됨.
+const KAKAO_JS_KEY = "";
+const KAKAO_SITE = "https://cksejin-alt.github.io/card-news/message-studio/";
+let kakaoP = null;
+function loadKakao(){
+  if (kakaoP) return kakaoP;
+  kakaoP = new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.6/kakao.min.js";
+    s.onload = () => { try { if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY); ok(Kakao); } catch(e){ no(e); } };
+    s.onerror = () => { kakaoP = null; no(new Error("sdk")); };
+    document.head.appendChild(s);
+  });
+  return kakaoP;
+}
+async function sendKakaoFriends(){
+  const btn = $("pkFriendBtn"); btn.disabled = true; btn.textContent = "카카오 여는 중…";
+  try {
+    render();
+    const msg = fullMessage();
+    copyText(msg, "문구도 복사해 뒀어요.");
+    const [K, blob] = await Promise.all([loadKakao(), cardBlob()]);
+    const up = await K.Share.uploadImage({ file: [new File([blob], "card.png", { type: "image/png" })] });
+    const img = up.infos.original.url;
+    const lines = msg.split("\n").map(s => s.trim()).filter(Boolean);
+    const view = KAKAO_SITE + "view.html?img=" + encodeURIComponent(img);
+    K.Share.sendDefault({
+      objectType: "feed",
+      content: { title: (lines[0] || "안부 전해 드려요").slice(0, 60), description: lines.slice(1).join(" ").slice(0, 400),
+                 imageUrl: img, imageWidth: 1080, imageHeight: 1350, link: { webUrl: view, mobileWebUrl: view } },
+      buttons: [{ title: "카드 크게 보기", link: { webUrl: view, mobileWebUrl: view } }]
+    });
+    toast("카카오 창에서 받을 분을 고르세요.");
+  } catch(e){
+    toast("카카오 연결이 안 됐어요. 위 '사진 복사' 방식으로 보내 주세요.");
+  } finally { btn.disabled = false; btn.textContent = "카카오 친구 목록에서 보내기"; }
+}
+$("pkFriendRow").hidden = !KAKAO_JS_KEY;
+$("pkFriendBtn").onclick = sendKakaoFriends;
 $("pkImgBtn").onclick = async () => { render(); toast(await copyCardImage() ? "사진을 복사했어요. 카톡 대화방에 Ctrl+V 하세요." : "사진 복사가 막혀 있어요. 사진에 오른쪽 클릭 → 이미지 복사를 써 주세요."); };
 $("pkTextBtn").onclick = () => copyText(fullMessage(), "문구를 복사했어요. 카톡 대화방에 Ctrl+V 하세요.");
 $("pkClose").onclick = () => { $("pcKakaoSheet").hidden = true; };
