@@ -4447,4 +4447,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-13,8,일,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
 2026-12-13,8,일,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-13,8,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-13,9,일,action,13,fc,ko,click,"성조숙증 호르몬 치료, 실비 되나요?",1,"sy13/fc/ko/click/성조숙증 호르몬 치료, 실비 되나요?","스영툴 13  · 설계사 · click · 성조숙증 호르몬 치료, 실비 되나요?"
+2026-12-13,9,일,open,13,fc,ko,open,page,2,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2026-12-13,9,일,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-13,9,일,hub_click,0,fc,,card,13 ,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
