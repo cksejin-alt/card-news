@@ -98,6 +98,7 @@
     .lock { display: flex; gap: 8px; align-items: flex-start; margin-top: 22px; padding: 14px 15px; border-radius: 14px; background: #EEF0F6; color: #2C3550; font-size: 15px; line-height: 1.6; }
     .lock iconify-icon { flex: 0 0 auto; font-size: 20px; margin-top: 1px; }
     .item .lk { display: inline-block; margin-left: 6px; font-size: 11.5px; font-weight: 700; color: #2C3550; background: #E3E7F1; padding: 1px 7px; border-radius: 999px; vertical-align: 2px; }
+    .item .nd { display: inline-block; margin-right: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--red); padding: 1px 8px; border-radius: 999px; vertical-align: 2px; }
     .src { margin-top: 16px; font-size: 13px; color: var(--mute); line-height: 1.6; }
 
     .note { margin-top: 28px; font-size: 13.5px; color: var(--mute); line-height: 1.7; text-align: center; }
@@ -138,6 +139,7 @@
 
 <script src="data.js"></script>
 <script src="data-cards.js"></script>
+<script src="data-news.js"></script>
 <script src="data-3min.js"></script>
 <script>
 (function () {
@@ -195,6 +197,7 @@
   function renderCats() {
     $('cats').innerHTML = CATS.map(function (c) {
       var n = c.id === 'all' ? DATA.length : DATA.filter(function (d) { return d.cat === c.id; }).length;
+      if (!n) return '';  // 항목 없는 분류(예: 새 소식이 아직 없을 때)는 숨김
       return '<button role="tab" data-cat="' + c.id + '" class="' + (state.cat === c.id ? 'is-on' : '') + '" aria-selected="' + (state.cat === c.id) + '">' +
         '<iconify-icon icon="' + c.icon + '"></iconify-icon>' + esc(c.name) + ' <span class="n">' + n + '</span></button>';
     }).join('');
@@ -213,7 +216,7 @@
     $('list').innerHTML = rows.map(function (it) {
       return '<button class="item' + (it.id === state.id ? ' is-on' : '') + '" data-id="' + it.id + '">' +
         '<span class="ic"><iconify-icon icon="' + catOf(it.cat).icon + '"></iconify-icon></span>' +
-        '<span><b>' + esc(it.title) + '</b><span>' + esc(it.a) + '</span></span></button>';
+        '<span><b>' + (it.date ? '<i class="nd">' + esc(it.date.slice(5).replace('-', '.')) + ' 새 소식</i>' : '') + esc(it.title) + '</b><span>' + esc(it.a) + '</span></span></button>';
     }).join('');
     return rows;
   }
@@ -254,7 +257,7 @@
       '<div class="me"><input id="meName" placeholder="내 이름" value="' + esc(me.name || '') + '"><input id="meTel" placeholder="연락처" inputmode="tel" value="' + esc(me.tel || '') + '"></div>' +
       '<div class="btns"><button class="btn pri" id="copy"><iconify-icon icon="solar:copy-bold"></iconify-icon>문구 복사</button>' +
       '<button class="btn sec" id="share"><iconify-icon icon="solar:share-bold"></iconify-icon>바로 보내기</button></div></div>';
-    h += '<div class="src">' + (it.check ? '<b style="color:var(--warn-ink)">※ 예전 기준일 수 있어요 — ' + esc(it.check) + '</b><br>' : '') + '출처: ' + esc(it.src) + '<br>보험사·가입 시기·약관에 따라 다를 수 있어요. 최종 지급 여부는 보험사 심사로 정해집니다.</div>';
+    h += '<div class="src">' + (it.check ? '<b style="color:var(--warn-ink)">※ 예전 기준일 수 있어요 — ' + esc(it.check) + '</b><br>' : '') + '출처: ' + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:var(--red-d);font-weight:700">' + esc(it.src) + ' · 원문 보기</a>' : esc(it.src)) + (it.date ? ' (' + esc(it.date) + ')' : '') + '<br>보험사·가입 시기·약관에 따라 다를 수 있어요. 최종 지급 여부는 보험사 심사로 정해집니다.</div>';
     box.innerHTML = h;
     box.scrollTop = 0;
   }

@@ -9,6 +9,7 @@
 window.BOSANG_UPDATED = '2026-12-11';
 window.BOSANG_CATS = [
   { id: 'all', name: '전체', icon: 'solar:widget-4-bold' },
+  { id: 'news', name: '새 소식', icon: 'solar:bell-bing-bold' },
   { id: 'basic', name: '청구 기본', icon: 'solar:document-text-bold' },
   { id: 'silson', name: '실손(실비)', icon: 'solar:health-bold' },
   { id: 'diag', name: '진단비', icon: 'solar:stethoscope-bold' },
