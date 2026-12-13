@@ -1,6 +1,36 @@
 /* 번역 홈(vi) '이번 주 특집' 돌려 보이기 목록 — 자동 생성(scratchpad build-featured-lang.js). 번역 페이지 내용만 사용. 새 번역판 게시 때 다시 만든다. */
 window.MW_FEATURED_LANG = [
  {
+  "id": "2026-12-10-hybrid",
+  "tag": "Thuế · Tiết kiệm thuế",
+  "end": "2026-12-31",
+  "h2html": "Giảm thuế xe hybrid,<br><span class=\"accent\">cho xe xuất ra đến 31/12</span>",
+  "title": "Giảm thuế xe hybrid, áp dụng cho xe xuất ra đến 31/12",
+  "desc": "Mỗi xe được giảm thuế tiêu thụ đặc biệt tối đa 700 nghìn won, tính cả thuế giáo dục và thuế giá trị gia tăng thì tối đa khoảng 1 triệu won. Mốc tính không phải ngày ký hợp đồng mà là ngày xe ra khỏi nhà máy. Kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-10-hybrid/hybrid-hero.jpg",
+  "chip": [
+   "Giảm tối đa thuế tiêu thụ đặc biệt mỗi xe · tổng tiền thuế giảm tối đa khoảng 1 triệu won",
+   "700 nghìn won"
+  ],
+  "stats": [
+   [
+    "Thuế tiêu thụ đặc biệt",
+    "giảm 700 nghìn",
+    "Hạn mức mỗi xe · nếu thuế tiêu thụ đặc biệt ít hơn thì chỉ giảm bằng số đó"
+   ],
+   [
+    "Thuế giáo dục (30% thuế tiêu thụ đặc biệt)",
+    "giảm theo 210 nghìn",
+    "Thuế tiêu thụ đặc biệt giảm thì thuế này cũng giảm theo"
+   ],
+   [
+    "Cộng cả thuế giá trị gia tăng",
+    "tối đa khoảng 1 triệu",
+    "700 nghìn + 210 nghìn + thuế GTGT khoảng 90 nghìn won"
+   ]
+  ]
+ },
+ {
   "id": "2026-12-09-marriage",
   "tag": "Thuế · Tiết kiệm thuế",
   "end": "2026-12-31",
