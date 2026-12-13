@@ -70,6 +70,36 @@ window.SY_STRATEGY_I18N.vi = {
       ]
     },
 
+    term: {
+      tag: 'Bảo vệ tử vong', name: 'Tiền bảo hiểm tử vong 100 triệu won (bảo hiểm có kỳ hạn)',
+      msg: 'Chúng tôi đã tóm tắt bằng hình ảnh cách chuẩn bị 100 triệu won tiền bảo hiểm tử vong cho gia đình một cách nhẹ nhàng, chỉ trong thời gian cần thiết.',
+      hero: { title: 'Dù tai nạn hay bệnh tật,\n**tiền tử vong 100 triệu won**', sub: 'Không phải trọn đời mà **chỉ trong thời gian cần thiết**, chuẩn bị với **khoảng 30–40 nghìn won mỗi tháng**.' },
+      blocks: [
+        { type: 'vs', title: 'Tai nạn hay bệnh tật đều 100 triệu', left: { l: 'Khi tử vong do thương tích (tai nạn)', n: '100', u: 'triệu won', sub: 'Tham gia tử vong do thương tích 100 triệu' }, right: { l: 'Khi tử vong do bệnh tật', n: '100', u: 'triệu won', sub: 'Tham gia tử vong do bệnh tật 100 triệu' }, note: 'Gói này chỉ gồm hai quyền lợi: tử vong do thương tích 100 triệu + tử vong do bệnh tật 100 triệu. Tử vong do bệnh tật trong vòng 1 năm sau khi tham gia được nhận 50%.' },
+        { type: 'quote', text: 'Phí bảo hiểm của gói này **khoảng 30–40 nghìn won mỗi tháng**. Mức phí thay đổi theo tuổi · giới tính · nghề nghiệp · thời hạn, số tiền chính xác sẽ được thông báo sau khi thiết kế.' },
+        { type: 'groups', title: 'Bảo hiểm có kỳ hạn là gì', items: [
+          { name: 'Chỉ trong thời gian cần thiết', desc: 'Chọn thời hạn 10 · 15 · 20 · 25 · 30 năm' },
+          { name: 'Hết hạn thì gia hạn', desc: 'Tử vong do thương tích tối đa đến 100 tuổi, tử vong do bệnh tật tối đa đến 80 tuổi' },
+          { name: 'Tham gia từ 15 tuổi', desc: 'Độ tuổi tham gia khác nhau tùy thời hạn và quyền lợi (tử vong do bệnh tật thời hạn 20 năm: đến 60 tuổi)' }
+        ] },
+        { type: 'checks', title: 'Phù hợp với những vị khách như sau', items: [
+          'Lo lắng về khoảng trống của trụ cột gia đình cho đến khi con cái tự lập',
+          'Còn khoản nợ phải trả như vay mua nhà',
+          'Từng thấy phí bảo hiểm trọn đời quá nặng',
+          'Chưa có bảo vệ tử vong hoặc chỉ có tử vong do thương tích'
+        ] },
+        { type: 'notes', title: 'Điều cần lưu ý', items: [
+          'Tử vong do bệnh tật trong vòng 1 năm sau khi tham gia được nhận 50% số tiền bảo hiểm.',
+          'Mức 30–40 nghìn won mỗi tháng là ví dụ. Phí thực tế khác nhau tùy tuổi · giới tính · nghề nghiệp · thời hạn · số tiền bảo hiểm.',
+          'Đây là loại gia hạn nên khi gia hạn, phí có thể thay đổi theo tuổi và tỷ lệ rủi ro. Phí được đóng trong suốt thời hạn bảo hiểm.',
+          'Đây là bảo hiểm bảo vệ, không phải tiết kiệm. Khi hủy giữa chừng hoặc khi đáo hạn, tiền hoàn lại có thể ít hơn phí đã đóng hoặc không có.',
+          'Sản phẩm 무배당 메리츠 올바른 정기보험2610 dự kiến bán đến hết tháng 12.',
+          'Tùy tuổi · tình trạng sức khỏe · nghề nghiệp, số tiền bảo hiểm có thể bị giới hạn hoặc khó tham gia. Các trường hợp không chi trả và việc chi trả thực tế theo điều khoản.'
+        ] },
+        { type: 'src', items: ['무배당 메리츠 올바른 정기보험2610 — bản tóm tắt sản phẩm (tài liệu hướng dẫn dài hạn số 2026-32) · phương pháp kinh doanh'] }
+      ]
+    },
+
     circ2: {
       tag: 'Chi phí điều trị tuần hoàn', name: 'Chi phí điều trị tích hợp bệnh tuần hoàn (Sun.Tong.Chi, 순.통.치)',
       msg: 'Chúng tôi đã tóm tắt bằng hình ảnh quyền lợi chi phí điều trị tuần hoàn, chi trả hằng năm mỗi khi Quý khách điều trị não · tim.',

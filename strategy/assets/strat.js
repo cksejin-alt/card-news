@@ -8,7 +8,7 @@
   'use strict';
   var DATA = window.SY_STRATEGY || { MONTHS: [], ITEMS: {} };
   var MAX_PICK = 3;
-  var I18N_V = '1'; /* 번역 파일을 고치면 올린다 */
+  var I18N_V = '2'; /* 번역 파일을 고치면 올린다 */
   var q = new URLSearchParams(location.search);
   var clip = function (s, n) { return String(s || '').trim().slice(0, n); };
   var V = {

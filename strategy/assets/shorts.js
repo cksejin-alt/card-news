@@ -673,6 +673,6 @@
   if (V.l === 'ko') start();
   else loadJs('assets/strategies.' + V.l + '.js?v=1', function (ok) {
     if (!ok || !applyLang()) { V.l = 'ko'; L = UI.ko; FOOT = L.foot; document.documentElement.lang = 'ko'; start(); return; } /* 번역을 못 불러오면 한국어로 */
-    loadJs('assets/shorts.board.' + V.l + '.js?v=2', function () { start(); });
+    loadJs('assets/shorts.board.' + V.l + '.js?v=3', function () { start(); });
   });
 })();

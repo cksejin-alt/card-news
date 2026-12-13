@@ -13,6 +13,16 @@ window.SY_SHORTS_I18N.vi = {
     ]
   },
 
+  term: {
+    hook: { tag: 'Bảo vệ tử vong', pre: 'Dù tai nạn hay bệnh tật,\ntiền bảo hiểm tử vong', lead: '', num: '100', unit: 'triệu won', cap: '**Chỉ trong thời gian cần thiết**', foot: 'Tiền bảo hiểm tử vong 100 triệu won (bảo hiểm có kỳ hạn)' },
+    scenes: [
+      { t: 'board', cap: 'Tai nạn hay bệnh tật\n**đều 100 triệu**', rows: [['Tử vong do thương tích (tai nạn)', '100 triệu'], ['Tử vong do bệnh tật', '100 triệu']], hl: 1, note: 'Gói tử vong do thương tích 100 triệu + tử vong do bệnh tật 100 triệu. Tử vong do bệnh tật trong vòng 1 năm sau khi tham gia được nhận 50%.' },
+      { t: 'price', cap: 'Quyền lợi này\n**khoảng 30–40 nghìn won/tháng**', pre: 'Thương tích 100 triệu + bệnh tật 100 triệu', n: '30+', u: 'nghìn won', sub: 'Thay đổi theo tuổi · giới tính · nghề nghiệp · thời hạn' },
+      { t: 'points', cap: 'Bảo hiểm có kỳ hạn\n**là gì**', items: [{ t: 'Chỉ trong thời gian cần thiết', d: 'Chọn thời hạn 10 · 15 · 20 · 25 · 30 năm' }, { t: 'Hết hạn thì gia hạn', d: 'Thương tích tối đa đến 100 tuổi, bệnh tật tối đa đến 80 tuổi' }] },
+      { t: 'checks', cap: 'Rất **phù hợp** với\nnhững vị khách sau', items: ['Lo lắng về khoảng trống của trụ cột gia đình cho đến khi con cái tự lập', 'Còn khoản nợ phải trả như vay mua nhà', 'Từng thấy phí bảo hiểm trọn đời quá nặng'] }
+    ]
+  },
+
   circ2: {
     hook: { tag: 'Chi phí điều trị tuần hoàn', pre: 'Chi phí điều trị não · tim,', lead: 'Mỗi năm tối đa', num: '130', unit: 'triệu won', cap: '**14 loại điều trị**\nchỉ trong một quyền lợi', foot: 'Chi phí điều trị tích hợp bệnh tuần hoàn (Sun.Tong.Chi)' },
     scenes: [
