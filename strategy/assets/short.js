@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var CODES = [
-    'brainheart', 'circ2', 'surgery', 'cancer', 'carehelp', 'care', 'cancerdx', 'hosp', 'thyroid', 'driver', 'winter', 'circ'
+    'brainheart', 'circ2', 'surgery', 'cancer', 'carehelp', 'care', 'cancerdx', 'hosp', 'thyroid', 'driver', 'winter', 'circ', 'term'
     /* 2027-01 부터는 여기 뒤에 이어서 추가 */
   ];
   var HANGUL_START = 0xAC00;
