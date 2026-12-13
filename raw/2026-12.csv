@@ -4435,6 +4435,23 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-14,0,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-14,3,월,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-14,3,월,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
-2026-12-14,7,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-14,7,월,pageview,0,fc,,visit,스영툴 첫 화면,3,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-14,7,월,open,1,fc,ko,open,page,2,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-14,7,월,open,1,fc,ru,open,page,1,sy1/fc/ru/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-14,7,월,open,1,fc,vi,open,page,1,sy1/fc/vi/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-14,7,월,open,1,fc,zh,open,page,1,sy1/fc/zh/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-14,7,월,action,2,cust,ko,click,이번 주 자료 보기,1,sy2/cust/ko/click/이번 주 자료 보기,스영툴 2 돈되는 정보 · 고객 · click · 이번 주 자료 보기
+2026-12-14,7,월,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
 2026-12-14,7,월,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-14,7,월,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-14,7,월,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
+2026-12-14,8,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-14,8,월,action,13,fc,ko,click,"보험을 해지했는데, 그 전 병원비도 청구되나…",1,"sy13/fc/ko/click/보험을 해지했는데, 그 전 병원비도 청구되나…","스영툴 13  · 설계사 · click · 보험을 해지했는데, 그 전 병원비도 청구되나…"
+2026-12-14,8,월,action,13,fc,ko,click,"오래된 사고인데 후유장해, 지금 청구되나요?",1,"sy13/fc/ko/click/오래된 사고인데 후유장해, 지금 청구되나요?","스영툴 13  · 설계사 · click · 오래된 사고인데 후유장해, 지금 청구되나요?"
+2026-12-14,8,월,action,13,fc,ko,nav,home,1,sy13/fc/ko/nav/home,스영툴 13  · 설계사 · nav · home
+2026-12-14,8,월,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
+2026-12-14,8,월,open,7,cust,ko,open,page,1,sy7/cust/ko/open/page,스영툴 7 수술비 제안서 · 고객 · open · page
+2026-12-14,8,월,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-14,8,월,hub_click,0,fc,,card,13 ,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
+2026-12-14,8,월,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-14,8,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
