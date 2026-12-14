@@ -23,16 +23,22 @@ function wantsPage(request, path) {
 }
 
 /* 옛 깃허브 주소 → 새 주소 (카드뉴스 저장소는 맨 앞, 외부 도구는 /plan-tool/ 처럼) */
-async function rewrite(res, origin) {
+/* keep: 바꾸지 말고 그대로 둘 옛 주소. 보장 제안서(plan-tool)는 고객 링크·짧은 링크 중계(relay.html)를
+ * 일부러 공개 깃허브 주소로 쓰므로, 그 화면에서는 OLD + 'plan-tool/' 을 건드리지 않는다
+ * (바꾸면 짧은 링크 저장이 막혀 #c= 긴 링크가 나옴 — 2026-12-15) */
+async function rewrite(res, origin, keep) {
   const type = res.headers.get('Content-Type') || '';
   if (!TEXT_TYPES.test(type)) return res;
   let text = await res.text();
   if (text.indexOf('card-news') === -1 && text.indexOf(OLD) === -1) return new Response(text, res);
+  const HOLD = '\u0000KEEP\u0000';
+  if (keep) text = text.split(keep).join(HOLD);
   text = text.split(OLD + 'card-news/').join(origin + '/')
     .split(OLD + 'card-news').join(origin)
     .split(OLD).join(origin + '/')
     .split("'/card-news/").join("'/")
     .split('"/card-news/').join('"/');
+  if (keep) text = text.split(HOLD).join(keep);
   const headers = new Headers(res.headers);
   headers.delete('Content-Length');
   headers.delete('ETag');
@@ -162,7 +168,7 @@ export default {
 
     const ext = await proxied(request, path);
     const res = ext || (await env.ASSETS.fetch(request));
-    let out = await rewrite(res, url.origin);
+    let out = await rewrite(res, url.origin, path.startsWith('/plan-tool/') ? OLD + 'plan-tool/' : '');
     if (!locked) out = await strategyOg(request, env, url, path, out);
     if (wantsPage(request, path) && out.status === 200) logVisit(request, env, ctx, path, user);
     if (!locked) return out;
