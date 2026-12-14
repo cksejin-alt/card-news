@@ -37,6 +37,12 @@ export function page(title, body, script, wide) {
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${title} · 스영툴</title><link rel="icon" href="/app/favicon-32.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="스영툴">
+<meta property="og:title" content="스영툴 문이 새로 열렸어요! (메리츠화재 설계사 전용)">
+<meta property="og:description" content="사번으로 가입하고 로그인하면 보장 제안서·돈되는 정보·수수료 계산기까지 매일 쓰는 영업 도구가 한 곳에! 눌러서 시작해 보세요.">
+<meta property="og:image" content="https://sytool.bojang-plan.workers.dev/og-login.png?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="description" content="메리츠화재 설계사 전용 스마트 영업TOOL, 스영툴">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>${CSS}</style></head><body data-sy-nav="off"><div class="wrap"${wide ? ' style="max-width:960px"' : ''}>
 <div class="brand"><i>S</i><div><small>메리츠화재 영업가족을 위한</small><b>스마트 영업TOOL <em>스영툴!</em></b></div></div>
