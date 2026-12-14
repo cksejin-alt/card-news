@@ -1,15 +1,70 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>스영툴 · 새 주소로 이동</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>스영툴 · 그동안 고마웠어요</title>
+<meta property="og:title" content="스영툴 · 그동안 이용해 주셔서 감사합니다">
 <script>
-/* 스영툴이 새 주소로 옮겼어요 (2026-12-14). 옛 주소로 들어오면 같은 화면의 새 주소로 바로 이동 */
+/* 옛 깃허브 주소 문 닫음 (2026-12-14)
+ * - 대문(/card-news/)으로 오면: 감사 인사 화면
+ * - 도구 화면 주소로 바로 오면: 새 주소의 같은 화면으로 이동(로그인 필요) */
 (function () {
   var NEW = 'https://sytool.bojang-plan.workers.dev';
   var p = location.pathname.replace(/^\/card-news/, '') || '/';
+  if (p === '/' || p === '/index.html' || p === '/index') return;
   location.replace(NEW + p + location.search + location.hash);
 })();
-</script></head>
-<body style="font-family:sans-serif;padding:32px;text-align:center">
-<p>스영툴이 새 주소로 옮겼어요.</p>
-<p><a href="https://sytool.bojang-plan.workers.dev/">https://sytool.bojang-plan.workers.dev</a></p>
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--rose:#e11d48;--ink:#27272a;--sub:#71717a;--bg:#fff7f8}
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  font-family:Pretendard,-apple-system,system-ui,sans-serif;color:var(--ink);word-break:keep-all;
+  background:radial-gradient(circle at 20% 10%,#ffe4ea 0,transparent 45%),radial-gradient(circle at 85% 90%,#fff1d6 0,transparent 40%),var(--bg)}
+.card{width:100%;max-width:400px;text-align:center;background:#fff;border-radius:32px;padding:36px 24px 30px;
+  box-shadow:0 24px 60px -20px rgba(225,29,72,.25);animation:up .8s cubic-bezier(.16,1,.3,1) both}
+.pal{width:180px;height:170px;margin:0 auto 8px;display:block}
+.bob{animation:bob 3s ease-in-out infinite}
+.wave{animation:wave 1.4s ease-in-out infinite;transform-origin:130px 104px;transform-box:view-box}
+.heart{animation:float 2.6s ease-in-out infinite;opacity:0}
+.heart.h2{animation-delay:.9s}.heart.h3{animation-delay:1.7s}
+.blink{animation:blink 4s infinite;transform-origin:90px 100px;transform-box:view-box}
+.tag{display:inline-block;padding:5px 12px;border-radius:9999px;background:#ffe4e8;color:var(--rose);font-size:12px;font-weight:700;letter-spacing:.04em}
+h1{font-size:26px;line-height:1.4;margin:14px 0 10px;letter-spacing:-.02em}
+h1 b{color:var(--rose)}
+p{font-size:15px;line-height:1.75;color:var(--sub)}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:13px 20px;border-radius:9999px;
+  background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:700;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.go:active{transform:scale(.97)}
+.go i{display:inline-flex;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);align-items:center;justify-content:center;font-style:normal}
+small{display:block;margin-top:12px;font-size:12px;color:#a1a1aa}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes float{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.heart{opacity:1}}
+</style></head>
+<body>
+<main class="card">
+  <svg class="pal" viewBox="0 0 180 170" aria-hidden="true">
+    <ellipse cx="90" cy="158" rx="46" ry="7" fill="#fbcfd8" opacity=".6"/>
+    <g class="heart"><path d="M148 40c-3-6-12-4-11 3 1 5 11 11 11 11s10-6 11-11c1-7-8-9-11-3z" fill="#fb7185"/></g>
+    <g class="heart h2"><path d="M30 52c-2-4-9-3-8 2 1 4 8 8 8 8s7-4 8-8c1-5-6-6-8-2z" fill="#fda4af"/></g>
+    <g class="heart h3"><path d="M160 76c-2-3-7-2-6 2 0 3 6 6 6 6s6-3 6-6c1-4-4-5-6-2z" fill="#fecdd3"/></g>
+    <g class="bob">
+      <path d="M48 122c0-30 18-54 42-54s42 24 42 54c0 18-19 28-42 28s-42-10-42-28z" fill="#fff" stroke="#f43f5e" stroke-width="3.5"/>
+      <g class="wave"><path d="M128 104c8-4 14-12 15-20" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/><circle cx="144" cy="81" r="6" fill="#fff" stroke="#f43f5e" stroke-width="3.5"/></g>
+      <path d="M52 112c-8 2-12 8-12 14" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
+      <g class="blink"><ellipse cx="76" cy="100" rx="4" ry="5" fill="#27272a"/><ellipse cx="104" cy="100" rx="4" ry="5" fill="#27272a"/></g>
+      <ellipse cx="66" cy="112" rx="7" ry="4" fill="#fecdd3"/><ellipse cx="114" cy="112" rx="7" ry="4" fill="#fecdd3"/>
+      <path d="M82 112c4 6 12 6 16 0" fill="none" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M78 70c4-10 20-12 24-2" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <span class="tag">스영툴 옛 주소</span>
+  <h1>그동안 이용해 주셔서<br><b>감사합니다</b></h1>
+  <p>이 주소의 스영툴은 이제 문을 닫았어요.<br>함께해 주신 모든 날들이 정말 고마웠어요.</p>
+  <a class="go" href="https://sytool.bojang-plan.workers.dev/">설계사님은 새 스영툴로 <i>→</i></a>
+  <small>새 스영툴은 가입·승인 후 로그인해서 쓸 수 있어요.</small>
+</main>
 </body></html>
