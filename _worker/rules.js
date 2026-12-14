@@ -5,7 +5,6 @@
 // 폴더 통째로 잠금 (안의 그림·자료 파일까지)
 export const LOCKED_DIRS = [
   '/income-calc/',      // 4 수수료 계산기
-  '/guinness/',         // 기네스 실적
   '/library/',          // 12 비밀서재
   '/bosang/',           // 13 보험금 나와요?
   '/lounge/',           // 이관고객 라운지
