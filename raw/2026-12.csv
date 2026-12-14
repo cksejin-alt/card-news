@@ -5448,3 +5448,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-15,4,화,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
 2026-12-15,4,화,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2026-12-15,4,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-15,5,화,action,10,fc,ko,click,다시 뽑기,1,sy10/fc/ko/click/다시 뽑기,스영툴 10 오늘의 운세 · 설계사 · click · 다시 뽑기
+2026-12-15,5,화,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
+2026-12-15,5,화,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2026-12-15,5,화,action,10,fc,ko,click,사주팔자도 볼까요?,1,sy10/fc/ko/click/사주팔자도 볼까요?,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자도 볼까요?
+2026-12-15,5,화,action,10,fc,ko,share,카톡으로 보내기,1,sy10/fc/ko/share/카톡으로 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 카톡으로 보내기
+2026-12-15,5,화,action,11,fc,ko,pick,고객 명부 (#),1,sy11/fc/ko/pick/고객 명부 (#),스영툴 11  · 설계사 · pick · 고객 명부 (#)
+2026-12-15,5,화,action,12,fc,ko,click,앞 장,1,sy12/fc/ko/click/앞 장,스영툴 12  · 설계사 · click · 앞 장
+2026-12-15,5,화,action,14,fc,ko,click,연말정산 미리보기,1,sy14/fc/ko/click/연말정산 미리보기,스영툴 14  · 설계사 · click · 연말정산 미리보기
+2026-12-15,5,화,action,14,fc,ko,click,저장,1,sy14/fc/ko/click/저장,스영툴 14  · 설계사 · click · 저장
