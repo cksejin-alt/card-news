@@ -1,0 +1,22 @@
+# 옛 주소(깃허브)에서 설계사용 화면을 빼는 설정 (2026-12-14 스영툴 로그인 전환)
+# 여기 적힌 화면은 깃허브 주소에 없으므로 404.html → 새 주소(로그인 필요)로 이동한다.
+# 고객용 화면(제안서 index, 돈되는 정보 카드, 운세 등)은 그대로 둔다.
+# 목록은 _worker/rules.js 의 잠금 목록과 같게 유지할 것.
+exclude:
+  - index.html
+  - stats.html
+  - care-proposal/make.html
+  - driver-proposal/make.html
+  - surgery-proposal/make.html
+  - strategy/make.html
+  - money-weekly/send.html
+  - message-studio/index.html
+  - income-calc
+  - guinness
+  - library
+  - bosang
+  - lounge
+  - touch-quest
+  - product-finder
+  - promo2701-2125b8
+  - wrangler.jsonc
