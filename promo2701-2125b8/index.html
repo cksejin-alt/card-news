@@ -336,14 +336,14 @@ function leaderTabs(){
     <div class="m"><span>수정P</span><div class="tr2${pc>=100?" full":""}" aria-hidden="true"><i class="e" style="width:${ec}%"></i><i class="c" style="width:${pc}%"></i></div><div class="v">${F(p)} <small>/ ${np.toLocaleString()}만</small></div></div>
     <div class="est">지금 속도면 ${M3} 말 <b>${F(est)}만</b>${est>=np?" (기준 넘음)":` (${F(np-est)}만 부족)`}</div>`};
   const need=(du,de,okText)=>`<div class="fneed"><span>${okText}</span>${du?`<b>유실적 ${du}명</b>`:`<b class="ok">유실적 충족</b>`}${de>0?`<b>수정P ${F(de)}만</b>`:`<b class="ok">수정P 충족 예상</b>`}</div>`;
-  const ST={risk:["유지 미달 위험","지금 속도로는 유지 기준에 못 미칩니다"],pace:["지금 속도면 유지","12월 말까지 지금 속도를 지키면 유지 기준을 넘습니다"],ok:["유지 기준 충족","이미 유지 기준을 넘었습니다. 철회·해촉만 조심하면 됩니다"]};
+  const ST={risk:["이번 분기 꼭 해내요","조금만 더 힘내면 돼요. 이번 분기에 꼭 유지 기준을 채워 봐요"],pace:["지금 속도면 완벽!!","12월 말까지 지금 속도를 지키면 유지 기준을 넘습니다"],ok:["유지 기준 충족","이미 유지 기준을 넘었습니다. 철회·해촉만 조심하면 됩니다"]};
   const rcard=r=>`<div class="fc lc ${r.conf?"conf":"st-"+r.st}">${r.conf?`<div class="alert">이번 분기 유지 도전${r.cnote?` · ${E(r.cnote)}`:""}</div>`:""}<div class="fc-top"><span class="stb st-${r.st}">${ST[r.st][0]}</span><div><div class="nm">${E(r.nm)}</div><div class="org">${E(r.bon)} ${E(r.ji)} · 현재 ${E(r.pos)} · ${E(r.scope)} 기준</div></div>${ring(rate(r.u,r.nu,r.est,r.np))}</div>
     ${sysBox(r)}${bars(r.u,r.nu,r.p,r.est,r.np)}${need(r.du,r.de,`${r.cur} 유지에 필요한 것`)}<p class="cd">유지 규정: ${E(r.rule)}</p>${r.note?`<div class="flag"><b>확인</b><span>${E(r.note)}</span></div>`:""}</div>`;
   const big=LD.rows.filter(r=>r.rk>=3),conf=big.filter(r=>r.conf),rest=big.filter(r=>!r.conf);
   const l1=LD.rows.filter(r=>r.rk<3&&r.st!=="ok").sort((a,b)=>(a.st==="risk"?0:1)-(b.st==="risk"?0:1)||a.bon.localeCompare(b.bon,"ko"));
   const risk=big.filter(r=>r.st==="risk");
   const grid=a=>a.length?`<div class="fgrid">${a.map(rcard).join("")}</div>`:none;
-  const retain=`<h2>자격 유지 도전: 부지점장 이상 <em>${risk.length}명</em>이 유지 기준 미달 위험입니다</h2>
+  const retain=`<h2>자격 유지 도전: 부지점장 이상 <em>${risk.length}명</em>, 이번 분기에 꼭 유지 기준을 채워요. 함께 힘내요!</h2>
   <p class="lead">자격 유지 기준은 부여 기준과 같은 숫자이고, 이번 분기 실적이 그보다 적으면 '미달'로 셉니다. 미달이 정해진 횟수만큼 이어지면 회수됩니다(지점장 이상 4분기 연속, 부지점장 2분기 연속, 본부장 8분기 안 2회 미만 달성). 이전 분기 미달 횟수는 파일에 없어서, 유지 도전으로 알려 주신 분을 맨 위에 따로 표시했습니다.</p>
   ${conf.length?`<h3>이번 분기 유지 도전<small>${conf.length}명</small></h3>${grid(conf)}`:""}
   ${LD.missing.length?`<ul class="chk"><li>유지 도전 명단의 ${LD.missing.map(E).join(", ")}을(를) 파일에서 찾지 못했습니다.</li></ul>`:""}
