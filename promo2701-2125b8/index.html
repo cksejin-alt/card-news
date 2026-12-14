@@ -336,7 +336,7 @@ function leaderTabs(){
     <div class="m"><span>수정P</span><div class="tr2${pc>=100?" full":""}" aria-hidden="true"><i class="e" style="width:${ec}%"></i><i class="c" style="width:${pc}%"></i></div><div class="v">${F(p)} <small>/ ${np.toLocaleString()}만</small></div></div>
     <div class="est">지금 속도면 ${M3} 말 <b>${F(est)}만</b>${est>=np?" (기준 넘음)":` (${F(np-est)}만 부족)`}</div>`};
   const need=(du,de,okText)=>`<div class="fneed"><span>${okText}</span>${du?`<b>유실적 ${du}명</b>`:`<b class="ok">유실적 충족</b>`}${de>0?`<b>수정P ${F(de)}만</b>`:`<b class="ok">수정P 충족 예상</b>`}</div>`;
-  const ST={risk:["이번 분기 꼭 해내요","조금만 더 힘내면 돼요. 이번 분기에 꼭 유지 기준을 채워 봐요"],pace:["지금 속도면 완벽!!","12월 말까지 지금 속도를 지키면 유지 기준을 넘습니다"],ok:["유지 기준 충족","이미 유지 기준을 넘었습니다. 철회·해촉만 조심하면 됩니다"]};
+  const ST={risk:["이번 분기 꼭 해내요","조금만 더 힘내면 돼요. 이번 분기에 꼭 유지 기준을 채워 봐요"],pace:["지금 속도면 완벽!!","12월 말까지 지금 속도를 지키면 유지 기준을 넘습니다"],ok:["유지 충족! 완벽합니다!","이미 유지 기준을 넘었습니다. 철회·해촉만 조심하면 됩니다"]};
   const rcard=r=>`<div class="fc lc ${r.conf?"conf":"st-"+r.st}">${r.conf?`<div class="alert">이번 분기 유지 도전${r.cnote?` · ${E(r.cnote)}`:""}</div>`:""}<div class="fc-top"><span class="stb st-${r.st}">${ST[r.st][0]}</span><div><div class="nm">${E(r.nm)}</div><div class="org">${E(r.bon)} ${E(r.ji)} · 현재 ${E(r.pos)} · ${E(r.scope)} 기준</div></div>${ring(rate(r.u,r.nu,r.est,r.np))}</div>
     ${sysBox(r)}${bars(r.u,r.nu,r.p,r.est,r.np)}${need(r.du,r.de,`${r.cur} 유지에 필요한 것`)}<p class="cd">유지 규정: ${E(r.rule)}</p>${r.note?`<div class="flag"><b>확인</b><span>${E(r.note)}</span></div>`:""}</div>`;
   const big=LD.rows.filter(r=>r.rk>=3),conf=big.filter(r=>r.conf),rest=big.filter(r=>!r.conf);
