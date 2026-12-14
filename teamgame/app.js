@@ -1,4 +1,4 @@
-/* 아침 한판 — 폰·큰 화면 공통 화면. 방 서버(_worker/teamgame.js)와 웹소켓으로 이야기한다.
+/* 으쌰으쌰(스영툴 팀게임) — 폰·큰 화면 공통 화면. 방 서버(_worker/teamgame.js)와 웹소켓으로 이야기한다.
  * 화면은 서버가 보내 주는 방 모습(state) 하나로 다시 그린다: 대기실 → 게임 → 결과 → 최종 시상 */
 (function () {
   'use strict';
@@ -85,7 +85,7 @@
     var login = st.me.login;
     app.innerHTML =
       '<section class="home">' +
-      '<div class="logo">🌅</div><h1>아침 한판</h1><p class="sub">다 같이 폰으로 하는 스영툴 팀게임</p>' +
+      '<div class="logo">💪</div><h1>으쌰으쌰</h1><p class="sub">다 같이 폰으로 하는 스영툴 팀게임</p>' +
       '<form id="joinForm" class="card" autocomplete="off">' +
       (login ? '<p class="hi"><b>' + esc(st.me.name) + '</b>님, 방 번호만 넣으면 돼요</p>'
         : '<label class="f">이름<input id="nm" maxlength="12" placeholder="홍길동" value="' + esc(keep('tg.name')) + '"></label>') +
@@ -198,7 +198,7 @@
   }
 
   function topBar() {
-    return '<header class="top"><b class="brand">🌅 아침 한판</b>' +
+    return '<header class="top"><b class="brand">💪 으쌰으쌰</b>' +
       '<button type="button" class="codebtn" data-act="invite">방 <b>' + esc(st.code) + '</b> · 초대</button>' +
       '<button type="button" class="qrbtn" data-act="qr" aria-label="QR 코드">QR</button>' +
       '<button type="button" class="out" data-act="leave">나가기</button></header>';
@@ -207,7 +207,7 @@
   function qrBlock() {
     if (!st.showQr) return '';
     return '<section class="qr card"><div class="qrimg">' + (st.qrSvg || '<p class="wait">QR 만드는 중…</p>') + '</div>' +
-      '<div class="qrtxt"><small>카메라로 찍거나, 스영툴 ▸ 아침 한판에서</small><b class="bigcode">' + esc(st.code) + '</b><small>방 번호를 넣어 주세요</small></div></section>';
+      '<div class="qrtxt"><small>카메라로 찍거나, 스영툴 ▸ 으쌰으쌰에서</small><b class="bigcode">' + esc(st.code) + '</b><small>방 번호를 넣어 주세요</small></div></section>';
   }
 
   function loadQr() {
@@ -440,9 +440,9 @@
   /* ---------- 버튼 ---------- */
   function invite() {
     var url = inviteUrl();
-    var text = '☀️ 아침 한판! 방 번호 ' + st.code + '\n아래 링크를 누르면 바로 들어와요';
+    var text = '💪 으쌰으쌰! 방 번호 ' + st.code + '\n아래 링크를 누르면 바로 들어와요';
     if (navigator.share) {
-      navigator.share({ title: '아침 한판 · 스영툴 팀게임', text: text, url: url }).catch(function () { /* 공유 창을 그냥 닫음 */ });
+      navigator.share({ title: '으쌰으쌰 · 스영툴 팀게임', text: text, url: url }).catch(function () { /* 공유 창을 그냥 닫음 */ });
       return;
     }
     var full = text + '\n' + url;
