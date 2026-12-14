@@ -52,6 +52,46 @@ async function proxied(request, path) {
   return null;
 }
 
+/* 이달의 전략 고객 링크: 카톡 미리보기(og)를 담보·언어에 맞는 그림·제목으로 바꿈
+ * 짧은 링크 /s/?{담보2글자}.{…}.{언어} 또는 /strategy/?s=id,…&l=언어 — 첫 번째 담보 기준
+ * 그림·제목 표는 strategy/assets/og/og.json (strategy/tools/og_build.js 가 만듦) */
+const STRAT_LANGS = ['zh', 'ru', 'vi'];
+async function strategyOg(request, env, url, path, res) {
+  const isShort = path === '/s/' || path === '/s/index.html';
+  const isPage = path === '/strategy/' || path === '/strategy/index.html';
+  if ((!isShort && !isPage) || res.status !== 200) return res;
+  let id = '';
+  let lang = '';
+  try {
+    const metaRes = await env.ASSETS.fetch(new Request(url.origin + '/strategy/assets/og/og.json'));
+    if (!metaRes.ok) return res;
+    const meta = await metaRes.json();
+    if (isShort) {
+      const tok = decodeURIComponent(url.search.replace(/^\?/, ''));
+      id = meta.codes[parseInt(tok.slice(0, 2), 36)] || '';
+      lang = tok.split('.')[4] || '';
+    } else {
+      id = (url.searchParams.get('s') || '').split(',')[0];
+      lang = url.searchParams.get('l') || '';
+    }
+    const item = meta.items[id];
+    if (!item) return res;
+    const m = item[STRAT_LANGS.includes(lang) ? lang : 'ko'] || item.ko;
+    if (!m) return res;
+    const img = url.origin + '/strategy/assets/og/' + m.img + '?v=' + meta.v;
+    const set = (v) => ({ element(el) { el.setAttribute('content', v); } });
+    return new HTMLRewriter()
+      .on('meta[property="og:title"]', set(m.t))
+      .on('meta[property="og:description"]', set(m.d))
+      .on('meta[property="og:image"]', set(img))
+      .on('meta[property="og:url"]', set(url.href))
+      .on('meta[name="description"]', set(m.d))
+      .transform(res);
+  } catch (e) {
+    return res; /* 미리보기를 못 바꿔도 화면은 그대로 */
+  }
+}
+
 /* 로그인한 설계사가 도구 화면을 열면 사용 기록 한 줄 (응답은 기다리지 않음) */
 function logVisit(request, env, ctx, path, knownUser) {
   const tool = toolName(path);
@@ -98,6 +138,7 @@ export default {
     const ext = await proxied(request, path);
     const res = ext || (await env.ASSETS.fetch(request));
     let out = await rewrite(res, url.origin);
+    if (!locked) out = await strategyOg(request, env, url, path, out);
     if (wantsPage(request, path) && out.status === 200) logVisit(request, env, ctx, path, user);
     if (!locked) return out;
     const h = new Headers(out.headers);
