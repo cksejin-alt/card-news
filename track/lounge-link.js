@@ -1,4 +1,4 @@
-/* 이관고객 라운지 ↔ 스영툴 연결 (도구 쪽) — 게시 주소 /card-news/lounge/link.js
+/* 이관고객 라운지 ↔ 스영툴 연결 (도구 쪽) — 게시 주소 /card-news/track/lounge-link.js (고객 휴대폰에서도 열려야 해서 잠기지 않는 track 폴더)
    스영툴 공통 track/sytrack.js 가 주소에 ?tcl= 이 있거나 이 탭이 라운지에서 열린 적이 있을 때만 불러옴 (평소엔 아무것도 안 함)
    라운지에서 연 도구에서 '공유하기·복사·문자 열기'로 보내면 localStorage 'tc.sent.v1'에 남김 → 라운지가 서버에 기록하고 경험치.
    인정 기준 (사용자 요청 "보장제안서 들어가서 결과지 링크까지 발송되야지 인정"):
@@ -13,7 +13,9 @@
   var LINK = 'tc.link.v1', SENT = 'tc.sent.v1', SS = 'tc.link';
   function read(k, store) { try { return JSON.parse((store || localStorage).getItem(k) || 'null'); } catch (e) { return null; } }
 
-  var BASE = /github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin;
+  var LOUNGE_API = 'https://script.google.com/macros/s/AKfycbwakfWMbE3EfkH_DJ_vWKIp8173_Y2PJZX13V2_iTB5UKs7Wz5fhW2aM0KxncYPcZRV/exec';
+  // 라운지는 스영툴 새 주소에만 있음 (깃허브 옛 주소엔 없음) — '← 라운지로'가 가는 곳
+  var BASE = /github\.io$/.test(location.hostname) ? 'https://sytool.bojang-plan.workers.dev' : location.origin;
 
   // ── 고객 쪽: 보장 제안서(plan-tool/?s=짧은 번호)·돈되는 정보(?tco=표) 링크가 고객 휴대폰에서 열림 → 서버에 '열람' 알림
   //    (사용자 "보장제안서랑 돈되는 정보만 고객이 링크를 열었을 때로") 보내는 건 링크 표뿐, 고객 정보는 안 보냄
@@ -23,13 +25,8 @@
   function opened(ref) {
     try { if (localStorage.getItem('tc.me.v1') || localStorage.getItem('tc.token.v1')) return; } catch (e) { /* 저장소 막힘 */ }   // 라운지를 쓰는 설계사 기기에서 연 건(미리 보기) 빼기
     try { if (sessionStorage.getItem('tc.opened.' + ref)) return; sessionStorage.setItem('tc.opened.' + ref, '1'); } catch (e) { /* 저장소 막힘 */ }
-    var s = document.createElement('script');
-    s.src = BASE + '/lounge/assets/config.js?v=1';
-    s.onload = function () {
-      var api = ((window.TC_CONFIG || {}).API_URL || '').trim();
-      if (api) fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'opened', ref: ref }), keepalive: true }).catch(function () {});
-    };
-    document.head.appendChild(s);
+    // 라운지 서버(구글 Apps Script) 주소 — assets/config.js 와 같게 (라운지 폴더는 잠겨 있어 고객 휴대폰에선 못 읽음)
+    fetch(LOUNGE_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'opened', ref: ref }), keepalive: true }).catch(function () {});
   }
 
   // ── 설계사 쪽: 라운지에서 연 도구

@@ -200,7 +200,8 @@
       const v = val(); if (!v.signName) { toast('보여 줄 이름을 적어 주세요', 'solar:danger-triangle-linear'); return; }
       Store.setMe(v); closeSheet(); toast('저장했어요. 이제 모든 문구에 들어가요'); render();
     };
-    $('#logout').onclick = () => { closeSheet(); Store.logout(); location.hash = '#/login'; };
+    // 스영툴 주소에선 스영툴 로그아웃까지 (라운지만 나가면 바로 다시 자동 입장되므로)
+    $('#logout').onclick = () => { closeSheet(); Store.logout(); if (Store.ssoHost) location.href = '/api/logout'; else location.hash = '#/login'; };
     $('#resetDemo') && ($('#resetDemo').onclick = () => { Store.reset(); closeSheet(); toast('처음 상태로 돌렸어요'); render(); });
   }
 

@@ -335,7 +335,8 @@
     var mine = /[?&](tcl|tco)=/.test(q) || (/\/plan-tool\//.test(location.pathname) && /[?&]s=/.test(q));
     if (!mine && !sessionStorage.getItem('tc.link')) return;
     var s = document.createElement('script');
-    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/lounge/link.js?v=4';
+    // 2026-12-14: 라운지 폴더가 로그인 잠금이 돼서 고객 휴대폰에서도 열리는 track 폴더로 옮김
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/track/lounge-link.js?v=5';
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();

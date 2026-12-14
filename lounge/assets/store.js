@@ -198,6 +198,19 @@
                 e => { pending = false; loading = false; me = null; done(e); throw e; });
       },
       register(f) { return call('register', f); },
+      // 스영툴 주소(sytool…workers.dev)에서 열면: 스영툴 로그인으로 바로 입장 (사용자 "별도 회원가입 없이")
+      ssoHost: /(^|\.)sytool\.[^.]+\.workers\.dev$/.test(location.hostname),
+      async sso() {
+        const r = await fetch('/api/tq-ticket', { credentials: 'same-origin', cache: 'no-store' });
+        const j = await r.json().catch(() => null);
+        if (!j || !j.ok) throw new Error((j && j.error) || '스영툴에 로그인해 주세요');
+        pending = true; loading = true;
+        try {
+          const d = await call('sso', { payload: j.payload, sig: j.sig });
+          setToken(d.token); fill(d.boot || await call('bootstrap'));
+        } finally { pending = false; loading = false; }
+        done();
+      },
       get me() { return me || { id: '', name: '', branch: '', role: 'fc', phone: '' }; },
       get session() { return me && (token || pending) ? { token } : null; },
       logout() { call('logout').catch(() => {}); clearToken(); me = null; customers = []; touches = []; shares = []; users = []; feed = []; },

@@ -66,7 +66,15 @@
       <p class="fineprint reveal" style="position:relative;z-index:1">이 라운지는 승인된 설계사만 실명으로 이용합니다.<br>이용 기록은 관리자에게 공유됩니다.</p>
     </div>
     <div class="panel">
-      <div class="login-box reveal">
+      ${Store.ssoHost ? `<div class="login-box reveal" id="ssoBox">
+        <div class="eyebrow">Sytool member</div>
+        <h2 style="font-size:22px;margin-top:8px">스영툴 계정으로 입장하는 중…</h2>
+        <p class="muted mt-8" style="line-height:1.6">따로 가입할 필요 없어요. 스영툴에 로그인한 사번으로 바로 들어가요.</p>
+        <p class="key-hint mt-16" id="ssoMsg" hidden></p>
+        <button class="btn btn-gold block mt-16" type="button" id="ssoRetry" hidden>다시 입장하기</button>
+        <a class="btn btn-ghost plain block mt-8" href="/login?next=%2Flounge%2F" id="ssoLogin" hidden>스영툴 로그인하러 가기</a>
+      </div>` : ''}
+      <div class="login-box reveal" ${Store.ssoHost ? 'hidden' : ''}>
         <div class="seg full" id="loginMode"><button class="on" data-v="in">입장하기</button><button data-v="join">가입 신청</button></div>
         <form id="loginForm" class="stack gap-16 mt-32" autocomplete="on">
           <div class="field"><label>소속 본부</label><select class="input" name="branch" required>${TC.BRANCHES.map(b => `<option>${b}</option>`).join('')}</select></div>
@@ -84,6 +92,21 @@
   </section>`;
 
   V.after.login = (a, root) => {
+    if (Store.ssoHost) {   // 스영툴 주소: 입장권으로 바로 입장, 안 되면 이유 + 예전 라운지 로그인 칸도 열어 줌
+      const go = async () => {
+        $('#ssoRetry', root).hidden = true; $('#ssoLogin', root).hidden = true; $('#ssoMsg', root).hidden = true;
+        try { await Store.sso(); location.hash = '#/home'; }
+        catch (err) {
+          $('#ssoBox h2', root).textContent = '스영툴로 바로 입장하지 못했어요';
+          const m = $('#ssoMsg', root); m.hidden = false;
+          m.textContent = err.message + ' · 예전 라운지 아이디가 있으면 아래에서 입장할 수 있어요.';
+          $('#ssoRetry', root).hidden = false; $('#ssoLogin', root).hidden = false;
+          $$('.login-box[hidden]', root).forEach(b => { b.hidden = false; });
+        }
+      };
+      $('#ssoRetry', root).addEventListener('click', go);
+      go();
+    }
     let mode = 'in';
     $('#loginMode', root).addEventListener('change', (e) => {
       mode = e.detail;
