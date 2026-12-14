@@ -252,6 +252,24 @@
   .ticker .run em { font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 9999px; background: rgba(255,255,255,.10); }
   .ticker .run em b { color: #ffb3c1; margin-left: 4px; }
   @keyframes tick { to { transform: translateX(-50%); } }
+  /* 이달의 전략 — 작은 강조 띠 (기네스 띠 바로 아래, 같은 높이) */
+  .feat-s { border-radius: 1.25rem; box-shadow: 0 16px 34px -18px rgba(225,29,56,.75), inset 0 0 0 1px rgba(255,160,180,.35); }
+  .feat-s::before { width: 22%; animation-duration: 3.4s; }
+  .feat-row { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 8px 12px; padding: 10px 12px 10px 10px; }
+  .feat-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #ffd6de; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .feat-t { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .feat-t b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .feat-s .badge { padding: 2px 8px; font-size: 10.5px; }
+  .feat-s .cta { padding: 5px 5px 5px 13px; font-size: 13px; }
+  .feat-s .cta span { width: 26px; height: 26px; }
+  .feat-run { grid-column: 1 / -1; order: 5; }   /* 휴대폰: 숫자 흐름은 아래 줄 (버튼은 윗줄에 남게 순서를 맨 뒤로) */
+  @media (min-width: 640px) {
+    .feat-row { grid-template-columns: auto auto minmax(0,1fr) auto; padding: 12px 14px 12px 12px; gap: 14px; }
+    .feat-run { grid-column: auto; order: 0; }
+    .feat-ic { width: 46px; height: 46px; }
+    .feat-t b { font-size: 17px; }
+    .feat-run .run em { font-size: 13px; padding: 5px 12px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal, .swap { animation: none; opacity: 1; transform: none; filter: none; }
@@ -619,23 +637,17 @@
         return '<div class="chip" style="--k:' + k + '"><iconify-icon class="ic" icon="' + CHIP_ICONS[k] + '" width="18"></iconify-icon><b>' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small></div>';
       }).join('');
       var run = txt.featChips.map(function (c) { return '<em>' + esc(c[1]) + '<b>' + esc(c[0]) + '</b></em>'; }).join('');
+      // 2026-12-14 사용자 "이달의 전략제안 화면크기를 줄이고 12월 기네스 내실적보기 아래에 강조되게"
+      // → 큰 카드 대신 기네스 띠와 같은 높이의 진한 빨강 띠: [아이콘] 이름 · 숫자 흐름 · [골라서 보내기]
+      void chips;
       return '' +
-        '<a class="feat" data-tool="' + t.key + '" href="' + t.url + '" target="_blank" rel="noopener">' +
+        '<a class="feat feat-s" data-tool="' + t.key + '" href="' + t.url + '" target="_blank" rel="noopener">' +
           '<span class="glow"></span>' + sparks +
-          '<div class="relative z-[2] grid items-center gap-3 p-4 sm:gap-6 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-8 lg:p-7">' +
-            '<div class="flex items-center gap-3 sm:gap-5">' +
-              '<div class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#ffd6de] shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)] sm:h-16 sm:w-16"><iconify-icon icon="' + t.icon + '" width="30"></iconify-icon></div>' +
-              '<div class="min-w-0 flex-1">' +
-                '<span class="badge"><i></i>' + esc(txt.featEye) + '</span>' +
-                '<h2 class="mt-1 truncate text-[18px] font-bold leading-snug tracking-tight sm:mt-2 sm:text-3xl">' + esc(name[0]) + '</h2>' +
-                '<p class="mt-1 hidden text-sm leading-relaxed text-white/70 sm:block">' + esc(name[1]) + '</p>' +
-              '</div>' +
-              '<span class="kbd hidden shrink-0 self-start md:inline">' + t.key + '</span>' +
-              '<span class="cta hidden shrink-0 sm:inline-flex lg:hidden">' + esc(txt.featCta) + '<span><iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon></span></span>' +
-            '</div>' +
-            '<div class="ticker sm:hidden"><div class="run">' + run + run + '</div></div>' +
-            '<div class="hidden lg:block"><div class="chips">' + chips + '</div>' +
-              '<div class="mt-3 flex justify-end"><span class="cta inline-flex">' + esc(txt.featCta) + '<span><iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon></span></span></div></div>' +
+          '<div class="feat-row">' +
+            '<div class="feat-ic"><iconify-icon icon="' + t.icon + '" width="22"></iconify-icon></div>' +
+            '<div class="feat-t"><b>' + esc(name[0]) + '</b><span class="badge"><i></i>' + esc(txt.featEye) + '</span></div>' +
+            '<div class="ticker feat-run"><div class="run">' + run + run + '</div></div>' +
+            '<span class="cta inline-flex shrink-0">' + esc(txt.featCta) + '<span><iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon></span></span>' +
           '</div>' +
         '</a>';
     }
