@@ -205,6 +205,27 @@
   @media (min-width: 640px) { .gn { padding: 12px 14px 12px 12px; } .gn .t b { font-size: 17px; } .gn .t span { font-size: 13px; } .gn img { width: 46px; height: 46px; } }
   @media (prefers-reduced-motion: reduce) { .gn::before, .gn .go i { animation: none; } }
 
+  /* 오늘의 터치 퀘스트 — 기네스 아래·이달의 전략 위 강조 띠 (퀘스트 화면과 같은 남색+금색) */
+  .tq { position: relative; display: flex; align-items: center; gap: 12px; overflow: hidden; isolation: isolate; border-radius: 1.25rem;
+    padding: 10px 12px 10px 10px; color: #fff; text-decoration: none;
+    background: radial-gradient(120% 160% at 0% 0%, #2b3270 0%, #151933 55%, #0b0d1c 100%);
+    box-shadow: 0 16px 34px -18px rgba(40,50,140,.8), inset 0 0 0 1px rgba(255,209,102,.45);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .tq:hover, .tq:focus-visible { transform: translateY(-3px); outline: none; box-shadow: 0 22px 40px -18px rgba(40,50,140,.95), inset 0 0 0 1px rgba(255,209,102,.7); }
+  .tq::before { content: ""; position: absolute; inset: -50% auto -50% -30%; width: 22%; z-index: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,224,138,.35), transparent); transform: skewX(-18deg); animation: featShine 3.8s var(--ease) infinite; animation-delay: 1.2s; }
+  .tq > * { position: relative; z-index: 1; }
+  .tq-ic { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center; color: #ffd166;
+    background: rgba(255,209,102,.14); box-shadow: inset 0 0 0 1px rgba(255,209,102,.45); }
+  .tq .t { min-width: 0; flex: 1; }
+  .tq .t b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: #ffe08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tq .t span { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tq .go { flex: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 7px 8px 7px 13px; font-size: 13px; font-weight: 800;
+    background: linear-gradient(180deg, #ffe08a, #f0b429); color: #1c1407; }
+  .tq .go i { width: 6px; height: 6px; border-radius: 9999px; background: #e11d38; animation: ping 1.6s ease-out infinite; }
+  @media (min-width: 640px) { .tq { padding: 12px 14px 12px 12px; } .tq .t b { font-size: 17px; } .tq .t span { font-size: 13px; } .tq-ic { width: 46px; height: 46px; } }
+  @media (prefers-reduced-motion: reduce) { .tq::before, .tq .go i { animation: none; } }
+
   /* 이달의 전략 — 인사말 아래 강조 배너 (번호와 상관없이 맨 위) */
   .feat { position: relative; display: block; overflow: hidden; isolation: isolate; border-radius: 1.75rem; color: #fff;
     background: radial-gradient(120% 140% at 0% 0%, #5b1024 0%, #2a0a14 45%, #13070b 100%);
@@ -357,6 +378,12 @@
       <img src="guinness/app/icon-192.png" alt="">
       <span class="t"><b>12월 기네스 · 내 실적 보기</b><span>리그 · 순위 · 남은 금액 (매일 갱신)</span></span>
       <span class="go"><i></i>보기<iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon></span>
+    </a>
+    <!-- 오늘의 터치 퀘스트: 이달의 전략 위 강조 띠 (2026-12-14 사용자 "이달의 전략제안 위에 오늘터치퀘스트 강조되게 올려주세요") -->
+    <a class="tq reveal mb-2.5 sm:mb-3" style="--i:3" id="touchQuest" href="https://cksejin-alt.github.io/card-news/touch-quest/" target="_blank" rel="noopener">
+      <span class="tq-ic"><iconify-icon icon="solar:medal-ribbons-star-bold-duotone" width="26"></iconify-icon></span>
+      <span class="t"><b>오늘의 터치 퀘스트</b><span>고객 터치 · 제안서 · 보험 공부 → 레벨업 🎯</span></span>
+      <span class="go"><i></i>입장<iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon></span>
     </a>
     <section class="reveal mb-2.5 sm:mb-4" style="--i:3" id="feature" aria-label="feature"></section>
 
@@ -777,7 +804,7 @@
     var GOATCOUNTER_CODE = 'moneyweekly'; /* 돈되는 정보와 같은 계정. 스영툴 기록은 'sytool-' / '스영툴 ·' 로 구분 */
     if (!GOATCOUNTER_CODE) return;
 
-    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기', '9': '이달의 전략 제안', '10': '오늘의 운세', '11': '마음 배달 우체통', '12': '1등만 보는 비밀서재', '13': '이거 보험금 나와요?' };
+    var TOOL_NAMES = { '1': '보장 제안서', '2': '돈되는 정보', '3': '간병인보험 제안서', '4': '수수료 계산기', '5': '미팅 장소 추천', '6': '운전자보험 제안서', '7': '수술비 제안서', '8': '모임 코스 짜기', '9': '이달의 전략 제안', '10': '오늘의 운세', '11': '마음 배달 우체통', '12': '1등만 보는 비밀서재', '13': '이거 보험금 나와요?', '14': '오늘의 터치 퀘스트' };
 
     var s = document.createElement('script');
     s.async = true;
