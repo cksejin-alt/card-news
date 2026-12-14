@@ -1,0 +1,24 @@
+// 스영툴 새 주소 (Cloudflare Worker): 이 저장소 파일을 그대로 보여 주되, 설계사용 화면은 로그인 필요.
+// 규칙은 _worker/rules.js, 회원 표는 _worker/schema.sql
+{
+  "name": "sytool",
+  "main": "_worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sytool-users",
+      "database_id": "f00e5562-7c9b-4789-833f-17b35f4dff58"
+    }
+  ],
+  "vars": {
+    // 관리자(가입 승인하는 사람) 사번. 여러 명이면 쉼표로
+    "ADMIN_IDS": "524000085"
+  },
+  "observability": { "enabled": true }
+}

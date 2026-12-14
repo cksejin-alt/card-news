@@ -1,0 +1,70 @@
+/* 어떤 주소가 로그인 필요(설계사용)이고 어떤 주소가 열려 있는지(고객용) 정하는 곳.
+ * 새 설계사 도구를 올리면 LOCKED_DIRS 또는 LOCKED_FILES 에 한 줄 추가한다.
+ * 여기 없는 주소는 모두 고객용(로그인 없이 열림). */
+
+// 폴더 통째로 잠금 (안의 그림·자료 파일까지)
+export const LOCKED_DIRS = [
+  '/income-calc/',      // 4 수수료 계산기
+  '/guinness/',         // 기네스 실적
+  '/library/',          // 12 비밀서재
+  '/bosang/',           // 13 보험금 나와요?
+  '/lounge/',           // 이관고객 라운지
+  '/touch-quest/',      // 터치 퀘스트
+  '/product-finder/',   // 상품 찾기
+  '/promo2701-2125b8/', // 승격 예상
+  '/plan-tool/',        // 1 보장 제안서 (외부 저장소를 이 주소로 연결)
+  '/meetpoint-cheonan/',// 5 미팅 장소
+  '/chachacha/',        // 8 모임 코스
+];
+
+// 파일 하나만 잠금 (같은 폴더의 고객용 화면은 열어 둠)
+export const LOCKED_FILES = [
+  '/', '/index.html',               // 스영툴 첫 화면
+  '/stats.html',                    // 사용 통계
+  '/care-proposal/make.html',       // 3 간병인 제안서 만들기
+  '/driver-proposal/make.html',     // 6 운전자 제안서 만들기
+  '/surgery-proposal/make.html',    // 7 수술비 제안서 만들기
+  '/strategy/make.html',            // 9 이달의 전략 만들기
+  '/money-weekly/send.html',        // 2 돈되는 정보 보내기
+  '/message-studio/', '/message-studio/index.html', // 11 우체통 만들기 (view.html 은 고객용)
+];
+
+// 외부 저장소: 새 주소의 이 경로 → 원래 깃허브 주소에서 받아 옴
+export const PROXIED = {
+  '/plan-tool/': 'https://cksejin-alt.github.io/plan-tool/',
+  '/meetpoint-cheonan/': 'https://cksejin-alt.github.io/meetpoint-cheonan/',
+  '/chachacha/': 'https://cksejin-alt.github.io/chachacha/',
+};
+
+function lockedExact(path) {
+  if (LOCKED_FILES.includes(path)) return true;
+  return LOCKED_DIRS.some((d) => path === d.slice(0, -1) || path.startsWith(d));
+}
+
+/* 같은 화면을 가리키는 다른 모양(/make, /make/, /index, 대문자, //) 도 모두 잠금 */
+export function isLocked(rawPath) {
+  const path = rawPath.replace(/\/{2,}/g, '/').toLowerCase();
+  const base = path.replace(/\/index(\.html)?$/, '/');
+  const variants = [path, base];
+  if (!/\.[a-z0-9]+$/.test(path) && !path.endsWith('/')) variants.push(path + '.html', path + '/');
+  if (path.endsWith('/') && path.length > 1) variants.push(path.slice(0, -1) + '.html');
+  return variants.some(lockedExact);
+}
+
+/* 사용 현황에 보일 도구 이름 (앞에서부터 먼저 맞는 것) */
+const TOOL_NAMES = [
+  ['/plan-tool/', '보장 제안서'], ['/money-weekly/send', '돈되는 정보 보내기'], ['/money-weekly/', '돈되는 정보'],
+  ['/care-proposal/make', '간병인 제안서'], ['/income-calc/', '수수료 계산기'], ['/meetpoint-cheonan/', '미팅 장소'],
+  ['/driver-proposal/make', '운전자 제안서'], ['/surgery-proposal/make', '수술비 제안서'], ['/chachacha/', '모임 코스'],
+  ['/strategy/make', '이달의 전략'], ['/unse/', '오늘의 운세'], ['/message-studio/', '마음 배달 우체통'],
+  ['/library/', '비밀서재'], ['/bosang/', '보험금 나와요?'], ['/guinness/', '기네스 실적'], ['/stats', '사용 통계'],
+  ['/lounge/', '이관고객 라운지'], ['/touch-quest/', '터치 퀘스트'], ['/product-finder/', '상품 찾기'],
+  ['/promo2701-2125b8/', '승격 예상'],
+];
+
+export function toolName(rawPath) {
+  const p = rawPath.toLowerCase();
+  if (p === '/' || p === '/index.html' || p === '/index') return '스영툴 첫 화면';
+  for (const [pre, name] of TOOL_NAMES) if (p.startsWith(pre)) return name;
+  return null; // 고객용 화면 등은 기록하지 않음
+}
