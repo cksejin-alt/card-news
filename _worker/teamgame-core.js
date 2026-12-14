@@ -22,13 +22,13 @@ export const GAMES = {
   quiz: { name: '보험 OX 스피드', sec: 45, cap: 6 * 150, once: false },
   tug: { name: '줄다리기', sec: 15, cap: 15 * 20, once: false },
   // server: true = 점수를 폰이 아니라 서버가 계산 (팀원끼리 답을 비교해야 해서)
-  same: { name: '이구동성', sec: 45, cap: 500, once: false, server: true },
+  same: { name: '이구동성', sec: 32, cap: 500, once: false, server: true },
   surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
 };
 
 export const SAME_ROUNDS = 5;        // 이구동성 문제 수
-export const SAME_ROUND_MS = 9000;   // 한 문제: 6초 고르기 + 3초 결과 보기
-export const SAME_PICK_MS = 6000;
+export const SAME_ROUND_MS = 6000;   // 한 문제: 3초 고르기 + 3초 결과 보기
+export const SAME_PICK_MS = 3000;
 export const SURV_ROUND_MS = 7500;   // 서바이벌 한 문제: 5초 답하기 + 2.5초 결과 보기
 export const SURV_POINT = 100;       // 한 문제 살아남을 때마다
 
@@ -44,6 +44,8 @@ export function newRoom(code, hostPid, hostName, now) {
     code, hostPid, hostName, createdAt: now, touchedAt: now,
     teamCount: 2, players: {}, phase: 'lobby', game: null, last: null,
     totals: {}, round: 0, seq: 0,
+    // 이구동성 문제 순서: 방마다 한 번 섞고(deck), 판마다 다음 묶음(sameTurn)을 써서 같은 문제가 다시 안 나오게
+    deck: Math.floor(Math.random() * 2147483647), sameTurn: 0,
   };
 }
 
@@ -104,6 +106,11 @@ function startGame(room, id, now, rand) {
   room.phase = 'play';
   room.round += 1;
   room.game = { id, seed: Math.floor(rand() * 2147483647), startAt, endAt: startAt + g.sec * 1000, scores: {}, picks: {} };
+  if (id === 'same') {
+    room.game.deck = room.deck || 1;
+    room.game.turn = room.sameTurn || 0;
+    room.sameTurn = room.game.turn + 1;
+  }
   return { ok: true };
 }
 
@@ -252,7 +259,7 @@ export function view(room, now) {
     hostNo: room.players[room.hostPid] ? room.players[room.hostPid].no : 0,
     phase: room.phase, round: room.round, teamCount: room.teamCount,
     players: Object.entries(room.players).map(([, p]) => ({ no: p.no, name: p.name, bonbu: p.bonbu, team: p.team, on: p.on })),
-    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt } : null,
+    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn } : null,
     last: room.last,
     totals: Array.from({ length: room.teamCount }, (_, i) => room.totals[i] || 0),
   };

@@ -396,6 +396,8 @@
       seed: game.seed,
       teamCount: s.teamCount,
       startAt: game.startAt,
+      deck: game.deck || game.seed,
+      turn: game.turn || 0,
       now: now, // 서버 시계에 맞춘 지금 (모든 폰이 같은 순간에 같은 문제를 보게)
       pick: function (q, a) { send({ t: 'pick', q: q, a: a }); },
       myTeam: playing ? myself().team : -1,

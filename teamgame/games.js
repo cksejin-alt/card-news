@@ -414,8 +414,8 @@
 
   /* 이구동성 — 둘 중 하나! 우리 팀이 같은 답을 많이 고를수록 높은 점수 (점수는 서버가 계산) */
   var SAME_ROUNDS = 5;
-  var SAME_ROUND_MS = 9000;
-  var SAME_PICK_MS = 6000;
+  var SAME_ROUND_MS = 6000;
+  var SAME_PICK_MS = 3000;
 
   function sameRows(live, k, pair, count, myTeam) {
     var tally = (live.tally && live.tally[k]) || [];
@@ -432,7 +432,10 @@
   }
 
   function sameGame(el, ctx, canPlay) {
-    var list = shuffled(window.TG_SAME || [], seeded(ctx.seed)).slice(0, SAME_ROUNDS);
+    // 방마다 한 번 섞은 순서에서, 판마다 다음 5문제를 꺼낸다 → 문제를 다 쓸 때까지 같은 문제가 안 나옴
+    var bank = shuffled(window.TG_SAME || [], seeded(ctx.deck));
+    var list = [];
+    for (var q = 0; q < SAME_ROUNDS && bank.length; q++) list.push(bank[(ctx.turn * SAME_ROUNDS + q) % bank.length]);
     var shown = -1;
     var revealed = -1;
     var mine = null;
@@ -569,7 +572,7 @@
     GAMES: {
       bak: { icon: '🎊', name: '박 터트리기', desc: '콩주머니를 던져 우리 팀 박을 터트려요', sec: 15, play: bak, watch: bakWatch },
       tug: { icon: '🪢', name: '줄다리기', desc: '두드려서 줄을 우리 쪽으로', sec: 15, play: tug, watch: tugWatch },
-      same: { icon: '🤝', name: '이구동성', desc: '우리 팀은 같은 답을 고를까?', sec: 45, play: same, watch: sameWatch },
+      same: { icon: '🤝', name: '이구동성', desc: '3초 안에! 우리 팀은 같은 답을 고를까?', sec: 32, play: same, watch: sameWatch },
       surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
       tap: { icon: '👊', name: '두드려라!', desc: '12초 동안 화면을 최대한 많이', sec: 12, play: tap },
       stop: { icon: '⏱️', name: '7.77초에 멈춰라', desc: '감으로 딱 맞춰 멈추기', sec: 20, play: stop },
