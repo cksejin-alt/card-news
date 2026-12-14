@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="badge.css?v=20261210">
-<link rel="stylesheet" href="style.css?v=20261214a">
+<link rel="stylesheet" href="style.css?v=20261215c">
 </head>
 <body data-sy-nav="off">
 <div id="practice" class="practice" hidden>연습 모드 · 기록이 이 기기에만 저장돼요</div>
@@ -152,12 +152,15 @@
 <!-- 관리자 -->
 <main id="v-admin" class="view" hidden>
   <div class="row-between"><h1 class="page-title">관리자</h1><select id="hqPick" hidden aria-label="본부 고르기"></select></div>
-  <div class="seg" role="tablist" id="authSeg">
-    <button type="button" class="on" data-atab="pending" role="tab">승인 대기 <b id="pendCnt"></b></button>
+  <div class="seg" role="tablist">
+    <button type="button" class="on" data-atab="dash" role="tab">📊 현황판</button>
+    <button type="button" data-atab="pending" role="tab">승인 대기 <b id="pendCnt"></b></button>
     <button type="button" data-atab="members" role="tab">본부 현황</button>
     <button type="button" data-atab="gifts" role="tab">선물 <b id="giftCnt"></b></button>
   </div>
-  <ul class="list" id="a-pending"></ul>
+  <!-- 현황판: 사람별 오늘·이번 주·이번 달 (사용자 "제가 볼 수 있는 사용자별 현황 대쉬보드") -->
+  <div id="a-dash" class="dash"></div>
+  <ul class="list" id="a-pending" hidden></ul>
   <ul class="list" id="a-members" hidden></ul>
   <ul class="list" id="a-gifts" hidden></ul>
 </main>
@@ -198,7 +201,7 @@
 
 <script src="config.js?v=20261210"></script>
 <script src="logic.js?v=20261211e"></script>
-<script src="server.js?v=20261211e"></script>
+<script src="server.js?v=20261215a"></script>
 <script src="mock.js?v=20261210"></script>
 <script src="api.js?v=20261210"></script>
 <script src="badge.js?v=20261210"></script>
@@ -208,7 +211,7 @@
 <script src="quest.js?v=20261211e"></script>
 <script src="money-fx.js?v=20261211"></script>
 <script src="deals.js?v=20261210"></script>
-<script src="admin.js?v=20261210"></script>
+<script src="admin.js?v=20261215d"></script>
 <script src="app.js?v=20261214a"></script>
 <!-- 카톡 등 앱 안 창이면 바깥 브라우저(안드로이드=크롬)로 넘김 + 스영툴 사용 기록 (사용자 "카톡에서 그대로 열리지 않게요") -->
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="14" data-role="fc" defer></script>

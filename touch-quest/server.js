@@ -24,6 +24,7 @@ function createServer(store, deps) {
     retry: '잠시 후 다시 해주세요.'
   };
   var ADMIN_ROLES = ['admin', 'head', 'super'];
+  var SUPER_CODES = ['524000085'];   // 스영툴 관리자(_worker ADMIN_IDS)와 같은 사번 → 퀘스트 최고관리자
 
   function UserError(message) { this.message = message; }
 
@@ -59,6 +60,11 @@ function createServer(store, deps) {
     if (!(ageDays <= SESSION_DAYS)) { store.remove('Sessions', function (x) { return x.token === token; }); fail(MSG.relogin); }
     var m = findMember(s.code);
     if (!m) fail(MSG.relogin);
+    // 스영툴 관리자 사번은 퀘스트에서도 최고관리자 (사용자 "제가 볼 수 있는 사용자별 현황 대쉬보드")
+    if (SUPER_CODES.indexOf(up(m.code)) >= 0 && m.role !== 'super') {
+      store.update('Members', byCode(m.code), { role: 'super' });
+      m.role = 'super';
+    }
     return m;
   }
 
@@ -340,6 +346,44 @@ function createServer(store, deps) {
     return { hqs: hqs, hq: hq, myRole: m.role, members: members, pending: pending.map(publicDeal), gifts: gifts };
   }
 
+  // ---------- 현황판: 사람별 오늘·이번 주·이번 달 (사용자 "제가 볼 수 있는 사용자별 현황 대쉬보드") ----------
+  // 최고관리자는 '전체'(모든 본부, 목록에 없는 본부 포함), 본부장·관리자는 자기 본부만
+  var ALL_HQ = '전체';
+  function dashboard(m, req) {
+    requireAdmin(m);
+    var members = store.all('Members');
+    var hqs = visibleHqs(m);
+    if (m.role === 'super') {
+      members.forEach(function (x) { if (x.hq && hqs.indexOf(x.hq) < 0) hqs.push(x.hq); });
+      hqs = [ALL_HQ].concat(hqs);
+    }
+    var hq = req.hq && hqs.indexOf(req.hq) >= 0 ? req.hq : hqs[0];
+    var t = today(), w = thisWeek(), dates = TQ.weekDates(w), mo = t.slice(0, 7);
+    var days = store.all('Days').filter(function (d) { return dates.indexOf(d.date) >= 0; });
+    var monthly = store.all('Monthly').filter(function (r) { return r.month === mo; });
+    var deals = store.all('Deals').filter(function (d) { return TQ.weekStartOf(d.date) === w; });
+    var rows = members.filter(function (x) { return hq === ALL_HQ || x.hq === hq; })   // '전체'는 최고관리자에게만 있음
+      .map(function (x) {
+        var c = up(x.code), mine = days.filter(function (d) { return up(d.code) === c; });
+        var row = mine.filter(function (d) { return d.date === t; })[0] || null;
+        var log = parseLog(row && row.log), byType = {};
+        TQ.TOUCH_TYPES.forEach(function (k) { byType[k] = row ? num(row[k]) : 0; });
+        var mp = monthly.filter(function (r) { return up(r.code) === c; })[0];
+        return {
+          code: c, name: x.name, hq: x.hq, role: x.role || 'member', level: num(x.level) || 1,
+          todayCount: row ? num(row.count) : 0, goal: row ? num(row.goal) : TQ.goalFor(num(x.level) || 1), byType: byType,
+          todayPlan: row ? num(row[TQ.PLAN_TYPE]) : 0, todayStudy: studyUnits(row && row.study),
+          lastTime: log.length ? log[log.length - 1].t : '',
+          daysMet: mine.filter(function (d) { return isTrue(d.met); }).length,
+          weekTouches: mine.reduce(function (s, d) { return s + num(d.count); }, 0),
+          studyDays: mine.filter(function (d) { return studyUnits(d.study) > 0; }).length,
+          approvedDeals: deals.filter(function (d) { return up(d.code) === c && d.status === 'approved'; }).length,
+          monthP: mp ? num(mp.p) : null
+        };
+      });
+    return { today: t, week: w, hqs: hqs, hq: hq, myRole: m.role, rows: rows };
+  }
+
   function reviewDeal(m, req) {
     requireAdmin(m);
     var d = store.all('Deals').filter(function (x) { return x.id === req.id; })[0];
@@ -448,9 +492,9 @@ function createServer(store, deps) {
 
   var PUBLIC = { signup: signup, login: login, sso: sso };
   var PRIVATE = { state: state, touch: touch, undoTouch: undoTouch, study: study, submitDeal: submitDeal, myDeals: myDeals,
-    setMonthP: setMonthP, changePin: changePin, adminOverview: adminOverview, reviewDeal: reviewDeal, resetPin: resetPin,
+    setMonthP: setMonthP, changePin: changePin, adminOverview: adminOverview, dashboard: dashboard, reviewDeal: reviewDeal, resetPin: resetPin,
     setRole: setRole, giftDone: giftDone };
-  var READ_ONLY = { state: true, myDeals: true, adminOverview: true };
+  var READ_ONLY = { state: true, myDeals: true, adminOverview: true, dashboard: true };
 
   function handle(req) {
     try {
