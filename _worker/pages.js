@@ -38,12 +38,12 @@ export function page(title, body, script, wide) {
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${title} · 스영툴</title><link rel="icon" href="/app/favicon-32.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>${CSS}</style></head><body><div class="wrap"${wide ? ' style="max-width:960px"' : ''}>
+<style>${CSS}</style></head><body data-sy-nav="off"><div class="wrap"${wide ? ' style="max-width:960px"' : ''}>
 <div class="brand"><i>S</i><div><small>메리츠화재 영업가족을 위한</small><b>스마트 영업TOOL <em>스영툴!</em></b></div></div>
 ${body}</div><script>
 const $=i=>document.getElementById(i);
 async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j={};try{j=await r.json()}catch(e){}return j}
-${script}</script></body></html>`;
+${script}</script><script src="/track/sytrack.js" data-tool="login" data-role="fc" defer></script></body></html>`;
 }
 
 export function loginPage(next) {

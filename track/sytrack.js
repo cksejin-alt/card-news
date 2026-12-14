@@ -185,7 +185,7 @@
     try { if (window.top !== window) return; } catch (e) { return; }
     var b = document.body;
     if (!b || b.getAttribute('data-sy-nav') === 'off' || document.getElementById('navbar') || document.getElementById('syNav')) return;
-    var fromHub = /^https:\/\/cksejin-alt\.github\.io\/card-news\/?(\?[^#]*)?(#.*)?$/.test(document.referrer || '') || /[?&]fc=1\b/.test(location.search);
+    var fromHub = /^https:\/\/(cksejin-alt\.github\.io\/card-news|sytool\.bojang-plan\.workers\.dev)\/?(\?[^#]*)?(#.*)?$/.test(document.referrer || '') || /[?&]fc=1\b/.test(location.search);
     var flag = false;
     try { if (fromHub || ROLE === 'fc') sessionStorage.setItem('sytool.nav', '1'); flag = sessionStorage.getItem('sytool.nav') === '1'; } catch (e) {}
     if (!(ROLE === 'fc' || fromHub || flag)) return;
