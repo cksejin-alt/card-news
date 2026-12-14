@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>스영툴 · 새 주소로 이동</title>
+<script>
+/* 스영툴이 새 주소로 옮겼어요 (2026-12-14). 옛 주소로 들어오면 같은 화면의 새 주소로 바로 이동 */
+(function () {
+  var NEW = 'https://sytool.bojang-plan.workers.dev';
+  var p = location.pathname.replace(/^\/card-news/, '') || '/';
+  location.replace(NEW + p + location.search + location.hash);
+})();
+</script></head>
+<body style="font-family:sans-serif;padding:32px;text-align:center">
+<p>스영툴이 새 주소로 옮겼어요.</p>
+<p><a href="https://sytool.bojang-plan.workers.dev/">https://sytool.bojang-plan.workers.dev</a></p>
+</body></html>
