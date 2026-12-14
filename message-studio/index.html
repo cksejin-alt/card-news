@@ -2013,12 +2013,17 @@ function renderIssues(){
     t.append(a, m);
     const row = document.createElement("div"); row.className = "row";
     row.append(
-      btn("링크+문구 복사", () => copyText(
-        `${title}\n${issueUrl(slug)}\n\n신청하는 곳과 방법까지 정리해 두었어요. 궁금한 점 있으면 편하게 물어보세요.${signature()}`,
-        "링크와 문구를 복사했어요.")),
-      btn("사진 만들기", () => {
+      // 고객에게 가는 링크는 짧은 링크로 (깃허브판에서만 track/shortlink.js, 서버가 안 되면 긴 링크 그대로)
+      btn("링크+문구 복사", async () => {
+        const text = (window.syShort ? window.syShort(issueUrl(slug)) : Promise.resolve(issueUrl(slug)))
+          .then((l) => `${title}\n${l}\n\n신청하는 곳과 방법까지 정리해 두었어요. 궁금한 점 있으면 편하게 물어보세요.${signature()}`);
+        if (window.syCopyLater && await window.syCopyLater(text)) toast("링크와 문구를 복사했어요.");
+        else copyText(await text, "링크와 문구를 복사했어요.");
+      }),
+      btn("사진 만들기", async () => {
+        const link = window.syShort ? await window.syShort(issueUrl(slug)) : issueUrl(slug);
         startNew(); state.sit = "info"; state.bg = "info"; buildSits(); refreshOptions(true);
-        const raw = { ...state.raw, headline: title, msg: state.raw.msg + "\n" + issueUrl(slug) };
+        const raw = { ...state.raw, headline: title, msg: state.raw.msg + "\n" + link };
         state.touched = true; state.aiOpts = [raw]; state.picked = "ai0"; applyRaw(raw); refreshOptions(false); showTab("make"); showView("edit");
       })
     );
@@ -3097,4 +3102,5 @@ Promise.all([loadPhrases(), loadLib()]).then(() => { if (!candReq || !candReq.te
 connectAI();
 connect().catch(() => offline("보관함에 연결하지 못했어요."));
 </script>
+<script src="https://cksejin-alt.github.io/card-news/track/shortlink.js"></script>
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="11" data-role="fc" defer></script>
