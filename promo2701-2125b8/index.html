@@ -352,7 +352,7 @@ function leaderTabs(){
   <p class="lead" style="margin-top:20px;font-size:17px">출처: ${E(LD.source)}. 지점장 이상은 지점 전체, 지점 안에 윗 직책자가 있으면 본인 팀, 본부장은 본부 전체 합계로 계산했습니다. 실적차감·이관 실적 제외·건전성 지표는 반영하지 않았습니다.</p>`;
   const ups=big.filter(r=>r.up.length).map(r=>{const t=r.up.find(x=>x.du||x.de>0);return t?{r,t,met:r.up.filter(x=>!x.du&&!(x.de>0)&&r.up.indexOf(x)<r.up.indexOf(t)).map(x=>x.to)}:null}).filter(Boolean).filter(x=>x.r.rk>=4||x.met.length);
   const order=["선임지점장","부본부장","본부장"],near=ups.filter(x=>x.t.r>=0.7);
-  const ucard=({r,t,met})=>`<div class="fc lc${t.r>=0.7?" hot":""}"><div class="fc-top"><span class="stb ${t.r>=0.7?"st-hot":"st-far"}">${t.r>=0.7?"도전 가능":"조금 멀어요"}</span><div><div class="nm">${E(r.nm)}</div><div class="org">${E(r.bon)} ${E(r.ji)} · 현재 ${E(r.pos)} · ${E(r.scope)} 기준</div></div>${ring(Math.round(t.r*100))}</div>
+  const ucard=({r,t,met})=>`<div class="fc lc${t.r>=0.7?" hot":""}"><div class="fc-top"><span class="stb ${t.r>=0.7?"st-hot":"st-far"}">${t.r>=0.7?"다 와갑니다! 힘내세요!":"할 수 있다! 힘내세요!"}</span><div><div class="nm">${E(r.nm)}</div><div class="org">${E(r.bon)} ${E(r.ji)} · 현재 ${E(r.pos)} · ${E(r.scope)} 기준</div></div>${ring(Math.round(t.r*100))}</div>
     ${bars(r.u,t.nu,r.p,r.est,t.np)}${need(t.du,t.de,`${t.to}까지 필요한 것`)}${met.length?`<p class="cd">${met.map(E).join(", ")} 기준은 이미 넘었습니다.</p>`:""}${r.st!=="ok"?`<div class="flag"><b>확인</b><span>현재 직책(${E(r.cur)}) 유지 기준도 아직 미달입니다. 유지 도전 탭을 함께 보십시오.</span></div>`:""}</div>`;
   const upTab=`<h2>선임지점장·부본부장·본부장 도전: <em>${near.length}명</em>이 도달률 70% 이상입니다</h2>
   <p class="lead">지점장 이상(그리고 지점 전체로 이미 지점장 기준을 넘은 부지점장)이 한 단계 위 직책 기준까지 얼마나 남았는지입니다. 도달률은 유실적과 ${M3} 말 추정 수정P가 기준의 몇 %인지 평균한 값입니다. 본부장은 전체계보 30명·6,000만에 더해 최대매출 계보를 뺀 10명·1,500만, 수금률·건전성 기준이 따로 있습니다.</p>
