@@ -1,6 +1,36 @@
 /* 번역 홈(vi) '이번 주 특집' 돌려 보이기 목록 — 자동 생성(scratchpad build-featured-lang.js). 번역 페이지 내용만 사용. 새 번역판 게시 때 다시 만든다. */
 window.MW_FEATURED_LANG = [
  {
+  "id": "2026-12-14-onnuri",
+  "tag": "Tiết kiệm sinh hoạt phí",
+  "end": "2026-12-31",
+  "h2html": "Phiếu Onnuri điện tử,<br><span class=\"accent\">giảm 10% đến ngày 31/12</span>",
+  "title": "Phiếu Onnuri điện tử giảm 10%, đến ngày 31/12",
+  "desc": "Giảm 10%, tối đa 1 triệu won cộng dồn mỗi người: phiếu trị giá 1 triệu won chỉ trả 900.000 won. Tự động áp dụng khi nạp tiền trong ứng dụng Onnuri điện tử. Có thể kết thúc sớm khi hết ngân sách. Kiểm tra trong 30 giây.",
+  "img": "../assets/issues/2026-12-14-onnuri/onnuri-hero.jpg",
+  "chip": [
+   "phiếu 1 triệu won trả 900.000 won · tối đa 1 triệu won mỗi người",
+   "100.000 won"
+  ],
+  "stats": [
+   [
+    "Giảm đặc biệt 10% · phiếu 1 triệu won",
+    "tiết kiệm 100.000 won",
+    "trả 900.000 won · hạn mức 1 triệu won mỗi người"
+   ],
+   [
+    "Giảm thường 7% · phiếu 1 triệu won",
+    "tiết kiệm 70.000 won",
+    "trả 930.000 won · hạn mức thường tháng 12 là 1 triệu won"
+   ],
+   [
+    "Cả hai · phiếu 2 triệu won",
+    "tiết kiệm 170.000 won",
+    "trả 1.830.000 won · 100.000 + 70.000 won"
+   ]
+  ]
+ },
+ {
   "id": "2026-12-10-hybrid",
   "tag": "Thuế · Tiết kiệm thuế",
   "end": "2026-12-31",
