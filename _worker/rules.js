@@ -29,7 +29,7 @@ export const LOCKED_FILES = [
 ];
 
 // 잠긴 폴더 안이라도 열어 두는 파일 (카톡 미리보기 그림 — 내부 자료 아님)
-export const PUBLIC_FILES = ['/library/og.jpg', '/library/og.png'];
+export const PUBLIC_FILES = ['/library/og.jpg', '/library/og.png', '/promo2701-2125b8/og.png'];
 
 // 로그인 전 카톡 미리보기: 이 폴더로 가려던 링크는 로그인 화면 대신 그 도구의 그림·제목으로
 export const LOGIN_OG = {
@@ -37,6 +37,11 @@ export const LOGIN_OG = {
     t: '1등만 보는 비밀서재 🗝️',
     d: '열쇠를 받은 분만 문을 열 수 있어요. 1등 설계사들이 아침마다 몰래 꺼내 보는 담보별 비법서·요약본 책장',
     img: '/library/og.jpg',
+  },
+  '/promo2701-2125b8/': {
+    t: '지점장, 이번엔 내 차례 · 천안프랜차이즈 승격 예상',
+    d: '지점장 도전과정 8명, 지점장까지 남은 유실적·수정P를 한눈에 확인하세요',
+    img: '/promo2701-2125b8/og.png',
   },
 };
 
