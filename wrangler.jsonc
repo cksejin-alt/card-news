@@ -16,6 +16,11 @@
       "database_id": "f00e5562-7c9b-4789-833f-17b35f4dff58"
     }
   ],
+  // 아침 한판(팀게임): 방 하나가 TeamRoom 하나 (_worker/teamgame.js)
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "TeamRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TeamRoom"] }],
   "vars": {
     // 관리자(가입 승인하는 사람) 사번. 여러 명이면 쉼표로
     "ADMIN_IDS": "524000085"

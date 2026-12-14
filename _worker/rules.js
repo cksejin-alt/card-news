@@ -72,7 +72,7 @@ const TOOL_NAMES = [
   ['/strategy/make', '이달의 전략'], ['/unse/', '오늘의 운세'], ['/message-studio/', '마음 배달 우체통'],
   ['/library/', '비밀서재'], ['/bosang/', '보험금 나와요?'], ['/guinness/', '기네스 실적'], ['/stats', '사용 통계'],
   ['/lounge/', '이관고객 라운지'], ['/touch-quest/', '터치 퀘스트'], ['/product-finder/', '상품 찾기'],
-  ['/promo2701-2125b8/', '승격 예상'],
+  ['/promo2701-2125b8/', '승격 예상'], ['/teamgame/', '아침 한판'],
 ];
 
 export function toolName(rawPath) {

@@ -7,6 +7,9 @@ import { handleApi, activeUser } from './api.js';
 import { loginPage, signupPage, adminPage } from './pages.js';
 import { usagePage } from './usage-page.js';
 import { isAdminId, sessionId } from './auth.js';
+import { handleTeamGame, TeamRoom } from './teamgame.js';
+
+export { TeamRoom }; // 아침 한판(팀게임) 방 — wrangler.jsonc 의 durable_objects 가 이 이름을 찾음
 
 const OLD = 'https://cksejin-alt.github.io/';
 const TEXT_TYPES = /text\/html|javascript|text\/css|json|manifest|xml|svg/;
@@ -132,6 +135,7 @@ export default {
     if (path === '/card-news' || path.startsWith('/card-news/')) {
       return Response.redirect(url.origin + url.pathname.replace(/^\/card-news/, '') + url.search + url.hash, 301);
     }
+    if (path.startsWith('/api/tg/')) return handleTeamGame(request, env, path);
     if (path.startsWith('/api/')) return handleApi(request, env, path);
     if (path === '/login') return loginResponse(url, url.searchParams.get('next'));
     if (path === '/signup') return html(signupPage());

@@ -1,0 +1,580 @@
+/* 아침 한판 — 미니게임 4종의 폰 화면.
+ * 게임 하나 = function(el, ctx): el 안에 화면을 그리고, 점수가 바뀌면 ctx.report(점수)로 알린다.
+ * ctx = { seed(모두 같은 난수 씨앗), leftMs()(남은 시간), report(점수), finish(끝 문구) }  /  돌려주는 함수는 정리용 */
+(function () {
+  'use strict';
+
+  var TEAMS = [
+    { emoji: '🔥', name: '불꽃', color: '#EF4444' }, { emoji: '⚡', name: '번개', color: '#F59E0B' },
+    { emoji: '🌊', name: '파도', color: '#3B82F6' }, { emoji: '🍀', name: '클로버', color: '#10B981' },
+    { emoji: '🚀', name: '로켓', color: '#8B5CF6' }, { emoji: '⭐', name: '별빛', color: '#EC4899' },
+    { emoji: '🌪️', name: '태풍', color: '#14B8A6' }, { emoji: '💎', name: '다이아', color: '#6366F1' },
+  ];
+
+  var STOP_TARGET_SEC = 7.77;
+  var STOP_HIDE_AFTER_SEC = 3;      // 3초 뒤부터 숫자를 가림
+  var STOP_LOSS_PER_SEC = 500;      // 1초 틀릴 때마다 깎이는 점수
+  var ORDER_CELLS = 16;
+  var ORDER_POINT = 50;
+  var ORDER_BONUS_PER_SEC = 20;
+  var QUIZ_COUNT = 6;
+  var QUIZ_ANSWER_MS = 6000;
+  var QUIZ_SHOW_MS = 1300;
+  var QUIZ_POINT = 100;
+  var QUIZ_SPEED_BONUS = 50;
+  var REPORT_EVERY_MS = 300;
+
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* 진동 없는 기기 */ } }
+
+  /* 씨앗이 같으면 모든 폰에서 같은 순서가 나오는 난수 */
+  function seeded(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffled(list, rand) {
+    var out = list.slice();
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  /* 1) 두드려라! — 누른 횟수가 점수 */
+  function tap(el, ctx) {
+    el.innerHTML = '<div class="g-big" id="gN">0</div>' +
+      '<button type="button" class="g-tap" id="gTap" aria-label="두드리기">👊</button>' +
+      '<p class="g-hint">두 손으로 빨리 두드리세요!</p>';
+    var n = 0;
+    var sent = 0;
+    var num = el.querySelector('#gN');
+    var btn = el.querySelector('#gTap');
+    function hit(e) {
+      e.preventDefault();
+      if (ctx.leftMs() <= 0) return;
+      n += 1;
+      num.textContent = n;
+      btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+      buzz(6);
+    }
+    btn.addEventListener('pointerdown', hit);
+    var timer = setInterval(function () {
+      if (n !== sent) { sent = n; ctx.report(n); }
+      if (ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish(n + '번 두드렸어요!'); }
+    }, REPORT_EVERY_MS);
+    return function () { clearInterval(timer); };
+  }
+
+  /* 박 터트리기 — 두드릴 때마다 콩주머니가 날아가 우리 팀 박을 맞힌다. 모든 팀의 박이 한 화면에 보인다.
+   * 내 점수 = 내가 던진 개수, 박은 "팀 평균"이 BAK_GOAL 에 닿으면 터진다 (터진 뒤에도 계속 던지면 점수는 오른다) */
+  var BAK_GOAL = 60;
+  var BAK_COLS = 4;
+
+  function bakField(el, ctx) {
+    var html = '<div class="bak-field" style="--n:' + Math.min(ctx.teamCount, BAK_COLS) + '">';
+    for (var i = 0; i < ctx.teamCount; i++) {
+      var t = TEAMS[i];
+      html += '<div class="bak-cell' + (i === ctx.myTeam ? ' mine' : '') + '" style="--c:' + t.color + '">' +
+        '<em>' + (i === ctx.myTeam ? '우리 팀' : t.name + '팀') + '</em>' +
+        '<div class="bak-wrap"><div class="bak-rope"></div><div class="bak"><div class="bak-h bak-l"></div><div class="bak-h bak-r"></div>' +
+        '<svg class="bak-crack" viewBox="0 0 100 100" aria-hidden="true"><polyline points="50,4 44,22 56,38 45,55 55,72 48,96"/></svg>' +
+        '<span class="bak-mark">' + t.emoji + '</span><div class="bak-banner"><b>대박</b></div></div></div>' +
+        '<div class="bak-gauge"><i></i></div><b class="bak-v">0</b></div>';
+    }
+    el.innerHTML = html + '</div><p class="bak-rank" id="gRank"></p><p class="bak-top" id="gTop"></p>';
+    return Array.prototype.slice.call(el.querySelectorAll('.bak-cell'));
+  }
+
+  /* 서버가 알려 준 팀 평균으로 모든 박의 금·터짐·순위를 다시 그린다. 우리 팀 박이 터졌으면 true */
+  function bakUpdate(el, cells, ctx) {
+    var live = ctx.live();
+    var teams = live.teams || [];
+    var minePopped = false;
+    cells.forEach(function (cell, i) {
+      var v = teams[i] || 0;
+      var rate = Math.min(1, v / BAK_GOAL);
+      var gourd = cell.querySelector('.bak');
+      cell.querySelector('.bak-gauge i').style.width = Math.round(rate * 100) + '%';
+      cell.querySelector('.bak-v').textContent = Math.round(v);
+      gourd.classList.toggle('c1', rate >= 0.35);
+      gourd.classList.toggle('c2', rate >= 0.7);
+      if (rate >= 1) { gourd.classList.add('pop'); if (i === ctx.myTeam) minePopped = true; }
+    });
+    var order = cells.map(function (_, i) { return { i: i, v: teams[i] || 0 }; }).sort(function (a, b) { return b.v - a.v; });
+    var rankEl = el.querySelector('#gRank');
+    if (ctx.myTeam >= 0 && order.length > 1) {
+      var mine = teams[ctx.myTeam] || 0;
+      var place = order.filter(function (x) { return x.v > mine; }).length + 1;
+      var lead = order[0];
+      rankEl.textContent = place === 1
+        ? '🔥 지금 1등! 2등과 ' + Math.round(mine - order[1].v) + '개 차이'
+        : '지금 ' + place + '등 · 1등 ' + TEAMS[lead.i].emoji + TEAMS[lead.i].name + '팀과 ' + Math.round(lead.v - mine) + '개 차이!';
+      rankEl.classList.toggle('first', place === 1);
+    } else {
+      rankEl.textContent = order.length && order[0].v > 0 ? '지금 1등은 ' + TEAMS[order[0].i].emoji + ' ' + TEAMS[order[0].i].name + '팀!' : '';
+    }
+    el.querySelector('#gTop').textContent = (live.top || []).length
+      ? '많이 던진 사람  ' + live.top.map(function (p, k) { return ['🥇', '🥈', '🥉'][k] + TEAMS[p.team].emoji + p.name + ' ' + p.score; }).join('  ')
+      : '';
+    return minePopped;
+  }
+
+  function bak(el, ctx) {
+    var cells = bakField(el, ctx);
+    el.insertAdjacentHTML('beforeend', '<div class="g-big bak-n" id="gN">0</div>' +
+      '<p class="g-hint" id="gHint">화면 아무 데나 빠르게 두드려 콩주머니를 던지세요!</p>');
+    var n = 0;
+    var sent = 0;
+    var popped = false;
+    var num = el.querySelector('#gN');
+    var hint = el.querySelector('#gHint');
+    var gourd = (cells[ctx.myTeam] || cells[0]).querySelector('.bak');
+    function throwBag(e) {
+      var bag = document.createElement('i');
+      var box = el.getBoundingClientRect();
+      var target = gourd.getBoundingClientRect();
+      var x = (e.clientX || box.left + box.width / 2) - box.left;
+      var y = (e.clientY || box.bottom - 40) - box.top;
+      bag.className = 'bak-bag';
+      bag.style.left = x + 'px';
+      bag.style.top = y + 'px';
+      bag.style.setProperty('--dx', (target.left + target.width / 2 - box.left - x) + 'px');
+      bag.style.setProperty('--dy', (target.top + target.height / 2 - box.top - y) + 'px');
+      el.appendChild(bag);
+      setTimeout(function () { bag.remove(); }, 380);
+    }
+    function hit(e) {
+      e.preventDefault();
+      if (ctx.leftMs() <= 0) return;
+      n += 1;
+      num.textContent = n;
+      throwBag(e);
+      gourd.classList.remove('hit'); void gourd.offsetWidth; gourd.classList.add('hit');
+      buzz(6);
+    }
+    el.addEventListener('pointerdown', hit);
+    var timer = setInterval(function () {
+      if (n !== sent) { sent = n; ctx.report(n); }
+      if (bakUpdate(el, cells, ctx) && !popped) {
+        popped = true;
+        hint.textContent = '🎉 우리 팀 박이 터졌어요! 끝까지 던지면 점수가 더 올라요';
+        buzz([60, 40, 120]);
+      }
+      if (ctx.leftMs() <= 0) {
+        clearInterval(timer);
+        ctx.finish(n + '개 던졌어요! ' + (popped ? '박 터트리기 성공 🎉' : '박이 조금 남았어요'));
+      }
+    }, REPORT_EVERY_MS);
+    return function () { clearInterval(timer); el.removeEventListener('pointerdown', hit); };
+  }
+
+  /* TV·PC 큰 화면용: 모든 팀의 박만 크게 보여 준다 */
+  function bakWatch(el, ctx) {
+    var cells = bakField(el, ctx);
+    var timer = setInterval(function () { bakUpdate(el, cells, ctx); }, REPORT_EVERY_MS);
+    return function () { clearInterval(timer); };
+  }
+
+  /* 2) 7.77초에 멈춰라 — 감으로 딱 맞출수록 높은 점수, 한 번뿐 */
+  function stop(el, ctx) {
+    el.innerHTML = '<p class="g-hint">숫자는 3초 뒤에 가려져요. 감으로 <b>7.77초</b>에 멈추세요!</p>' +
+      '<div class="g-big g-clock" id="gClock">0.00</div>' +
+      '<button type="button" class="g-btn" id="gGo">시작</button>';
+    var clock = el.querySelector('#gClock');
+    var btn = el.querySelector('#gGo');
+    var t0 = 0;
+    var raf = 0;
+    var done = false;
+    function tick() {
+      var sec = (performance.now() - t0) / 1000;
+      clock.textContent = sec < STOP_HIDE_AFTER_SEC ? sec.toFixed(2) : '?.??';
+      raf = requestAnimationFrame(tick);
+    }
+    function end(sec) {
+      done = true;
+      cancelAnimationFrame(raf);
+      var diff = Math.abs(sec - STOP_TARGET_SEC);
+      var score = Math.max(0, Math.round(1000 - diff * STOP_LOSS_PER_SEC));
+      clock.textContent = sec.toFixed(2);
+      btn.disabled = true;
+      ctx.report(score);
+      ctx.finish(sec.toFixed(2) + '초! ' + (diff < 0.005 ? '완벽해요 🎯' : diff.toFixed(2) + '초 차이') + ' · ' + score + '점');
+    }
+    btn.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      if (done) return;
+      if (!t0) { t0 = performance.now(); btn.textContent = '멈춰!'; btn.classList.add('hot'); buzz(10); tick(); return; }
+      buzz(20);
+      end((performance.now() - t0) / 1000);
+    });
+    var guard = setInterval(function () {
+      if (done) { clearInterval(guard); return; }
+      if (ctx.leftMs() <= 0) {
+        clearInterval(guard);
+        cancelAnimationFrame(raf);
+        done = true;
+        btn.disabled = true;
+        ctx.report(0);
+        ctx.finish('시간이 끝났어요 😅');
+      }
+    }, 200);
+    return function () { clearInterval(guard); cancelAnimationFrame(raf); };
+  }
+
+  /* 3) 1부터 16까지 — 순서대로 빨리 누르기. 다 누르면 남은 시간만큼 덤 */
+  function order(el, ctx) {
+    var nums = shuffled(Array.from({ length: ORDER_CELLS }, function (_, i) { return i + 1; }), Math.random);
+    el.innerHTML = '<p class="g-hint">다음 숫자 <b id="gNext">1</b></p><div class="g-grid" id="gGrid">' +
+      nums.map(function (n) { return '<button type="button" class="g-cell" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+    var next = 1;
+    var done = false;
+    var label = el.querySelector('#gNext');
+    function finish(text) { done = true; ctx.finish(text); }
+    el.querySelector('#gGrid').addEventListener('pointerdown', function (e) {
+      var cell = e.target.closest('.g-cell');
+      if (!cell || done || ctx.leftMs() <= 0) return;
+      e.preventDefault();
+      if (Number(cell.dataset.n) !== next) {
+        cell.classList.remove('no'); void cell.offsetWidth; cell.classList.add('no');
+        buzz(30);
+        return;
+      }
+      cell.classList.add('ok');
+      cell.disabled = true;
+      buzz(6);
+      var score = next * ORDER_POINT;
+      next += 1;
+      if (next > ORDER_CELLS) {
+        var bonus = Math.floor((ctx.leftMs() / 1000) * ORDER_BONUS_PER_SEC);
+        ctx.report(score + bonus);
+        finish('전부 눌렀어요! 덤 +' + bonus + '점 🎉');
+        return;
+      }
+      label.textContent = next;
+      ctx.report(score);
+    });
+    var guard = setInterval(function () {
+      if (done) { clearInterval(guard); return; }
+      if (ctx.leftMs() <= 0) { clearInterval(guard); finish((next - 1) + '까지 눌렀어요'); }
+    }, 200);
+    return function () { clearInterval(guard); };
+  }
+
+  /* 4) 보험 OX 스피드 — 모두 같은 6문제, 빨리 맞힐수록 덤 */
+  function quiz(el, ctx) {
+    var list = shuffled(window.TG_QUIZ || [], seeded(ctx.seed)).slice(0, QUIZ_COUNT);
+    var i = -1;
+    var score = 0;
+    var right = 0;
+    var askedAt = 0;
+    var timer = 0;
+    var closed = false;
+    function ask() {
+      i += 1;
+      if (i >= list.length || ctx.leftMs() <= 500) { closed = true; ctx.finish(list.length + '문제 중 ' + right + '개 정답!'); return; }
+      el.innerHTML = '<p class="g-hint">' + (i + 1) + ' / ' + list.length + '</p>' +
+        '<div class="g-q" id="gQ"></div><div class="g-bar"><i id="gBar"></i></div>' +
+        '<div class="g-ox"><button type="button" class="g-o" data-a="1">O</button><button type="button" class="g-x" data-a="0">X</button></div>' +
+        '<p class="g-why" id="gWhy"></p>';
+      el.querySelector('#gQ').textContent = list[i].q;
+      var bar = el.querySelector('#gBar');
+      bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth;
+      bar.style.transition = 'width ' + QUIZ_ANSWER_MS + 'ms linear'; bar.style.width = '0%';
+      askedAt = performance.now();
+      timer = setTimeout(function () { answer(null); }, QUIZ_ANSWER_MS);
+    }
+    function answer(choice) {
+      clearTimeout(timer);
+      var item = list[i];
+      var ok = choice === item.a;
+      var left = Math.max(0, QUIZ_ANSWER_MS - (performance.now() - askedAt));
+      if (ok) {
+        right += 1;
+        score += QUIZ_POINT + Math.round((QUIZ_SPEED_BONUS * left) / QUIZ_ANSWER_MS);
+        ctx.report(score);
+      }
+      buzz(ok ? 10 : 40);
+      el.querySelectorAll('.g-ox button').forEach(function (b) {
+        b.disabled = true;
+        if ((b.dataset.a === '1') === item.a) b.classList.add('answer');
+      });
+      var why = el.querySelector('#gWhy');
+      why.textContent = (choice === null ? '⏰ 시간 초과 · ' : ok ? '⭕ 정답! ' : '❌ 아쉬워요 · ') + item.why;
+      why.className = 'g-why show ' + (ok ? 'good' : 'bad');
+      timer = setTimeout(ask, QUIZ_SHOW_MS);
+    }
+    el.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest('.g-ox button');
+      if (!b || b.disabled || closed) return;
+      e.preventDefault();
+      answer(b.dataset.a === '1');
+    });
+    ask();
+    return function () { closed = true; clearTimeout(timer); };
+  }
+
+  /* 줄다리기 — 두드린 만큼 줄이 우리 쪽으로 온다. 상대는 "우리 말고 가장 센 팀" (2팀이면 그대로 맞대결) */
+  var TUG_SPAN = 25; // 팀 평균이 이만큼 앞서면 깃발이 끝까지 끌려옴
+
+  function tugField(el) {
+    el.innerHTML = '<div class="tug"><div class="tug-side" id="tgL"></div>' +
+      '<div class="tug-rope"><i class="tug-mid"></i><span class="tug-flag" id="tgFlag">🚩</span></div>' +
+      '<div class="tug-side" id="tgR"></div></div><p class="bak-rank" id="gRank"></p><p class="bak-top" id="gTop"></p>';
+  }
+  function tugSide(node, i, value, label) {
+    var t = TEAMS[i];
+    node.style.setProperty('--c', t.color);
+    node.innerHTML = '<em>' + label + '</em><span>' + t.emoji + '</span><b>' + Math.round(value) + '</b>';
+  }
+  /* left·right = 팀 번호. 깃발은 앞선 팀 쪽으로 */
+  function tugDraw(el, left, right, teams, leftLabel) {
+    var a = teams[left] || 0;
+    var b = teams[right] || 0;
+    var pos = Math.max(-1, Math.min(1, (a - b) / TUG_SPAN));
+    tugSide(el.querySelector('#tgL'), left, a, leftLabel || TEAMS[left].name + '팀');
+    tugSide(el.querySelector('#tgR'), right, b, TEAMS[right].name + '팀');
+    el.querySelector('#tgFlag').style.left = (50 - pos * 42) + '%';
+    return a - b;
+  }
+  function strongestOther(teams, count, me) {
+    var best = -1;
+    for (var i = 0; i < count; i++) {
+      if (i !== me && (best < 0 || (teams[i] || 0) > (teams[best] || 0))) best = i;
+    }
+    return best;
+  }
+  function topLine(live) {
+    return (live.top || []).length
+      ? '많이 당긴 사람  ' + live.top.map(function (p, k) { return ['🥇', '🥈', '🥉'][k] + TEAMS[p.team].emoji + p.name + ' ' + p.score; }).join('  ')
+      : '';
+  }
+
+  function tug(el, ctx) {
+    tugField(el);
+    el.insertAdjacentHTML('beforeend', '<div class="g-big bak-n" id="gN">0</div><p class="g-hint">화면을 빠르게 두드려 줄을 당기세요! 영차!</p>');
+    var n = 0;
+    var sent = 0;
+    var num = el.querySelector('#gN');
+    var rope = el.querySelector('.tug');
+    function hit(e) {
+      e.preventDefault();
+      if (ctx.leftMs() <= 0) return;
+      n += 1;
+      num.textContent = n;
+      rope.classList.remove('pull'); void rope.offsetWidth; rope.classList.add('pull');
+      buzz(6);
+    }
+    el.addEventListener('pointerdown', hit);
+    var timer = setInterval(function () {
+      if (n !== sent) { sent = n; ctx.report(n); }
+      var live = ctx.live();
+      var rival = strongestOther(live.teams || [], ctx.teamCount, ctx.myTeam);
+      if (rival >= 0) {
+        var diff = tugDraw(el, ctx.myTeam, rival, live.teams || [], '우리 팀');
+        var rank = el.querySelector('#gRank');
+        rank.textContent = diff > 0 ? '💪 이기고 있어요! +' + Math.round(diff) : diff < 0 ? '😱 밀리고 있어요! ' + Math.round(-diff) + '개 더 당겨요' : '팽팽해요! 조금만 더!';
+        rank.classList.toggle('first', diff > 0);
+      }
+      el.querySelector('#gTop').textContent = topLine(live);
+      if (ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish(n + '번 당겼어요! 영차!'); }
+    }, REPORT_EVERY_MS);
+    return function () { clearInterval(timer); el.removeEventListener('pointerdown', hit); };
+  }
+
+  function tugWatch(el, ctx) {
+    tugField(el);
+    var timer = setInterval(function () {
+      var live = ctx.live();
+      var teams = live.teams || [];
+      var first = strongestOther(teams, ctx.teamCount, -1);
+      var second = strongestOther(teams, ctx.teamCount, first);
+      if (first >= 0 && second >= 0) tugDraw(el, first, second, teams);
+      el.querySelector('#gTop').textContent = topLine(live);
+    }, REPORT_EVERY_MS);
+    return function () { clearInterval(timer); };
+  }
+
+  /* 같은 순간에 모든 폰이 같은 문제를 보게: 서버 시계 기준으로 지금 몇 번째 문제이고 그 문제가 열린 지 몇 ms 인지 */
+  function roundAt(ctx, roundMs) {
+    var t = Math.max(0, ctx.now() - ctx.startAt);
+    return { k: Math.floor(t / roundMs), ms: t % roundMs };
+  }
+  function runBar(el, ms) {
+    var bar = el.querySelector('#gBar');
+    if (!bar) return;
+    bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth;
+    bar.style.transition = 'width ' + ms + 'ms linear'; bar.style.width = '0%';
+  }
+
+  /* 이구동성 — 둘 중 하나! 우리 팀이 같은 답을 많이 고를수록 높은 점수 (점수는 서버가 계산) */
+  var SAME_ROUNDS = 5;
+  var SAME_ROUND_MS = 9000;
+  var SAME_PICK_MS = 6000;
+
+  function sameRows(live, k, pair, count, myTeam) {
+    var tally = (live.tally && live.tally[k]) || [];
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      var c = tally[i] || [0, 0];
+      var sum = c[0] + c[1];
+      var pct = sum ? Math.round((Math.max(c[0], c[1]) / sum) * 100) : 0;
+      html += '<div class="same-row' + (i === myTeam ? ' mine' : '') + '" style="--c:' + TEAMS[i].color + '"><span>' + TEAMS[i].emoji + '</span>' +
+        '<b>' + c[0] + '</b><div class="same-bar"><i style="width:' + (sum ? (c[0] / sum) * 100 : 50) + '%"></i></div><b>' + c[1] + '</b>' +
+        '<em>' + (sum ? pct + '%' : '-') + '</em></div>';
+    }
+    return '<div class="same-rows"><p class="same-head"><span>' + pair[0] + '</span><span>' + pair[1] + '</span><span>한마음</span></p>' + html + '</div>';
+  }
+
+  function sameGame(el, ctx, canPlay) {
+    var list = shuffled(window.TG_SAME || [], seeded(ctx.seed)).slice(0, SAME_ROUNDS);
+    var shown = -1;
+    var revealed = -1;
+    var mine = null;
+    function ask(k) {
+      shown = k;
+      mine = null;
+      el.innerHTML = '<p class="g-hint">' + (k + 1) + ' / ' + list.length + ' · 우리 팀은 뭘 고를까요?</p><div class="g-bar"><i id="gBar"></i></div>' +
+        '<div class="same-ox"><button type="button" data-a="0"></button><span>vs</span><button type="button" data-a="1"></button></div>' +
+        '<div id="gReveal" class="same-reveal"></div>';
+      var buttons = el.querySelectorAll('.same-ox button');
+      buttons[0].textContent = list[k][0];
+      buttons[1].textContent = list[k][1];
+      if (!canPlay) buttons.forEach(function (b) { b.disabled = true; });
+      runBar(el, SAME_PICK_MS);
+    }
+    function reveal(k) {
+      revealed = k;
+      el.querySelectorAll('.same-ox button').forEach(function (b) { b.disabled = true; });
+      var live = ctx.live();
+      var box = el.querySelector('#gReveal');
+      var text = '';
+      if (canPlay) {
+        var c = ((live.tally && live.tally[k]) || [])[ctx.myTeam] || [0, 0];
+        var major = c[0] === c[1] ? -1 : c[0] > c[1] ? 0 : 1;
+        text = mine === null ? '⏰ 못 골랐어요!' : major < 0 ? '🤔 우리 팀이 반반 갈렸어요' : mine === major ? '🎉 우리 팀과 통했어요!' : '😅 우리 팀은 "' + list[k][major] + '"였어요';
+      }
+      box.innerHTML = '<p class="same-msg"></p>' + sameRows(live, k, list[k], ctx.teamCount, ctx.myTeam);
+      box.querySelector('.same-msg').textContent = text;
+    }
+    function onPick(e) {
+      var b = e.target.closest('.same-ox button');
+      if (!b || b.disabled || mine !== null) return;
+      e.preventDefault();
+      mine = Number(b.dataset.a);
+      ctx.pick(shown, mine);
+      b.classList.add('on');
+      el.querySelectorAll('.same-ox button').forEach(function (x) { x.disabled = true; });
+      buzz(10);
+    }
+    el.addEventListener('pointerdown', onPick);
+    var timer = setInterval(function () {
+      var r = roundAt(ctx, SAME_ROUND_MS);
+      if (r.k >= list.length || ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish('우리 팀 마음이 얼마나 맞았을까요?'); return; }
+      if (r.k !== shown) ask(r.k);
+      if (r.ms >= SAME_PICK_MS + 400 && revealed !== r.k) reveal(r.k);
+    }, 150);
+    return function () { clearInterval(timer); el.removeEventListener('pointerdown', onPick); };
+  }
+  function same(el, ctx) { return sameGame(el, ctx, true); }
+  function sameWatch(el, ctx) { return sameGame(el, ctx, false); }
+
+  /* OX 서바이벌 — 모두 같은 문제를 동시에. 틀리거나 못 누르면 탈락, 끝까지 남으면 덤 */
+  var SURV_ROUNDS = 8;
+  var SURV_ROUND_MS = 7500;
+  var SURV_ANSWER_MS = 5000;
+  var SURV_POINT = 100;
+  var SURV_BONUS = 200;
+
+  function survAlive(live, count, myTeam) {
+    var alive = live.alive || [];
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      html += '<span class="surv-chip' + (i === myTeam ? ' mine' : '') + '" style="--c:' + TEAMS[i].color + '">' + TEAMS[i].emoji + ' <b>' + (alive[i] === undefined ? '-' : alive[i]) + '</b>명</span>';
+    }
+    return html;
+  }
+
+  function survGame(el, ctx, canPlay) {
+    var list = shuffled(window.TG_QUIZ || [], seeded(ctx.seed)).slice(0, SURV_ROUNDS);
+    var shown = -1;
+    var revealed = -1;
+    var choice = null;
+    var alive = canPlay;
+    var score = 0;
+    function ask(k) {
+      shown = k;
+      choice = null;
+      el.innerHTML = '<div class="surv-alive" id="gAlive"></div>' +
+        '<p class="g-hint">' + (k + 1) + ' / ' + list.length + (canPlay ? (alive ? ' · 틀리면 탈락!' : ' · 탈락 💀 응원해 주세요') : ' · 살아남은 사람') + '</p>' +
+        '<div class="g-q" id="gQ"></div><div class="g-bar"><i id="gBar"></i></div>' +
+        '<div class="g-ox"><button type="button" class="g-o" data-a="1">O</button><button type="button" class="g-x" data-a="0">X</button></div>' +
+        '<p class="g-why" id="gWhy"></p>';
+      el.querySelector('#gQ').textContent = list[k].q;
+      if (!alive) el.querySelectorAll('.g-ox button').forEach(function (b) { b.disabled = true; });
+      runBar(el, SURV_ANSWER_MS);
+    }
+    function reveal(k) {
+      revealed = k;
+      var item = list[k];
+      var ok = choice === item.a;
+      el.querySelectorAll('.g-ox button').forEach(function (b) {
+        b.disabled = true;
+        if ((b.dataset.a === '1') === item.a) b.classList.add('answer');
+      });
+      var why = el.querySelector('#gWhy');
+      var head = '정답은 ' + (item.a ? 'O' : 'X') + ' · ';
+      if (alive) {
+        if (ok) { score += SURV_POINT; ctx.report(score); head = '⭕ 생존! '; buzz(10); }
+        else { alive = false; head = (choice === null ? '⏰ 못 눌러서 탈락! ' : '💀 탈락! ') + head; buzz([80, 40, 80]); }
+      }
+      why.textContent = head + item.why;
+      why.className = 'g-why show ' + (ok ? 'good' : 'bad');
+    }
+    function onPick(e) {
+      var b = e.target.closest('.g-ox button');
+      if (!b || b.disabled || !alive || choice !== null) return;
+      e.preventDefault();
+      choice = b.dataset.a === '1';
+      b.classList.add('on');
+      el.querySelectorAll('.g-ox button').forEach(function (x) { if (x !== b) x.disabled = true; });
+      buzz(8);
+    }
+    el.addEventListener('pointerdown', onPick);
+    var timer = setInterval(function () {
+      var r = roundAt(ctx, SURV_ROUND_MS);
+      if (r.k >= list.length || ctx.leftMs() <= 0) {
+        clearInterval(timer);
+        if (alive) { score += SURV_BONUS; ctx.report(score); }
+        ctx.finish(!canPlay ? '끝!' : alive ? '끝까지 살아남았어요! 🏆' : (score / SURV_POINT) + '문제까지 버텼어요');
+        return;
+      }
+      if (r.k !== shown) ask(r.k);
+      if (r.ms >= SURV_ANSWER_MS && revealed !== r.k) reveal(r.k);
+      var box = el.querySelector('#gAlive');
+      if (box) box.innerHTML = survAlive(ctx.live(), ctx.teamCount, ctx.myTeam);
+    }, 150);
+    return function () { clearInterval(timer); el.removeEventListener('pointerdown', onPick); };
+  }
+  function surv(el, ctx) { return survGame(el, ctx, true); }
+  function survWatch(el, ctx) { return survGame(el, ctx, false); }
+
+  window.TG = {
+    TEAMS: TEAMS,
+    GAMES: {
+      bak: { icon: '🎊', name: '박 터트리기', desc: '콩주머니를 던져 우리 팀 박을 터트려요', sec: 15, play: bak, watch: bakWatch },
+      tug: { icon: '🪢', name: '줄다리기', desc: '두드려서 줄을 우리 쪽으로', sec: 15, play: tug, watch: tugWatch },
+      same: { icon: '🤝', name: '이구동성', desc: '우리 팀은 같은 답을 고를까?', sec: 45, play: same, watch: sameWatch },
+      surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
+      tap: { icon: '👊', name: '두드려라!', desc: '12초 동안 화면을 최대한 많이', sec: 12, play: tap },
+      stop: { icon: '⏱️', name: '7.77초에 멈춰라', desc: '감으로 딱 맞춰 멈추기', sec: 20, play: stop },
+      order: { icon: '🔢', name: '1부터 16까지', desc: '숫자를 순서대로 빨리', sec: 25, play: order },
+      quiz: { icon: '⭕', name: '보험 OX 스피드', desc: '보험 상식 6문제', sec: 45, play: quiz },
+    },
+  };
+})();

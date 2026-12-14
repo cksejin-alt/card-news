@@ -1,0 +1,270 @@
+/* 아침 한판(팀게임) 방 규칙 — 서버 종류와 상관없는 순수 계산만 둔다.
+ * 방 하나 = room 객체 하나. 누가 들어오고, 게임을 시작하고, 점수를 모아 팀 순위를 내는지 여기서 정한다.
+ * (Cloudflare 쪽 연결은 teamgame.js, 시험은 tools/teamgame/core.test.mjs) */
+
+export const TEAMS = [
+  { emoji: '🔥', name: '불꽃', color: '#EF4444' },
+  { emoji: '⚡', name: '번개', color: '#F59E0B' },
+  { emoji: '🌊', name: '파도', color: '#3B82F6' },
+  { emoji: '🍀', name: '클로버', color: '#10B981' },
+  { emoji: '🚀', name: '로켓', color: '#8B5CF6' },
+  { emoji: '⭐', name: '별빛', color: '#EC4899' },
+  { emoji: '🌪️', name: '태풍', color: '#14B8A6' },
+  { emoji: '💎', name: '다이아', color: '#6366F1' },
+];
+
+/* sec = 게임 시간(초), cap = 한 사람이 낼 수 있는 최고 점수(장난 점수 막기), once = 한 번만 제출 */
+export const GAMES = {
+  bak: { name: '박 터트리기', sec: 15, cap: 15 * 20, once: false },
+  tap: { name: '두드려라!', sec: 12, cap: 12 * 20, once: false },
+  stop: { name: '7.77초에 멈춰라', sec: 20, cap: 1000, once: true },
+  order: { name: '1부터 16까지', sec: 25, cap: 16 * 50 + 25 * 20, once: false },
+  quiz: { name: '보험 OX 스피드', sec: 45, cap: 6 * 150, once: false },
+  tug: { name: '줄다리기', sec: 15, cap: 15 * 20, once: false },
+  // server: true = 점수를 폰이 아니라 서버가 계산 (팀원끼리 답을 비교해야 해서)
+  same: { name: '이구동성', sec: 45, cap: 500, once: false, server: true },
+  surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
+};
+
+export const SAME_ROUNDS = 5;        // 이구동성 문제 수
+export const SAME_ROUND_MS = 9000;   // 한 문제: 6초 고르기 + 3초 결과 보기
+export const SAME_PICK_MS = 6000;
+export const SURV_ROUND_MS = 7500;   // 서바이벌 한 문제: 5초 답하기 + 2.5초 결과 보기
+export const SURV_POINT = 100;       // 한 문제 살아남을 때마다
+
+export const COUNTDOWN_MS = 4000;   // 시작 누른 뒤 3·2·1
+export const GRACE_MS = 1500;       // 끝난 뒤 늦게 도착하는 점수를 기다리는 시간
+export const MAX_PLAYERS = 300;
+export const MIN_TEAMS = 2;
+export const MAX_TEAMS = TEAMS.length;
+const RANK_POINTS = [100, 70, 50, 40, 30, 20, 10, 10];
+
+export function newRoom(code, hostPid, hostName, now) {
+  return {
+    code, hostPid, hostName, createdAt: now, touchedAt: now,
+    teamCount: 2, players: {}, phase: 'lobby', game: null, last: null,
+    totals: {}, round: 0, seq: 0,
+  };
+}
+
+function teamSizes(room) {
+  const sizes = Array.from({ length: room.teamCount }, () => 0);
+  for (const p of Object.values(room.players)) if (p.team < room.teamCount) sizes[p.team] += 1;
+  return sizes;
+}
+
+function smallestTeam(room) {
+  const sizes = teamSizes(room);
+  return sizes.indexOf(Math.min(...sizes));
+}
+
+/* 들어오기: 처음이면 사람이 가장 적은 팀에 넣고, 다시 들어온 사람은 원래 팀 그대로 */
+export function join(room, pid, info, now) {
+  const old = room.players[pid];
+  if (old) {
+    room.players[pid] = { ...old, name: info.name || old.name, bonbu: info.bonbu || old.bonbu, on: true };
+  } else {
+    if (Object.keys(room.players).length >= MAX_PLAYERS) return { error: '방이 가득 찼어요.' };
+    room.seq += 1; // no = 화면에 내보내는 번호 (사번이 들어 있는 pid 는 밖으로 안 보냄)
+    room.players[pid] = { no: room.seq, name: info.name, bonbu: info.bonbu || '', team: smallestTeam(room), on: true };
+  }
+  room.touchedAt = now;
+  return { ok: true };
+}
+
+export function setOnline(room, pid, on) {
+  const p = room.players[pid];
+  if (!p || p.on === on) return false;
+  room.players[pid] = { ...p, on };
+  return true;
+}
+
+/* 팀 수를 줄이면 없어진 팀 사람들을 남은 팀에 고르게 다시 넣는다 */
+function setTeamCount(room, n) {
+  room.teamCount = Math.min(Math.max(Math.round(n) || MIN_TEAMS, MIN_TEAMS), MAX_TEAMS);
+  for (const [pid, p] of Object.entries(room.players)) {
+    if (p.team >= room.teamCount) room.players[pid] = { ...p, team: smallestTeam(room) };
+  }
+}
+
+function shuffleTeams(room, rand) {
+  const pids = Object.keys(room.players);
+  for (let i = pids.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pids[i], pids[j]] = [pids[j], pids[i]];
+  }
+  pids.forEach((pid, i) => { room.players[pid] = { ...room.players[pid], team: i % room.teamCount }; });
+}
+
+function startGame(room, id, now, rand) {
+  const g = GAMES[id];
+  if (!g) return { error: '없는 게임이에요.' };
+  if (Object.keys(room.players).length < 1) return { error: '참가자가 없어요.' };
+  const startAt = now + COUNTDOWN_MS;
+  room.phase = 'play';
+  room.round += 1;
+  room.game = { id, seed: Math.floor(rand() * 2147483647), startAt, endAt: startAt + g.sec * 1000, scores: {}, picks: {} };
+  return { ok: true };
+}
+
+/* 점수 받기: 게임 중에만, 숫자만, 최고 한도까지만. 여러 번 보내는 게임은 가장 높은 값만 남긴다 */
+export function submitScore(room, pid, value, now) {
+  const game = room.game;
+  if (room.phase !== 'play' || !game || !room.players[pid]) return false;
+  if (now < game.startAt || now > game.endAt + GRACE_MS) return false;
+  const g = GAMES[game.id];
+  if (g.server) return false;
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return false;
+  const v = Math.floor(value);
+  const capped = Math.min(v, g.cap);
+  const prev = game.scores[pid];
+  if (prev !== undefined && (g.once || capped <= prev)) return false;
+  game.scores[pid] = capped;
+  return true;
+}
+
+/* 이구동성: 문제마다 둘 중 하나 고르기. 그 문제 시간 안에, 한 번만 */
+export function submitPick(room, pid, q, a, now) {
+  const game = room.game;
+  if (room.phase !== 'play' || !game || game.id !== 'same' || !room.players[pid]) return false;
+  if (!Number.isInteger(q) || q < 0 || q >= SAME_ROUNDS || (a !== 0 && a !== 1)) return false;
+  const open = game.startAt + q * SAME_ROUND_MS;
+  if (now < open || now > open + SAME_PICK_MS + 500) return false;
+  const round = game.picks[q] || (game.picks[q] = {});
+  if (round[pid] !== undefined) return false;
+  round[pid] = a;
+  game.scores = sameScores(room);
+  return true;
+}
+
+/* 문제별·팀별로 [앞 답 고른 사람 수, 뒤 답 고른 사람 수] */
+export function sameTally(room) {
+  const picks = (room.game && room.game.picks) || {};
+  return Array.from({ length: SAME_ROUNDS }, (_, q) => {
+    const teams = Array.from({ length: room.teamCount }, () => [0, 0]);
+    for (const [pid, a] of Object.entries(picks[q] || {})) {
+      const p = room.players[pid];
+      if (p && p.team < room.teamCount) teams[p.team][a] += 1;
+    }
+    return teams;
+  });
+}
+
+/* 내 점수 = 문제마다 "나와 같은 답을 고른 우리 팀원 비율" × 100 을 더한 것. 팀 평균이 곧 팀의 한마음 점수 */
+function sameScores(room) {
+  const tally = sameTally(room);
+  const scores = {};
+  for (let q = 0; q < SAME_ROUNDS; q++) {
+    for (const [pid, a] of Object.entries(room.game.picks[q] || {})) {
+      const p = room.players[pid];
+      if (!p || p.team >= room.teamCount) continue;
+      const [x, y] = tally[q][p.team];
+      scores[pid] = (scores[pid] || 0) + Math.round((100 * (a === 0 ? x : y)) / (x + y));
+    }
+  }
+  return scores;
+}
+
+/* 서바이벌: 지금까지 끝난 문제를 모두 맞힌(=살아 있는) 사람 수, 팀별 */
+function survAlive(room, now) {
+  const game = room.game;
+  const closed = Math.max(0, Math.floor((now - game.startAt) / SURV_ROUND_MS));
+  const alive = Array.from({ length: room.teamCount }, () => 0);
+  for (const [pid, p] of Object.entries(room.players)) {
+    if (p.team >= room.teamCount || !p.on) continue;
+    if ((game.scores[pid] || 0) >= closed * SURV_POINT) alive[p.team] += 1;
+  }
+  return alive;
+}
+
+/* 팀 점수 = 그 팀에서 점수를 낸 사람들의 평균 (인원이 달라도 공평하게). 자리를 비운 사람은 평균에서 뺀다 */
+export function teamAverages(room) {
+  const sum = Array.from({ length: room.teamCount }, () => 0);
+  const cnt = Array.from({ length: room.teamCount }, () => 0);
+  const scores = (room.game && room.game.scores) || {};
+  for (const [pid, p] of Object.entries(room.players)) {
+    if (p.team >= room.teamCount) continue;
+    const s = scores[pid];
+    if (s === undefined && !p.on) continue;
+    sum[p.team] += s || 0;
+    cnt[p.team] += 1;
+  }
+  return sum.map((s, i) => ({ team: i, avg: cnt[i] ? Math.round((s / cnt[i]) * 10) / 10 : 0, members: cnt[i] }));
+}
+
+/* 게임 끝: 팀 평균으로 순위를 매겨 순위 점수를 준다. 동점이면 같은 순위·같은 점수 */
+export function finishGame(room) {
+  const game = room.game;
+  if (room.phase !== 'play' || !game) return false;
+  const ranked = teamAverages(room).filter((t) => t.members > 0).sort((a, b) => b.avg - a.avg);
+  let rank = 0;
+  const ranks = ranked.map((t, i) => {
+    if (i === 0 || t.avg < ranked[i - 1].avg) rank = i;
+    const pts = t.avg > 0 ? RANK_POINTS[rank] || 10 : 0;
+    room.totals[t.team] = (room.totals[t.team] || 0) + pts;
+    return { team: t.team, avg: t.avg, rank: rank + 1, pts };
+  });
+  const best = Object.entries(game.scores).sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .filter(([pid]) => room.players[pid])
+    .map(([pid, score]) => ({ name: room.players[pid].name, team: room.players[pid].team, score }));
+  room.last = { id: game.id, round: room.round, ranks, best };
+  room.phase = 'result';
+  room.game = null;
+  return true;
+}
+
+export function finishIfDue(room, now) {
+  if (room.phase === 'play' && room.game && now >= room.game.endAt + GRACE_MS) return finishGame(room);
+  return false;
+}
+
+/* 참가자·진행자가 보낸 요청 처리. 바뀐 게 있으면 { ok: true } */
+export function action(room, pid, msg, now, rand = Math.random) {
+  const isHost = pid === room.hostPid;
+  const lobby = room.phase === 'lobby';
+  room.touchedAt = now;
+  switch (msg.t) {
+    case 'team': {
+      const p = room.players[pid];
+      const team = Math.floor(Number(msg.team));
+      if (!p || !lobby || !(team >= 0 && team < room.teamCount)) return { error: '지금은 팀을 바꿀 수 없어요.' };
+      room.players[pid] = { ...p, team };
+      return { ok: true };
+    }
+    case 'teams': if (!isHost || !lobby) break; setTeamCount(room, msg.n); return { ok: true };
+    case 'shuffle': if (!isHost || !lobby) break; shuffleTeams(room, rand); return { ok: true };
+    case 'start': if (!isHost || !lobby) break; return startGame(room, msg.game, now, rand);
+    case 'lobby': if (!isHost || room.phase === 'play') break; room.phase = 'lobby'; return { ok: true };
+    case 'final': if (!isHost || room.phase === 'play') break; room.phase = 'final'; return { ok: true };
+    case 'reset':
+      if (!isHost || room.phase === 'play') break;
+      room.totals = {}; room.round = 0; room.last = null; room.phase = 'lobby';
+      return { ok: true };
+    default: return { error: '모르는 요청이에요.' };
+  }
+  return { error: '진행자만 할 수 있어요.' };
+}
+
+/* 화면에 보낼 모습 (모든 사람에게 같은 내용) */
+export function view(room, now) {
+  return {
+    t: 'state', now, code: room.code, hostName: room.hostName,
+    hostNo: room.players[room.hostPid] ? room.players[room.hostPid].no : 0,
+    phase: room.phase, round: room.round, teamCount: room.teamCount,
+    players: Object.entries(room.players).map(([, p]) => ({ no: p.no, name: p.name, bonbu: p.bonbu, team: p.team, on: p.on })),
+    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt } : null,
+    last: room.last,
+    totals: Array.from({ length: room.teamCount }, (_, i) => room.totals[i] || 0),
+  };
+}
+
+export function liveView(room, now) {
+  const scores = (room.game && room.game.scores) || {};
+  // top = 지금 가장 점수가 높은 세 사람 (이름·팀·점수만, 사번은 안 나감)
+  const top = Object.entries(scores).filter(([pid]) => room.players[pid]).sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .map(([pid, score]) => ({ name: room.players[pid].name, team: room.players[pid].team, score }));
+  const live = { t: 'live', now, teams: teamAverages(room).map((x) => x.avg), top, done: Object.keys(scores).length };
+  if (room.game && room.game.id === 'same') live.tally = sameTally(room);
+  if (room.game && room.game.id === 'surv') live.alive = survAlive(room, now);
+  return live;
+}
