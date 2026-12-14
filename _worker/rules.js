@@ -29,6 +29,18 @@ export const LOCKED_FILES = [
   '/message-studio/', '/message-studio/index.html', // 11 우체통 만들기 (view.html 은 고객용)
 ];
 
+// 잠긴 폴더 안이라도 열어 두는 파일 (카톡 미리보기 그림 — 내부 자료 아님)
+export const PUBLIC_FILES = ['/library/og.jpg', '/library/og.png'];
+
+// 로그인 전 카톡 미리보기: 이 폴더로 가려던 링크는 로그인 화면 대신 그 도구의 그림·제목으로
+export const LOGIN_OG = {
+  '/library/': {
+    t: '1등만 보는 비밀서재 🗝️',
+    d: '열쇠를 받은 분만 문을 열 수 있어요. 1등 설계사들이 아침마다 몰래 꺼내 보는 담보별 비법서·요약본 책장',
+    img: '/library/og.jpg',
+  },
+};
+
 // 외부 저장소: 새 주소의 이 경로 → 원래 깃허브 주소에서 받아 옴
 export const PROXIED = {
   '/plan-tool/': 'https://cksejin-alt.github.io/plan-tool/',
@@ -44,6 +56,7 @@ function lockedExact(path) {
 /* 같은 화면을 가리키는 다른 모양(/make, /make/, /index, 대문자, //) 도 모두 잠금 */
 export function isLocked(rawPath) {
   const path = rawPath.replace(/\/{2,}/g, '/').toLowerCase();
+  if (PUBLIC_FILES.includes(path)) return false;
   const base = path.replace(/\/index(\.html)?$/, '/');
   const variants = [path, base];
   if (!/\.[a-z0-9]+$/.test(path) && !path.endsWith('/')) variants.push(path + '.html', path + '/');

@@ -2,7 +2,7 @@
  * - 설계사용 화면(rules.js)은 로그인·승인된 사람만, 고객용 화면은 그대로 열어 줌
  * - 파일은 깃허브 저장소 그대로(ASSETS), 외부 도구(plan-tool 등)는 깃허브 주소에서 받아 옴
  * - 화면 안의 옛 주소(cksejin-alt.github.io/card-news/)를 새 주소로 바꿔서 보냄 */
-import { isLocked, PROXIED, toolName } from './rules.js';
+import { isLocked, PROXIED, LOGIN_OG, toolName } from './rules.js';
 import { handleApi, activeUser } from './api.js';
 import { loginPage, signupPage, adminPage } from './pages.js';
 import { usagePage } from './usage-page.js';
@@ -92,6 +92,24 @@ async function strategyOg(request, env, url, path, res) {
   }
 }
 
+/* 로그인 화면: 가려던 도구가 LOGIN_OG 에 있으면 카톡 미리보기를 그 도구의 그림·제목으로 */
+const PREVIEW_BOTS = /kakaotalk-scrap|facebookexternalhit|twitterbot|slackbot|discordbot|telegrambot|linkedinbot|whatsapp|yeti|daumoa|skypeuripreview/i;
+function loginResponse(url, next) {
+  const res = html(loginPage(next));
+  const target = (next || '').split('?')[0].toLowerCase();
+  const key = Object.keys(LOGIN_OG).find((d) => target === d.slice(0, -1) || target.startsWith(d));
+  if (!key) return res;
+  const m = LOGIN_OG[key];
+  const set = (v) => ({ element(el) { el.setAttribute('content', v); } });
+  return new HTMLRewriter()
+    .on('meta[property="og:title"]', set(m.t))
+    .on('meta[property="og:description"]', set(m.d))
+    .on('meta[property="og:image"]', set(url.origin + m.img))
+    .on('meta[name="description"]', set(m.d))
+    .on('head', { element(el) { el.append('<meta property="og:url" content="' + url.origin + key + '">', { html: true }); } })
+    .transform(res);
+}
+
 /* 로그인한 설계사가 도구 화면을 열면 사용 기록 한 줄 (응답은 기다리지 않음) */
 function logVisit(request, env, ctx, path, knownUser) {
   const tool = toolName(path);
@@ -115,7 +133,7 @@ export default {
       return Response.redirect(url.origin + url.pathname.replace(/^\/card-news/, '') + url.search + url.hash, 301);
     }
     if (path.startsWith('/api/')) return handleApi(request, env, path);
-    if (path === '/login') return html(loginPage(url.searchParams.get('next')));
+    if (path === '/login') return loginResponse(url, url.searchParams.get('next'));
     if (path === '/signup') return html(signupPage());
     if (path === '/admin' || path === '/admin/usage') {
       const id = await sessionId(request, env);
@@ -130,7 +148,10 @@ export default {
       const page = wantsPage(request, path);
       user = await activeUser(request, env, page);
       if (!user) {
-        if (page) return Response.redirect(url.origin + '/login?next=' + encodeURIComponent(url.pathname + url.search), 302);
+        const next = url.pathname + url.search;
+        // 카톡 등 미리보기 봇에게는 이동 대신 로그인 화면을 바로 줌 (도구 그림·제목이 미리보기에 보이게)
+        if (page && PREVIEW_BOTS.test(request.headers.get('User-Agent') || '')) return loginResponse(url, next);
+        if (page) return Response.redirect(url.origin + '/login?next=' + encodeURIComponent(next), 302);
         return new Response('로그인이 필요해요', { status: 401 });
       }
     }
