@@ -5432,3 +5432,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-15,1,화,hub_click,0,fc,,card,15 ,1,sytool-click-15,스영툴 · 카드 클릭: 아침 한판
 2026-12-15,1,화,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-15,1,화,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
+2026-12-15,2,화,action,10,fc,ko,click,걸림돌 · 완드 # 크게 보기,1,sy10/fc/ko/click/걸림돌 · 완드 # 크게 보기,스영툴 10 오늘의 운세 · 설계사 · click · 걸림돌 · 완드 # 크게 보기
+2026-12-15,2,화,action,10,fc,ko,click,다가올 흐름 · 바보 크게 보기,1,sy10/fc/ko/click/다가올 흐름 · 바보 크게 보기,스영툴 10 오늘의 운세 · 설계사 · click · 다가올 흐름 · 바보 크게 보기
+2026-12-15,2,화,action,10,fc,ko,click,다가올 흐름 · 펜타클 # 크게 보기,1,sy10/fc/ko/click/다가올 흐름 · 펜타클 # 크게 보기,스영툴 10 오늘의 운세 · 설계사 · click · 다가올 흐름 · 펜타클 # 크게 보기
+2026-12-15,2,화,action,10,fc,ko,click,닫기,1,sy10/fc/ko/click/닫기,스영툴 10 오늘의 운세 · 설계사 · click · 닫기
+2026-12-15,2,화,action,10,fc,ko,click,도움의 열쇠 · 컵 여왕 크게 보기,1,sy10/fc/ko/click/도움의 열쇠 · 컵 여왕 크게 보기,스영툴 10 오늘의 운세 · 설계사 · click · 도움의 열쇠 · 컵 여왕 크게 보기
+2026-12-15,2,화,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
+2026-12-15,2,화,action,10,fc,ko,click,사주팔자도 볼까요?,1,sy10/fc/ko/click/사주팔자도 볼까요?,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자도 볼까요?
+2026-12-15,2,화,action,10,fc,ko,click,이미지로 저장,1,sy10/fc/ko/click/이미지로 저장,스영툴 10 오늘의 운세 · 설계사 · click · 이미지로 저장
+2026-12-15,2,화,action,10,fc,ko,click,지금의 나 · 컵 왕 크게 보기,1,sy10/fc/ko/click/지금의 나 · 컵 왕 크게 보기,스영툴 10 오늘의 운세 · 설계사 · click · 지금의 나 · 컵 왕 크게 보기
+2026-12-15,2,화,action,12,fc,ko,click,지금 펼쳐 보기,1,sy12/fc/ko/click/지금 펼쳐 보기,스영툴 12  · 설계사 · click · 지금 펼쳐 보기
+2026-12-15,2,화,hub_click,0,fc,,card,10 ,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
+2026-12-15,2,화,hub_click,0,fc,,card,12 ,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
