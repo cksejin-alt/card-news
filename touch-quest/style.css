@@ -235,3 +235,7 @@ button { font: inherit; cursor:pointer; color: inherit; }
   max-width: calc(100% - 32px); text-align:center; }
 .toast.on { opacity:1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .gauge i::after, .hero.shake, .banner.go { animation: none !important; } }
+/* 스영툴 아이디로 바로 입장 안내 */
+.sso-box { text-align:center; padding:22px 18px; display:flex; flex-direction:column; gap:14px; align-items:center; }
+.sso-box p { margin:0; font-size:16px; font-weight:700; }
+.sso-retry { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:12px; text-decoration:none; }

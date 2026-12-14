@@ -426,7 +426,27 @@ function createServer(store, deps) {
   }
 
   // ---------- 요청 처리 ----------
-  var PUBLIC = { signup: signup, login: login };
+  // ---------- 스영툴 아이디로 바로 입장 (사용자 "스영툴 회원가입한 아이디로 바로 등록되게 해서 별도 회원가입없이") ----------
+  // 스영툴 문지기가 서명한 입장권 "tq1|사번|이름|본부|만료(ms)" + 서명. 서명 확인은 deps.verifyTicket (구글 쪽은 공개키만 가짐)
+  // 처음 온 사번이면 퀘스트 회원을 자동으로 만든다 (비밀번호 없음 → 옛 번호 로그인은 못 함)
+  var TICKET_MAX_MS = 10 * 60000, SSO_MSG = '스영툴에서 다시 들어와 주세요.';
+  function sso(req) {
+    var payload = String(req.payload || ''), parts = payload.split('|');
+    if (parts.length !== 5 || parts[0] !== 'tq1' || !/^\d{9}$/.test(parts[1])) fail(SSO_MSG);
+    if (typeof deps.verifyTicket !== 'function' || !deps.verifyTicket(payload, String(req.sig || ''))) fail(SSO_MSG);
+    var exp = Number(parts[4]), now = deps.now().getTime();
+    if (!(exp > now && exp <= now + TICKET_MAX_MS)) fail(SSO_MSG);
+    var code = up(parts[1]), m = findMember(code);
+    if (!m) {
+      var hq = TQ.HQ_LIST.indexOf(parts[3]) >= 0 ? parts[3] : (String(parts[3]).trim() || '기타');
+      m = { code: code, name: String(parts[2]).trim() || code, hq: hq, role: 'member', level: 1, pinHash: '', salt: '',
+        failCount: 0, lockUntil: '', lastLevelUpWeek: '', createdAt: nowIso() };
+      store.insert('Members', m);
+    }
+    return { token: newSession(code), me: publicMe(m), state: state(m) };
+  }
+
+  var PUBLIC = { signup: signup, login: login, sso: sso };
   var PRIVATE = { state: state, touch: touch, undoTouch: undoTouch, study: study, submitDeal: submitDeal, myDeals: myDeals,
     setMonthP: setMonthP, changePin: changePin, adminOverview: adminOverview, reviewDeal: reviewDeal, resetPin: resetPin,
     setRole: setRole, giftDone: giftDone };

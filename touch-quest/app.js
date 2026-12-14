@@ -85,6 +85,7 @@
       API.call('logout').catch(function () { /* 이미 끊긴 세션이어도 화면은 로그아웃 */ });
       API.setToken('');
       Quest.clearCache();
+      if (sytool) { location.href = '/api/logout'; return; }   // 스영툴 아이디로 들어온 사람은 스영툴에서도 로그아웃
       toAuth();
     });
     $('#practiceReset').addEventListener('click', function () {
@@ -99,12 +100,53 @@
       $('#practice').hidden = false;
       $('#practiceReset').hidden = false;
     }
-    API.onLoggedOut(toAuth);
+    API.onLoggedOut(function () { relogin(); });
     initAuth(); initMe(); Quest.init(); Deals.init(); Admin.init();
     UI.$all('#tabs button').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-go')); }); });
+    sytoolTicket().then(function (t) {
+      if (t) { sytoolEnter(t); return; }
+      legacyStart();
+    });
+  }
+
+  // ── 스영툴 아이디로 바로 입장 (사용자 "스영툴 회원가입한 아이디로 바로 등록되게 해서 별도 회원가입없이") ──
+  // 스영툴 문지기 주소에서 열리면 /api/tq-ticket 으로 서명된 입장권을 받아 퀘스트 서버(sso)에 보여 줌
+  var sytool = false;
+  function sytoolTicket() {
+    if (API.isPractice() || !window.fetch) return Promise.resolve(null);
+    return fetch('/api/tq-ticket', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.ok && j.payload ? j : null; })
+      .catch(function () { return null; });
+  }
+  function ssoBox(msg, failed) {
+    VIEWS.forEach(function (v) { $('#v-' + v).hidden = v !== 'auth'; });
+    $('#tabs').hidden = true;
+    $('#authSeg').hidden = true; $('#f-login').hidden = true; $('#f-signup').hidden = true;
+    $('#ssoBox').hidden = false;
+    $('#ssoMsg').textContent = msg;
+    $('#ssoRetry').hidden = !failed;
+  }
+  function sytoolEnter(t) {
+    sytool = true;
+    $('#f-pin').hidden = true;   // 비밀번호는 스영툴 것을 씀 → 퀘스트 비밀번호 바꾸기 숨김
+    var id = t.payload.split('|')[1];
+    // 같은 사람이 이미 들어와 있으면: 저장해 둔 오늘 화면 바로 (사용자 "퀘스트로 돌아갈때 엄청 느려요")
+    var cached = API.getToken() && Quest.cachedToday();
+    if (cached && cached.me.code === id) { enter(cached.me, null); return; }
+    ssoBox('스영툴 아이디로 들어가는 중…', false);
+    API.call('sso', { payload: t.payload, sig: t.sig })
+      .then(function (r) { enter(r.me, r.state); })
+      .catch(function (e) { ssoBox(e.message || '잠시 후 다시 해 주세요.', true); });
+  }
+  // 퀘스트 서버가 "다시 로그인"이라 하면: 스영툴 주소에선 입장권으로 다시, 아니면 옛 로그인 화면
+  function relogin() {
+    if (!sytool) { toAuth(); return; }
+    sytoolTicket().then(function (t) { if (t) sytoolEnter(t); else ssoBox('스영툴에 다시 로그인해 주세요.', true); });
+  }
+  // 옛 주소·연습용: 퀘스트 자체 로그인
+  function legacyStart() {
     if (!API.getToken()) { toAuth(); return; }
-    // 도구에서 돌아올 때: 저장해 둔 오늘 화면을 바로 보여 주고, 새 숫자는 퀘스트 화면이 뒤에서 받아 옴
-    // (사용자 "퀘스트로 돌아갈때 엄청 느려요")
     var cached = Quest.cachedToday();
     if (cached) { enter(cached.me, null); return; }
     API.call('state').then(function (s) { enter(s.me, s); }).catch(function () { toAuth(); });

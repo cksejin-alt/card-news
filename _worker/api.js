@@ -133,6 +133,32 @@ async function adminAction(request, env) {
   return json({ ok: true });
 }
 
+/* 터치 퀘스트 입장권 (2026-12-14 사용자 "스영툴 회원가입한 아이디로 바로 등록되게 해서 별도 회원가입없이")
+ * 로그인·승인된 설계사에게 "사번|이름|본부|만료" 글을 문지기만 가진 개인키(TQ_SIGN_KEY, wrangler secret)로 서명해 줌.
+ * 터치 퀘스트 구글 서버는 공개키로 서명만 확인 → 비밀 열쇠를 구글 쪽에 둘 필요 없음. 5분 지나면 못 씀 */
+const TQ_TICKET_MS = 5 * 60000;
+let tqKey = null;
+function b64urlBytes(buf) {
+  let s = '';
+  for (const b of new Uint8Array(buf)) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function tqTicket(request, env) {
+  const id = await activeUser(request, env, true);
+  if (!id) return fail('스영툴에 로그인해 주세요.', 401);
+  if (!env.TQ_SIGN_KEY) return fail('입장권을 만들 수 없어요. 관리자에게 알려 주세요.', 503);
+  const u = await env.DB.prepare('SELECT name, bonbu FROM users WHERE id = ?').bind(id).first();
+  if (!u) return fail('스영툴에 로그인해 주세요.', 401);
+  if (!tqKey) {
+    tqKey = await crypto.subtle.importKey('jwk', JSON.parse(env.TQ_SIGN_KEY),
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  }
+  const noBar = (s, n) => clean(s, n).replace(/\|/g, ' ');
+  const payload = ['tq1', id, noBar(u.name, 20), noBar(u.bonbu, 30), Date.now() + TQ_TICKET_MS].join('|');
+  const sig = b64urlBytes(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', tqKey, new TextEncoder().encode(payload)));
+  return json({ ok: true, payload, sig });
+}
+
 /* 다른 사이트에서 몰래 보내는 요청 막기: 같은 주소에서 온 JSON 요청만 받음 */
 function sameOrigin(request) {
   const origin = request.headers.get('Origin');
@@ -146,6 +172,7 @@ export async function handleApi(request, env, path) {
   }
   if (request.method === 'GET' && path === '/api/admin/users') return adminList(request, env);
   if (request.method === 'GET' && path === '/api/admin/usage') return adminUsage(request, env);
+  if (request.method === 'GET' && path === '/api/tq-ticket') return tqTicket(request, env);
   if (request.method !== 'POST') return fail('잘못된 요청이에요.', 405);
   if (!sameOrigin(request)) return fail('잘못된 요청이에요.', 403);
   if (path === '/api/signup') return signup(request, env);

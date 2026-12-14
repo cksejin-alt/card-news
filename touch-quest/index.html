@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="badge.css?v=20261210">
-<link rel="stylesheet" href="style.css?v=20261211d">
+<link rel="stylesheet" href="style.css?v=20261214a">
 </head>
 <body data-sy-nav="off">
 <div id="practice" class="practice" hidden>연습 모드 · 기록이 이 기기에만 저장돼요</div>
@@ -27,9 +27,13 @@
     <h1>오늘의 터치 퀘스트</h1>
     <p class="muted">오늘도 신나게 고객터치!</p>
   </div>
-  <div class="seg" role="tablist">
+  <div class="seg" role="tablist" id="authSeg">
     <button type="button" class="on" data-auth="login" role="tab">로그인</button>
     <button type="button" data-auth="signup" role="tab">회원가입</button>
+  </div>
+  <div id="ssoBox" class="card sso-box" hidden>
+    <p id="ssoMsg">스영툴 아이디로 들어가는 중…</p>
+    <a id="ssoRetry" class="primary sso-retry" href="/login?next=%2Ftouch-quest%2F" hidden>스영툴에 다시 로그인</a>
   </div>
   <form id="f-login" class="card form" autocomplete="on" novalidate>
     <label>코드번호<input name="code" autocomplete="username" autocapitalize="characters" required></label>
@@ -148,7 +152,7 @@
 <!-- 관리자 -->
 <main id="v-admin" class="view" hidden>
   <div class="row-between"><h1 class="page-title">관리자</h1><select id="hqPick" hidden aria-label="본부 고르기"></select></div>
-  <div class="seg" role="tablist">
+  <div class="seg" role="tablist" id="authSeg">
     <button type="button" class="on" data-atab="pending" role="tab">승인 대기 <b id="pendCnt"></b></button>
     <button type="button" data-atab="members" role="tab">본부 현황</button>
     <button type="button" data-atab="gifts" role="tab">선물 <b id="giftCnt"></b></button>
@@ -205,7 +209,7 @@
 <script src="money-fx.js?v=20261211"></script>
 <script src="deals.js?v=20261210"></script>
 <script src="admin.js?v=20261210"></script>
-<script src="app.js?v=20261211b"></script>
+<script src="app.js?v=20261214a"></script>
 <!-- 카톡 등 앱 안 창이면 바깥 브라우저(안드로이드=크롬)로 넘김 + 스영툴 사용 기록 (사용자 "카톡에서 그대로 열리지 않게요") -->
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="14" data-role="fc" defer></script>
 </body>
