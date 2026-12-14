@@ -6,6 +6,7 @@ import { isLocked, PROXIED, LOGIN_OG, toolName } from './rules.js';
 import { handleApi, activeUser } from './api.js';
 import { loginPage, signupPage, adminPage } from './pages.js';
 import { usagePage } from './usage-page.js';
+import { markClosed } from './closed.js';
 import { isAdminId, sessionId } from './auth.js';
 import { handleTeamGame, TeamRoom } from './teamgame.js';
 
@@ -169,6 +170,8 @@ export default {
     const ext = await proxied(request, path);
     const res = ext || (await env.ASSETS.fetch(request));
     let out = await rewrite(res, url.origin, path.startsWith('/plan-tool/') ? OLD + 'plan-tool/' : '');
+    // 돈되는 정보 자료: 마감일이 지나면 카톡 미리보기를 '마감'으로 (closed.js)
+    if (path.startsWith('/money-weekly/') && wantsPage(request, path)) out = await markClosed(out, env, url.origin);
     if (!locked) out = await strategyOg(request, env, url, path, out);
     if (wantsPage(request, path) && out.status === 200) logVisit(request, env, ctx, path, user);
     if (!locked) return out;

@@ -64,7 +64,8 @@
       if (!planSid()) { note = '짧은 링크가 아니라 고객 열람을 확인할 수 없어요 · 링크를 다시 만들어 주세요'; paint(); return false; }
       return true;
     }
-    if (ctx.kind === 'money') return /money-weekly\/[^\s]*ref=kakao-/.test(text);
+    // 짧은 링크(s.bojang-plan.workers.dev/코드)는 열람 표를 붙인 긴 링크로 만든 것 (track/shortlink.js)
+    if (ctx.kind === 'money') return /money-weekly\/[^\s]*ref=kakao-/.test(text) || /s\.bojang-plan\.workers\.dev\/[A-Za-z0-9]{4,12}/.test(text);
     if (ctx.kind === 'unse') return /\[(오늘의 사주|오늘의 타로|띠별 오늘의 운세)\]|\[그림\]/.test(text);   // 운세 글·운세 그림 공유
     return ctx.kind === 'postal';
   }
@@ -87,6 +88,9 @@
   // 보내는 길목 감시: 공유창(성공했을 때만)·복사·문자/카톡 열기
   // 복사는 1.5초 기다렸다 인정: 그 사이 공유창이 열리면(복사 후 공유하는 도구) 공유 결과를 따름 → 공유 취소면 인정 안 함
   var copyTimer = null, sharing = false;
+  // 짧은 링크 도구(track/shortlink.js)가 쓰는 길목: 짧게 만들기 전에 열람 표 붙이기 + 복사 끝 알림
+  window.tcTag = function (t) { return tag(t); };
+  window.addEventListener('sy:copied', function (e) { copied(String(e.detail || '')); });
   function copied(text) {
     clearTimeout(copyTimer);
     copyTimer = setTimeout(function () { if (!sharing) record(text); }, 1500);

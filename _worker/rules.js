@@ -29,7 +29,7 @@ export const LOCKED_FILES = [
 ];
 
 // 잠긴 폴더 안이라도 열어 두는 파일 (카톡 미리보기 그림 — 내부 자료 아님)
-export const PUBLIC_FILES = ['/library/og.jpg', '/library/og.png', '/promo2701-2125b8/og.png'];
+export const PUBLIC_FILES = ['/library/og.jpg', '/library/og.png', '/promo2701-2125b8/og.png', '/bosang/og.png'];
 
 // 로그인 전 카톡 미리보기: 이 폴더로 가려던 링크는 로그인 화면 대신 그 도구의 그림·제목으로
 export const LOGIN_OG = {
@@ -42,6 +42,11 @@ export const LOGIN_OG = {
     t: '지점장, 이번엔 내 차례 · 천안프랜차이즈 승격 예상',
     d: '지점장 도전과정 8명, 지점장까지 남은 유실적·수정P를 한눈에 확인하세요',
     img: '/promo2701-2125b8/og.png',
+  },
+  '/bosang/': {
+    t: '이거 보험금 나와요? · 스영툴',
+    d: '상황만 검색하면 답·표·고객 문구까지 바로 (컨설턴트 전용)',
+    img: '/bosang/og.png?v=1',
   },
 };
 

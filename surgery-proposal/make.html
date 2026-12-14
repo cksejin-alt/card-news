@@ -429,20 +429,28 @@
       const ageBad = Boolean(v.age) && (Number(v.age) < 1 || Number(v.age) > 119);
       $('ageErr').textContent = ageBad ? '나이를 다시 확인해 주세요' : '';
       const link = ageBad ? '' : buildLink(v);
-      $('link').textContent = link || '—';
+      // 짧은 링크(s.bojang-plan…/코드)를 미리 받아 두고 화면에도 짧은 링크로 보여 준다
+      $('link').textContent = (link && window.syShortReady(link)) || link || '—';
       $('copyLink').disabled = !link;
       $('copyMsg').disabled = !link;
       $('share').disabled = !link;
       $('open').classList.toggle('is-off', !link);
       $('open').href = link || '#';
       clearTimeout(timer);
-      timer = setTimeout(() => { if (link && link !== lastLink) { lastLink = link; $('frame').src = link; } }, 700);
+      timer = setTimeout(() => {
+        if (link && link !== lastLink) { lastLink = link; $('frame').src = link; }
+        // 입력이 멈추면 짧은 링크를 미리 받아 둠 (글자마다 만들지 않게)
+        if (link) window.syShort(link).then((sh) => { if (buildLinkNow() === link) $('link').textContent = sh; });
+      }, 900);
       try {
         localStorage.setItem(KEY, JSON.stringify({ c: v.c, p: $('p').value.trim() }));
         if (v.to || v.age || v.s || parsed) localStorage.setItem(DRAFT_KEY, JSON.stringify({ to: v.to, age: v.age, s: v.s, l: v.l, parsed, t: Date.now() }));
         else localStorage.removeItem(DRAFT_KEY);
       } catch (e) { /* 저장 불가 환경 */ }
     }
+
+    function buildLinkNow() { const v = state(); const bad = Boolean(v.age) && (Number(v.age) < 1 || Number(v.age) > 119); return bad ? '' : buildLink(v); }
+    const shortOf = (link) => window.syShort(link);
 
     function toast(msg) {
       const t = $('toast'); t.textContent = msg; t.classList.add('is-on');
@@ -459,12 +467,12 @@
 
     ['c', 'to', 'age', 'p', 's'].forEach((id) => $(id).addEventListener('input', render));
     $('copyLink').addEventListener('click', async () => {
-      const ok = await copy(buildLink(state()));
+      const ok = await window.syCopyLater(shortOf(buildLink(state())));
       toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요');
     });
     $('copyMsg').addEventListener('click', async () => {
       const v = state();
-      const ok = await copy(greeting(v) + buildLink(v));
+      const ok = await window.syCopyLater(shortOf(buildLink(v)).then((l) => greeting(v) + l));
       toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요');
     });
     // 카톡으로 보내기: 휴대폰 공유 창 → 카카오톡 → 고객 선택 (공유 창이 있는 기기에서만 보임)
@@ -475,7 +483,8 @@
     }
     $('share').addEventListener('click', async () => {
       const v = state();
-      const text = greeting(v) + buildLink(v);
+      const long = buildLink(v);
+      const text = greeting(v) + (window.syShortReady(long) || await shortOf(long));
       try { await navigator.share({ text }); } catch (err) {
         if (err && err.name === 'AbortError') return;
         const ok = await copy(text);
@@ -510,6 +519,7 @@
     window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
   })();
   </script>
+<script src="https://cksejin-alt.github.io/card-news/track/shortlink.js"></script>
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="7" data-role="fc" defer></script>
 </body>
 </html>

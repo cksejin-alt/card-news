@@ -317,7 +317,7 @@
     function render() {
       const v = state();
       const link = buildLink(v);
-      $('link').textContent = link || '전략을 먼저 골라 주세요';
+      $('link').textContent = (link && window.syShortReady(link)) || link || '전략을 먼저 골라 주세요';
       ['copyLink', 'copyMsg', 'share'].forEach((id) => { $(id).disabled = !link; });
       $('open').classList.toggle('is-off', !link);
       $('open').href = link || '#';
@@ -329,7 +329,9 @@
       timer = setTimeout(() => {
         if (!link) { lastLink = ''; $('frame').removeAttribute('src'); return; }
         if (link !== lastLink) { lastLink = link; $('frame').src = link; }
-      }, 500);
+        // 입력이 멈추면 짧은 링크(s.bojang-plan…/코드)를 미리 받아 둠 (글자마다 만들지 않게)
+        window.syShort(link).then((sh) => { if (buildLink(state()) === link) $('link').textContent = sh; });
+      }, 900);
     }
 
     function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('is-on'), 2600); }
@@ -349,19 +351,21 @@
       document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('is-on', x === b));
       render();
     }));
-    $('copyLink').addEventListener('click', async () => { const ok = await copy(buildLink(state())); toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요'); });
+    // 복사·공유는 짧은 링크로 (서버가 안 되면 긴 링크 그대로)
+    $('copyLink').addEventListener('click', async () => { const ok = await window.syCopyLater(window.syShort(buildLink(state()))); toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요'); });
     $('copyShorts').addEventListener('click', async () => {
-      const v = state(); const ok = await copy(shortsLink(v));
+      const v = state(); const ok = await window.syCopyLater(window.syShort(shortsLink(v)));
       toast(ok ? (picked.length > 3 ? '쇼츠는 앞의 3개까지만 들어가요. 링크를 복사했어요' : '쇼츠 링크를 복사했어요') : '복사가 안 됐어요');
     });
-    $('copyMsg').addEventListener('click', async () => { const v = state(); const ok = await copy(greeting(v) + buildLink(v)); toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요'); });
+    $('copyMsg').addEventListener('click', async () => { const v = state(); const ok = await window.syCopyLater(window.syShort(buildLink(v)).then((l) => greeting(v) + l)); toast(ok ? '문장과 링크를 복사했어요. 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요'); });
     if (typeof navigator.share === 'function') {
       $('share').hidden = false;
       $('copyMsg').classList.replace('btn--main', 'btn--line');
       $('copyMsg').querySelector('span').textContent = '문장 + 링크 복사';
     }
     $('share').addEventListener('click', async () => {
-      const v = state(); const text = greeting(v) + buildLink(v);
+      const v = state(); const long = buildLink(v);
+      const text = greeting(v) + (window.syShortReady(long) || await window.syShort(long));
       try { await navigator.share({ text }); } catch (err) {
         if (err && err.name === 'AbortError') return;
         const ok = await copy(text); toast(ok ? '공유 창이 안 열려서 문장과 링크를 복사했어요' : '공유가 안 됐어요. 복사 버튼을 써주세요');
@@ -377,6 +381,7 @@
     window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
   })();
   </script>
+<script src="https://cksejin-alt.github.io/card-news/track/shortlink.js"></script>
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="9" data-role="fc" defer></script>
 </body>
 </html>
