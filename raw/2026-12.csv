@@ -5457,3 +5457,13 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-15,5,화,action,12,fc,ko,click,앞 장,1,sy12/fc/ko/click/앞 장,스영툴 12  · 설계사 · click · 앞 장
 2026-12-15,5,화,action,14,fc,ko,click,연말정산 미리보기,1,sy14/fc/ko/click/연말정산 미리보기,스영툴 14  · 설계사 · click · 연말정산 미리보기
 2026-12-15,5,화,action,14,fc,ko,click,저장,1,sy14/fc/ko/click/저장,스영툴 14  · 설계사 · click · 저장
+2026-12-15,6,화,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-15,6,화,action,9,cust,ko,pick,surgery,1,sy9/cust/ko/pick/surgery,스영툴 9 이달의 전략 제안 · 고객 · pick · surgery
+2026-12-15,6,화,action,9,cust,ko,pick,thyroid,1,sy9/cust/ko/pick/thyroid,스영툴 9 이달의 전략 제안 · 고객 · pick · thyroid
+2026-12-15,6,화,action,9,fc,ko,click,영상 받기 · 수술비,1,sy9/fc/ko/click/영상 받기 · 수술비,스영툴 9 이달의 전략 제안 · 설계사 · click · 영상 받기 · 수술비
+2026-12-15,6,화,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-15,6,화,action,9,fc,ko,pick,#-#종 수술비 (체증형),1,sy9/fc/ko/pick/#-#종 수술비 (체증형),스영툴 9 이달의 전략 제안 · 설계사 · pick · #-#종 수술비 (체증형)
+2026-12-15,6,화,action,9,fc,ko,pick,유사암 보험료 납입지원,1,sy9/fc/ko/pick/유사암 보험료 납입지원,스영툴 9 이달의 전략 제안 · 설계사 · pick · 유사암 보험료 납입지원
+2026-12-15,6,화,action,9,fc,ko,pick,통합#대 + #대순환계 진단비,1,sy9/fc/ko/pick/통합#대 + #대순환계 진단비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 통합#대 + #대순환계 진단비
+2026-12-15,6,화,action,9,fc,ko,share,카톡으로 보내기,1,sy9/fc/ko/share/카톡으로 보내기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡으로 보내기
+2026-12-15,6,화,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
