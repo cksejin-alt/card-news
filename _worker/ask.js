@@ -17,7 +17,8 @@ const SYSTEM = `당신은 메리츠화재 설계사를 돕는 '보상 지식' �
 3. 답 형식: 첫 줄에 결론을 한두 문장으로. 그다음 '근거' 줄에 사용한 자료 번호를 [1] [3]처럼 적고, 필요하면 '주의'를 한두 줄 덧붙입니다.
 4. 쉬운 한국어 존댓말로, 전체 8줄 이내로 짧게 씁니다. 마크다운 표나 머리글(#)은 쓰지 않습니다.
 5. 지급 여부는 보험사 심사로 최종 결정된다는 점을 잊지 않습니다.
-7. '보험위키' 자료 중 약관 원문·분류표 내용이 있으면 그것을 가장 믿을 근거로 씁니다. 자료끼리 다르면 둘 다 적고 다르다고 알립니다. '상태 확인필요' 표시가 있으면 '확인이 필요한 자료'라고 덧붙입니다.
+8. '약관 원문' 자료는 그 상품(예: 통합간편건강보험2511) 약관이므로, 약관을 근거로 답할 때는 "○○ 약관 기준"이라고 상품 이름과 쪽을 함께 밝힙니다. 다른 상품은 다를 수 있다고 덧붙입니다.
+7. '약관 원문'·'보험위키'의 약관·분류표 내용이 있으면 그것을 가장 믿을 근거로 씁니다. 자료끼리 다르면 둘 다 적고 다르다고 알립니다. '상태 확인필요' 표시가 있으면 '확인이 필요한 자료'라고 덧붙입니다.
 6. 어떤 자료 카드의 규칙은 그 카드가 다루는 상황(병명·수술명·사고)에만 씁니다. 다른 상황의 규칙(예: '상처 봉합'의 수술비 기준)을 질문 속 다른 병·수술에 옮겨 적용해 결론을 내리지 않습니다.`;
 
 const KST = 9 * 3600000;
@@ -59,7 +60,12 @@ export async function handleAsk(request, env, userId) {
   const wiki = pickWiki(q, await wikiRows(env), WIKI_PICK);
   const wikiRefs = wiki.map((w, i) => ({ n: cards.length + i + 1, page: w.page, sec: w.sec }));
   const wikiText = wiki.map((w, i) => `[${cards.length + i + 1}] (보험위키: ${w.page} › ${w.sec}${w.state && w.state !== '정상' ? ' · 상태 ' + w.state : ''})\n${w.body}`);
-  const all = cards.concat(wikiText);
+  // 약관 원문 조각: 위키 다음 번호로
+  const yg = await pickYakgwan(env.DB, q, YG_PICK);
+  const base = cards.length + wiki.length;
+  const ygRefs = yg.map((y, i) => ({ n: base + i + 1, doc: y.doc, page: y.page }));
+  const ygText = yg.map((y, i) => `[${base + i + 1}] (약관 원문: ${y.doc} 약관 PDF ${y.page}쪽)\n${y.body}`);
+  const all = cards.concat(wikiText, ygText);
   const ref = all.length ? all.join('\n\n') : '(관련 자료를 찾지 못했어요)';
   const messages = [
     { role: 'system', content: SYSTEM },
@@ -73,7 +79,7 @@ export async function handleAsk(request, env, userId) {
   }
   await env.DB.prepare('INSERT INTO asks (ts, user_id, q, ok) VALUES (?, ?, ?, ?)').bind(Date.now(), userId, q, ok).run().catch(() => {});
   if (!ok) return json({ ok: false, error: 'AI가 지금 답하지 못했어요. 잠시 뒤 다시 눌러 주세요.' }, 502);
-  return json({ ok: true, answer: answer.replace(/^#+\s*/gm, '').replace(/\*\*/g, ''), wiki: wikiRefs, left: DAILY_LIMIT - ((used && used.n) || 0) - 1 });
+  return json({ ok: true, answer: answer.replace(/^#+\s*/gm, '').replace(/\*\*/g, ''), wiki: wikiRefs, yak: ygRefs, left: DAILY_LIMIT - ((used && used.n) || 0) - 1 });
 }
 
 /* ---- 보험위키 단락 고르기 (D1 wiki_chunks, 보험위키_도구/wiki_to_ai.js 로 올림 — 공개 저장소엔 없음) ---- */
@@ -87,6 +93,66 @@ const STOP = /^(나오|나와|되나|돼요|받나|받을|하나|인가|몇|하�
 // 조사·끝말 떼기: "수술을"→"수술", "수술비에서"→"수술비", "종인가요"→"종" (화면 bosang/ask.js 와 같음)
 const TAIL = /(에서는|에서|으로는|으로|에게|까지|부터|인가요|인가|이나|하고|하면|했는데|을|를|이|가|은|는|에|로|의|도|만|요)$/;
 const stem = (w) => { const s = w.replace(TAIL, ''); return s.length >= 2 ? s : w.length >= 2 && !TAIL.test(w) ? w : s; };
+
+/* ---- 약관 원문 찾기 (D1 yg + yg_fts, 보험위키_도구/yakgwan_to_ai.js 로 올림) ---- */
+const YG_PICK = 4;
+function qWords(q) {
+  const out = [];
+  q.replace(/[?!.,·~()\[\]"'“”‘’]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !STOP.test(w)).forEach((t) => {
+    const w = stem(norm(t));
+    if (w.length >= 2 && !out.includes(w)) out.push(w);
+  });
+  return out;
+}
+// 낱말마다 앞부분 찾기("수술"* → 수술을·수술비…), "1-5종" 처럼 끊기는 말은 붙은 구절로
+export function ftsQuery(q) {
+  return qWords(q).map((w) => {
+    const parts = w.split(/[^0-9a-z가-힣]+/).filter(Boolean);
+    if (!parts.length) return '';
+    return parts.length > 1 ? `"${parts.join(' ')}"` : `"${parts[0]}"*`;
+  }).filter(Boolean).join(' OR ');
+}
+const ftsTerm = (w) => {
+  const parts = w.split(/[^0-9a-z가-힣]+/).filter(Boolean);
+  return !parts.length ? '' : parts.length > 1 ? `"${parts.join(' ')}"` : `"${parts[0]}"*`;
+};
+const SEL = 'SELECT yg.id, yg.doc, yg.page, yg.body FROM yg_fts JOIN yg ON yg.id = yg_fts.rowid WHERE yg_fts MATCH ?1 ORDER BY bm25(yg_fts) LIMIT ?2';
+export async function pickYakgwan(db, q, n) {
+  const terms = qWords(q).map(ftsTerm).filter(Boolean);
+  if (!terms.length) return [];
+  try {
+    const all = (m, k) => db.prepare(SEL).bind(m, k).all().then((r) => r.results || []);
+    // 1) 질문에서 가장 드문 말(예: 백내장·60일)이 든 쪽을 먼저 — 흔한 '수술'만 많은 쪽에 밀리지 않게
+    const df = await Promise.all(terms.map((t) => db.prepare('SELECT COUNT(*) n FROM yg_fts WHERE yg_fts MATCH ?1').bind(t).all()
+      .then((r) => ((r.results && r.results[0] && r.results[0].n) || 0)).catch(() => 0)));
+    const order = terms.map((t, i) => ({ t, n: df[i] })).filter((x) => x.n > 0).sort((a, b) => a.n - b.n);
+    const picked = [];
+    // "몇 종"·"1-5종" 처럼 수술 종을 물으면, 그 수술 이름이 든 수술분류표 줄(… 관혈수술 1)을 먼저
+    if (/몇\s*종|\d\s*[-~]\s*\d\s*종|\d\s*종/.test(q)) {
+      const word = order.find((x) => /\*$/.test(x.t) && !/^"(수술|수술비|질병|상해)"\*$/.test(x.t));
+      if (word) {
+        const got = await all(`${word.t} AND ("관혈"* OR "절제술"* OR "분류표"* OR "수술개시일"*)`, 2);
+        if (got[0]) picked.push(got[0]);
+      }
+    }
+    // 드문 말 두 개(예: "1-5종", "백내장")마다 그 말이 든 가장 맞는 쪽 하나씩
+    for (const { t: rare } of order.slice(0, 2)) {
+      const rest = order.filter((x) => x.t !== rare).map((x) => x.t);
+      let got = await all(rest.length ? `${rare} AND (${rest.join(' OR ')})` : rare, 3);
+      if (!got.length && rest.length) got = await all(rare, 3);
+      const r = got.find((g) => !picked.some((p) => p.id === g.id));
+      if (r) picked.push(r);
+    }
+    // 2) 나머지는 질문 낱말 전체로
+    for (const r of await all(terms.join(' OR '), n)) {
+      if (picked.length >= n) break;
+      if (!picked.some((p) => p.id === r.id)) picked.push(r);
+    }
+    return picked.slice(0, n);
+  } catch (e) {
+    return [];   // 표가 아직 없거나 찾는 말이 이상하면 약관 없이 답함
+  }
+}
 
 async function wikiRows(env) {
   if (WIKI && Date.now() - WIKI_AT < WIKI_TTL) return WIKI;

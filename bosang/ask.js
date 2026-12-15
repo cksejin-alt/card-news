@@ -123,14 +123,16 @@
   $('askAns').addEventListener('click', function (e) { var b = e.target.closest('.ref'); if (b) goCard(Number(b.dataset.i)); });
   $('askSrc').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) goCard(Number(b.dataset.i)); });
 
-  var lastWiki = [];
+  var lastWiki = [], lastYak = [];
   function show(text) {
     // [1] 같은 자료 번호: 카드는 누르면 열리는 단추, 보험위키 단락은 이름표
     var html = esc(text).replace(/\[(\d{1,2})\]/g, function (m, n) {
       var i = Number(n) - 1;
       if (lastCards[i]) return '<button class="ref" data-i="' + i + '" title="' + esc(lastCards[i].title) + '">' + n + '</button>';
       var w = lastWiki.filter(function (x) { return x.n === Number(n); })[0];
-      return w ? '<span class="ref wk" title="보험위키: ' + esc(w.page + ' › ' + w.sec) + '">위키 ' + n + '</span>' : m;
+      if (w) return '<span class="ref wk" title="보험위키: ' + esc(w.page + ' › ' + w.sec) + '">위키 ' + n + '</span>';
+      var y = lastYak.filter(function (x) { return x.n === Number(n); })[0];
+      return y ? '<span class="ref wk" title="' + esc(y.doc) + ' 약관 PDF ' + y.page + '쪽">약관 ' + y.page + '쪽</span>' : m;
     });
     $('askAns').innerHTML = html; $('askAns').classList.add('on');
   }
@@ -149,10 +151,12 @@
       .then(function (j) {
         if (!j.ok) { $('askAns').textContent = j.error || '답을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return; }
         lastWiki = j.wiki || [];
+        lastYak = j.yak || [];
         show(j.answer);
         var h = '';
         if (lastCards.length) h += '<h3>근거로 본 카드 (누르면 열려요)</h3>' + lastCards.map(function (it, i) { return '<button type="button" data-i="' + i + '"><b>' + (i + 1) + '</b>' + esc(it.title) + '</button>'; }).join('');
         if (lastWiki.length) h += '<h3 style="margin-top:12px">함께 본 보험위키 (약관·분류표 정리)</h3>' + lastWiki.map(function (w) { return '<div class="wkrow"><b>위키 ' + w.n + '</b>' + esc(w.page) + ' › ' + esc(w.sec) + '</div>'; }).join('');
+        if (lastYak.length) h += '<h3 style="margin-top:12px">함께 본 약관 원문</h3>' + lastYak.map(function (y) { return '<div class="wkrow"><b>약관</b>' + esc(y.doc) + ' · PDF ' + y.page + '쪽</div>'; }).join('');
         if (h) { $('askSrc').innerHTML = h; $('askSrc').classList.add('on'); }
       })
       .catch(function () { $('askAns').textContent = '인터넷 연결을 확인하고 다시 눌러 주세요.'; })
