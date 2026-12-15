@@ -25,6 +25,7 @@ export const LOCKED_FILES = [
   '/surgery-proposal/make.html',    // 7 수술비 제안서 만들기
   '/strategy/make.html',            // 9 이달의 전략 만들기
   '/money-weekly/send.html',        // 2 돈되는 정보 보내기
+  '/recruit/make.html',             // 16 동료 초대장 만들기 (recruit/ 고객용은 열림)
   '/message-studio/', '/message-studio/index.html', // 11 우체통 만들기 (view.html 은 고객용)
 ];
 
@@ -81,7 +82,7 @@ const TOOL_NAMES = [
   ['/strategy/make', '이달의 전략'], ['/unse/', '오늘의 운세'], ['/message-studio/', '마음 배달 우체통'],
   ['/library/', '비밀서재'], ['/bosang/', '보험금 나와요?'], ['/guinness/', '기네스 실적'], ['/stats', '사용 통계'],
   ['/lounge/', '이관고객 라운지'], ['/touch-quest/', '터치 퀘스트'], ['/product-finder/', '상품 찾기'],
-  ['/promo2701-2125b8/', '승격 예상'], ['/teamgame/', '으쌰으쌰'],
+  ['/promo2701-2125b8/', '승격 예상'], ['/teamgame/', '으쌰으쌰'], ['/recruit/make', '동료 초대장'],
 ];
 
 export function toolName(rawPath) {

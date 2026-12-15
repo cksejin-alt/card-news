@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>우리 회사를 소개해요 🙂</title>
+<meta name="description" content="천안FR에서는 이렇게 일해요. 궁금하면 편하게 물어보세요">
+<meta property="og:title" content="우리 회사를 소개해요 🙂">
+<meta property="og:description" content="천안FR에서는 이렇게 일해요. 궁금하면 편하게 물어보세요">
+<meta property="og:image" content="https://cksejin-alt.github.io/card-news/recruit/img/hero_all.jpg">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Pretendard','system-ui','sans-serif']},colors:{rose:{brand:'#C8102E',tint:'#FDF0F1'}}}}}
+</script>
+<style>
+html{-webkit-text-size-adjust:100%}
+body{word-break:keep-all;background:#FAF8F5}
+.grain:before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rv.on{opacity:1;transform:none}
+.ph{background:#EDE8E2;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ph:hover img{transform:scale(1.04)}
+.kb{animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.cta-btn{transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.cta-btn:hover{transform:scale(1.02)}.cta-btn:active{transform:scale(.98)}
+.cta-btn:hover iconify-icon{transform:translateX(3px)}
+.cta-btn iconify-icon{transition:transform .4s}
+details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.fl{animation:fl 5s ease-in-out infinite}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.snap{scroll-snap-type:x mandatory}.snap>*{scroll-snap-align:start}
+.noscroll::-webkit-scrollbar{display:none}
+</style>
+</head>
+<script>document.documentElement.classList.add('js')</script>
+<body class="grain font-sans text-stone-900 antialiased">
+
+<!-- HERO: 사진 꽉 + 아래 글 -->
+<header class="relative">
+  <div class="relative h-[62dvh] min-h-[420px] max-h-[720px] ph">
+    <img id="heroImg" class="kb" src="img/hero_all.jpg" alt="" decoding="async">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/10 to-transparent"></div>
+    <div class="absolute top-0 inset-x-0 p-4">
+      <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <span class="hidden items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 shadow-sm px-3.5 py-1.5 text-[13px] font-semibold text-stone-700"><iconify-icon icon="solar:map-point-bold" class="text-rose-brand"></iconify-icon><span id="brand">천안FR</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="relative -mt-28 max-w-3xl mx-auto px-5">
+    <span id="tag" class="hidden rounded-full bg-rose-tint text-rose-brand text-[13px] font-bold px-3.5 py-1.5"></span>
+    <h1 id="h1" class="rv text-[34px] sm:text-5xl font-bold tracking-tight leading-[1.28]" style="--i:1"></h1>
+    <p id="lead" class="rv mt-4 text-[17px] sm:text-lg text-stone-600 leading-relaxed" style="--i:2"></p>
+    <div class="rv mt-6 flex items-center gap-3 rounded-2xl bg-white border border-stone-200/70 shadow-[0_8px_30px_-12px_rgba(120,90,60,.18)] p-4" style="--i:3">
+      <div class="w-11 h-11 rounded-full bg-rose-tint text-rose-brand flex items-center justify-center flex-none"><iconify-icon icon="solar:user-heart-bold" width="24"></iconify-icon></div>
+      <p id="from" class="text-[15px] leading-snug text-stone-700"></p>
+    </div>
+  </div>
+</header>
+
+<!-- WORRY: 가로로 넘기는 사진 카드 -->
+<section class="pt-16 pb-4">
+  <div class="max-w-3xl mx-auto px-5"><h2 id="wTitle" class="rv text-[26px] sm:text-3xl font-bold tracking-tight leading-snug"></h2></div>
+  <div id="worry" class="snap noscroll mt-6 flex gap-3 overflow-x-auto px-5 pb-4 max-w-3xl mx-auto"></div>
+</section>
+
+<!-- SUPPORT: 지그재그 사진+글 -->
+<section class="py-16">
+  <div class="max-w-3xl mx-auto px-5">
+    <p class="rv text-rose-brand font-bold text-sm tracking-wide" id="sEye">SUPPORT</p>
+    <h2 id="sTitle" class="rv mt-2 text-[26px] sm:text-3xl font-bold tracking-tight leading-snug"></h2>
+    <div id="cards" class="mt-8 grid gap-10"></div>
+  </div>
+</section>
+
+<!-- TOOL: 스영툴 실제 사용 쇼케이스 -->
+<section class="py-16 bg-gradient-to-b from-[#FFF5F3] via-[#FFFaf8] to-[#FAF8F5] overflow-hidden">
+  <div class="max-w-3xl mx-auto px-5">
+    <span class="rv inline-flex items-center gap-1.5 rounded-full bg-white border border-rose-100 shadow-sm px-3.5 py-1.5 text-[13px] font-bold text-rose-brand"><iconify-icon icon="solar:smartphone-2-bold"></iconify-icon><span id="toolEye"></span></span>
+    <h2 id="toolTitle" class="rv mt-3 text-[26px] sm:text-3xl font-bold tracking-tight leading-snug"></h2>
+    <p id="toolLead" class="rv mt-3 text-[16px] text-stone-600 leading-relaxed"></p>
+
+    <!-- 숫자 띠 -->
+    <div id="syStats" class="rv mt-6 grid grid-cols-3 gap-2"></div>
+
+    <!-- 스영툴 첫 화면 + 떠다니는 도구 이름 -->
+    <div class="rv mt-10">
+      <div id="hubPhone"></div>
+      <div id="floatTags" class="mt-5 flex flex-wrap justify-center gap-2"></div>
+    </div>
+
+    <!-- 보장 제안서 -->
+    <div class="rv mt-14 rounded-[28px] bg-white border border-stone-200/70 shadow-[0_20px_50px_-28px_rgba(120,60,40,.35)] p-5 sm:p-7">
+      <div class="flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-rose-brand text-white flex items-center justify-center"><iconify-icon icon="solar:shield-check-bold" width="20"></iconify-icon></span><span id="planEye" class="text-[13px] font-bold text-rose-brand"></span></div>
+      <h3 id="planT" class="mt-3 text-[22px] font-bold tracking-tight leading-snug"></h3>
+      <p id="planD" class="mt-2 text-[15.5px] text-stone-600 leading-relaxed"></p>
+      <div id="planTabs" class="mt-5 inline-flex rounded-full bg-stone-100 p-1"></div>
+      <div class="relative mt-4">
+        <div class="rounded-2xl border border-stone-200 overflow-hidden bg-stone-50">
+          <div class="flex items-center gap-1.5 px-3 py-2 bg-stone-100 border-b border-stone-200"><i class="w-2.5 h-2.5 rounded-full bg-rose-300"></i><i class="w-2.5 h-2.5 rounded-full bg-amber-300"></i><i class="w-2.5 h-2.5 rounded-full bg-emerald-300"></i><span class="ml-2 text-[11px] text-stone-400 truncate">sytool · 보장 제안서</span></div>
+          <div class="ph max-h-[420px] overflow-hidden"><img id="planImg" src="shot/plan_pt.jpg" alt="" loading="lazy" decoding="async" class="w-full !h-auto transition-opacity duration-300"></div>
+        </div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-2xl bg-gradient-to-t from-white to-transparent"></div>
+      </div>
+      <ol id="planPts" class="mt-5 grid gap-3"></ol>
+    </div>
+
+    <!-- 직접 해 보기 -->
+    <div class="rv mt-10 rounded-[28px] bg-stone-900 text-white p-5 sm:p-7 shadow-[0_24px_60px_-28px_rgba(30,10,10,.6)]">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[13px] font-bold"><iconify-icon icon="solar:cursor-bold"></iconify-icon><span id="demoEye"></span></span>
+      <h3 id="demoT" class="mt-3 text-[22px] font-bold tracking-tight leading-snug"></h3>
+      <p id="demoD" class="mt-2 text-[15px] text-white/70 leading-relaxed"></p>
+      <div class="mt-5 grid gap-3">
+        <input id="demoName" class="w-full rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 text-[17px] text-white placeholder-white/40 outline-none focus:border-rose-300" maxlength="10">
+        <div id="demoProds" class="grid grid-cols-2 gap-2"></div>
+        <button id="demoGo" class="cta-btn min-h-[56px] rounded-2xl bg-rose-brand font-bold text-[17px] flex items-center justify-center gap-2"><iconify-icon icon="solar:magic-stick-3-bold" width="20"></iconify-icon><span id="demoGoT"></span></button>
+      </div>
+      <ol id="demoSteps" class="mt-5 grid gap-2"></ol>
+      <div id="demoOut" class="hidden mt-6">
+        <div class="relative">
+          <div id="demoPhone"></div>
+          <div id="demoToast" class="absolute left-1/2 -translate-x-1/2 -top-3 whitespace-nowrap rounded-full bg-emerald-500 text-white text-[14px] font-bold px-4 py-2 shadow-lg"></div>
+        </div>
+        <a id="demoTry" target="_blank" rel="noopener" class="cta-btn mt-6 min-h-[56px] rounded-2xl bg-white text-stone-900 font-bold text-[17px] flex items-center justify-center gap-2"><span id="demoTryT"></span><iconify-icon icon="solar:arrow-right-up-linear" width="20"></iconify-icon></a>
+        <p id="demoLangT" class="mt-4 text-[13px] font-semibold text-white/60"></p>
+        <div id="demoLangs" class="mt-2 grid grid-cols-4 gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- 작은 화면 두 개 -->
+    <div id="mini" class="mt-10 grid grid-cols-2 gap-4"></div>
+  </div>
+</section>
+
+<!-- LANG: 같은 화면, 4개 언어 -->
+<section class="py-16">
+  <div class="max-w-3xl mx-auto px-5">
+    <span class="rv inline-flex items-center gap-1.5 rounded-full bg-rose-tint px-3.5 py-1.5 text-[13px] font-bold text-rose-brand"><iconify-icon icon="solar:global-bold"></iconify-icon><span id="langEye"></span></span>
+    <h2 id="langTitle" class="rv mt-3 text-[26px] sm:text-3xl font-bold tracking-tight leading-snug"></h2>
+    <p id="langLead" class="rv mt-3 text-[16px] text-stone-600 leading-relaxed"></p>
+  </div>
+  <p id="swipe" class="max-w-3xl mx-auto px-5 mt-5 text-[14px] font-semibold text-stone-500 flex items-center gap-1.5"><span></span></p>
+  <div id="langs" class="snap noscroll mt-7 flex gap-4 overflow-x-auto px-5 pb-4 max-w-3xl mx-auto"></div>
+  <div class="max-w-3xl mx-auto px-5"><ul id="langPts" class="mt-4 grid gap-2.5"></ul></div>
+</section>
+
+<!-- STEPS: 사진 타임라인 -->
+<section class="py-16 bg-white border-y border-stone-200/60">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 id="stTitle" class="rv text-[26px] sm:text-3xl font-bold tracking-tight leading-snug"></h2>
+    <ol id="steps" class="mt-8 relative grid gap-6 before:absolute before:left-[27px] before:top-2 before:bottom-2 before:w-px before:bg-stone-200"></ol>
+  </div>
+</section>
+
+<!-- EVENT: 사진 배경 강조 -->
+<section class="py-16">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="rv relative rounded-[28px] overflow-hidden ph">
+      <img src="img/st2.jpg" alt="" class="absolute inset-0" loading="lazy" decoding="async">
+      <div class="absolute inset-0 bg-gradient-to-r from-stone-900/80 via-stone-900/55 to-stone-900/10"></div>
+      <div class="relative p-7 sm:p-10 text-white">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur px-3 py-1 text-[13px] font-semibold"><iconify-icon icon="solar:calendar-mark-bold"></iconify-icon><span id="evTitle"></span></span>
+        <p id="ed" class="mt-4 text-[26px] sm:text-4xl font-bold tracking-tight leading-tight"></p>
+        <p id="evDesc" class="mt-3 text-white/85 text-[15px] leading-relaxed max-w-[34ch]"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pb-10">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 id="fTitle" class="rv text-[26px] sm:text-3xl font-bold tracking-tight leading-snug"></h2>
+    <div id="faq" class="mt-6 grid gap-3"></div>
+    <p id="note" class="mt-8 text-[14px] leading-relaxed text-[#57534e]"></p>
+  </div>
+</section>
+<div class="h-28"></div>
+
+<!-- 아래 고정 버튼 -->
+<div class="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/95 to-transparent">
+  <div class="max-w-3xl mx-auto flex gap-2">
+    <a id="call" href="#" class="cta-btn flex-none w-[30%] min-h-[56px] rounded-2xl bg-white border border-stone-200 shadow-sm flex items-center justify-center gap-1.5 font-bold text-[16px] text-stone-800"><iconify-icon icon="solar:phone-calling-bold" width="20"></iconify-icon><span id="callT"></span></a>
+    <a id="sms" href="#" class="cta-btn flex-1 min-h-[56px] rounded-2xl bg-rose-brand text-white shadow-[0_12px_28px_-10px_rgba(200,16,46,.55)] flex items-center justify-center gap-2 font-bold text-[17px]"><span id="smsT"></span><iconify-icon icon="solar:arrow-right-linear" width="20"></iconify-icon></a>
+  </div>
+</div>
+
+<script>
+/* t = mom | njob | foreign | all,  외국인은 l = zh | ru | vi
+   사진: img/ 폴더 (GPT가 만든 실사 사진) */
+var SUP={edu:['solar:notebook-bookmark-bold','s_edu'],mentor:['solar:users-group-two-rounded-bold','s_mentor'],tool:['solar:smartphone-2-bold','s_tool'],morning:['solar:sun-2-bold','s_morning'],time:['solar:calendar-bold','s_time'],lang:['solar:global-bold','s_lang']};
+var STEP_IMG=['st1','st2','st3','st4'], STEP_ICON=['solar:chat-round-dots-bold','solar:presentation-graph-bold','solar:pen-new-square-bold','solar:hand-shake-bold'];
+var UI={
+ ko:{brand:'천안FR',
+  sy:{stats:[['15','가지 영업 도구'],['4','개 언어 지원'],['1','대 폰이면 끝']],tags:['보장 제안서','수술비 제안서','보험금 검색','돈되는 정보','간병인 제안서','4개 언어'],
+   planEye:'01 · 보장 제안서',planT:'가입한 보험을 분석해\n한눈에 보여 드려요',planD:'고객이 가입한 보험을 넣으면 지금 보장과 제안 후 보장을 나란히 비교해 줘요. 설계사는 이 화면 하나로 설명합니다.',
+   tabs:['요약형','발표형'],pts:[['solar:document-add-bold','보험 증권 사진·PDF를 넣으면 자동으로 정리'],['solar:chart-2-bold','아플 때 받는 돈을 지금과 제안 후로 비교'],['solar:link-round-bold','고객에게는 링크 하나로 전송']],
+   demoEye:'직접 해 보세요',demoT:'설계사가 되어\n제안서를 만들어 보세요',demoD:'이름을 넣고 버튼을 누르면 실제 설계사가 쓰는 순서 그대로 진행돼요.',namePh:'고객 이름 (예: 박도현)',defName:'박도현',
+   prods:['수술비 제안서','보장 제안서'],go:'제안서 만들기',steps:['고객 정보 입력','제안서 링크 생성','카톡으로 전송'],toast:'{n}님께 전송 완료',tryS:'고객 화면 직접 눌러 보기',tryP:'보장 제안서 크게 보기',
+   mini:[['bosang','보험금 질문도 바로 검색','290여 가지 보상 사례'],['care_make','10초면 끝나는 입력','이름·나이만 넣으면 링크 완성']]},
+
+  toolEye:'천안FR 설계사 전용 · 스영툴',toolTitle:'천안FR 설계사는\n폰 하나로 일해요',
+  toolLead:'스영툴은 천안FR이 직접 만든 영업 도구 모음이에요. 제안서, 보장 설명, 보험금 질문 답변까지 15가지 도구를 폰에서 바로 씁니다.',
+  use:[['care_make','이름만 넣으면 제안서 완성','고객 이름과 나이를 넣으면 고객에게 보낼 제안서 링크가 바로 만들어져요.'],['sur_ko','고객 폰에는 이렇게 도착해요','고객은 카톡으로 받은 링크를 눌러 보장 내용을 직접 눌러 보며 이해합니다.'],['bosang','"이거 보험금 나와요?"에도 바로 답','상황 290여 가지 보상 사례를 검색해 안내를 준비할 수 있어요. 실제 지급 여부는 계약과 심사에 따라 달라집니다.']],
+  langEye:'4개 언어 지원',langTitle:'같은 제안서가\n4개 언어로 나가요',
+  langLead:'버튼 하나로 한국어·중국어·베트남어·러시아어 제안서가 만들어져요. 외국인 설계사도 모국어 자료로 같은 나라 고객을 처음부터 끝까지 상담할 수 있습니다.',
+  langPts:['제안서·안내 자료·카톡 문구까지 모두 번역','외국인 설계사가 같은 나라 고객을 직접 상담','한국어가 서툰 고객도 모국어로 이해하고 결정'],
+from:'<b class="text-rose-brand">{n}</b> 보내 드린 안내예요. 궁금한 건 편하게 물어보세요.',fromDef:'천안FR',fromSuf:' 설계사',
+  sEye:'천안FR의 약속',sTitle:'혼자 시작하지 않도록,\n이렇게 도와드려요',stTitle:'시작은 이렇게 해요',
+  steps:[['편하게 상담 신청','아래 버튼으로 연락 주시면 됩니다.'],['보험스쿨 설명회 참석','어떤 일인지, 나와 맞는지 직접 듣고 판단하세요.'],['자격 교육 · 시험','교육 과정을 따라가며 차근차근 준비합니다.'],['선배와 함께 첫 활동','혼자가 아니라 함께 시작합니다.']],
+  evTitle:'다음 설명회',evDef:'일정은 문의해 주세요',evDesc:'천안FR 보험스쿨 · 약 2시간 · 참석 무료. 장소와 참석 방법은 상담 때 안내해 드려요.',
+  fTitle:'자주 묻는 질문',note:'※ 위촉 및 자격 요건, 교육 과정은 회사 기준에 따라 달라질 수 있습니다. 소득은 개인의 활동에 따라 다릅니다.',
+  call:'전화',sms:'상담 신청하기',noTel:'담당 설계사에게 문의해 주세요',
+  smsBody:'안녕하세요. 안내 받고 연락드려요. 설계사 일에 대해 상담 받고 싶어요.',
+  sup:{edu:['자격시험까지 교육 지원','처음이어도 괜찮아요. 시험 준비부터 상품 공부까지 단계별로 배웁니다.'],
+   mentor:['선배가 1:1로 함께','혼자 영업하지 않아요. 첫 상담까지 선배가 옆에서 같이 갑니다.'],
+   tool:['폰으로 바로 쓰는 영업 도구','고객에게 보낼 안내 자료, 보장 설명, 제안서를 폰으로 바로 만들어요.'],
+   morning:['매일 아침 함께 공부','매일 아침 교육으로 그날 필요한 정보를 같이 익힙니다.'],
+   time:['일정은 스스로 조절','고객 약속과 교육 일정을 고려해 생활에 맞게 조율할 수 있어요.'],
+   lang:['4개 언어 자료','한국어·중국어·러시아어·베트남어 자료로 같은 나라 고객을 상담할 수 있어요.']}},
+ zh:{brand:'天安FR',
+  sy:{stats:[['15','种营业工具'],['4','种语言'],['1','部手机就够']],tags:['保障方案书','手术费方案','理赔查询','省钱资讯','护工保险','4种语言'],
+   planEye:'01 · 保障方案书',planT:'分析已投保的保险，\n一目了然',planD:'输入客户已投保的保险，就能并排比较现在的保障和建议后的保障。规划师用这一个画面就能说明。',
+   tabs:['摘要','演示'],pts:[['solar:document-add-bold','上传保单照片·PDF即可自动整理'],['solar:chart-2-bold','对比生病时现在和建议后能领的钱'],['solar:link-round-bold','用一个链接发给客户']],
+   demoEye:'亲自试试',demoT:'当一次规划师，\n制作方案书吧',demoD:'输入姓名并按下按钮，就会按照规划师实际使用的顺序进行。',namePh:'客户姓名（例：王丽）',defName:'王丽',
+   prods:['手术费方案书','保障方案书'],go:'制作方案书',steps:['输入客户信息','生成方案书链接','通过KakaoTalk发送'],toast:'已发送给{n}',tryS:'亲自点开客户画面',tryP:'放大查看保障方案书',
+   mini:[['bosang','理赔问题马上查','290多种理赔案例'],['care_make','10秒完成输入','输入姓名·年龄即可生成链接']]},
+
+  toolEye:'天安FR规划师专用 · 스영툴',toolTitle:'天安FR的规划师\n用一部手机工作',
+  toolLead:'스영툴是天安FR自己开发的营业工具合集。方案书、保障说明、理赔问题解答等15种工具，用手机就能马上使用。',
+  use:[['care_make','输入姓名即可生成方案书','输入客户姓名和年龄，马上生成发给客户的方案书链接。'],['sur_zh','客户手机上看到的是这样','客户点击KakaoTalk收到的链接，可以亲自点击查看保障内容。'],['bosang','"这个能理赔吗？"也能马上回答','搜索290多种理赔案例，帮助准备说明。实际是否赔付取决于合同和审核结果。']],
+  langEye:'支持4种语言',langTitle:'同一份方案书，\n用4种语言发送',
+  langLead:'一个按钮就能生成韩语·中文·越南语·俄语方案书。外国规划师也能用母语资料，从头到尾为同胞客户提供咨询。',
+  langPts:['方案书·说明资料·KakaoTalk话术全部有翻译','外国规划师可以直接为同胞客户咨询','韩语不好的客户也能用母语理解并做决定'],
+from:'本介绍由 <b class="text-rose-brand">{n}</b> 发送。有任何疑问，请随时咨询。',fromDef:'天安FR',fromSuf:' 保险规划师',
+  sEye:'天安FR的承诺',sTitle:'不让您独自开始，\n我们这样帮助您',stTitle:'这样开始',
+  steps:[['轻松申请咨询','点击下方按钮联系我们即可。'],['参加保险学校说明会','亲自了解这份工作，判断是否适合自己。'],['资格培训·考试','跟着培训课程一步步准备。'],['与前辈一起开始','不是一个人，而是一起开始。']],
+  evTitle:'下次说明会',evDef:'日程请咨询',evDesc:'天安FR保险学校 · 约2小时 · 免费参加。地点和参加方式咨询时告知。',
+  fTitle:'常见问题',note:'※ 委任及资格条件、培训课程可能根据公司标准有所不同。收入因个人活动而异。',
+  call:'电话',sms:'申请咨询',noTel:'请咨询负责的规划师',
+  smsBody:'您好，我看到了介绍，想咨询保险规划师的工作。',
+  sup:{edu:['资格考试培训支持','零基础也没关系。从考试准备到产品学习，分阶段学习。'],
+   mentor:['前辈1对1陪伴','不是一个人跑业务。直到第一次咨询，前辈都在身边。'],
+   tool:['手机即用的营业工具','给客户的资料、保障说明、方案书都能用手机马上制作。'],
+   lang:['4种语言资料','有韩语·中文·俄语·越南语资料，可以为同胞客户提供咨询。']}},
+ ru:{brand:'Чхонан FR',
+  sy:{stats:[['15','рабочих инструментов'],['4','языка'],['1','телефон — и всё']],tags:['Предложение по защите','Операции','Поиск выплат','Полезно о деньгах','Сиделка','4 языка'],
+   planEye:'01 · Предложение по защите',planT:'Анализ полисов клиента —\nвсё на одном экране',planD:'Введите полисы клиента — и текущая защита сравнивается с предложенной. Консультант объясняет всё по этому экрану.',
+   tabs:['Кратко','Презентация'],pts:[['solar:document-add-bold','Фото или PDF полиса — всё упорядочится само'],['solar:chart-2-bold','Сравнение выплат при болезни: сейчас и после'],['solar:link-round-bold','Клиенту — одна ссылка']],
+   demoEye:'Попробуйте сами',demoT:'Станьте консультантом\nи создайте предложение',demoD:'Введите имя и нажмите кнопку — всё пройдёт так же, как у настоящего консультанта.',namePh:'Имя клиента (напр. Анна)',defName:'Анна',
+   prods:['Операции','Защита'],go:'Создать предложение',steps:['Данные клиента','Ссылка создана','Отправлено в KakaoTalk'],toast:'Отправлено: {n}',tryS:'Открыть экран клиента',tryP:'Посмотреть предложение крупно',
+   mini:[['bosang','Вопросы о выплатах — сразу','290+ случаев выплат'],['care_make','Ввод за 10 секунд','Имя и возраст — ссылка готова']]},
+
+  toolEye:'Только для консультантов Чхонан FR · 스영툴',toolTitle:'Консультанты Чхонан FR\nработают с одного телефона',
+  toolLead:'스영툴 — набор рабочих инструментов, созданный в Чхонан FR. Предложения, объяснение защиты, ответы о выплатах — 15 инструментов прямо в телефоне.',
+  use:[['care_make','Ввели имя — предложение готово','Введите имя и возраст клиента — ссылка на предложение готова.'],['sur_ru','Так это видит клиент','Клиент открывает ссылку из KakaoTalk и сам нажимает, чтобы разобраться в защите.'],['bosang','Сразу ответ на «Мне заплатят?»','Поиск по 290+ случаям помогает подготовить ответ. Выплата зависит от договора и проверки.']],
+  langEye:'4 языка',langTitle:'Одно и то же предложение\nна 4 языках',
+  langLead:'Одной кнопкой — предложение на корейском, китайском, вьетнамском и русском. Иностранный консультант ведёт земляков от начала до конца на родном языке.',
+  langPts:['Переведены предложения, материалы и тексты для KakaoTalk','Иностранный консультант сам консультирует земляков','Клиент без хорошего корейского понимает всё на родном языке'],
+from:'Это приглашение отправил(а) <b class="text-rose-brand">{n}</b>. Задавайте любые вопросы.',fromDef:'Чхонан FR',fromSuf:' (страховой консультант)',
+  sEye:'Обещание Чхонан FR',sTitle:'Вы начинаете не одни —\nвот как мы помогаем',stTitle:'Как начать',
+  steps:[['Запишитесь на консультацию','Просто нажмите кнопку внизу.'],['Приходите на презентацию','Узнайте о работе и решите, подходит ли она вам.'],['Обучение и экзамен','Готовьтесь по программе обучения.'],['Первые шаги с наставником','Вы начинаете не одни.']],
+  evTitle:'Ближайшая презентация',evDef:'Дату уточняйте',evDesc:'Страховая школа Чхонан FR · около 2 часов · бесплатно. Место и порядок участия сообщим на консультации.',
+  fTitle:'Частые вопросы',note:'※ Условия назначения, требования и программа обучения могут меняться по правилам компании. Доход зависит от личной активности.',
+  call:'Звонок',sms:'Записаться',noTel:'Свяжитесь с вашим консультантом',
+  smsBody:'Здравствуйте. Я получил(а) приглашение и хочу узнать о работе страхового консультанта.',
+  sup:{edu:['Подготовка к экзамену','Можно без опыта. Обучение шаг за шагом — от экзамена до продуктов.'],
+   mentor:['Наставник 1:1','Вы не работаете в одиночку. Наставник рядом до первой консультации.'],
+   tool:['Инструменты в телефоне','Материалы, описание защиты и предложения для клиента — прямо с телефона.'],
+   lang:['Материалы на 4 языках','Корейский, китайский, русский и вьетнамский — можно консультировать земляков.']}},
+ vi:{brand:'Cheonan FR',
+  sy:{stats:[['15','công cụ bán hàng'],['4','ngôn ngữ'],['1','điện thoại là đủ']],tags:['Đề xuất bảo hiểm','Phẫu thuật','Tra cứu bồi thường','Tin tiết kiệm','Người chăm bệnh','4 ngôn ngữ'],
+   planEye:'01 · Đề xuất bảo hiểm',planT:'Phân tích bảo hiểm đã tham gia,\nxem ngay trên một màn hình',planD:'Nhập bảo hiểm khách đang có, màn hình so sánh quyền lợi hiện tại và sau đề xuất. Tư vấn viên giải thích bằng chính màn hình này.',
+   tabs:['Tóm tắt','Thuyết trình'],pts:[['solar:document-add-bold','Chụp ảnh·PDF hợp đồng là tự sắp xếp'],['solar:chart-2-bold','So sánh tiền nhận khi bệnh: hiện tại và sau đề xuất'],['solar:link-round-bold','Gửi khách chỉ bằng một đường link']],
+   demoEye:'Thử ngay',demoT:'Làm tư vấn viên\nvà tạo đề xuất thử nhé',demoD:'Nhập tên rồi bấm nút, các bước diễn ra đúng như tư vấn viên thật.',namePh:'Tên khách (vd: Lan)',defName:'Lan',
+   prods:['Phẫu thuật','Đề xuất bảo hiểm'],go:'Tạo đề xuất',steps:['Nhập thông tin khách','Tạo link đề xuất','Gửi qua KakaoTalk'],toast:'Đã gửi cho {n}',tryS:'Tự bấm xem màn hình của khách',tryP:'Xem đề xuất cỡ lớn',
+   mini:[['bosang','Hỏi bồi thường, tra ngay','Hơn 290 trường hợp'],['care_make','Nhập xong trong 10 giây','Tên·tuổi là có link']]},
+
+  toolEye:'Dành riêng cho tư vấn viên Cheonan FR · 스영툴',toolTitle:'Tư vấn viên Cheonan FR\nlàm việc chỉ với một chiếc điện thoại',
+  toolLead:'스영툴 là bộ công cụ bán hàng do Cheonan FR tự làm. 15 công cụ — đề xuất, giải thích quyền lợi, trả lời câu hỏi bồi thường — dùng ngay trên điện thoại.',
+  use:[['care_make','Nhập tên là có ngay đề xuất','Nhập tên và tuổi khách, đường link đề xuất được tạo ngay.'],['sur_vi','Khách nhận được trên điện thoại thế này','Khách bấm link nhận qua KakaoTalk và tự bấm xem từng quyền lợi.'],['bosang','Trả lời ngay "Cái này có được bồi thường không?"','Tra cứu hơn 290 trường hợp để chuẩn bị giải thích. Việc chi trả thực tế tùy hợp đồng và kết quả thẩm định.']],
+  langEye:'Hỗ trợ 4 ngôn ngữ',langTitle:'Cùng một đề xuất,\ngửi bằng 4 ngôn ngữ',
+  langLead:'Một nút bấm là có đề xuất tiếng Hàn·Trung·Việt·Nga. Tư vấn viên người nước ngoài tư vấn trọn vẹn cho đồng hương bằng tiếng mẹ đẻ.',
+  langPts:['Đề xuất, tài liệu, tin nhắn KakaoTalk đều đã được dịch','Tư vấn viên nước ngoài trực tiếp tư vấn cho đồng hương','Khách chưa giỏi tiếng Hàn vẫn hiểu và quyết định bằng tiếng mẹ đẻ'],
+from:'Thông tin này do <b class="text-rose-brand">{n}</b> gửi. Có thắc mắc gì cứ hỏi thoải mái nhé.',fromDef:'Cheonan FR',fromSuf:' (tư vấn viên)',
+  sEye:'Cam kết của Cheonan FR',sTitle:'Bạn không bắt đầu một mình —\nchúng tôi hỗ trợ thế này',stTitle:'Bắt đầu như sau',
+  steps:[['Đăng ký tư vấn','Chỉ cần nhấn nút bên dưới.'],['Tham dự buổi giới thiệu','Tự nghe và xem công việc có hợp với mình không.'],['Đào tạo · thi chứng chỉ','Chuẩn bị theo chương trình đào tạo.'],['Bắt đầu cùng tiền bối','Bạn không bắt đầu một mình.']],
+  evTitle:'Buổi giới thiệu sắp tới',evDef:'Vui lòng hỏi lịch',evDesc:'Trường bảo hiểm Cheonan FR · khoảng 2 giờ · miễn phí. Địa điểm và cách tham dự sẽ được báo khi tư vấn.',
+  fTitle:'Câu hỏi thường gặp',note:'※ Điều kiện bổ nhiệm, chứng chỉ và chương trình đào tạo có thể thay đổi theo quy định công ty. Thu nhập tùy vào hoạt động của mỗi người.',
+  call:'Gọi',sms:'Đăng ký tư vấn',noTel:'Hãy hỏi tư vấn viên phụ trách',
+  smsBody:'Xin chào. Tôi đã xem thông tin và muốn được tư vấn về công việc tư vấn viên bảo hiểm.',
+  sup:{edu:['Hỗ trợ đến kỳ thi chứng chỉ','Chưa có kinh nghiệm cũng không sao. Học từng bước từ ôn thi đến sản phẩm.'],
+   mentor:['Tiền bối kèm 1:1','Bạn không làm một mình. Tiền bối đi cùng đến buổi tư vấn đầu tiên.'],
+   tool:['Công cụ ngay trên điện thoại','Tài liệu, giải thích quyền lợi, đề xuất cho khách — làm ngay trên điện thoại.'],
+   lang:['Tài liệu 4 ngôn ngữ','Có tài liệu tiếng Hàn·Trung·Nga·Việt để tư vấn cho đồng hương.']}}
+};
+var TY={
+ all:{img:'hero_all',tag:'천안 · 새로운 일 찾는 분께',h1:'경력이 없어도,<br>시간이 자유롭지 않아도<br><span class="text-rose-brand">다시 시작할 수 있어요</span>',
+  lead:'보험설계사, 막연하게만 느껴지셨나요? 교육부터 첫 상담까지 선배가 옆에서 함께합니다.',wt:'이런 분들이 함께하고 있어요',
+  w:[['hero_mom','아이 키우다 <b>다시 일하려는 분</b>'],['hero_njob','<b>제2의 커리어</b>를 준비하는 직장인'],['w_njob3','<b>새 직업</b>으로 바꾸고 싶은 분'],['hero_foreign_vi','한국에 사는 <b>외국인 분</b>']],
+  c:['edu','mentor','tool','morning','lang'],
+  f:[['경력이 전혀 없어도 되나요?','네. 대부분 다른 일을 하다 오신 분들이에요. 교육부터 차근차근 시작합니다.'],['지인에게 영업해야 하나요?','지인 영업만 하지 않아도 되도록 고객 관리 방법과 도구를 함께 알려 드려요.'],['설명회에 가면 꼭 해야 하나요?','아니요. 들어보고 나와 맞지 않으면 그걸로 괜찮습니다.']]},
+ mom:{img:'hero_mom',tag:'천안 · 다시 일을 시작하려는 분께',h1:'아이 키우느라 쉬었던 시간,<br><span class="text-rose-brand">이제 나를 위해</span><br>다시 시작해 보세요',
+  lead:'등원 후 시간, 하원 전 시간. 그 시간으로 시작하는 분들이 많아요.',wt:'이런 고민, 해 보셨죠?',
+  w:[['w_mom1','"오래 쉬어서 <b>다시 일할 수 있을까</b>?"'],['w_mom2','"아이 일정 때문에 <b>출퇴근 시간 맞추기</b>가 어려워요"'],['w_mom3','"경력이 끊겨서 <b>받아 주는 곳</b>이 없을 것 같아요"']],
+  c:['time','edu','mentor','tool'],
+  f:[['오래 쉬었는데 괜찮을까요?','네. 경력단절 후 다시 시작하신 분들이 많아요. 교육부터 차근차근 시작합니다.'],['아이가 아프면 어떡하죠?','고객 약속 위주로 일정을 잡기 때문에 조절할 수 있어요. 상담 때 실제 생활을 들어 보세요.'],['설명회에 가면 꼭 해야 하나요?','아니요. 들어보고 나와 맞지 않으면 그걸로 괜찮습니다.']]},
+ njob:{img:'hero_njob',tag:'천안 · 제2의 커리어를 준비하는 직장인께',h1:'회사 다음의 인생,<br><span class="text-rose-brand">나만의 커리어</span>를<br>지금 준비해 보세요',
+  lead:'지금 하는 일과 충분히 비교해 보고 결정해도 늦지 않아요. 먼저 편하게 상담받아 보세요.',wt:'이런 생각, 해 보셨죠?',
+  w:[['w_njob1','"나이 들어서도 <b>인정받는 전문가</b>로 일하고 싶어요"'],['w_njob2','"언젠가 회사를 나오면 <b>뭘 하지</b>?"'],['w_njob3','"내가 한 만큼 <b>성과로 돌아오는 일</b>을 하고 싶어요"']],
+  c:['time','tool','edu','mentor'],
+  f:[['회사를 바로 그만둬야 하나요?','아니요. 상담과 설명회로 충분히 알아본 뒤 결정하시면 돼요. 위촉 조건은 상담 때 안내해 드립니다.'],['자격증이 필요한가요?','네, 자격시험이 있어요. 시험 준비부터 교육으로 도와드립니다.'],['설명회에 가면 꼭 해야 하나요?','아니요. 들어보고 나와 맞지 않으면 그걸로 괜찮습니다.']]},
+ foreign:{
+  zh:{img:'hero_foreign_zh',tag:'天安 · 保险规划师招募',h1:'韩语加母语，<br><span class="text-rose-brand">两种语言就是竞争力</span>',
+   lead:'当同胞因为不懂保险而为难时，您就是他们最可靠的顾问。',wt:'您是否也这样想过？',
+   w:[['w_for1_zh','"想在韩国找一份<b>能长期做的工作</b>"'],['w_for2_zh','"身边的同胞因为<b>不懂保险</b>而吃亏"'],['w_for3_zh','"韩语不够完美，<b>也能做吗</b>？"']],
+   c:['lang','edu','mentor','tool'],
+   f:[['外国人也可以做吗？','只要符合居留资格和资格考试条件就可以。具体条件咨询时为您确认。'],['韩语考试会不会很难？','培训课程中会帮助您一起准备考试。'],['参加说明会就一定要做吗？','不是。听了之后觉得不适合也完全没关系。']]},
+  ru:{img:'hero_foreign_ru',tag:'Чхонан · работа страховым консультантом',h1:'Корейский и родной язык —<br><span class="text-rose-brand">ваше главное преимущество</span>',
+   lead:'Когда земляки не разбираются в страховании, вы становитесь их надёжным консультантом.',wt:'Знакомые мысли?',
+   w:[['w_for1_ru','"Хочу найти в Корее <b>работу надолго</b>"'],['w_for2_ru','"Земляки теряют деньги, потому что <b>не знают о страховке</b>"'],['w_for3_ru','"Мой корейский не идеален — <b>смогу ли я</b>?"']],
+   c:['lang','edu','mentor','tool'],
+   f:[['Могут ли иностранцы работать?','Да, если есть подходящий статус пребывания и сдан квалификационный экзамен. Подробности уточним на консультации.'],['Экзамен на корейском сложный?','Мы поможем подготовиться к экзамену в ходе обучения.'],['Если приду на презентацию, я обязан(а) начать?','Нет. Если поймёте, что не подходит, — это нормально.']]},
+  vi:{img:'hero_foreign_vi',tag:'Cheonan · tuyển tư vấn viên bảo hiểm',h1:'Tiếng Hàn và tiếng mẹ đẻ —<br><span class="text-rose-brand">chính là lợi thế của bạn</span>',
+   lead:'Khi đồng hương gặp khó vì không hiểu bảo hiểm, bạn sẽ là người tư vấn đáng tin cậy nhất.',wt:'Bạn đã từng nghĩ thế này?',
+   w:[['w_for1_vi','"Muốn tìm <b>công việc lâu dài</b> ở Hàn Quốc"'],['w_for2_vi','"Đồng hương bị thiệt vì <b>không hiểu bảo hiểm</b>"'],['w_for3_vi','"Tiếng Hàn chưa giỏi lắm, <b>có làm được không</b>?"']],
+   c:['lang','edu','mentor','tool'],
+   f:[['Người nước ngoài có làm được không?','Được, nếu có tư cách lưu trú phù hợp và đạt kỳ thi chứng chỉ. Điều kiện cụ thể sẽ được kiểm tra khi tư vấn.'],['Thi bằng tiếng Hàn có khó không?','Chương trình đào tạo sẽ cùng bạn ôn thi.'],['Dự buổi giới thiệu rồi có bắt buộc phải làm không?','Không. Nghe xong thấy không hợp cũng hoàn toàn không sao.']]}
+ }
+};
+var q=new URLSearchParams(location.search);
+var t=TY[q.get('t')]?q.get('t'):'all', L='ko', D=TY[t];
+if(t==='foreign'){L=['zh','ru','vi'].indexOf(q.get('l'))>=0?q.get('l'):'zh';D=TY.foreign[L];}
+var U=UI[L]; document.documentElement.lang=L;document.title={ko:'우리 회사를 소개해요 🙂',zh:'介绍一下我们公司 🙂',ru:'Расскажу о нашей компании 🙂',vi:'Giới thiệu công ty của chúng tôi 🙂'}[L];
+var name=(q.get('n')||'').slice(0,20), tel=(q.get('p')||'').replace(/[^0-9]/g,'').slice(0,11), ev=(q.get('e')||'').slice(0,40);
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function im(n,lazy){return '<img src="img/'+n+'.jpg" alt=""'+(lazy?' loading="lazy"':'')+' decoding="async">'}
+var $=function(id){return document.getElementById(id)};
+$('heroImg').src='img/'+D.img+'.jpg';
+$('brand').textContent=U.brand;$('tag').textContent=D.tag;$('h1').innerHTML=D.h1;$('lead').textContent=D.lead;$('wTitle').textContent=D.wt;
+$('from').innerHTML=U.from.replace('{n}',L==='ko'?(name?esc(name)+' 설계사</b>가<b>':'천안FR</b>에서<b>'):(name?esc(name)+esc(U.fromSuf):U.fromDef)).replace('<b></b>','');
+$('worry').innerHTML=D.w.map(function(x,i){return '<figure class="rv flex-none w-[72%] sm:w-[46%] rounded-3xl bg-white border border-stone-200/70 shadow-[0_10px_30px_-16px_rgba(120,90,60,.25)] overflow-hidden" style="--i:'+i+'"><div class="ph aspect-[4/3]">'+im(x[0],1)+'</div><figcaption class="p-4 text-[16px] leading-snug text-stone-700 [&_b]:text-rose-brand [&_b]:font-bold">'+x[1]+'</figcaption></figure>'}).join('');
+$('sEye').textContent=U.sEye;$('sTitle').innerHTML=esc(U.sTitle).replace('\n','<br>');
+$('cards').innerHTML=D.c.map(function(k,i){var s=U.sup[k],m=SUP[k],rev=i%2?' sm:[direction:rtl]':'';
+ return '<article class="rv grid sm:grid-cols-2 gap-5 items-center'+rev+'"><div class="ph aspect-[4/3] rounded-3xl [direction:ltr]">'+im(m[1],1)+'</div><div class="[direction:ltr]"><div class="w-11 h-11 rounded-2xl bg-rose-tint text-rose-brand flex items-center justify-center"><iconify-icon icon="'+m[0]+'" width="24"></iconify-icon></div><h3 class="mt-3 text-[21px] font-bold tracking-tight">'+s[0]+'</h3><p class="mt-1.5 text-[16px] text-stone-600 leading-relaxed">'+s[1]+'</p></div></article>'}).join('');
+var ph=function(n,c){return '<div class="relative mx-auto w-[260px] '+(c||'')+'"><div class="rounded-[34px] bg-stone-900 p-2 shadow-[0_24px_50px_-20px_rgba(60,30,20,.45)]"><div class="rounded-[26px] overflow-hidden bg-white aspect-[390/844]"><img src="shot/'+n+'.jpg" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover object-top"></div></div></div>'};
+$('toolEye').textContent=U.toolEye;$('toolTitle').innerHTML=esc(U.toolTitle).replace('\n','<br>');$('toolLead').textContent=U.toolLead;
+var Y=U.sy, nl=function(x){return esc(x).replace('\n','<br>')};
+$('syStats').innerHTML=Y.stats.map(function(x){return '<div class="rounded-2xl bg-white border border-rose-100 px-2 py-3.5 text-center shadow-sm"><b class="block text-[30px] leading-none font-extrabold text-rose-brand tracking-tight">'+x[0]+'</b><span class="block mt-1.5 text-[12.5px] leading-tight text-stone-600">'+x[1]+'</span></div>'}).join('');
+$('hubPhone').innerHTML=ph('hub');
+var POS=[['left-0 top-6','0s'],['right-0 top-16','.8s'],['left-1 top-[190px]','1.6s'],['right-1 top-[230px]','.4s'],['left-3 bottom-8','1.2s'],['right-3 bottom-14','2s']];
+$('floatTags').innerHTML=Y.tags.map(function(t,i){return '<span class="fl rounded-full bg-white/95 backdrop-blur border border-stone-200 shadow-[0_8px_20px_-10px_rgba(0,0,0,.3)] px-3 py-1.5 text-[13px] font-bold text-stone-800 flex items-center gap-1" style="animation-delay:'+POS[i][1]+'"><i class="w-1.5 h-1.5 rounded-full bg-rose-brand"></i>'+t+'</span>'}).join('');
+$('planEye').textContent=Y.planEye;$('planT').innerHTML=nl(Y.planT);$('planD').textContent=Y.planD;
+$('planTabs').innerHTML=Y.tabs.slice().reverse().map(function(t,i){return '<button data-i="'+i+'" class="px-4 py-2 rounded-full text-[14px] font-bold '+(i?'text-stone-500':'bg-white shadow-sm text-stone-900')+'">'+t+'</button>'}).join('');
+$('planTabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.className='px-4 py-2 rounded-full text-[14px] font-bold text-stone-500'});b.className='px-4 py-2 rounded-full text-[14px] font-bold bg-white shadow-sm text-stone-900';var im=$('planImg');im.style.opacity=0;setTimeout(function(){im.src='shot/'+(b.dataset.i==='1'?'plan_sum':'plan_pt')+'.jpg';im.style.opacity=1},200)};
+$('planPts').innerHTML=Y.pts.map(function(x,i){return '<li class="flex gap-3 items-center"><span class="w-9 h-9 flex-none rounded-full bg-rose-tint text-rose-brand flex items-center justify-center"><iconify-icon icon="'+x[0]+'" width="20"></iconify-icon></span><span class="text-[15.5px] text-stone-700">'+x[1]+'</span></li>'}).join('');
+$('demoEye').textContent=Y.demoEye;$('demoT').innerHTML=nl(Y.demoT);$('demoD').textContent=Y.demoD;$('demoName').placeholder=Y.namePh;$('demoGoT').textContent=Y.go;$('demoLangT').textContent={ko:'다른 언어로 보기',zh:'用其他语言查看',ru:'Другие языки',vi:'Xem bằng ngôn ngữ khác'}[L];$('demoTryT').textContent=Y.tryS;
+var PROD=0;$('demoProds').innerHTML=Y.prods.map(function(t,i){return '<button data-i="'+i+'" class="rounded-xl py-3 text-[15px] font-bold border '+(i?'border-white/15 text-white/70':'border-rose-300 bg-rose-brand/20 text-white')+'">'+t+'</button>'}).join('');
+$('demoProds').onclick=function(e){var b=e.target.closest('button');if(!b)return;PROD=+b.dataset.i;[].forEach.call(this.children,function(x,i){x.className='rounded-xl py-3 text-[15px] font-bold border '+(i===PROD?'border-rose-300 bg-rose-brand/20 text-white':'border-white/15 text-white/70')})};
+$('demoSteps').innerHTML=Y.steps.map(function(t,i){return '<li data-s="'+i+'" class="flex items-center gap-3 text-[15px] text-white/40 transition-colors"><span class="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-[13px] font-bold">'+(i+1)+'</span>'+t+'</li>'}).join('');
+$('demoGo').onclick=function(){var n=$('demoName').value.trim()||Y.defName,lis=$('demoSteps').children;$('demoOut').classList.add('hidden');
+ [].forEach.call(lis,function(li){li.className='flex items-center gap-3 text-[15px] text-white/40';li.firstChild.innerHTML=(+li.dataset.s+1);li.firstChild.className='w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-[13px] font-bold'});
+ [].forEach.call(lis,function(li,i){setTimeout(function(){li.className='flex items-center gap-3 text-[15px] text-white font-semibold';li.firstChild.className='w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center';li.firstChild.innerHTML='<iconify-icon icon="solar:check-read-linear" width="16"></iconify-icon>'},500+i*650)});
+ setTimeout(function(){var shot=PROD?'plan_pt':'sur_'+L;$('demoPhone').innerHTML=ph(shot);$('demoToast').textContent=Y.toast.replace('{n}',n);
+  var a=$('demoTry');var mk=function(l){return PROD?{ko:'https://cksejin-alt.github.io/plan-tool/?s=aYD3dRw#IejIsjel',zh:'https://cksejin-alt.github.io/plan-tool/zh/?s=gPJzWUY#vtdekkiq',ru:'https://cksejin-alt.github.io/plan-tool/ru/?s=LRdJAtt#D7uUjlvG',vi:'https://cksejin-alt.github.io/plan-tool/vi/?s=dsxJeyf#Fi4Wh5js'}[l]:'../surgery-proposal/'+(l==='ko'?'':l+'/')+'?stay=1'};a.href=mk(L);$('demoTryT').textContent=Y.tryS;$('demoLangs').innerHTML=[['ko','한국어'],['zh','中文'],['ru','Русский'],['vi','Tiếng Việt']].map(function(x){return '<a target="_blank" rel="noopener" href="'+mk(x[0])+'" class="rounded-xl border border-white/20 py-2.5 text-center text-[14px] font-bold '+(x[0]===L?'bg-white/15 text-white':'text-white/75')+'">'+x[1]+'</a>'}).join('')
+  var o=$('demoOut');o.classList.remove('hidden');o.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'});},500+3*650+150)};
+$('mini').innerHTML=Y.mini.map(function(m){return '<figure class="rv">'+ph(m[0],'!w-full max-w-[200px]')+'<figcaption class="mt-3 text-center"><b class="block text-[15px] leading-snug">'+m[1]+'</b><span class="text-[13px] text-stone-500">'+m[2]+'</span></figcaption></figure>'}).join('');
+$('langEye').textContent=U.langEye;document.querySelector('#swipe span').textContent={ko:'옆으로 밀어서 4개 언어 화면 보기 →',zh:'向左滑动查看4种语言 →',ru:'Листайте, чтобы увидеть 4 языка →',vi:'Vuốt ngang để xem 4 ngôn ngữ →'}[L];$('langTitle').innerHTML=esc(U.langTitle).replace('\n','<br>');$('langLead').textContent=U.langLead;
+var LN=[['sur_ko','한국어'],['sur_zh','中文'],['sur_vi','Tiếng Việt'],['sur_ru','Русский']];
+if(L!=='ko'){var me=LN.filter(function(x){return x[0]==='sur_'+L});LN=me.concat(LN.filter(function(x){return x[0]!=='sur_'+L}));}
+$('langs').innerHTML=LN.map(function(x,i){return '<figure class="rv flex-none" style="--i:'+i+'">'+ph(x[0],'!w-[230px]')+'<figcaption class="mt-3 text-center"><span class="inline-block rounded-full px-3 py-1 text-[14px] font-bold '+(i===0&&L!=='ko'?'bg-rose-brand text-white':'bg-white border border-stone-200 text-stone-700')+'">'+x[1]+'</span></figcaption></figure>'}).join('');
+$('langPts').innerHTML=U.langPts.map(function(x){return '<li class="rv flex gap-2.5 items-start text-[16px] text-stone-700"><iconify-icon icon="solar:check-circle-bold" class="text-rose-brand mt-0.5 flex-none" width="22"></iconify-icon><span>'+x+'</span></li>'}).join('');
+if(t==='foreign'){var ls=$('langs').closest('section'),ws=$('worry').closest('section');ws.parentNode.insertBefore(ls,ws.nextSibling);}
+$('stTitle').textContent=U.stTitle;
+$('steps').innerHTML=U.steps.map(function(s,i){return '<li class="rv relative flex gap-4 items-start" style="--i:'+i+'"><div class="relative z-10 w-14 h-14 flex-none rounded-full bg-rose-brand text-white flex items-center justify-center ring-8 ring-white"><iconify-icon icon="'+STEP_ICON[i]+'" width="26"></iconify-icon></div><div class="flex-1 rounded-3xl bg-stone-50 border border-stone-200/70 overflow-hidden"><div class="ph aspect-[16/9]">'+im(STEP_IMG[i],1)+'</div><div class="p-4"><p class="text-[13px] font-bold text-rose-brand">STEP '+(i+1)+'</p><b class="block text-[18px] mt-0.5">'+s[0]+'</b><span class="text-[15px] text-stone-600">'+s[1]+'</span></div></div></li>'}).join('');
+$('evTitle').textContent=U.evTitle;$('ed').textContent=ev||U.evDef;$('evDesc').textContent=U.evDesc;
+$('fTitle').textContent=U.fTitle;
+$('faq').innerHTML=D.f.map(function(x){return '<details class="rv group rounded-2xl bg-white border border-stone-200/70 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-[17px]"><span><span class="text-rose-brand">Q.</span> '+x[0]+'</span><iconify-icon class="chev text-stone-400 transition-transform" icon="solar:alt-arrow-down-linear" width="20"></iconify-icon></summary><p class="mt-2 text-[16px] text-stone-600 leading-relaxed">'+x[1]+'</p></details>'}).join('');
+$('note').textContent=U.note;$('callT').textContent=U.call;$('smsT').textContent=U.sms;
+if(tel){$('call').href='tel:'+tel;$('sms').href='sms:'+tel+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(U.smsBody);}
+else{$('call').style.display='none';$('smsT').textContent=U.noTel;$('sms').removeAttribute('href');}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script>
+<script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="16" data-role="cust" defer></script>
+</body>
+</html>

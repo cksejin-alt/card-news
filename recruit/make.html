@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>동료 초대장 만들기</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Pretendard','system-ui','sans-serif']},colors:{brand:'#C8102E',tint:'#FDF0F1'}}}}</script>
+<style>
+body{word-break:keep-all;background:radial-gradient(1200px 600px at 0% 0%,#FDEDEE 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#FFF6EE 0%,transparent 55%),#FBF8F6}
+.seg button{transition:all .25s}
+.seg button.on{background:#fff;color:#C8102E;box-shadow:0 4px 14px -6px rgba(120,40,40,.35)}
+.pick{transition:all .2s}.pick.on{border-color:#C8102E;background:#FDF0F1;color:#C8102E}
+.fld{width:100%;border-radius:14px;border:1.5px solid #F0E3E3;background:#FFFBFB;padding:13px 16px;font-size:16px;outline:none;transition:border-color .2s}
+.fld:focus{border-color:#C8102E;background:#fff}
+.phone{width:320px;height:660px}
+.phone iframe{width:375px;height:812px;transform:scale(.8533);transform-origin:0 0;border:0}
+@media (max-width:1023px){.phone{width:290px;height:598px}.phone iframe{transform:scale(.7733)}}
+.btn{transition:transform .35s cubic-bezier(.16,1,.3,1)}.btn:active{transform:scale(.98)}
+</style>
+</head>
+<body data-sy-nav="off" class="font-sans text-stone-900 antialiased pb-24">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8">
+  <div class="flex items-center justify-between"><span class="inline-flex items-center gap-1.5 rounded-full bg-tint border border-rose-200 px-3 py-1 text-[13px] font-bold text-brand"><iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>컨설턴트 전용</span><a href="../" class="inline-flex items-center gap-1 rounded-full bg-white border border-stone-200 px-3.5 py-1.5 text-[13px] font-bold text-stone-700 shadow-sm"><iconify-icon icon="solar:home-2-linear"></iconify-icon>스영툴 처음으로</a></div>
+  <h1 class="mt-3 text-[30px] sm:text-4xl font-bold tracking-tight">동료 초대장 만들기</h1>
+  <p class="mt-2 text-[15px] text-stone-600">받는 분 상황에 맞는 초대 링크가 바로 만들어져요. 옆 화면에서 받는 분이 보실 모습을 미리 확인하세요.</p>
+
+  <div class="mt-7 grid lg:grid-cols-[minmax(0,1fr)_360px] gap-8 items-start">
+    <div class="rounded-[28px] bg-white border border-rose-100 shadow-[0_20px_60px_-30px_rgba(150,40,40,.35)] p-5 sm:p-7">
+      <p class="flex items-center gap-2 text-[14px] font-bold text-stone-700"><iconify-icon icon="solar:user-id-linear" class="text-brand" width="18"></iconify-icon>누가, 누구에게</p>
+      <div class="mt-3 grid sm:grid-cols-2 gap-3">
+        <label class="block"><span class="text-[13.5px] font-semibold text-stone-600">컨설턴트 이름</span><input id="n" class="fld mt-1.5" placeholder="예) 홍길동" maxlength="20"></label>
+        <label class="block"><span class="text-[13.5px] font-semibold text-stone-600">내 휴대폰 번호</span><input id="p" class="fld mt-1.5" inputmode="numeric" placeholder="010-0000-0000" maxlength="13"></label>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between"><p class="text-[13.5px] font-semibold text-stone-600">받는 분 언어</p><span class="text-[12.5px] text-stone-500">안내 페이지·카톡 문장이 이 언어로 나가요</span></div>
+      <div id="langs" class="seg mt-2 grid grid-cols-4 rounded-2xl bg-stone-100 p-1.5">
+        <button data-l="ko" class="on rounded-xl py-2.5 text-[14.5px] font-bold text-stone-500">한국어</button>
+        <button data-l="zh" class="rounded-xl py-2.5 text-[14.5px] font-bold text-stone-500">中文</button>
+        <button data-l="ru" class="rounded-xl py-2.5 text-[14.5px] font-bold text-stone-500">Русский</button>
+        <button data-l="vi" class="rounded-xl py-2.5 text-[14.5px] font-bold text-stone-500">Tiếng Việt</button>
+      </div>
+
+      <p class="mt-5 text-[13.5px] font-semibold text-stone-600">받는 분 상황</p>
+      <div id="types" class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button data-t="mom" class="pick rounded-2xl border-[1.5px] border-stone-200 py-3.5 px-2 text-[14.5px] font-bold flex flex-col items-center gap-1"><iconify-icon icon="solar:home-smile-bold-duotone" width="26"></iconify-icon>주부 · 경력단절</button>
+        <button data-t="njob" class="pick rounded-2xl border-[1.5px] border-stone-200 py-3.5 px-2 text-[14.5px] font-bold flex flex-col items-center gap-1"><iconify-icon icon="solar:case-round-bold-duotone" width="26"></iconify-icon>제2의 커리어</button>
+        <button data-t="foreign" class="pick rounded-2xl border-[1.5px] border-stone-200 py-3.5 px-2 text-[14.5px] font-bold flex flex-col items-center gap-1"><iconify-icon icon="solar:globus-bold-duotone" width="26"></iconify-icon>외국인</button>
+        <button data-t="all" class="pick on rounded-2xl border-[1.5px] border-stone-200 py-3.5 px-2 text-[14.5px] font-bold flex flex-col items-center gap-1"><iconify-icon icon="solar:hand-shake-bold-duotone" width="26"></iconify-icon>모두 · 누구나</button>
+      </div>
+      <p id="hint" class="mt-2 text-[12.5px] text-stone-500"></p>
+
+      <label class="block mt-5"><span class="text-[13.5px] font-semibold text-stone-600">다음 설명회 일정 <span class="text-stone-400 font-normal">· 선택</span></span><input id="e" class="fld mt-1.5" placeholder="예) 1월 13일(화) 오전 10시" maxlength="40"></label>
+
+      <hr class="my-6 border-stone-100">
+      <div class="flex items-center gap-2 rounded-2xl border border-stone-200 bg-stone-50 pl-4 pr-1.5 py-1.5">
+        <span id="url" class="flex-1 truncate text-[13.5px] text-stone-500"></span>
+        <button id="copy" class="btn flex-none rounded-xl bg-stone-900 text-white text-[13.5px] font-bold px-4 py-2.5">링크 복사</button>
+      </div>
+      <button id="kakao" class="btn mt-3 w-full min-h-[56px] rounded-2xl bg-[#FEE500] text-[#191919] font-bold text-[17px] flex items-center justify-center gap-2"><iconify-icon icon="solar:chat-round-dots-bold" width="22"></iconify-icon>카톡으로 보내기</button>
+      <a id="open" target="_blank" rel="noopener" class="btn mt-2.5 w-full min-h-[52px] rounded-2xl border-[1.5px] border-brand text-brand font-bold text-[16px] flex items-center justify-center gap-2"><iconify-icon icon="solar:eye-linear" width="20"></iconify-icon>받는 분 화면 크게 미리 보기</a>
+      <p id="msg" class="mt-3 text-center text-[13.5px] font-semibold min-h-[20px]"></p>
+    </div>
+
+    <div class="lg:sticky lg:top-6 flex flex-col items-center">
+      <p class="lg:hidden mb-3 text-[14px] font-bold text-stone-700 flex items-center gap-1.5"><iconify-icon icon="solar:smartphone-2-linear" class="text-brand"></iconify-icon>받는 분이 보실 화면</p>
+      <div class="rounded-[44px] bg-stone-900 p-2.5 shadow-[0_30px_60px_-25px_rgba(40,10,10,.5)]">
+        <div class="relative phone rounded-[36px] overflow-hidden bg-white">
+          <div class="absolute top-2 left-1/2 -translate-x-1/2 z-10 w-[86px] h-[24px] rounded-full bg-stone-900"></div>
+          <iframe id="pv" title="미리보기"></iframe>
+        </div>
+      </div>
+      <p class="mt-3 text-[13px] text-stone-500 text-center">받는 분 휴대폰에서 이렇게 보여요<br>화면 안에서 내려 볼 수 있어요</p>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(id){return document.getElementById(id)}, T='all', LG='ko', timer;
+var KMSG={ko:'제가 좋아하는 우리 회사, 구경해 주세요 🙂',zh:'这是我喜欢的公司，来看看吧 🙂',ru:'Это компания, которую я люблю, — загляните 🙂',vi:'Đây là công ty tôi yêu thích, ghé xem nhé 🙂'};
+function mark(){document.querySelectorAll('#types button').forEach(function(b){b.classList.toggle('on',b.dataset.t===T)});
+  document.querySelectorAll('#langs button').forEach(function(b){b.classList.toggle('on',b.dataset.l===LG)});
+  $('hint').textContent=LG!=='ko'?'외국어로 보내면 외국인용 내용(같은 나라 고객 상담·4개 언어 지원 강조)으로 나가요.':(T==='foreign'?'외국인은 받는 분 언어를 中文·Русский·Tiếng Việt 중에서 골라 주세요.':'');}
+document.querySelectorAll('#types button').forEach(function(b){b.onclick=function(){T=b.dataset.t;if(T==='foreign'&&LG==='ko')LG='zh';if(T!=='foreign')LG='ko';mark();update()}});
+document.querySelectorAll('#langs button').forEach(function(b){b.onclick=function(){LG=b.dataset.l;if(LG!=='ko')T='foreign';else if(T==='foreign')T='all';mark();update()}});
+try{['n','p','e'].forEach(function(k){$(k).value=localStorage.getItem('rc_'+k)||''})}catch(_){}
+function digits(){return $('p').value.replace(/[^0-9]/g,'')}
+function link(preview){
+  var u=new URL('./',location.href);u.searchParams.set('t',T);if(T==='foreign')u.searchParams.set('l',LG);
+  var n=$('n').value.trim(),p=digits(),e=$('e').value.trim();
+  if(n)u.searchParams.set('n',n);if(p)u.searchParams.set('p',p);if(e)u.searchParams.set('e',e);
+  if(preview)u.searchParams.set('stay','1');
+  return u.toString();
+}
+function ready(){return $('n').value.trim()&&digits().length>=10}
+function update(){
+  clearTimeout(timer);timer=setTimeout(function(){$('pv').src=link(true)},250);
+  $('open').href=link(true);
+  $('url').textContent=ready()?link(false):'이름과 번호를 넣으면 링크가 만들어져요';
+  try{localStorage.setItem('rc_n',$('n').value.trim());localStorage.setItem('rc_p',digits());localStorage.setItem('rc_e',$('e').value.trim())}catch(_){}
+}
+['n','p','e'].forEach(function(k){$(k).addEventListener('input',update)});
+function say(t,good){$('msg').className='mt-3 text-center text-[13.5px] font-semibold min-h-[20px] '+(good?'text-emerald-600':'text-brand');$('msg').textContent=t}
+function need(){if(ready())return true;say('컨설턴트 이름과 휴대폰 번호를 넣어 주세요',false);return false}
+$('copy').onclick=function(){if(!need())return;var url=link(false);(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){say('링크를 복사했어요. 카톡에 붙여넣기 하세요',true)},function(){say(url,true)})};
+$('kakao').onclick=function(){if(!need())return;var msg=KMSG[LG]+'\n'+link(false);
+  if(navigator.share){navigator.share({text:msg}).catch(function(){})}else{(navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(function(){say('문구를 복사했어요. 카톡에 붙여넣기 하세요',true)},function(){say(msg,true)})}};
+mark();update();
+</script>
+<script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="16" data-role="fc" defer></script>
+</body>
+</html>
