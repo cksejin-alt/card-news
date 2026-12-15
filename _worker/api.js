@@ -1,5 +1,6 @@
 /* 가입·로그인·관리자 승인 API (모두 JSON) */
 import { newPinRecord, hashPin, sameText, makeSessionCookie, clearSessionCookie, sessionId, isAdminId } from './auth.js';
+import { handleAsk } from './ask.js';
 
 const MAX_FAILS = 5;
 const LOCK_MINUTES = 10;
@@ -178,6 +179,12 @@ export async function handleApi(request, env, path) {
   if (path === '/api/signup') return signup(request, env);
   if (path === '/api/login') return login(request, env);
   if (path === '/api/admin/action') return adminAction(request, env);
+  // 보상 지식 'AI에게 질문하기': 지금도 승인된 회원만
+  if (path === '/api/ask') {
+    const me = await activeUser(request, env, true);
+    if (!me) return fail('로그인이 필요해요.', 401);
+    return handleAsk(request, env, me);
+  }
   return fail('없는 주소예요.', 404);
 }
 

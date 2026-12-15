@@ -312,6 +312,14 @@
   });
   window.addEventListener('popstate', function () { if ($('detail').classList.contains('open')) closeDetail(); });
 
+  // 'AI에게 질문하기'(ask.js)가 쓰는 길목: 전체 카드 · 카드 열기
+  window.BOSANG_ALL = DATA;
+  window.bosangSelect = function (id) {
+    state.cat = 'all'; state.q = ''; $('q').value = ''; $('searchBox').classList.remove('has');
+    renderCats(); select(id);
+    var d = $('detail'); if (d && d.scrollIntoView && !mobile.matches) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   $('note').textContent = '지금 ' + DATA.length + '개 · ' + (window.BOSANG_UPDATED || '') + ' 기준 · 계속 채워 가는 중이에요';
   renderCats();
   if (!mobile.matches && DATA.length) state.id = DATA[0].id;
@@ -321,6 +329,7 @@
 <script src="riders.js"></script>
 <script src="lex.js"></script>
 <script src="tabs.js"></script>
+<script src="ask.js"></script>
 <script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="13" data-role="fc" defer></script>
 </body>
 </html>

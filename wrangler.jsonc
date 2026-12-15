@@ -21,6 +21,8 @@
     "bindings": [{ "name": "ROOMS", "class_name": "TeamRoom" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TeamRoom"] }],
+  // 보상 지식 'AI에게 질문하기' (_worker/ask.js) — Cloudflare Workers AI 무료 한도
+  "ai": { "binding": "AI" },
   "vars": {
     // 관리자(가입 승인하는 사람) 사번. 여러 명이면 쉼표로
     "ADMIN_IDS": "524000085"

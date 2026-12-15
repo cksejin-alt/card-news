@@ -26,3 +26,7 @@ CREATE TABLE IF NOT EXISTS visits (
 );
 CREATE INDEX IF NOT EXISTS visits_ts ON visits(ts);
 CREATE INDEX IF NOT EXISTS visits_user ON visits(user_id, ts);
+
+-- 보상 지식 AI 질문 기록 (하루 한도·질문 모아 보기)
+CREATE TABLE IF NOT EXISTS asks (ts INTEGER NOT NULL, user_id TEXT NOT NULL, q TEXT NOT NULL, ok INTEGER NOT NULL DEFAULT 1);
+CREATE INDEX IF NOT EXISTS asks_user_ts ON asks (user_id, ts);
