@@ -2,7 +2,9 @@
  * - 화면(bosang/ask.js)이 질문과 가까운 보상 카드 몇 장을 골라 함께 보냄
  * - AI는 그 카드 내용 안에서만 답함. 카드에 없는 숫자·종 분류·기간은 지어내지 않고 "자료에 없음"이라고 말함
  * - 로그인한 설계사만, 한 사람 하루 DAILY_LIMIT 번까지 (asks 표에 기록) */
-const MODELS = ['@cf/google/gemma-3-12b-it', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
+// gpt-oss-120b: 2026-12-15 시험에서 예시 4문항 모두 맞게 답함(모르는 건 '자료에 없음').
+// llama-3.3-70b 는 다른 카드 규칙을 끌어와 틀린 답을 해서 뺌(틀린 답보다 '못 답함'이 나음). gemma 는 이 계정에서 막힘.
+const MODELS = ['@cf/openai/gpt-oss-120b'];
 const DAILY_LIMIT = 40;
 const MAX_Q = 300;
 const MAX_CARD = 1400;
@@ -14,7 +16,8 @@ const SYSTEM = `당신은 메리츠화재 설계사를 돕는 '보상 지식' �
 2. 질문의 일부라도 자료에 없으면, 그 부분은 "스영툴 자료에는 없어요. 해당 상품 약관(수술분류표)이나 보상팀 확인이 필요해요."라고 분명히 말합니다.
 3. 답 형식: 첫 줄에 결론을 한두 문장으로. 그다음 '근거' 줄에 사용한 자료 번호를 [1] [3]처럼 적고, 필요하면 '주의'를 한두 줄 덧붙입니다.
 4. 쉬운 한국어 존댓말로, 전체 8줄 이내로 짧게 씁니다. 마크다운 표나 머리글(#)은 쓰지 않습니다.
-5. 지급 여부는 보험사 심사로 최종 결정된다는 점을 잊지 않습니다.`;
+5. 지급 여부는 보험사 심사로 최종 결정된다는 점을 잊지 않습니다.
+6. 어떤 자료 카드의 규칙은 그 카드가 다루는 상황(병명·수술명·사고)에만 씁니다. 다른 상황의 규칙(예: '상처 봉합'의 수술비 기준)을 질문 속 다른 병·수술에 옮겨 적용해 결론을 내리지 않습니다.`;
 
 const KST = 9 * 3600000;
 const todayStart = () => Math.floor((Date.now() + KST) / 86400000) * 86400000 - KST;
@@ -28,8 +31,10 @@ async function runModel(env, messages) {
   let lastErr = null;
   for (const model of MODELS) {
     try {
-      const r = await env.AI.run(model, { messages, max_tokens: 700, temperature: 0.2 });
-      const text = String((r && (r.response || (r.result && r.result.response))) || '').trim();
+      // 생각하는 몫까지 포함해 넉넉히 (gpt-oss 는 답 전에 생각 글자를 씀)
+      const r = await env.AI.run(model, { messages, max_tokens: 2000, temperature: 0.1 });
+      const c = r && r.choices && r.choices[0] && r.choices[0].message;
+      const text = String((r && (r.response || (r.result && r.result.response))) || (c && c.content) || '').trim();
       if (text) return text;
     } catch (e) { lastErr = e; }
   }
