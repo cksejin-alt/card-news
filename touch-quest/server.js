@@ -480,9 +480,13 @@ function createServer(store, deps) {
     if (typeof deps.verifyTicket !== 'function' || !deps.verifyTicket(payload, String(req.sig || ''))) fail(SSO_MSG);
     var exp = Number(parts[4]), now = deps.now().getTime();
     if (!(exp > now && exp <= now + TICKET_MAX_MS)) fail(SSO_MSG);
-    var code = up(parts[1]), m = findMember(code);
+    var code = up(parts[1]), m = findMember(code), hq = TQ.normalizeHq(parts[3]) || '기타';
+    // 예전에 제각각으로 들어온 본부명도 들어올 때 4개 본부로 맞춤
+    if (m && m.hq !== hq && TQ.HQ_LIST.indexOf(hq) >= 0 && TQ.HQ_LIST.indexOf(m.hq) < 0) {
+      store.update('Members', byCode(code), { hq: hq });
+      m.hq = hq;
+    }
     if (!m) {
-      var hq = TQ.HQ_LIST.indexOf(parts[3]) >= 0 ? parts[3] : (String(parts[3]).trim() || '기타');
       m = { code: code, name: String(parts[2]).trim() || code, hq: hq, role: 'member', level: 1, pinHash: '', salt: '',
         failCount: 0, lockUntil: '', lastLevelUpWeek: '', createdAt: nowIso() };
       store.insert('Members', m);

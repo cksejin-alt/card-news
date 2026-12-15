@@ -8,6 +8,17 @@ var TQ = (function () {
   var DAYS_TO_LEVEL_UP = 5;
   var GIFT_LEVELS = [10, 20, 30, 40, 50];
   var HQ_LIST = ['천안본부', '천안다솔본부', '천안탑본부', '천안가람본부'];
+  // 스영툴 가입 때 적은 본부명(예: '천안 가람본부', '천안다솔2지점', '천안본부4지점')을 4개 본부로 맞춤
+  // (사용자 "천안본부, 천안다솔본부, 천안탑본부, 천안가람본부 4개 입니다. 4개로 모이게") — 천안이 없는 이름은 그대로
+  function normalizeHq(name) {
+    var s = String(name || '').replace(/\s+/g, '');
+    if (HQ_LIST.indexOf(s) >= 0) return s;
+    if (s.indexOf('다솔') >= 0) return '천안다솔본부';
+    if (s.indexOf('탑') >= 0) return '천안탑본부';
+    if (s.indexOf('가람') >= 0) return '천안가람본부';
+    if (s.indexOf('천안') >= 0) return '천안본부';
+    return String(name || '').trim();
+  }
   // 고객 터치 = 이 세 도구에서 고객에게 실제로 보낸 것 (2026-12-10 사용자 결정, 전화·카톡·방문 버튼은 없앰)
   var TOUCH_TYPES = ['우체통', '돈되는정보', '운세'];
   // 보장 제안서: 결과 링크를 고객에게 보내면 '오늘 할 일' 1건 (터치 개수와는 따로)
@@ -102,7 +113,7 @@ var TQ = (function () {
 
   return {
     MAX_LEVEL: MAX_LEVEL, DAYS_TO_LEVEL_UP: DAYS_TO_LEVEL_UP, GIFT_LEVELS: GIFT_LEVELS,
-    HQ_LIST: HQ_LIST, TOUCH_TYPES: TOUCH_TYPES, PLAN_TYPE: PLAN_TYPE, PLAN_GOAL: PLAN_GOAL,
+    HQ_LIST: HQ_LIST, normalizeHq: normalizeHq, TOUCH_TYPES: TOUCH_TYPES, PLAN_TYPE: PLAN_TYPE, PLAN_GOAL: PLAN_GOAL,
     goalFor: goalFor, dealsNeededFor: dealsNeededFor, todayKST: todayKST, addDays: addDays,
     weekStartOf: weekStartOf, weekDates: weekDates, canLevelUp: canLevelUp,
     levelAfterIdleCheck: levelAfterIdleCheck, isGiftLevel: isGiftLevel, tierOf: tierOf,
