@@ -6157,3 +6157,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-15,23,화,action,9,cust,ko,share,kakao-ask,1,sy9/cust/ko/share/kakao-ask,스영툴 9 이달의 전략 제안 · 고객 · share · kakao-ask
 2026-12-15,23,화,hub_click,0,fc,,card,16 ,1,sytool-click-16,스영툴 · 카드 클릭: 동료 초대장
 2026-12-15,23,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-16,1,수,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-16,1,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-16,1,수,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-16,1,수,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-16,1,수,hub_click,0,fc,,card,12 ,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
+2026-12-16,1,수,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
