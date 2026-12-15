@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 동네 시민안전보험</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="우리 동네 시민안전보험 — 내가 사는 곳 보장 확인">
+<meta property="og:description" content="지자체가 대신 가입해 둔 보험이에요. 주민등록만 돼 있으면 자동 보장, 청구 방법까지 한눈에.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cksejin-alt.github.io/card-news/safety-ins/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--red:#C8102E;--ink:#191F28;--sub:#4E5968;--mute:#8B95A1;--line:#E5E8EB;--bg:#F2F4F6;--card:#fff;--new:#0A7CFF;--up:#E8590C;--down:#6B7684}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:#fff;padding:20px 16px 14px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{display:inline-block;background:#FDECEE;color:var(--red);font-weight:700;font-size:13px;padding:5px 11px;border-radius:99px}
+h1{font-size:26px;margin:10px 0 4px;letter-spacing:-.5px}
+.lead{color:var(--sub);margin:0;font-size:15px;line-height:1.55}
+.years{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.years button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font:700 15px Pretendard,sans-serif;color:var(--sub);cursor:pointer}
+.years button.on{background:var(--red);border-color:var(--red);color:#fff}
+main{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:16px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+svg{width:100%;height:auto;display:block}
+.rg{stroke:#fff;stroke-width:1.4;cursor:pointer;transition:fill .15s}
+.rg:hover{filter:brightness(.93)}
+.rg.sel{stroke:var(--ink);stroke-width:3}
+.lb{font-family:Pretendard,sans-serif;font-weight:800;fill:#191F28;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.sidos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sidos button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;font:600 13px Pretendard,sans-serif;color:var(--sub);cursor:pointer}
+.sidos button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+svg .lb.sd{font-size:26px}
+.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:16px Pretendard,sans-serif;margin-top:12px}
+.empty{color:var(--mute);text-align:center;padding:50px 10px;line-height:1.7}
+.rname{font-size:24px;font-weight:800;margin:0}
+.rmeta{color:var(--sub);font-size:14px;margin:4px 0 14px}
+.blk{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.blk h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--bg);color:var(--sub)}
+.tag.sido{background:#FDECEE;color:var(--red)}
+.info{font-size:13px;color:var(--sub);margin-bottom:8px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 2px;border-top:1px solid var(--bg);vertical-align:top}
+td.amt{text-align:right;font-weight:800;white-space:nowrap}
+.chg{font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:5px;color:#fff;vertical-align:1px}
+.chg.new{background:var(--new)}.chg.up{background:var(--up)}.chg.down{background:var(--down)}
+.gone{font-size:13px;color:var(--mute);margin-top:6px}
+.none{color:var(--mute);font-size:14px;padding:6px 0}
+.src{font-size:12px;color:var(--mute);margin-top:8px;word-break:break-all}
+.src a{color:var(--mute)}
+.claim{background:#FFF7F8;border:1px solid #F8D7DC;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px}
+.claim .ct{font-weight:800;color:var(--red);margin-bottom:6px}
+.claim .row{display:flex;gap:10px;padding:7px 0;border-top:1px solid #F8E3E6}
+.claim .k{flex:0 0 62px;color:var(--mute);font-weight:700;font-size:13px;padding-top:2px}
+.claim .v{flex:1;line-height:1.6}
+.claim .tel{display:inline-block;margin:3px 6px 0 0;padding:5px 10px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:99px;background:#fff;border:1px solid #F1C4CB;font-size:13px}
+.chip.g{border-color:var(--line);color:var(--sub)}
+.file{display:block;margin:0 0 6px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.file small{display:block;font-weight:400;color:var(--mute);font-size:12px;word-break:break-all}
+.claim details{margin-top:6px;font-size:13px;color:var(--sub)}
+.claim summary{cursor:pointer;color:var(--mute)}
+.claim details p{white-space:pre-wrap;line-height:1.6;margin:6px 0 0}
+body.cust #panel{order:-1}
+body.cust main{display:flex;flex-direction:column}
+@media(min-width:861px){body.cust main{display:grid;grid-template-columns:1fr 1.25fr}}
+.custask{margin-top:12px;background:var(--red);color:#fff;border-radius:16px;padding:16px;font-size:16px;line-height:1.6;text-align:center}
+.how{background:#F9FAFB;border-radius:16px;padding:14px;font-size:14px;line-height:1.7;color:var(--sub)}
+.how b{color:var(--ink)}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btns button{flex:1;border:0;border-radius:14px;padding:14px;font:700 15px Pretendard,sans-serif;cursor:pointer}
+.b1{background:var(--red);color:#fff}.b2{background:var(--bg);color:var(--ink)}
+footer{padding:4px 16px 90px;color:var(--mute);font-size:12px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="eyebrow">내가 몰랐던 보험 · 지자체가 대신 가입</span>
+  <h1>우리 동네 시민안전보험</h1>
+  <p class="lead">주민등록만 돼 있으면 따로 가입하지 않아도 보장돼요. 지도에서 사는 곳을 누르면 그 해 보장 내용이 나와요.</p>
+  <div class="years" id="years"></div>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="legend">
+      <span><i style="background:#C8102E"></i>시·군·구 보장 확인</span>
+      <span><i style="background:#F4B4BE"></i>시·도 보장만 확인</span>
+      <span><i style="background:#D1D6DB"></i>확인 중</span>
+    </div>
+    <div class="sidos" id="sidos"></div>
+    <svg id="map"></svg>
+    <input class="search" id="q" placeholder="지역 이름으로 찾기 (예: 아산, 유성구)" list="names">
+    <datalist id="names"></datalist>
+  </section>
+  <section class="card" id="panel"><div class="empty">👆 지도에서 사는 곳을 눌러 주세요<br>시·도와 시·군·구 보험을 <b>함께</b> 받을 수 있어요</div></section>
+</main>
+
+<footer class="wrap">
+  · 시민안전보험은 사는 곳(주민등록) 기준이고, 사고가 다른 지역에서 나도 보장돼요. 개인이 든 보험과 따로, 겹쳐서 받을 수 있어요.<br>
+  · 금액·담보는 각 지자체 공고 기준이고, 실제 지급 여부는 지자체·보험사에서 확인해야 해요. 각 항목의 출처를 누르면 원문을 볼 수 있어요.<br>
+  · 자료 출처: 행정안전부 재난보험24(ins24.go.kr) 시민안전보험 조회. 지자체가 등록하지 않은 해는 '확인 중'으로 보여요.
+</footer>
+<div class="toast" id="toast"></div>
+
+<script src="map.js"></script>
+<script src="data.js"></script>
+<script>
+const YEARS=['2023','2024','2025','2026'];
+const P=new URLSearchParams(location.search);
+let year=YEARS.includes(P.get('y'))?P.get('y'):YEARS[YEARS.length-1];
+let sel=P.get('r')||null;
+const D=window.SAFETY||{};
+const CUST=P.get('c')==='1'; // 고객이 링크로 연 화면: 내 지역 안내를 맨 위에
+if(CUST)document.body.classList.add('cust');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=m=>m>=10000?(m/10000).toLocaleString()+'억원':m.toLocaleString()+'만원';
+const KEYS=[...new Set(MAP.shapes.map(s=>s.key))];
+if(sel&&!KEYS.includes(sel))sel=null;
+
+function rec(key,y){const r=D[key];return r&&r.years&&r.years[y]&&r.years[y].items&&r.years[y].items.length?r.years[y]:null}
+function status(key){return rec(key,year)?2:(rec(key.split(' ')[0],year)?1:0)}
+
+function drawYears(){$('years').innerHTML=YEARS.map(y=>`<button class="${y===year?'on':''}" data-y="${y}">${y}년</button>`).join('');
+  $('years').querySelectorAll('button').forEach(b=>b.onclick=()=>{year=b.dataset.y;drawYears();drawAll()})}
+
+const SIDOS=[...new Set(MAP.shapes.map(s=>s.sido))];
+let zoom=sel?sel.split(' ')[0]:(SIDOS.includes(P.get('s'))?P.get('s'):null);
+const SHORT=s=>s.replace(/(특별자치시|특별자치도|특별시|광역시)$/,'').replace(/^(충청|전라|경상)(북|남)도$/,(m,a,b)=>a[0]+b).replace(/도$/,'');
+
+function drawSidos(){$('sidos').innerHTML=`<button class="${zoom?'':'on'}" data-s="">전국</button>`+SIDOS.map(s=>`<button class="${s===zoom?'on':''}" data-s="${esc(s)}">${esc(SHORT(s))}</button>`).join('');
+  $('sidos').querySelectorAll('button').forEach(b=>b.onclick=()=>{zoom=b.dataset.s||null;if(!zoom)sel=null;drawAll()})}
+
+function drawMap(){const M=MAP,svg=$('map');
+  const col=['#D1D6DB','#F4B4BE','#C8102E'];
+  let vb=[0,0,M.w,M.h];
+  if(zoom){const b=M.box[zoom],pad=Math.max(b[2]-b[0],b[3]-b[1])*.06;vb=[b[0]-pad,b[1]-pad,b[2]-b[0]+pad*2,b[3]-b[1]+pad*2]}
+  svg.setAttribute('viewBox',vb.join(' '));
+  const k=vb[2]/M.w; // 글씨·선 크기를 확대율에 맞춤
+  const seen=new Set();
+  const shapes=M.shapes.map(s=>{const on=!zoom||s.sido===zoom;
+    return `<path class="rg${s.key===sel?' sel':''}" data-k="${esc(s.key)}" data-s="${esc(s.sido)}" d="${s.d}" fill="${col[status(s.key)]}" style="stroke-width:${(s.key===sel?3:1)*k*1.3};opacity:${on?1:.25}"><title>${esc(s.key)}</title></path>`}).join('');
+  let labels='';
+  // 지역 이름은 화면 폭에 맞춰 크게 (지역이 많으면 조금 작게)
+  if(zoom){const list=M.shapes.filter(s=>s.sido===zoom&&!seen.has(s.key)&&seen.add(s.key));
+    const fs=vb[2]/(list.length>20?24:list.length>12?17:13);
+    labels=list.map(s=>`<text class="lb" x="${s.cx}" y="${s.cy+fs*.35}" style="font-size:${fs}px;stroke-width:${fs*.22}px">${esc(s.label)}</text>`).join('')}
+  else{const fs=vb[2]/16;labels=SIDOS.map(sd=>{const b=M.box[sd];return `<text class="lb" x="${(b[0]+b[2])/2}" y="${(b[1]+b[3])/2+fs*.35}" style="font-size:${fs}px;stroke-width:${fs*.22}px">${esc(SHORT(sd))}</text>`}).join('')}
+  svg.innerHTML=shapes+labels;
+  svg.querySelectorAll('.rg').forEach(p=>p.onclick=()=>{if(zoom!==p.dataset.s){zoom=p.dataset.s;sel=null;drawAll()}else pick(p.dataset.k)});
+  $('names').innerHTML=KEYS.map(k=>`<option value="${esc(k)}">`).join('')}
+
+function drawAll(){drawSidos();drawMap();drawPanel();sync()}
+function pick(k){sel=k;zoom=k.split(' ')[0];drawAll();if(innerWidth<860)$('panel').scrollIntoView({behavior:'smooth'})}
+
+function itemsTable(cur,prev){
+  const pm=new Map((prev?.items||[]).map(i=>[i.name,i.amount]));
+  let h='<table>'+cur.items.map(i=>{let c='';
+    if(prev){if(!pm.has(i.name))c='<span class="chg new">신규</span>';else if(i.amount>pm.get(i.name))c='<span class="chg up">인상</span>';else if(i.amount<pm.get(i.name))c='<span class="chg down">축소</span>'}
+    return `<tr><td>${esc(i.name)}${c}</td><td class="amt">${i.amount!=null?'최대 '+won(i.amount):'-'}</td></tr>`}).join('')+'</table>';
+  if(prev){const names=new Set(cur.items.map(i=>i.name)),gone=prev.items.filter(i=>!names.has(i.name));
+    if(gone.length)h+=`<div class="gone">작년엔 있었는데 빠진 담보: ${gone.map(i=>esc(i.name)).join(', ')}</div>`}
+  return h}
+
+function block(key,label,lv){const cur=rec(key,year),prev=rec(key,String(year-1));
+  let h=`<div class="blk"><h3>${esc(label)} <span class="tag ${lv}">${lv==='sido'?'시·도 가입':'시·군·구 가입'}</span></h3>`;
+  if(!cur){const r=D[key]?.years?.[year];return h+`<div class="none">${r&&r.note?esc(r.note):year+'년 자료를 확인하고 있어요.'}</div></div>`}
+  h+=`<div class="info">${cur.insurer?'보험사 '+esc(cur.insurer):''}${cur.insurer&&cur.period?' · ':''}${cur.period?'기간 '+esc(cur.period):''}${cur.contact?'<br>청구 문의 '+esc(cur.contact):''}</div>`;
+  h+=itemsTable(cur,prev);
+  if(cur.target)h+=`<div class="info" style="margin-top:8px">대상: ${esc(cur.target)}</div>`;
+  if(cur.howto)h+=howtoBox(cur.howto);
+  if(cur.note)h+=`<div class="info">${esc(cur.note)}</div>`;
+  if(cur.source?.length)h+=`<div class="src">출처: ${cur.source.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${/ins24/.test(u)?'재난보험24':'지자체 안내'}</a>`).join(' · ')}</div>`;
+  return h+'</div>'}
+
+const FILE_LABEL={claimForm:'청구서류·양식',terms:'보험약관',etc:'안내 자료'};
+function howtoBox(c){
+  const tel=c.phones.map(p=>`<a class="tel" href="tel:${esc(p.replace(/[^\d]/g,''))}">${esc(p)}</a>`).join(' ');
+  let h=`<div class="claim"><div class="ct">보험금 청구하는 법</div>
+  <div class="row"><span class="k">어디에</span><span class="v"><b>${esc(c.to||'보험사')}</b>${tel?'<br>'+tel:''}</span></div>
+  <div class="row"><span class="k">어떻게</span><span class="v">${c.ways.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</span></div>
+  <div class="row"><span class="k">무엇을</span><span class="v">${c.docs.length?c.docs.map(d=>`<span class="chip g">${esc(d)}</span>`).join(''):'사고 종류에 따라 달라서 전화로 먼저 안내받아요'}</span></div>
+  <div class="row"><span class="k">언제까지</span><span class="v">${esc(c.deadline)}</span></div>`;
+  if(c.files&&c.files.length)h+=`<div class="row"><span class="k">서류 받기</span><span class="v">${c.files.map(f=>`<a class="file" href="${esc(f.url)}" target="_blank" rel="noopener">⬇ ${esc(FILE_LABEL[f.kind]||'자료')}<small>${esc(f.name)}</small></a>`).join('')}</span></div>`;
+  if(c.formHint)h+=`<div class="row"><span class="k">양식 위치</span><span class="v">${esc(c.formHint)}</span></div>`;
+  if(c.raw)h+=`<details><summary>지자체 원문 안내 보기</summary><p>${esc(c.raw)}</p></details>`;
+  return h+'</div>'}
+
+function drawPanel(){if(!sel){$('panel').innerHTML=`<div class="empty">👆 ${zoom?esc(zoom)+'에서 사는 곳을 눌러 주세요':'지도에서 사는 시·도를 누르면 크게 보여요'}<br>시·도와 시·군·구 보험을 <b>함께</b> 받을 수 있어요</div>`;return}const sido=sel.split(' ')[0],isSido=sel===sido;
+  let h=`<p class="rname">${esc(sel)}</p><p class="rmeta">${year}년 기준 · 주민등록이 이곳이면 자동 보장</p>`;
+  if(!isSido)h+=block(sel,sel.split(' ').slice(1).join(' '),'sgg');
+  h+=block(sido,sido,'sido');
+  h+=`<div class="how"><b>어디나 같은 순서</b><br>① 접수처에 전화해 사고를 알리면 → ② 필요한 서류를 알려줘요 → ③ 서류를 보내면(팩스·우편 등) → ④ 심사 후 통장으로 지급돼요.<br>시·도와 시·군·구 보험이 <b>둘 다</b> 있으면 접수처가 달라도 <b>각각</b> 청구해야 해요. 사망은 가족(법정상속인)이 청구해요.</div>
+  ${CUST?`<div class="custask">해당되는 일이 있으셨나요?<br><b>보험금 청구, 담당 설계사가 도와드려요.</b><br>이 화면을 보내준 카톡방에 편하게 말씀 주세요.</div>`
+        :`<div class="btns"><button class="b1" id="share">고객에게 보내기 (그림+안내)</button><button class="b2" id="ask">헷갈리면 물어보기</button></div>`}`;
+  $('panel').innerHTML=h;
+  if(!CUST){$('share').onclick=share;$('ask').onclick=()=>toast('담당 설계사에게 이 화면을 보내고 편하게 물어보세요')}}
+
+function sync(){const u=new URL(location.href);u.searchParams.set('y',year);sel?u.searchParams.set('r',sel):u.searchParams.delete('r');zoom&&!sel?u.searchParams.set('s',zoom):u.searchParams.delete('s');history.replaceState(null,'',u)}
+// ── 고객에게 보내기: 요약 그림(PNG) + 요약 글 + 공개 주소
+const PUBLIC_BASE='https://cksejin-alt.github.io/card-news/safety-ins/';
+function shareUrl(){const u=new URL(PUBLIC_BASE);u.searchParams.set('y',year);u.searchParams.set('r',sel);u.searchParams.set('c','1');return u.toString()}
+function blocksFor(){const sido=sel.split(' ')[0],out=[];
+  if(sel!==sido){const r=rec(sel,year);if(r)out.push({label:sel.split(' ').slice(1).join(' ')+' 보험',r})}
+  const s=rec(sido,year);if(s)out.push({label:sido+' 보험',r:s});return out}
+const telOf=r=>(r.howto&&r.howto.phones[0])||(r.contact||'').split(/[ ,(]/)[0]||'';
+const toOf=r=>(r.howto&&r.howto.to)||r.insurer||'보험사';
+function shareText(){const bs=blocksFor();
+  const town=sel.split(' ').slice(-1)[0];
+  let t=`고객님, 사시는 ${town}에서는 시민안전보험으로 아래 내용이 보장돼요.\n지자체가 대신 가입해 둔 거라 따로 가입하지 않으셔도 자동으로 받으실 수 있어요.\n혹시 해당되는 일이 있으셨다면 보험금 청구 도와드릴까요? 편하게 말씀 주세요 😊\n`;
+  if(!bs.length)return t+`\n(${year}년 보장 내용은 아직 확인 중이에요)\n\n자세히 보기 👉 `+shareUrl();
+  for(const b of bs){t+=`\n■ ${b.label}\n`;
+    b.r.items.slice().sort((a,c)=>(c.amount||0)-(a.amount||0)).slice(0,6).forEach(i=>t+=`· ${i.name} 최대 ${i.amount!=null?won(i.amount):'-'}\n`);
+    if(b.r.items.length>6)t+=`· 그 밖에 ${b.r.items.length-6}가지 더\n`;
+    t+=`☎ 청구: ${toOf(b.r)} ${telOf(b.r)}\n`}
+  return t+`\n사고일부터 3년 안에 청구할 수 있어요.\n전체 보장·청구서류 보기 👉 ${shareUrl()}`}
+
+function wrapText(ctx,text,maxW){const out=[];let line='';for(const ch of text){if(ctx.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
+async function shareImage(){try{await document.fonts.ready}catch(e){}
+  const W=1080,bs=blocksFor(),F='Pretendard, sans-serif';
+  const rows=bs.map(b=>({b,items:b.r.items.slice().sort((a,c)=>(c.amount||0)-(a.amount||0)).slice(0,bs.length>1?6:10)}));
+  const H=430+rows.reduce((a,x)=>a+150+x.items.length*64,0)+200;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle='#F2F4F6';g.fillRect(0,0,W,H);
+  g.fillStyle='#C8102E';g.fillRect(0,0,W,300);
+  g.fillStyle='rgba(255,255,255,.85)';g.font=`700 34px ${F}`;g.fillText(`${year}년 · 지자체가 대신 가입한 보험`,64,84);
+  g.fillStyle='#fff';g.font=`800 76px ${F}`;g.fillText('시민안전보험',64,176);
+  g.font=`800 48px ${F}`;g.fillText(sel,64,252);
+  let y=340;g.fillStyle='#191F28';g.font=`700 36px ${F}`;
+  g.fillText('주민등록이 이곳이면 따로 가입 안 해도 자동 보장!',64,y);y+=60;
+  if(!rows.length){g.fillStyle='#8B95A1';g.font=`600 36px ${F}`;g.fillText('올해 보장 내용은 아직 확인 중이에요.',64,y+40);y+=100}
+  for(const {b,items} of rows){
+    const bh=120+items.length*64;g.fillStyle='#fff';g.beginPath();g.roundRect(40,y,W-80,bh,32);g.fill();
+    g.fillStyle='#C8102E';g.font=`800 40px ${F}`;g.fillText(b.label,76,y+64);
+    g.font=`700 30px ${F}`;g.fillStyle='#4E5968';const tel=`☎ ${toOf(b.r)} ${telOf(b.r)}`;
+    g.fillText(tel.length>30?telOf(b.r):tel,W-76-g.measureText(tel.length>30?telOf(b.r):tel).width,y+64);
+    let yy=y+130;
+    for(const i of items){g.fillStyle='#191F28';g.font=`600 34px ${F}`;const amt=i.amount!=null?won(i.amount):'-';
+      g.font=`800 36px ${F}`;const aw=g.measureText(amt).width;g.fillText(amt,W-76-aw,yy);
+      g.font=`600 34px ${F}`;const nm=wrapText(g,i.name,W-76-aw-120)[0];g.fillText(nm,76,yy);yy+=64}
+    y+=bh+30}
+  g.fillStyle='#C8102E';g.beginPath();g.roundRect(40,y,W-80,96,48);g.fill();
+  g.fillStyle='#fff';g.font=`800 38px ${F}`;const cta='해당되시면 보험금 청구 도와드릴게요 🙌';g.fillText(cta,(W-g.measureText(cta).width)/2,y+61);
+  g.fillStyle='#8B95A1';g.font=`600 28px ${F}`;g.fillText('사고일부터 3년 안 청구 · 출처: 행정안전부 재난보험24',64,y+150);
+  return new Promise(r=>cv.toBlob(r,'image/png'))}
+
+async function share(){const text=shareText();
+  try{const blob=await shareImage();const file=new File([blob],`시민안전보험_${sel.replace(/\s/g,'_')}_${year}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);toast('그림을 저장하고 안내 글을 복사했어요. 카톡에 붙여넣어 주세요')}catch(e){toast('그림을 저장했어요')}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+$('q').onchange=e=>{const v=e.target.value.trim();const k=KEYS.find(k=>k===v)||KEYS.find(k=>v&&k.includes(v));if(k)pick(k);else toast('그 이름의 지역을 찾지 못했어요')};
+
+drawYears();drawAll();
+</script>
+<script>
+// 설계사 화면은 fc, 고객 링크(?c=1)는 cust 로 사용 기록
+(function(){var s=document.createElement('script');s.src='https://cksejin-alt.github.io/card-news/track/sytrack.js';s.defer=true;
+s.dataset.tool='15';s.dataset.role=new URLSearchParams(location.search).get('c')==='1'?'cust':'fc';document.body.appendChild(s)})();
+</script>
+</body>
+</html>
