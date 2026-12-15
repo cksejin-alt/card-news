@@ -94,18 +94,21 @@ function link(preview){
   if(preview)u.searchParams.set('stay','1');
   return u.toString();
 }
+var SHORT='https://sytool.bojang-plan.workers.dev/j/';
+function b64u(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function shortLink(){var c={mom:'m',njob:'n',all:'a'}[T]||{zh:'z',ru:'r',vi:'v'}[LG];var n=$('n').value.trim(),e=$('e').value.trim();return SHORT+c+digits()+(n?'.'+b64u(n):'')+(e?'~'+b64u(e):'')}
 function ready(){return $('n').value.trim()&&digits().length>=10}
 function update(){
   clearTimeout(timer);timer=setTimeout(function(){$('pv').src=link(true)},250);
   $('open').href=link(true);
-  $('url').textContent=ready()?link(false):'이름과 번호를 넣으면 링크가 만들어져요';
+  $('url').textContent=ready()?shortLink():'이름과 번호를 넣으면 링크가 만들어져요';
   try{localStorage.setItem('rc_n',$('n').value.trim());localStorage.setItem('rc_p',digits());localStorage.setItem('rc_e',$('e').value.trim())}catch(_){}
 }
 ['n','p','e'].forEach(function(k){$(k).addEventListener('input',update)});
 function say(t,good){$('msg').className='mt-3 text-center text-[13.5px] font-semibold min-h-[20px] '+(good?'text-emerald-600':'text-brand');$('msg').textContent=t}
 function need(){if(ready())return true;say('컨설턴트 이름과 휴대폰 번호를 넣어 주세요',false);return false}
-$('copy').onclick=function(){if(!need())return;var url=link(false);(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){say('링크를 복사했어요. 카톡에 붙여넣기 하세요',true)},function(){say(url,true)})};
-$('kakao').onclick=function(){if(!need())return;var msg=KMSG[LG]+'\n'+link(false);
+$('copy').onclick=function(){if(!need())return;var url=shortLink();(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){say('링크를 복사했어요. 카톡에 붙여넣기 하세요',true)},function(){say(url,true)})};
+$('kakao').onclick=function(){if(!need())return;var msg=KMSG[LG]+'\n'+shortLink();
   if(navigator.share){navigator.share({text:msg}).catch(function(){})}else{(navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(function(){say('문구를 복사했어요. 카톡에 붙여넣기 하세요',true)},function(){say(msg,true)})}};
 mark();update();
 </script>

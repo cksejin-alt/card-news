@@ -132,11 +132,33 @@ function logVisit(request, env, ctx, path, knownUser) {
   })().catch(() => {}));
 }
 
+/* 동료 초대장 짧은 주소: /j/<유형글자><번호>[.<이름 b64url>][~<설명회 b64url>]
+   유형글자 m=주부 n=제2의커리어 a=모두 z/r/v=외국인(중·러·베). 저장 없이 원래 주소로 풀어서 이동. */
+const INVITE_TYPES = { m: ['mom'], n: ['njob'], a: ['all'], z: ['foreign', 'zh'], r: ['foreign', 'ru'], v: ['foreign', 'vi'] };
+function b64uText(s) {
+  try {
+    const b = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+    return new TextDecoder().decode(Uint8Array.from(b, (c) => c.charCodeAt(0))).slice(0, 40);
+  } catch (e) { return ''; }
+}
+function inviteUrl(code) {
+  const m = /^([mnazrv])(\d{0,11})(?:\.([A-Za-z0-9_-]{1,80}))?(?:~([A-Za-z0-9_-]{1,120}))?$/.exec(code || '');
+  const q = new URLSearchParams();
+  if (!m) { q.set('t', 'all'); return '/recruit/?' + q; }
+  const [t, l] = INVITE_TYPES[m[1]];
+  q.set('t', t); if (l) q.set('l', l);
+  const n = m[3] ? b64uText(m[3]) : '', e = m[4] ? b64uText(m[4]) : '';
+  if (n) q.set('n', n); if (m[2]) q.set('p', m[2]); if (e) q.set('e', e);
+  return '/recruit/?' + q;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     let path;
     try { path = decodeURIComponent(url.pathname); } catch (e) { path = url.pathname; }
+
+    if (path.startsWith('/j/')) return Response.redirect(url.origin + inviteUrl(url.pathname.slice(3)), 302);
 
     // 옛 주소 모양(/card-news/...)으로 들어오면 앞부분만 떼고 이동
     if (path === '/card-news' || path.startsWith('/card-news/')) {
