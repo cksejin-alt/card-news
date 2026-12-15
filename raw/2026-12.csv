@@ -4306,17 +4306,6 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-12,20,토,action,8,fc,ko,pick,한 명 더하기,1,sy8/fc/ko/pick/한 명 더하기,스영툴 8 모임 코스 짜기 · 설계사 · pick · 한 명 더하기
 2026-12-12,20,토,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-12-12,20,토,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
-2026-12-13,5,일,action,9,cust,ko,click,tel,1,sy9/cust/ko/click/tel,스영툴 9 이달의 전략 제안 · 고객 · click · tel
-2026-12-13,5,일,action,9,cust,ko,pick,cancer,1,sy9/cust/ko/pick/cancer,스영툴 9 이달의 전략 제안 · 고객 · pick · cancer
-2026-12-13,5,일,action,9,cust,ko,pick,circ#,1,sy9/cust/ko/pick/circ#,스영툴 9 이달의 전략 제안 · 고객 · pick · circ#
-2026-12-13,5,일,action,9,cust,ko,pick,surgery,1,sy9/cust/ko/pick/surgery,스영툴 9 이달의 전략 제안 · 고객 · pick · surgery
-2026-12-13,5,일,action,9,cust,ko,share,kakao-ask,1,sy9/cust/ko/share/kakao-ask,스영툴 9 이달의 전략 제안 · 고객 · share · kakao-ask
-2026-12-13,8,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/card-news/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2026-12-13,8,일,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
-2026-12-13,8,일,open,3,cust,ko,open,page,1,sy3/cust/ko/open/page,스영툴 3 간병인보험 제안서 · 고객 · open · page
-2026-12-13,8,일,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
-2026-12-13,8,일,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
-2026-12-13,8,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-13,9,일,action,13,fc,ko,click,"성조숙증 호르몬 치료, 실비 되나요?",1,"sy13/fc/ko/click/성조숙증 호르몬 치료, 실비 되나요?","스영툴 13  · 설계사 · click · 성조숙증 호르몬 치료, 실비 되나요?"
 2026-12-13,9,일,open,13,fc,ko,open,page,2,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2026-12-13,9,일,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
