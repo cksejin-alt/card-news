@@ -19,7 +19,8 @@ const SYSTEM = `당신은 메리츠화재 설계사를 돕는 '보상 지식' �
 5. 지급 여부는 보험사 심사로 최종 결정된다는 점을 잊지 않습니다.
 8. '약관 원문' 자료는 그 상품(예: 통합간편건강보험2511) 약관이므로, 약관을 근거로 답할 때는 "○○ 약관 기준"이라고 상품 이름과 쪽을 함께 밝힙니다. 다른 상품은 다를 수 있다고 덧붙입니다.
 7. '약관 원문'·'보험위키'의 약관·분류표 내용이 있으면 그것을 가장 믿을 근거로 씁니다. 자료끼리 다르면 둘 다 적고 다르다고 알립니다. '상태 확인필요' 표시가 있으면 '확인이 필요한 자료'라고 덧붙입니다.
-6. 어떤 자료 카드의 규칙은 그 카드가 다루는 상황(병명·수술명·사고)에만 씁니다. 다른 상황의 규칙(예: '상처 봉합'의 수술비 기준)을 질문 속 다른 병·수술에 옮겨 적용해 결론을 내리지 않습니다.`;
+6. 어떤 자료 카드의 규칙은 그 카드가 다루는 상황(병명·수술명·사고)에만 씁니다. 다른 상황의 규칙(예: '상처 봉합'의 수술비 기준)을 질문 속 다른 병·수술에 옮겨 적용해 결론을 내리지 않습니다.
+9. "어떤 담보에서 나오나요" 같은 질문에는 자료에 나온 담보를 빠짐없이 짚습니다. 원인 병에 따라 달라지는 담보(예: 뇌출혈·뇌경색 같은 뇌혈관질환이나 심장질환이면 특정순환계질환 통합치료비)는 "○○이 원인이면" 하고 조건을 붙여 적고, 자료에 가입금액별 예시 금액(예: 1억 원 가입 기준)이 있으면 그 금액도 "가입금액 1억 원 기준"처럼 기준을 꼭 붙여 함께 적습니다. 자료에 없는 한도·횟수는 쓰지 않습니다.`;
 
 const KST = 9 * 3600000;
 const todayStart = () => Math.floor((Date.now() + KST) / 86400000) * 86400000 - KST;
@@ -93,6 +94,12 @@ const STOP = /^(나오|나와|되나|돼요|받나|받을|하나|인가|몇|하�
 // 조사·끝말 떼기: "수술을"→"수술", "수술비에서"→"수술비", "종인가요"→"종" (화면 bosang/ask.js 와 같음)
 const TAIL = /(에서는|에서|으로는|으로|에게|까지|부터|인가요|인가|이나|하고|하면|했는데|을|를|이|가|은|는|에|로|의|도|만|요)$/;
 const stem = (w) => { const s = w.replace(TAIL, ''); return s.length >= 2 ? s : w.length >= 2 && !TAIL.test(w) ? w : s; };
+
+// 질문에 담보 이름이 없어도 그 담보 위키를 함께 보게: 증상·치료 말 → 담보 이름 (사용자: 뇌·심장 중환자실 → 특정순환계 통합치료비)
+const EXPAND = [
+  [/뇌|심장|심근|협심|부정맥|혈관|혈전|스텐트|중환자실|에크모|ecmo|인공호흡|crrt|투석/, ['순환계', '통합치료비']],
+];
+const expandWords = (q) => { const t = norm(q), out = []; EXPAND.forEach(([re, ws]) => { if (re.test(t)) ws.forEach((w) => { if (!out.includes(w)) out.push(w); }); }); return out; };
 
 /* ---- 약관 원문 찾기 (D1 yg + yg_fts, 보험위키_도구/yakgwan_to_ai.js 로 올림) ---- */
 const YG_PICK = 4;
@@ -178,6 +185,7 @@ export function pickWiki(q, rows, n) {
       if (rows.some((r) => has(r, w))) { if (!words.includes(w)) words.push(w); break; }
     }
   });
+  const ex = expandWords(q).filter((w) => !words.includes(w) && rows.some((r) => has(r, w)));
   if (!words.length) return [];
   const idf = {};
   words.forEach((w) => { idf[w] = Math.log(1 + rows.length / (rows.filter((r) => has(r, w)).length || 1)); });
@@ -189,5 +197,16 @@ export function pickWiki(q, rows, n) {
   }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
   const top = scored.length ? scored[0].s : 0;
   // 맨 위와 너무 차이 나는 단락은 빼서 엉뚱한 자료가 섞이지 않게
-  return scored.filter((x) => x.s >= top * 0.35).slice(0, n).map((x) => x.r);
+  // 한 페이지가 자리를 다 차지하지 않게 페이지당 2개까지
+  const per = {}, out = [];
+  scored.filter((x) => x.s >= top * 0.35).forEach((x) => { if (out.length < n && (per[x.r.page] = (per[x.r.page] || 0) + 1) <= 3) out.push(x.r); });
+  // 증상 말로 불러온 담보(EXPAND)는 점수가 낮아도 한 자리는 꼭 줌
+  if (ex.length) {
+    // 증상 말로 불러온 담보(EXPAND) 단락은 질문 낱말을 많이 담은 순으로 2개 덧붙임 (보험위키 4개 + 2개)
+    const exs = rows.filter((r) => has(r, ex[0]) && !out.includes(r) && !/관련 페이지/.test(r.sec))
+      .map((r) => ({ r, s: words.filter((w) => has(r, w)).length * 10 + ex.filter((w) => has(r, w)).length + (/사례|보장 구조|금액/.test(r.sec) ? 15 : 0) }))
+      .sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.r);
+    return out.concat(exs);
+  }
+  return out;
 }
