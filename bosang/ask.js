@@ -28,8 +28,13 @@
     var STOP = /^(나오|나와|되나|돼요|받나|받을|하나|인가|몇|하면|했는데|이내|어떻|어떤|있나|건가|그럼|혹시|고객|보험금|보험|경우|다|두번다)/;
     var raw = q.replace(/[?!.,·~()\[\]"'“”‘’]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 2 && !STOP.test(w); });
     var out = [];
+    // 조사·끝말 떼기: "수술을"→"수술", "수술비에서"→"수술비" (_worker/ask.js 와 같음)
+    var TAIL = /(에서는|에서|으로는|으로|에게|까지|부터|인가요|인가|이나|하고|하면|했는데|을|를|이|가|은|는|에|로|의|도|만|요)$/;
     raw.forEach(function (t) {
-      var w = norm(t), tries = [w];
+      var w0 = norm(t), s = w0.replace(TAIL, '');
+      var w = s.length >= 2 ? s : (!TAIL.test(w0) ? w0 : '');
+      if (w.length < 2) return;
+      var tries = [w];
       for (var n = w.length - 1; n >= 2; n--) tries.push(w.slice(0, n));   // "수술하면" → "수술"
       for (var i = 0; i < tries.length; i++) {
         var hit = false; for (var k = 0; k < DATA.length; k++) if (wscore(DATA[k], tries[i])) { hit = true; break; }
@@ -74,6 +79,7 @@
     '.ask-ans .ref{display:inline-block;margin:0 2px;padding:0 7px;border-radius:999px;background:#E5262F;color:#fff;font-size:12px;font-weight:800;cursor:pointer;border:0}' +
     '.ask-src{margin-top:12px;display:none}.ask-src.on{display:block}.ask-src h3{font-size:14px;margin:0 0 6px;color:#3f3f46}' +
     '.ask-src button{display:block;width:100%;text-align:left;margin:5px 0;padding:10px 12px;border:1px solid #eee;border-radius:12px;background:#fafafa;font:inherit;font-size:14px;cursor:pointer}.ask-src b{color:#E5262F;margin-right:6px}' +
+    '.ask-ans .ref.wk{background:#52525b;cursor:default}.wkrow{margin:5px 0;padding:10px 12px;border-radius:12px;background:#f4f4f5;font-size:14px;color:#3f3f46}.wkrow b{color:#52525b;margin-right:6px}' +
     '.ask-warn{margin-top:12px;font-size:12.5px;color:#a1a1aa;line-height:1.6}' +
     '.ask-dots::after{content:"";animation:askd 1.2s steps(4) infinite}@keyframes askd{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}';
   document.head.appendChild(css);
@@ -117,10 +123,14 @@
   $('askAns').addEventListener('click', function (e) { var b = e.target.closest('.ref'); if (b) goCard(Number(b.dataset.i)); });
   $('askSrc').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) goCard(Number(b.dataset.i)); });
 
+  var lastWiki = [];
   function show(text) {
-    // [1] 같은 자료 번호는 누르면 그 카드가 열리는 단추로
-    var html = esc(text).replace(/\[(\d)\]/g, function (m, n) {
-      var i = Number(n) - 1; return lastCards[i] ? '<button class="ref" data-i="' + i + '" title="' + esc(lastCards[i].title) + '">' + n + '</button>' : m;
+    // [1] 같은 자료 번호: 카드는 누르면 열리는 단추, 보험위키 단락은 이름표
+    var html = esc(text).replace(/\[(\d{1,2})\]/g, function (m, n) {
+      var i = Number(n) - 1;
+      if (lastCards[i]) return '<button class="ref" data-i="' + i + '" title="' + esc(lastCards[i].title) + '">' + n + '</button>';
+      var w = lastWiki.filter(function (x) { return x.n === Number(n); })[0];
+      return w ? '<span class="ref wk" title="보험위키: ' + esc(w.page + ' › ' + w.sec) + '">위키 ' + n + '</span>' : m;
     });
     $('askAns').innerHTML = html; $('askAns').classList.add('on');
   }
@@ -138,11 +148,12 @@
     }).then(function (r) { return r.json().catch(function () { return { ok: false, error: '답을 읽지 못했어요.' }; }); })
       .then(function (j) {
         if (!j.ok) { $('askAns').textContent = j.error || '답을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return; }
+        lastWiki = j.wiki || [];
         show(j.answer);
-        if (lastCards.length) {
-          $('askSrc').innerHTML = '<h3>근거로 본 카드 (누르면 열려요)</h3>' + lastCards.map(function (it, i) { return '<button type="button" data-i="' + i + '"><b>' + (i + 1) + '</b>' + esc(it.title) + '</button>'; }).join('');
-          $('askSrc').classList.add('on');
-        }
+        var h = '';
+        if (lastCards.length) h += '<h3>근거로 본 카드 (누르면 열려요)</h3>' + lastCards.map(function (it, i) { return '<button type="button" data-i="' + i + '"><b>' + (i + 1) + '</b>' + esc(it.title) + '</button>'; }).join('');
+        if (lastWiki.length) h += '<h3 style="margin-top:12px">함께 본 보험위키 (약관·분류표 정리)</h3>' + lastWiki.map(function (w) { return '<div class="wkrow"><b>위키 ' + w.n + '</b>' + esc(w.page) + ' › ' + esc(w.sec) + '</div>'; }).join('');
+        if (h) { $('askSrc').innerHTML = h; $('askSrc').classList.add('on'); }
       })
       .catch(function () { $('askAns').textContent = '인터넷 연결을 확인하고 다시 눌러 주세요.'; })
       .then(function () { $('askGo').disabled = false; $('askGo').textContent = '질문하기'; });
