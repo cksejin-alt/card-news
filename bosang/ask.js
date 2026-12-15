@@ -10,6 +10,13 @@
     'MRI를 1박 2일 입원해서 찍으면 입원비로 받나요?',
     '질병으로 깁스해도 깁스치료비가 나오나요?'
   ];
+  // 예시는 창을 열 때마다 보상 카드 제목(질문형) 중 무작위 4개 — 늘 자료에 근거가 있는 질문
+  function pickExamples() {
+    var pool = DATA.map(function (it) { return it.title; }).filter(function (t) { return /\?\s*$/.test(t) && t.length >= 10 && t.length <= 45; });
+    if (pool.length < 4) return EXAMPLES;
+    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    return pool.slice(0, 4);
+  }
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ''); }
@@ -77,6 +84,7 @@
     '.ask-box textarea{width:100%;box-sizing:border-box;min-height:84px;border:1.5px solid #f1d5da;border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.55;resize:vertical}' +
     '.ask-box textarea:focus{outline:none;border-color:#E5262F}' +
     '.ask-ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.ask-ex button{border:1px solid #f1d5da;background:#fff7f8;color:#7a1f2e;border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer;text-align:left}' +
+    '.ask-ex .more{background:#fff;color:#a1a1aa;border-style:dashed}' +
     '.ask-go{width:100%;border:0;border-radius:16px;padding:14px;background:#E5262F;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.ask-go:disabled{opacity:.55;cursor:wait}' +
     '.ask-ans{margin-top:16px;padding:16px;border-radius:18px;background:#1f1416;color:#fff;font-size:15.5px;line-height:1.75;white-space:pre-wrap;display:none}.ask-ans.on{display:block}' +
     '.ask-ans .ref{display:inline-block;margin:0 2px;padding:0 7px;border-radius:999px;background:#E5262F;color:#fff;font-size:12px;font-weight:800;cursor:pointer;border:0}' +
@@ -106,7 +114,7 @@
     '<h2 id="askTitle"><iconify-icon icon="solar:magic-stick-3-bold" style="color:#E5262F"></iconify-icon>AI에게 질문하기<button class="x" id="askX" aria-label="닫기">✕</button></h2>' +
     '<p class="lead">고객이 물어본 그대로 적어 보세요. 스영툴 보상 자료 안에서 찾아 답하고, 근거 카드도 보여 드려요.</p>' +
     '<textarea id="askQ" maxlength="300" placeholder="예: 도수치료 실비는 몇 번까지 받을 수 있나요?"></textarea>' +
-    '<div class="ask-ex" id="askEx">' + EXAMPLES.map(function (e) { return '<button type="button">' + esc(e) + '</button>'; }).join('') + '</div>' +
+    '<div class="ask-ex" id="askEx"></div>' +
     '<button class="ask-go" id="askGo" type="button">질문하기</button>' +
     '<div class="ask-ans" id="askAns" aria-live="polite"></div>' +
     '<div class="ask-src" id="askSrc"></div>' +
@@ -115,13 +123,19 @@
   document.body.appendChild(bg);
 
   var lastCards = [];
-  function open() { bg.classList.add('on'); setTimeout(function () { $('askQ').focus(); }, 50); }
+  function fillEx() {
+    var ex = pickExamples();
+    $('askEx').innerHTML = ex.map(function (e) { return '<button type="button">' + esc(e) + '</button>'; }).join('') + '<button type="button" class="more" data-more="1">↻ 다른 예시</button>';
+    $('askQ').placeholder = '예: ' + ex[0];
+  }
+  fillEx();
+  function open() { if (!$('askQ').value) fillEx(); bg.classList.add('on'); setTimeout(function () { $('askQ').focus(); }, 50); }
   function close() { bg.classList.remove('on'); }
   openBtn.addEventListener('click', open);
   $('askX').addEventListener('click', close);
   bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg.classList.contains('on')) close(); });
-  $('askEx').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('askQ').value = b.textContent; ask(); });
+  $('askEx').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.more) { fillEx(); return; } $('askQ').value = b.textContent; ask(); });
   $('askGo').addEventListener('click', ask);
   $('askQ').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask(); });
 
