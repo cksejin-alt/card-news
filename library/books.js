@@ -101,6 +101,8 @@ window.BOOKS = [
   { id: 'prepay',    shelf: 'loan', date: '2026-12-03', until: '2026-12-31', pages: 10, title: '디딤돌 대출 미리 갚기', sub: '중도상환수수료 면제 종료', hook: '면제 끝나기 전에 갚을지 따져 보기' },
   { id: 'jeonse',    shelf: 'loan', date: '2026-11-29', pages: 8,  title: '1주택자 전세대출 변경', sub: '2027년부터 달라지는 것', hook: '집 한 채 있는 전세 고객 미리 챙기기' },
 
+  { id: 'safeins',   shelf: 'life', date: '2026-12-16', pages: 10, inner: true, portrait: true,
+    title: '고객님 상해로 다쳤다면? 숨은 보험금 찾아드리기!', sub: '한눈에 요약 · 우리 동네 시민안전보험 청구 도움', hook: '3년 안 사고면 지금도 청구 · 천안은 상해의료비 최대 100만' },
   { id: 'hidden',    shelf: 'life', date: '2026-11-29', pages: 8,  title: '숨은 내 돈 찾기', sub: '잊고 있던 돈 조회', hook: '고객과 같이 조회하면 분위기가 달라진다' },
   { id: 'nuri',      shelf: 'life', date: '2026-12-08', until: '2026-12-31', pages: 11, title: '문화누리카드 잔액', sub: '연말에 사라지는 돈', hook: '12월 지나면 없어지는 잔액' },
   { id: 'energy',    shelf: 'life', date: '2026-11-29', until: '2026-12-31', pages: 9,  title: '에너지바우처', sub: '겨울 난방비 지원', hook: '어르신 댁 난방비 덜어 드리기' },
