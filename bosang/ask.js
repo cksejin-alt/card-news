@@ -5,10 +5,10 @@
   'use strict';
   var DATA = window.BOSANG_ALL || [];
   var EXAMPLES = [
-    '1-5종 수술비에서 백내장 수술을 하면 나오나요? 몇 종인가요?',
-    '60일 이내에 2번 수술하면 두 번 다 나오나요?',
-    '양쪽 눈 백내장 수술하면 수술비 두 번 받나요?',
-    '실비 해지했는데 그 전 병원비도 청구되나요?'
+    '도수치료 실비는 몇 번까지 받을 수 있나요?',
+    '피보험자가 의식이 없으면 가족이 대신 보험금 받을 수 있나요?',
+    'MRI를 1박 2일 입원해서 찍으면 입원비로 받나요?',
+    '질병으로 깁스해도 깁스치료비가 나오나요?'
   ];
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -65,8 +65,11 @@
   // ---- 화면 ----
   var css = document.createElement('style');
   css.textContent =
-    '.ask-open{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#E5262F,#B3122B);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 14px 26px -14px rgba(229,38,47,.8);transition:transform .4s cubic-bezier(.16,1,.3,1)}' +
-    '.ask-open:active{transform:scale(.97)}.ask-open iconify-icon{font-size:20px}.ask-open small{font-size:11px;font-weight:700;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:999px}' +
+    '.ask-card{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:16px 0 6px;padding:16px 16px 16px 18px;border:0;border-radius:22px;background:linear-gradient(135deg,#2a0f16,#4a1220);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 18px 34px -18px rgba(74,18,32,.9);transition:transform .4s cubic-bezier(.16,1,.3,1)}' +
+    '.ask-card:active{transform:scale(.98)}.ask-card .ic{flex:none;width:46px;height:46px;border-radius:15px;background:#E5262F;display:flex;align-items:center;justify-content:center;font-size:26px}' +
+    '.ask-card .tx{flex:1;min-width:0}.ask-card .t1{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800}.ask-card .t1 small{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.18);padding:2px 7px;border-radius:999px}' +
+    '.ask-card .t2{margin-top:3px;font-size:13.5px;color:#f3c9d0;line-height:1.45;word-break:keep-all}.ask-card .go{flex:none;font-size:22px;color:#fff;opacity:.85}' +
+    '.find-label{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:14px;font-weight:800;color:#3f3f46}.find-label::after{content:"";flex:1;height:1px;background:#ececec}.find-label span{font-weight:600;color:#a1a1aa;font-size:12.5px}' +
     '.ask-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(30,10,15,.45);display:none;align-items:center;justify-content:center;padding:16px}.ask-bg.on{display:flex}' +
     '.ask-box{width:100%;max-width:620px;max-height:92dvh;overflow:auto;background:#fff;border-radius:26px;padding:22px 20px 20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.35)}' +
     '.ask-box h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:8px}.ask-box .x{margin-left:auto;border:0;background:#f4f4f5;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}' +
@@ -85,17 +88,24 @@
   document.head.appendChild(css);
 
   var openBtn = document.createElement('button');
-  openBtn.className = 'ask-open'; openBtn.type = 'button';
-  openBtn.innerHTML = '<iconify-icon icon="solar:magic-stick-3-bold"></iconify-icon>AI에게 질문하기 <small>베타</small>';
+  openBtn.className = 'ask-card'; openBtn.type = 'button';
+  openBtn.innerHTML = '<span class="ic"><iconify-icon icon="solar:magic-stick-3-bold"></iconify-icon></span>' +
+    '<span class="tx"><span class="t1">AI에게 질문하기 <small>베타</small></span>' +
+    '<span class="t2">고객이 물어본 문장 그대로 적으면 AI가 답해 드려요</span></span>' +
+    '<iconify-icon class="go" icon="solar:alt-arrow-right-linear"></iconify-icon>';
+  // 아래 검색창은 'AI 아님 · 단어로 카드 찾기'라고 따로 이름표를 붙여 헷갈리지 않게
+  var findLabel = document.createElement('div');
+  findLabel.className = 'find-label';
+  findLabel.innerHTML = '<iconify-icon icon="solar:magnifer-linear"></iconify-icon>카드에서 직접 찾기 <span>단어로 검색</span>';
   var anchor = $('searchBox');
-  if (anchor) anchor.parentNode.insertBefore(openBtn, anchor);
+  if (anchor) { anchor.parentNode.insertBefore(openBtn, anchor); anchor.parentNode.insertBefore(findLabel, anchor); }
 
   var bg = document.createElement('div');
   bg.className = 'ask-bg';
   bg.innerHTML = '<div class="ask-box" role="dialog" aria-modal="true" aria-labelledby="askTitle">' +
     '<h2 id="askTitle"><iconify-icon icon="solar:magic-stick-3-bold" style="color:#E5262F"></iconify-icon>AI에게 질문하기<button class="x" id="askX" aria-label="닫기">✕</button></h2>' +
     '<p class="lead">고객이 물어본 그대로 적어 보세요. 스영툴 보상 자료 안에서 찾아 답하고, 근거 카드도 보여 드려요.</p>' +
-    '<textarea id="askQ" maxlength="300" placeholder="예: 1-5종 수술비에서 백내장 수술을 하면 나오나요? 몇 종인가요?"></textarea>' +
+    '<textarea id="askQ" maxlength="300" placeholder="예: 도수치료 실비는 몇 번까지 받을 수 있나요?"></textarea>' +
     '<div class="ask-ex" id="askEx">' + EXAMPLES.map(function (e) { return '<button type="button">' + esc(e) + '</button>'; }).join('') + '</div>' +
     '<button class="ask-go" id="askGo" type="button">질문하기</button>' +
     '<div class="ask-ans" id="askAns" aria-live="polite"></div>' +
