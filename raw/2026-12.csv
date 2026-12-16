@@ -6812,3 +6812,29 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-17,4,목,action,9,cust,ko,pick,hosp,1,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
 2026-12-17,4,목,action,9,cust,ko,pick,short-end,1,sy9/cust/ko/pick/short-end,스영툴 9 이달의 전략 제안 · 고객 · pick · short-end
 2026-12-17,4,목,action,9,cust,ko,pick,short-hosp,2,sy9/cust/ko/pick/short-hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · short-hosp
+2026-12-17,5,목,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-17,5,목,action,10,fc,ko,click,소띠로 가기,1,sy10/fc/ko/click/소띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 소띠로 가기
+2026-12-17,5,목,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
+2026-12-17,5,목,action,10,fc,ko,nav,home,1,sy10/fc/ko/nav/home,스영툴 10 오늘의 운세 · 설계사 · nav · home
+2026-12-17,5,목,open,10,fc,ko,open,page,2,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-17,5,목,action,10,fc,ko,share,소띠 운세 보내기,1,sy10/fc/ko/share/소띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 소띠 운세 보내기
+2026-12-17,5,목,action,10,fc,ko,share,용띠 운세 보내기,1,sy10/fc/ko/share/용띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 용띠 운세 보내기
+2026-12-17,5,목,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-17,5,목,action,11,fc,ko,click,카드 #장 만들기,1,sy11/fc/ko/click/카드 #장 만들기,스영툴 11  · 설계사 · click · 카드 #장 만들기
+2026-12-17,5,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-17,5,목,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
+2026-12-17,5,목,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-17,5,목,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-17,5,목,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-17,5,목,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-17,5,목,action,14,fc,ko,click,보장 제안서 만들러 가기,1,sy14/fc/ko/click/보장 제안서 만들러 가기,스영툴 14  · 설계사 · click · 보장 제안서 만들러 가기
+2026-12-17,5,목,action,14,fc,ko,click,서재에서 다른 책 고르기,1,sy14/fc/ko/click/서재에서 다른 책 고르기,스영툴 14  · 설계사 · click · 서재에서 다른 책 고르기
+2026-12-17,5,목,action,14,fc,ko,click,승인,1,sy14/fc/ko/click/승인,스영툴 14  · 설계사 · click · 승인
+2026-12-17,5,목,action,14,fc,ko,click,👤,1,sy14/fc/ko/click/👤,스영툴 14  · 설계사 · click · 👤
+2026-12-17,5,목,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2026-12-17,5,목,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
+2026-12-17,5,목,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
+2026-12-17,5,목,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
+2026-12-17,5,목,action,14,fc,ko,click,🛡️,1,sy14/fc/ko/click/🛡️,스영툴 14  · 설계사 · click · 🛡️
+2026-12-17,5,목,open,14,fc,ko,open,page,2,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-17,5,목,action,14,fc,ko,pick,승인 대기,1,sy14/fc/ko/pick/승인 대기,스영툴 14  · 설계사 · pick · 승인 대기
