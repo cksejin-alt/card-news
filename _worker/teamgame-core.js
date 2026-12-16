@@ -37,6 +37,7 @@ export const GRACE_MS = 1500;       // 끝난 뒤 늦게 도착하는 점수를 
 export const MAX_PLAYERS = 300;
 export const MIN_TEAMS = 2;
 export const MAX_TEAMS = TEAMS.length;
+export const TEAM_NAME_MAX = 8;
 const RANK_POINTS = [100, 70, 50, 40, 30, 20, 10, 10];
 
 export function newRoom(code, hostPid, hostName, now) {
@@ -87,6 +88,12 @@ function setTeamCount(room, n) {
   for (const [pid, p] of Object.entries(room.players)) {
     if (p.team >= room.teamCount) room.players[pid] = { ...p, team: smallestTeam(room) };
   }
+}
+
+/* 팀 이름 다듬기: 화면이 뒤에 "팀"을 붙이므로 끝의 "팀"은 떼고, 화면을 깨는 기호는 뺀다. 비면 원래 이름으로 */
+export function cleanTeamName(raw) {
+  const text = String(raw == null ? '' : raw).replace(/[\u0000-\u001f<>&"'`]/g, '').replace(/\s+/g, ' ').trim().replace(/\s*팀$/, '');
+  return Array.from(text).slice(0, TEAM_NAME_MAX).join('').trim();
 }
 
 function shuffleTeams(room, rand) {
@@ -238,6 +245,22 @@ export function action(room, pid, msg, now, rand = Math.random) {
       room.players[pid] = { ...p, team };
       return { ok: true };
     }
+    case 'move': { // 진행자가 다른 사람을 옮김 (no = 화면에 보이는 번호)
+      if (!isHost || !lobby) break;
+      const team = Math.floor(Number(msg.team));
+      const found = Object.entries(room.players).find(([, p]) => p.no === msg.no);
+      if (!found || !(team >= 0 && team < room.teamCount)) return { error: '옮기지 못했어요. 다시 눌러 주세요.' };
+      room.players[found[0]] = { ...found[1], team };
+      return { ok: true };
+    }
+    case 'name': { // 진행자는 모든 팀, 참가자는 자기 팀 이름만
+      const team = Math.floor(Number(msg.team));
+      const mine = room.players[pid] && room.players[pid].team === team;
+      if (!lobby || !(team >= 0 && team < room.teamCount)) return { error: '팀 이름은 대기실에서 바꿀 수 있어요.' };
+      if (!isHost && !mine) return { error: '우리 팀 이름만 바꿀 수 있어요.' };
+      room.names = { ...(room.names || {}), [team]: cleanTeamName(msg.name) };
+      return { ok: true };
+    }
     case 'teams': if (!isHost || !lobby) break; setTeamCount(room, msg.n); return { ok: true };
     case 'shuffle': if (!isHost || !lobby) break; shuffleTeams(room, rand); return { ok: true };
     case 'start': if (!isHost || !lobby) break; return startGame(room, msg.game, now, rand);
@@ -261,6 +284,7 @@ export function view(room, now) {
     players: Object.entries(room.players).map(([, p]) => ({ no: p.no, name: p.name, bonbu: p.bonbu, team: p.team, on: p.on })),
     game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn } : null,
     last: room.last,
+    names: Array.from({ length: room.teamCount }, (_, i) => (room.names && room.names[i]) || ''),
     totals: Array.from({ length: room.teamCount }, (_, i) => room.totals[i] || 0),
   };
 }

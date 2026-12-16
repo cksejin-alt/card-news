@@ -18,7 +18,7 @@
   var st = {
     me: { login: false, name: '' }, code: '', ws: null, hello: null, s: null, live: null, offset: 0,
     tries: 0, opened: false, leaving: false, ping: 0,
-    mounted: 0, cleanup: null, tick: 0, pick: '', teamPick: false, showQr: SCREEN, qrSvg: '',
+    mounted: 0, cleanup: null, tick: 0, pick: '', teamPick: false, moving: 0, showQr: SCREEN, qrSvg: '',
   };
 
   /* ---------- 작은 도구 ---------- */
@@ -42,14 +42,27 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
+  function randomHex() {
+    var a = new Uint8Array(8);
+    crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  /* 이 창의 번호: 같은 아이디로 PC·폰에 같이 들어와도 서로 쫓아내지 않게 구분 */
+  var devId = '';
+  function deviceId() {
+    try { devId = devId || sessionStorage.getItem('tg.dev') || ''; } catch (e) { /* 저장이 막힌 브라우저 */ }
+    if (!/^[a-f0-9]{16}$/.test(devId)) {
+      devId = randomHex();
+      try { sessionStorage.setItem('tg.dev', devId); } catch (e) { /* 이 창에서만 기억 */ }
+    }
+    return devId;
+  }
   function guestPid() {
     var forced = params.get('pid');
     if (/^[a-f0-9]{16}$/.test(forced || '')) return forced; // 시험용: 한 PC에서 여러 명 흉내
     var pid = keep('tg.pid');
     if (!/^[a-f0-9]{16}$/.test(pid)) {
-      var a = new Uint8Array(8);
-      crypto.getRandomValues(a);
-      pid = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      pid = randomHex();
       keep('tg.pid', pid);
     }
     return pid;
@@ -66,6 +79,11 @@
       o.connect(g); g.connect(audio.destination);
       o.start(); o.stop(audio.currentTime + ms / 1000);
     } catch (e) { /* 소리 못 내는 기기는 조용히 */ }
+  }
+  var DEFAULT_NAMES = TEAMS.map(function (t) { return t.name; });
+  /* 방에서 정한 팀 이름을 모든 화면(게임 안 포함)에 쓰게 한다 */
+  function applyNames(names) {
+    TEAMS.forEach(function (t, i) { t.name = esc((names && names[i]) || DEFAULT_NAMES[i]); });
   }
   function team(i) { return TEAMS[i] || TEAMS[0]; }
   function send(msg) {
@@ -124,7 +142,7 @@
   function connect(code) {
     st.code = code;
     st.leaving = false;
-    var q = 'room=' + code + (SCREEN ? '&role=screen' : '');
+    var q = 'room=' + code + '&dev=' + deviceId() + (SCREEN ? '&role=screen' : '');
     if (!st.me.login) q += '&pid=' + guestPid() + '&name=' + encodeURIComponent(keep('tg.name'));
     var ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/api/tg/ws?' + q);
     st.ws = ws;
@@ -177,6 +195,7 @@
     if (m.t === 'state') {
       st.offset = m.now - Date.now();
       st.s = m;
+      applyNames(m.names);
       if (m.phase !== 'play') st.live = null;
       return render();
     }
@@ -231,14 +250,23 @@
 
   function teamsBlock(s) {
     var mine = myself();
-    var html = '<section class="teams">';
+    var host = isHost();
+    var moving = host && s.players.filter(function (p) { return p.no === st.moving; })[0];
+    var html = moving
+      ? '<p class="movebar"><span><b>' + esc(moving.name) + '</b>님을 옮길 팀을 누르세요</span><button type="button" data-act="unmove">취소</button></p>'
+      : '<p class="tip">' + (host ? '이름을 누른 뒤 팀을 누르면 그 사람이 옮겨져요' + (mine ? ' · 팀만 누르면 내가 이동' : '') : '가고 싶은 팀을 누르면 옮겨져요') + '</p>';
+    html += '<section class="teams">';
     for (var i = 0; i < s.teamCount; i++) {
       var t = team(i);
       var members = s.players.filter(function (p) { return p.team === i; });
-      html += '<div class="team' + (mine && mine.team === i ? ' my' : '') + '" style="--c:' + t.color + '">' +
-        '<h3><span>' + t.emoji + '</span> ' + t.name + '팀 <i>' + members.length + '명</i></h3><div class="chips">' +
+      var isMine = !!mine && mine.team === i;
+      html += '<div class="team' + (isMine ? ' my' : '') + (moving ? ' drop' : '') + '" data-act="teamcard" data-team="' + i + '" style="--c:' + t.color + '">' +
+        '<h3><span>' + t.emoji + '</span> <b class="tn">' + t.name + '팀</b>' +
+        (host || isMine ? '<button type="button" class="edit" data-act="rename" data-team="' + i + '" aria-label="' + t.name + '팀 이름 바꾸기">✏️</button>' : '') +
+        '<i>' + members.length + '명</i></h3><div class="chips">' +
         (members.map(function (p) {
-          return '<span class="chip' + (p.on ? '' : ' off') + (mine && p.no === mine.no ? ' me' : '') + '">' +
+          return '<span class="chip' + (p.on ? '' : ' off') + (mine && p.no === mine.no ? ' me' : '') + (moving && p.no === moving.no ? ' sel' : '') + '"' +
+            (host ? ' data-act="who" data-no="' + p.no + '"' : '') + '>' +
             (p.no === s.hostNo ? '👑 ' : '') + esc(p.name) + '</span>';
         }).join('') || '<span class="empty">아직 없어요</span>') + '</div></div>';
     }
@@ -287,7 +315,9 @@
         '<button type="button" class="btn primary" data-act="start"' + (st.pick ? '' : ' disabled') + '>' +
         (st.pick ? '▶ ' + GAMES[st.pick].name + ' 시작' : '게임을 골라 주세요') + '</button>' +
         (s.round > 0 ? '<button type="button" class="btn gold" data-act="final">🏆 최종 시상하기</button>' : '') +
-        (SCREEN ? '' : '<a class="link" href="?r=' + esc(st.code) + '&screen=1" target="_blank" rel="noopener">📺 TV·PC에 큰 화면 띄우기</a>') +
+        (SCREEN
+          ? '<a class="btn ghost" href="?r=' + esc(st.code) + '">🙋 이 화면에서 나도 게임하기</a><p class="tip">큰 화면은 보기 전용이에요. 폰으로 같이 들어와도 돼요.</p>'
+          : '<p class="tip">진행자도 선수로 같이 뛰어요</p><a class="link" href="?r=' + esc(st.code) + '&screen=1" target="_blank" rel="noopener">📺 TV·PC에 큰 화면 띄우기 (보기 전용)</a>') +
         '</section>';
     } else {
       html += '<p class="wait big">진행자 ' + esc(s.hostName) + '님이 게임을 고르고 있어요<span class="dots"></span></p>';
@@ -452,6 +482,32 @@
     } else toast('방 번호 ' + st.code + ' 를 알려 주세요');
   }
 
+  /* 팀 이름 바꾸기 창: 대기실이 새로 그려져도 안 지워지게 #app 밖에 띄운다 */
+  function renameTeam(i) {
+    var box = document.createElement('dialog');
+    var custom = (st.s.names && st.s.names[i]) || '';
+    box.className = 'namebox';
+    box.innerHTML = '<form method="dialog"><h3>' + team(i).emoji + ' 팀 이름 바꾸기</h3>' +
+      '<input maxlength="9" placeholder="' + DEFAULT_NAMES[i] + '" value="' + esc(custom) + '" aria-label="팀 이름">' +
+      '<p class="tip">8글자까지 · 뒤에 "팀"은 자동으로 붙어요 · 비우면 원래 이름</p>' +
+      '<div class="two"><button type="button" class="btn ghost" data-x>취소</button><button type="submit" class="btn primary">바꾸기</button></div></form>';
+    document.body.appendChild(box);
+    box.querySelector('[data-x]').addEventListener('click', function () { box.close(); });
+    box.querySelector('form').addEventListener('submit', function () { send({ t: 'name', team: i, name: box.querySelector('input').value }); });
+    box.addEventListener('close', function () { box.remove(); });
+    box.showModal();
+    box.querySelector('input').select();
+  }
+
+  /* 팀 칸 누르기: 고른 사람이 있으면 그 사람을, 없으면 나를 옮긴다 */
+  function tapTeam(i) {
+    if (st.moving) { send({ t: 'move', no: st.moving, team: i }); st.moving = 0; return render(); }
+    var mine = myself();
+    if (!mine || mine.team === i) return;
+    send({ t: 'team', team: i });
+    toast(team(i).emoji + ' ' + (st.s.names[i] || DEFAULT_NAMES[i]) + '팀으로 옮겼어요');
+  }
+
   app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]');
     if (!b) return;
@@ -463,9 +519,13 @@
     if (act === 'teampick') { st.teamPick = !st.teamPick; return render(); }
     if (act === 'team') { st.teamPick = false; return send({ t: 'team', team: Number(b.dataset.team) }); }
     if (act === 'teams') return send({ t: 'teams', n: st.s.teamCount + Number(b.dataset.n) });
+    if (act === 'teamcard') return tapTeam(Number(b.dataset.team));
+    if (act === 'rename') return renameTeam(Number(b.dataset.team));
+    if (act === 'who') { st.moving = st.moving === Number(b.dataset.no) ? 0 : Number(b.dataset.no); return render(); }
+    if (act === 'unmove') { st.moving = 0; return render(); }
     if (act === 'shuffle') return send({ t: 'shuffle' });
     if (act === 'pick') { st.pick = b.dataset.game; return render(); }
-    if (act === 'start') { if (st.pick) send({ t: 'start', game: st.pick }); st.pick = ''; return; }
+    if (act === 'start') { st.moving = 0; if (st.pick) send({ t: 'start', game: st.pick }); st.pick = ''; return; }
     if (act === 'lobby' || act === 'final' || act === 'reset') return send({ t: act });
   });
 

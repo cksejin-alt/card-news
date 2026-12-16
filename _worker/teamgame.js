@@ -119,13 +119,16 @@ export class TeamRoom extends DurableObject {
       if (r.error) return fail(r.error, 409);
     }
     const tag = pid + '|' + role;
+    // 같은 기기에서 다시 들어온 것만 예전 연결을 끊는다 (PC로 진행하면서 폰으로 같이 뛸 수 있게)
+    const dev = request.headers.get('X-TG-Dev') || '';
     for (const old of this.ctx.getWebSockets(tag)) {
+      if (((old.deserializeAttachment() || {}).dev || '') !== dev) continue;
       this.send(old, { t: 'bye', why: '다른 화면에서 다시 들어왔어요.' });
       try { old.close(4001, 'replaced'); } catch (e) { /* 이미 닫힘 */ }
     }
     const pair = new WebSocketPair();
     this.ctx.acceptWebSocket(pair[1], [tag]);
-    pair[1].serializeAttachment({ pid, role, at: now });
+    pair[1].serializeAttachment({ pid, role, dev, at: now });
     this.sweep(now);
     this.send(pair[1], { t: 'hello', no: role === 'player' ? this.room.players[pid].no : 0, host: isHost, role });
     await this.save();
@@ -138,9 +141,11 @@ export class TeamRoom extends DurableObject {
     let msg;
     try { msg = JSON.parse(raw); } catch (e) { return; }
     if (!msg || typeof msg.t !== 'string') return;
-    const { pid } = ws.deserializeAttachment() || {};
+    const { pid, role } = ws.deserializeAttachment() || {};
     if (!pid) return;
     const now = Date.now();
+    // 자리 비움으로 바뀌었던 사람이 다시 누르면 바로 참가자로 되돌린다
+    if (role === 'player') core.setOnline(this.room, pid, true);
 
     if (core.finishIfDue(this.room, now)) {
       await this.save();
@@ -249,6 +254,7 @@ async function connect(request, env, url) {
     'X-TG-Pid': pid,
     'X-TG-Name': encodeURIComponent(name),
     'X-TG-Bonbu': encodeURIComponent(user ? user.bonbu : ''),
+    'X-TG-Dev': /^[a-f0-9]{16}$/.test(url.searchParams.get('dev') || '') ? url.searchParams.get('dev') : '',
     'X-TG-Role': url.searchParams.get('role') === 'screen' ? 'screen' : 'player',
   });
   return roomStub(env, code).fetch('https://room/ws', { headers });

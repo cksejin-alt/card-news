@@ -309,3 +309,26 @@ h1, h2, h3, p, ol { margin: 0; padding: 0; }
 
 /* 게임 안의 "우리 팀" 칸은 대기실 내 팀 카드(.mine)의 흰 글씨를 물려받지 않게 */
 .bak-cell.mine, .same-row.mine { color: var(--ink); }
+
+/* 팀 이름 바꾸기 · 눌러서 옮기기 */
+.team { cursor: pointer; }
+.team h3 .tn { min-width: 0; line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; }
+.team h3 i { flex: none; }
+.edit { flex: none; padding: 6px; margin: -6px 0; font-size: 14px; }
+.team.drop { outline: 2.5px dashed var(--c); outline-offset: 2px; }
+.chip.sel { background: var(--ink); color: #fff; }
+.ph-lobby .chip[data-act] { padding: 7px 11px; cursor: pointer; }
+.tip { text-align: center; font-size: 13px; color: var(--sub); word-break: keep-all; }
+.movebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ink); color: #fff; border-radius: 14px; padding: 10px 14px; font-size: 15px; position: sticky; top: 8px; z-index: 5; }
+.movebar button { color: #FDE68A; font-weight: 800; padding: 6px 8px; flex: none; }
+a.btn { text-decoration: none; color: inherit; }
+.namebox { border: 0; border-radius: 22px; padding: 22px; width: min(88vw, 360px); box-shadow: 0 20px 60px rgba(0, 0, 0, .3); color: var(--ink); }
+.namebox::backdrop { background: rgba(24, 24, 27, .5); }
+.namebox form { display: flex; flex-direction: column; gap: 12px; }
+.namebox input { width: 100%; padding: 14px; border: 2px solid var(--line); border-radius: 12px; font-size: 20px; font-weight: 800; text-align: center; }
+.namebox .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bak-cell em, .tug-side em, .pickrow button small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-t { min-width: 0; }
+.me-t b, .rn b { word-break: keep-all; }
+.mine .btn.small { flex: none; }
+.screen .tip, .screen .movebar { font-size: 19px; }
