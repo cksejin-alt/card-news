@@ -6839,5 +6839,75 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-17,5,목,open,14,fc,ko,open,page,2,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2026-12-17,5,목,action,14,fc,ko,pick,승인 대기,1,sy14/fc/ko/pick/승인 대기,스영툴 14  · 설계사 · pick · 승인 대기
 2026-12-17,6,목,open,2,cust,ko,open,page,2,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
-2026-12-17,7,목,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
-2026-12-17,7,목,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
+2026-12-17,7,목,action,1,fc,ko,click,링크 만들기,1,sy1/fc/ko/click/링크 만들기,스영툴 1 보장 제안서 · 설계사 · click · 링크 만들기
+2026-12-17,7,목,action,1,fc,ko,click,제안서 만들기,1,sy1/fc/ko/click/제안서 만들기,스영툴 1 보장 제안서 · 설계사 · click · 제안서 만들기
+2026-12-17,7,목,action,1,fc,ko,click,제안서 보기,1,sy1/fc/ko/click/제안서 보기,스영툴 1 보장 제안서 · 설계사 · click · 제안서 보기
+2026-12-17,7,목,action,1,fc,ko,click,확인하고 반영하기,1,sy1/fc/ko/click/확인하고 반영하기,스영툴 1 보장 제안서 · 설계사 · click · 확인하고 반영하기
+2026-12-17,7,목,action,1,fc,ko,click,🔗 고객에게 보낼 링크,1,sy1/fc/ko/click/🔗 고객에게 보낼 링크,스영툴 1 보장 제안서 · 설계사 · click · 🔗 고객에게 보낼 링크
+2026-12-17,7,목,action,1,fc,ko,copy,링크만 복사,1,sy1/fc/ko/copy/링크만 복사,스영툴 1 보장 제안서 · 설계사 · copy · 링크만 복사
+2026-12-17,7,목,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-17,7,목,action,1,fc,ko,pick,동양생명 · (무)수호천사치매간병은동양생명보…,1,sy1/fc/ko/pick/동양생명 · (무)수호천사치매간병은동양생명보…,스영툴 1 보장 제안서 · 설계사 · pick · 동양생명 · (무)수호천사치매간병은동양생명보…
+2026-12-17,7,목,action,1,fc,ko,share,📤 공유하기 (카톡·문자 고르기),1,sy1/fc/ko/share/📤 공유하기 (카톡·문자 고르기),스영툴 1 보장 제안서 · 설계사 · share · 📤 공유하기 (카톡·문자 고르기)
+2026-12-17,7,목,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
+2026-12-17,7,목,action,10,fc,ko,click,이미지로 저장,1,sy10/fc/ko/click/이미지로 저장,스영툴 10 오늘의 운세 · 설계사 · click · 이미지로 저장
+2026-12-17,7,목,action,10,fc,ko,click,처음으로,1,sy10/fc/ko/click/처음으로,스영툴 10 오늘의 운세 · 설계사 · click · 처음으로
+2026-12-17,7,목,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
+2026-12-17,7,목,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-17,7,목,action,10,fc,ko,share,카톡으로 보내기,1,sy10/fc/ko/share/카톡으로 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 카톡으로 보내기
+2026-12-17,7,목,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-17,7,목,action,11,fc,ko,click,다른 카드 고르기,1,sy11/fc/ko/click/다른 카드 고르기,스영툴 11  · 설계사 · click · 다른 카드 고르기
+2026-12-17,7,목,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-17,7,목,action,11,fc,ko,click,변호사 보내주는 운전자보험,1,sy11/fc/ko/click/변호사 보내주는 운전자보험,스영툴 11  · 설계사 · click · 변호사 보내주는 운전자보험
+2026-12-17,7,목,action,11,fc,ko,click,앞·뒷면 사진 저장,1,sy11/fc/ko/click/앞·뒷면 사진 저장,스영툴 11  · 설계사 · click · 앞·뒷면 사진 저장
+2026-12-17,7,목,action,11,fc,ko,click,이전 화면,1,sy11/fc/ko/click/이전 화면,스영툴 11  · 설계사 · click · 이전 화면
+2026-12-17,7,목,action,11,fc,ko,click,카드 #장 만들기,1,sy11/fc/ko/click/카드 #장 만들기,스영툴 11  · 설계사 · click · 카드 #장 만들기
+2026-12-17,7,목,action,11,fc,ko,copy,① 사진 복사,1,sy11/fc/ko/copy/① 사진 복사,스영툴 11  · 설계사 · copy · ① 사진 복사
+2026-12-17,7,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-17,7,목,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
+2026-12-17,7,목,action,11,fc,ko,pick,방문 약속,1,sy11/fc/ko/pick/방문 약속,스영툴 11  · 설계사 · pick · 방문 약속
+2026-12-17,7,목,action,11,fc,ko,pick,보관함,1,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
+2026-12-17,7,목,action,11,fc,ko,pick,오랜만의 안부,1,sy11/fc/ko/pick/오랜만의 안부,스영툴 11  · 설계사 · pick · 오랜만의 안부
+2026-12-17,7,목,action,11,fc,ko,pick,이관 첫인사,1,sy11/fc/ko/pick/이관 첫인사,스영툴 11  · 설계사 · pick · 이관 첫인사
+2026-12-17,7,목,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-17,7,목,action,11,fc,ko,share,카카오 친구 목록에서 보내기,1,sy11/fc/ko/share/카카오 친구 목록에서 보내기,스영툴 11  · 설계사 · share · 카카오 친구 목록에서 보내기
+2026-12-17,7,목,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
+2026-12-17,7,목,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
+2026-12-17,7,목,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-17,7,목,action,12,fc,ko,click,퀘스트로,1,sy12/fc/ko/click/퀘스트로,스영툴 12  · 설계사 · click · 퀘스트로
+2026-12-17,7,목,open,12,fc,ko,open,page,2,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-17,7,목,action,14,fc,ko,click,고용장려금 신청 날짜 점검,1,sy14/fc/ko/click/고용장려금 신청 날짜 점검,스영툴 14  · 설계사 · click · 고용장려금 신청 날짜 점검
+2026-12-17,7,목,action,14,fc,ko,click,보장 제안서 만들러 가기,1,sy14/fc/ko/click/보장 제안서 만들러 가기,스영툴 14  · 설계사 · click · 보장 제안서 만들러 가기
+2026-12-17,7,목,action,14,fc,ko,click,🎯,1,sy14/fc/ko/click/🎯,스영툴 14  · 설계사 · click · 🎯
+2026-12-17,7,목,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2026-12-17,7,목,action,14,fc,ko,click,💰,1,sy14/fc/ko/click/💰,스영툴 14  · 설계사 · click · 💰
+2026-12-17,7,목,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
+2026-12-17,7,목,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
+2026-12-17,7,목,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
+2026-12-17,7,목,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-17,7,목,open,16,cust,ko,open,page,1,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
+2026-12-17,7,목,action,2,fc,ko,copy,문장 + 링크 복사,1,sy2/fc/ko/copy/문장 + 링크 복사,스영툴 2 돈되는 정보 · 설계사 · copy · 문장 + 링크 복사
+2026-12-17,7,목,action,2,fc,ko,copy,쇼츠 링크 복사,1,sy2/fc/ko/copy/쇼츠 링크 복사,스영툴 2 돈되는 정보 · 설계사 · copy · 쇼츠 링크 복사
+2026-12-17,7,목,action,2,fc,ko,nav,home,1,sy2/fc/ko/nav/home,스영툴 2 돈되는 정보 · 설계사 · nav · home
+2026-12-17,7,목,action,2,fc,ko,nav,prev,1,sy2/fc/ko/nav/prev,스영툴 2 돈되는 정보 · 설계사 · nav · prev
+2026-12-17,7,목,open,2,fc,ko,open,page,1,sy2/fc/ko/open/page,스영툴 2 돈되는 정보 · 설계사 · open · page
+2026-12-17,7,목,action,2,fc,ko,pick,디지털 온누리상품권 #월 #일까지 #% 할인,1,sy2/fc/ko/pick/디지털 온누리상품권 #월 #일까지 #% 할인,스영툴 2 돈되는 정보 · 설계사 · pick · 디지털 온누리상품권 #월 #일까지 #% 할인
+2026-12-17,7,목,action,2,fc,ko,pick,차 있으세요? 자동차세 #월 연납으로 덜 내…,1,sy2/fc/ko/pick/차 있으세요? 자동차세 #월 연납으로 덜 내…,스영툴 2 돈되는 정보 · 설계사 · pick · 차 있으세요? 자동차세 #월 연납으로 덜 내…
+2026-12-17,7,목,action,2,fc,ko,share,카톡용 영상 받기,1,sy2/fc/ko/share/카톡용 영상 받기,스영툴 2 돈되는 정보 · 설계사 · share · 카톡용 영상 받기
+2026-12-17,7,목,action,2,fc,ko,share,카톡으로 보내기,1,sy2/fc/ko/share/카톡으로 보내기,스영툴 2 돈되는 정보 · 설계사 · share · 카톡으로 보내기
+2026-12-17,7,목,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-17,7,목,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-17,7,목,action,4,fc,ko,pick,천안가람본부,1,sy4/fc/ko/pick/천안가람본부,스영툴 4 수수료 계산기 · 설계사 · pick · 천안가람본부
+2026-12-17,7,목,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-17,7,목,open,9,cust,ko,open,page,2,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-17,7,목,action,9,cust,ko,pick,brainheart,2,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
+2026-12-17,7,목,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-17,7,목,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2026-12-17,7,목,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-17,8,목,action,11,fc,ko,click,변호사 보내주는 운전자보험,1,sy11/fc/ko/click/변호사 보내주는 운전자보험,스영툴 11  · 설계사 · click · 변호사 보내주는 운전자보험
+2026-12-17,8,목,action,11,fc,ko,click,앞·뒷면 사진 저장,1,sy11/fc/ko/click/앞·뒷면 사진 저장,스영툴 11  · 설계사 · click · 앞·뒷면 사진 저장
+2026-12-17,8,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-17,8,목,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-17,8,목,open,5,fc,ko,open,page,1,sy5/fc/ko/open/page,스영툴 5 미팅 장소 추천 · 설계사 · open · page
+2026-12-17,8,목,hub_click,0,fc,,card,11 ,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-17,8,목,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
+2026-12-17,8,목,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
