@@ -7,12 +7,13 @@ export const HQS = ['천안본부', '천안다솔본부', '천안탑본부', '�
 const RULES = [
   [/다솔/, HQS[1]],
   [/가람|가랍/, HQS[3]],            // '가랍'은 오타
-  [/^(천안)?(탑|TOP)/, HQS[2]],
-  [/^천안($|본부|\d)/, HQS[0]],      // 천안, 천안본부 안동지점, 천안 2지점
+  [/(^|천안)(탑|TOP)/, HQS[2]],
+  [/천안본부|^천안($|\d)/, HQS[0]],   // 어디든 천안본부가 있으면. 천안, 천안본부 안동지점, 천안 2지점
 ];
 
 export function hqOf(typed) {
-  const t = String(typed || '').replace(/[^0-9A-Za-z가-힣]/g, '').toUpperCase().replace(/^전안/, '천안');   // '전안'은 오타
+  const t = String(typed || '').normalize('NFC').replace(/[^0-9A-Za-z가-힣]/g, '').toUpperCase()
+    .replace(/[쳔전찬챤첨쳠]안/, '천안');   // '쳔안'·'전안' 같은 오타
   const rule = RULES.find(([re]) => re.test(t));
   return rule ? rule[1] : null;
 }
