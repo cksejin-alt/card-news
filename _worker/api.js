@@ -1,6 +1,7 @@
 /* 가입·로그인·관리자 승인 API (모두 JSON) */
 import { newPinRecord, hashPin, sameText, makeSessionCookie, clearSessionCookie, sessionId, isAdminId } from './auth.js';
 import { handleAsk } from './ask.js';
+import { hqOf } from './hq.js';
 
 const MAX_FAILS = 5;
 const LOCK_MINUTES = 10;
@@ -28,7 +29,8 @@ async function signup(request, env) {
   const id = clean(b.id, 9);
   const pin = String(b.pin || '');
   const name = clean(b.name, 20);
-  const bonbu = clean(b.bonbu, 30);
+  const typedBonbu = clean(b.bonbu, 30);
+  const bonbu = hqOf(typedBonbu) || typedBonbu;   // 4개 본부면 정식 이름으로 저장
   const phone = clean(b.phone, 13).replace(/[^\d]/g, '');
   const carrier = clean(b.carrier, 10);
   if (!/^\d{9}$/.test(id)) return fail('사번은 숫자 9자리로 넣어 주세요.');
@@ -93,7 +95,7 @@ async function adminList(request, env) {
   const { results } = await env.DB.prepare(
     'SELECT id, name, bonbu, phone, carrier, status, created_at, approved_at, last_login, locked_until FROM users ORDER BY created_at DESC'
   ).all();
-  return json({ ok: true, users: results });
+  return json({ ok: true, users: results.map((u) => ({ ...u, hq: hqOf(u.bonbu) })) });
 }
 
 /* 사용 현황: 기간(오늘/7일/30일) 안에 누가 어떤 도구를 몇 번 열었는지 */
