@@ -85,9 +85,10 @@ const TOOL_NAMES = [
   ['/promo2701-2125b8/', '승격 예상'], ['/teamgame/', '으쌰으쌰'], ['/recruit/make', '동료 초대장'],
 ];
 
+export const HOME_TOOL = '스영툴 첫 화면';   // 사용량에서는 빼는 이름
 export function toolName(rawPath) {
   const p = rawPath.toLowerCase();
-  if (p === '/' || p === '/index.html' || p === '/index') return '스영툴 첫 화면';
+  if (p === '/' || p === '/index.html' || p === '/index') return HOME_TOOL;
   for (const [pre, name] of TOOL_NAMES) if (p.startsWith(pre)) return name;
   return null; // 고객용 화면 등은 기록하지 않음
 }

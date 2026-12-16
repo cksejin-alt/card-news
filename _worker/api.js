@@ -2,6 +2,8 @@
 import { newPinRecord, hashPin, sameText, makeSessionCookie, clearSessionCookie, sessionId, isAdminId } from './auth.js';
 import { handleAsk } from './ask.js';
 import { hqOf } from './hq.js';
+import { rankMembers } from './usage-level.js';
+import { HOME_TOOL } from './rules.js';
 
 const MAX_FAILS = 5;
 const LOCK_MINUTES = 10;
@@ -97,7 +99,7 @@ async function adminList(request, env) {
   return json({ ok: true, users: results.map((u) => ({ ...u, hq: hqOf(u.bonbu) })) });
 }
 
-/* 사용 현황: 기간(오늘/7일/30일) 안에 누가 어떤 도구를 몇 번 열었는지 */
+/* 사용 현황: 기간(오늘/7일/30일) 안에 누가 어떤 도구를 몇 번 열었는지. 첫 화면만 연 것은 사용으로 세지 않음 */
 async function adminUsage(request, env) {
   if (!(await requireAdmin(request, env))) return fail('관리자만 볼 수 있어요.', 403);
   const days = Math.min(Math.max(parseInt(new URL(request.url).searchParams.get('days'), 10) || 7, 1), 90);
@@ -107,12 +109,18 @@ async function adminUsage(request, env) {
   const since = todayStart - (days - 1) * 86400000;
   const day = "date((ts + 32400000) / 1000, 'unixepoch')";
   const [people, tools, daily, members] = await env.DB.batch([
-    env.DB.prepare(`SELECT user_id, COUNT(*) n, MAX(ts) last, COUNT(DISTINCT ${day}) days FROM visits WHERE ts >= ? GROUP BY user_id`).bind(since),
-    env.DB.prepare('SELECT user_id, tool, COUNT(*) n FROM visits WHERE ts >= ? GROUP BY user_id, tool').bind(since),
-    env.DB.prepare(`SELECT ${day} d, COUNT(*) n, COUNT(DISTINCT user_id) u FROM visits WHERE ts >= ? GROUP BY d ORDER BY d`).bind(since),
-    env.DB.prepare("SELECT id, name, bonbu, last_login FROM users WHERE status = 'approved'"),
+    env.DB.prepare(`SELECT user_id, SUM(tool <> ?2) n, SUM(tool = ?2) home, MAX(CASE WHEN tool <> ?2 THEN ts END) last,
+      COUNT(DISTINCT CASE WHEN tool <> ?2 THEN ${day} END) days FROM visits WHERE ts >= ?1 GROUP BY user_id`).bind(since, HOME_TOOL),
+    env.DB.prepare('SELECT user_id, tool, COUNT(*) n FROM visits WHERE ts >= ?1 AND tool <> ?2 GROUP BY user_id, tool').bind(since, HOME_TOOL),
+    env.DB.prepare(`SELECT ${day} d, COUNT(*) n, COUNT(DISTINCT user_id) u FROM visits WHERE ts >= ?1 AND tool <> ?2 GROUP BY d ORDER BY d`).bind(since, HOME_TOOL),
+    env.DB.prepare("SELECT id, name, bonbu, status, last_login FROM users WHERE status IN ('approved', 'pending')"),
   ]);
-  return json({ ok: true, days, since, people: people.results, tools: tools.results, daily: daily.results, members: members.results });
+  const withHq = members.results.map((u) => ({ ...u, hq: hqOf(u.bonbu) }));
+  const ranked = rankMembers(withHq.filter((u) => u.status === 'approved'), people.results, days, (id) => isAdminId(env, id));
+  return json({
+    ok: true, days, since, ...ranked, tools: tools.results, daily: daily.results,
+    pending: withHq.filter((u) => u.status === 'pending'),
+  });
 }
 
 const ACTIONS = {
