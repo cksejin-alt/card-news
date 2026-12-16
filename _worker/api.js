@@ -29,8 +29,7 @@ async function signup(request, env) {
   const id = clean(b.id, 9);
   const pin = String(b.pin || '');
   const name = clean(b.name, 20);
-  const typedBonbu = clean(b.bonbu, 30);
-  const bonbu = hqOf(typedBonbu) || typedBonbu;   // 4개 본부면 정식 이름으로 저장
+  const bonbu = clean(b.bonbu, 30);   // 지점까지 적은 그대로 저장, 본부 배정은 보여 줄 때 hqOf
   const phone = clean(b.phone, 13).replace(/[^\d]/g, '');
   const carrier = clean(b.carrier, 10);
   if (!/^\d{9}$/.test(id)) return fail('사번은 숫자 9자리로 넣어 주세요.');

@@ -1,17 +1,18 @@
-/* 본부 배정: 본부명은 가입할 때 직접 적은 글이라 ('천안 본부', '다솔', '천안TOP본부' …) 정해진 4개 본부 이름으로 맞춤.
+/* 본부 배정: 본부명은 가입할 때 직접 적은 글이라 ('천안 본부 2지점', '다솔본부1지점', '가랍본부' …) 정해진 4개 본부로 맞춤.
+ * 본부가 지점보다 큰 범위라 뒤의 지점·팀은 보지 않음 (2026-12-16 사용자).
  * 어느 본부인지 분명하지 않으면 null → 사용 현황에 '본부 확인 필요'로 따로 보여 줌 */
 export const HQS = ['천안본부', '천안다솔본부', '천안탑본부', '천안가람본부'];
 
-const BY_KEY = {
-  '': HQS[0],
-  '다솔': HQS[1],
-  '탑': HQS[2], 'TOP': HQS[2],
-  '가람': HQS[3],
-};
+// 위에서부터 먼저 맞는 것. '천안본부'는 다른 세 본부 이름이 없을 때만
+const RULES = [
+  [/다솔/, HQS[1]],
+  [/가람|가랍/, HQS[3]],            // '가랍'은 오타
+  [/^(천안)?(탑|TOP)/, HQS[2]],
+  [/^천안($|본부|\d)/, HQS[0]],      // 천안, 천안본부 안동지점, 천안 2지점
+];
 
 export function hqOf(typed) {
-  const t = String(typed || '').replace(/[^0-9A-Za-z가-힣]/g, '').toUpperCase();
-  if (!t || t === '본부') return null;
-  const key = t.replace(/^천안/, '').replace(/본부$/, '');
-  return Object.hasOwn(BY_KEY, key) ? BY_KEY[key] : null;
+  const t = String(typed || '').replace(/[^0-9A-Za-z가-힣]/g, '').toUpperCase().replace(/^전안/, '천안');   // '전안'은 오타
+  const rule = RULES.find(([re]) => re.test(t));
+  return rule ? rule[1] : null;
 }
