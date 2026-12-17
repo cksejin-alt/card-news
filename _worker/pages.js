@@ -1,5 +1,7 @@
 /* 로그인 · 가입 · 관리자 화면 (서버에서 바로 만들어 보내는 HTML) */
 
+import { HQS } from './hq.js';
+
 const CSS = `
 :root{--rose:#e11d38;--ink:#18181b;--sub:#71717a;--line:#e4e4e7;--bg:#f6f5f3}
 *{box-sizing:border-box}html,body{margin:0}
@@ -17,6 +19,7 @@ input:focus,select:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(225,
 .pin{letter-spacing:.6em;text-align:center;font-size:22px}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn button{padding:13px;border-radius:14px;border:1px solid var(--line);background:#fafafa;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .yn button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.yn.hq button{font-size:15px;padding:14px 6px}.yn button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .row{display:grid;grid-template-columns:110px 1fr;gap:8px}
 .agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;line-height:1.5;color:#3f3f46}.agree input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--rose)}
 .agree details{margin-top:4px;color:var(--sub)}
@@ -81,7 +84,8 @@ export function signupPage() {
     <label for="id">사번 9자리 (로그인 아이디)</label><input id="id" inputmode="numeric" maxlength="9" placeholder="예) 514000065">
     <label for="pin">비밀번호 4자리</label><input id="pin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password">
     <label for="pin2">비밀번호 다시</label><input id="pin2" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password">
-    <label for="bonbu">본부명</label><input id="bonbu" maxlength="30" placeholder="예) 천안본부">
+    <label id="hqL">본부 (하나를 눌러 주세요)</label>
+    <div class="yn hq" id="hq" role="group" aria-labelledby="hqL">${HQS.map((h) => `<button type="button" aria-pressed="false" data-hq="${h}">${h}</button>`).join('')}</div>
     <label for="name">이름</label><input id="name" maxlength="20" autocomplete="name">
     <label>휴대폰</label>
     <div class="row"><select id="carrier"><option value="">통신사</option><option>SKT</option><option>KT</option><option>LG U+</option><option>알뜰폰</option></select>
@@ -96,10 +100,12 @@ const f=document.getElementById('f'),nofc=document.getElementById('nofc');
 document.querySelectorAll('[data-fc]').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('[data-fc]').forEach(x=>x.setAttribute('aria-pressed',x===b));
  const yes=b.dataset.fc==='1';f.classList.toggle('hide',!yes);nofc.textContent=yes?'':'스영툴은 메리츠화재 설계사만 가입할 수 있어요.'}));
+let hq='';$('hq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hq=b.dataset.hq;$('hq').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 f.addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg'),b=document.getElementById('go');m.className='msg';
+ if(!hq){m.textContent='본부를 하나 눌러 주세요.';return}
  if($('pin').value!==$('pin2').value){m.textContent='비밀번호 두 칸이 서로 달라요.';return}
  b.disabled=true;m.textContent='';
- const j=await post('/api/signup',{isFc:true,id:$('id').value.trim(),pin:$('pin').value,bonbu:$('bonbu').value,name:$('name').value,carrier:$('carrier').value,phone:$('phone').value,consent:$('consent').checked});
+ const j=await post('/api/signup',{isFc:true,id:$('id').value.trim(),pin:$('pin').value,bonbu:hq,name:$('name').value,carrier:$('carrier').value,phone:$('phone').value,consent:$('consent').checked});
  b.disabled=false;
  if(j.ok){document.querySelector('.yn').remove();f.innerHTML='<div class="msg okay" style="font-size:16px;margin-top:18px">'+(j.status==='approved'?'가입되었어요. 로그인해 주세요.':'가입 신청이 접수되었어요.<br>관리자 승인 후 사용할 수 있어요.')+'</div>';}
  else{m.textContent=j.error||'잠시 후 다시 해 주세요.'}});`);

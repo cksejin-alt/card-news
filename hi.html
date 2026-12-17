@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>입사를 환영해요 · 스영툴</title><link rel="icon" href="app/favicon-32.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="스영툴">
+<meta property="og:title" content="🎁 입사 축하 선물이 도착했어요!">
+<meta property="og:description" content="상자를 열면 첫날부터 쓰는 영업 도구, 스영툴이 들어 있어요. 톡 눌러 열어 보세요 🙂">
+<meta property="og:image" content="https://sytool.bojang-plan.workers.dev/hi-img/og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sytool.bojang-plan.workers.dev/hi">
+<meta name="description" content="새로 입사한 메리츠화재 설계사를 위한 스영툴 소개와 가입 방법">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--red:#e11d38;--ink:#1d1a1b;--sub:#6b6265;--cream:#fdf1ef;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:var(--cream);word-break:keep-all;line-height:1.55;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+main{max-width:480px;margin:0 auto;padding:0 20px}
+h1,h2,h3,p{margin:0;text-wrap:balance}em{font-style:normal;color:var(--red)}
+/* 처음 보이는 환영 인사 */
+#gate{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:var(--cream);transition:opacity .6s var(--ease),visibility .6s}
+.js #gate{display:flex}.js.open #gate{opacity:0;visibility:hidden}.js:not(.open) body{overflow:hidden}
+#gate h1{font-size:34px;line-height:1.3;letter-spacing:-.03em;font-weight:800;animation:up .8s var(--ease) both}
+#gate p{font-size:17px;color:var(--sub);animation:up .8s .15s var(--ease) both}
+#gate button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:up .8s .3s var(--ease) both}
+#gate img{width:min(270px,64vw,40vh);height:auto;display:block;animation:hop 1.9s 1.2s ease-in-out infinite;transform-origin:50% 90%}
+#gate .tap{margin-top:10px;padding:16px 30px;border-radius:99px;background:var(--red);color:#fff;font-size:18px;font-weight:800}
+#gate button:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:24px}
+.pop #gate img{animation:pop .5s var(--ease) forwards}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes hop{0%,55%,100%{transform:none}65%{transform:scale(1.06,.92)}76%{transform:translateY(-20px) rotate(-5deg)}86%{transform:translateY(0) rotate(4deg) scale(1.04,.95)}}
+@keyframes pop{40%{transform:scale(.86)}100%{transform:scale(1.5);opacity:0}}
+.cf{position:fixed;z-index:30;left:50%;top:52%;width:10px;height:15px;border-radius:3px;pointer-events:none;animation:fly 1.6s var(--ease) forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+/* 본문 */
+.hero{padding:20px 0 8px;text-align:center}.hero img{width:min(100%,46vh,340px);height:auto;display:block;margin:0 auto 18px}
+.hero h2{font-size:33px;line-height:1.3;letter-spacing:-.035em;font-weight:800}.hero p{margin-top:14px;font-size:17px;color:var(--sub)}.hero p b{color:var(--ink)}
+section{padding-top:56px}section>h2{font-size:29px;line-height:1.32;letter-spacing:-.03em;font-weight:800;margin-bottom:20px}
+.sc{background:#fff;border-radius:30px;padding:34px 22px 26px;margin-top:16px;text-align:center}.hero+.sc{margin-top:40px}
+.cap{font-size:16px;color:var(--sub)}
+.shot{height:330px;margin:0 auto;width:min(260px,88%);overflow:hidden;border:7px solid #241d1f;border-bottom:0;border-radius:30px 30px 0 0;background:#fff}.shot img{width:100%;display:block}.shot+.cap{border-top:1px solid #efe5e4;padding-top:16px}
+.talk{text-align:left;margin-bottom:22px}.talk p{width:fit-content;max-width:86%;padding:12px 16px;font-size:17px;font-weight:600;line-height:1.45}
+.you{background:#f3eeee;border-radius:20px 20px 20px 5px}.me{background:#ffe14d;border-radius:20px 20px 5px 20px;margin:10px 0 0 auto!important}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.langs button{min-height:46px;border:0;border-radius:99px;background:#f3eeee;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.game{background:#1c1b3a;color:#fff}.game h2 em{color:#ffd35c}.game .cap{color:#cfcde6}
+.lv{display:flex;align-items:center;gap:12px;margin:24px 0 18px;font-size:20px;font-weight:800;color:#ffd35c}.gauge{flex:1;height:18px;border-radius:99px;background:#34325c;overflow:hidden}.gauge i{display:block;height:100%;border-radius:99px;background:#ffd35c;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+#touch{width:100%;min-height:58px;border:0;border-radius:99px;background:#ffd35c;color:#1c1b3a;font:inherit;font-size:18px;font-weight:800;cursor:pointer;transition:transform .25s var(--ease)}#touch:active{transform:scale(.95)}
+.lvmsg{min-height:26px;margin:12px 0 20px;font-size:16px;font-weight:700}
+.langs button:focus-visible,#touch:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.punch{padding:64px 0 8px;text-align:center;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.03em}
+/* 화면에 들어오면 차례로 등장 */
+.js .see .rise,.js .see .you,.js .see .me,.js .punch.see{opacity:0;transform:translateY(34px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.js .see.in .rise,.js .see.in .you,.js .see.in .me,.js .punch.in{opacity:1;transform:none}.js .see.in .me{transition-delay:.7s}.js #chat.in .rise{transition-delay:1.2s}
+.ready{background:var(--ink);color:#fff;border-radius:22px;padding:18px 20px;font-size:16px;margin-bottom:14px}.ready b{color:#ffc9d0}
+ol{list-style:none;margin:0;padding:0}
+li{background:#fff;border-radius:22px;padding:20px;margin-bottom:10px;display:grid;grid-template-columns:38px 1fr;gap:14px}
+li>i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:18px}
+li h3{font-size:19px;line-height:1.4;padding-top:5px}li p{font-size:16px;color:var(--sub);margin-top:3px}
+dl{margin:12px 0 0;font-size:16px}dl div{display:flex;gap:10px;padding:8px 0;border-top:1px solid #f1e8e7}dt{flex:0 0 76px;font-weight:700}dd{margin:0;color:var(--sub)}
+.bye{text-align:center;padding:48px 0 12px;font-size:17px;color:var(--sub)}.bye b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}.bye a{color:var(--red);font-weight:700}
+.cta{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--cream) 34%)}
+.cta a{display:block;max-width:440px;margin:0 auto;padding:18px;border-radius:99px;text-align:center;background:var(--red);color:#fff;font-size:18px;font-weight:800;text-decoration:none;transition:transform .3s var(--ease)}.cta a:active{transform:scale(.97)}
+.cta a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,.cf{animation:none!important;transition:none!important}}
+</style><script>document.documentElement.classList.add('js')</script></head>
+<body data-sy-nav="off">
+<div id="gate">
+  <h1>환영합니다!<br><em>함께하게 되어 기뻐요</em></h1>
+  <p>첫날을 응원하는 선물을 준비했어요.</p>
+  <button type="button" id="openGift"><img src="hi-img/gift.png" width="540" height="540" alt="리본을 묶은 빨간 선물 상자"><span class="tap">톡, 선물 열기</span></button>
+</div>
+<main id="main" tabindex="-1" style="outline:0">
+  <div class="hero"><img src="hi-img/open.jpg" width="960" height="720" alt="열린 선물 상자에서 휴대폰, 계산기, 서류, 열쇠가 튀어나오는 그림">
+    <h2>보험 영업,<br><em>이렇게 쉽고 재밌어도</em> 돼요?</h2>
+    <p>네, 돼요. 선물은 메리츠화재 설계사만 쓰는<br>영업 도구 모음, <b>스영툴</b>이에요.</p></div>
+
+  <section class="sc see" id="chat"><h2>고객 질문,<br>이제 <em>겁나지 않아요</em></h2>
+    <div class="talk"><p class="you">저 지난주에 수술했는데<br>이거 보험금 나와요?</p><p class="me">바로 확인해 드릴게요 🙂</p></div>
+    <div class="shot rise"><img src="recruit/shot/bosang.jpg" alt="보험금 나와요 검색 화면" loading="lazy"></div>
+    <p class="cap">상황을 검색하면 답과 주의할 점, 고객에게 보낼 문구까지 나와요.</p></section>
+
+  <section class="sc see"><h2>말로 길게 설명하던 보장,<br><em>한 장으로</em> 보여 주세요</h2>
+    <div class="shot rise"><img src="recruit/shot/plan_pt.jpg" alt="보장 제안서 예시 화면" loading="lazy"></div>
+    <p class="cap">컨설팅 전과 후가 한눈에 보이는 제안서를 링크로 보내요. (예시 화면)</p></section>
+
+  <section class="sc see"><h2>외국인 고객도<br><em>우리말처럼</em> 편하게</h2>
+    <div class="langs" role="group" aria-label="제안서 언어 바꿔 보기"><button type="button" aria-pressed="true" data-l="ko">한국어</button><button type="button" aria-pressed="false" data-l="vi">Tiếng Việt</button><button type="button" aria-pressed="false" data-l="zh">中文</button><button type="button" aria-pressed="false" data-l="ru">Русский</button></div>
+    <div class="shot rise"><img id="langShot" src="recruit/shot/sur_ko.jpg" alt="수술비 제안서 예시 화면" loading="lazy"></div>
+    <p class="cap">언어를 눌러 보세요. 같은 제안서가 네 가지 언어로 바뀌어요. (예시 화면)</p></section>
+
+  <section class="sc game see"><h2>일하는데<br><em>레벨이 올라요</em></h2>
+    <p class="cap">고객에게 안부를 전할 때마다 게이지가 차는 ‘터치 퀘스트’예요. 세 번 눌러 보세요.</p>
+    <div class="lv"><span id="lvNo">LV.1</span><div class="gauge"><i id="lvBar"></i></div></div>
+    <button type="button" id="touch">안부 인사 보내기</button><p class="lvmsg" id="lvMsg" role="status">맛보기예요. 실제 기록은 남지 않아요.</p>
+    <p class="cap">아침에는 ‘으쌰으쌰’로 팀끼리 함께 웃고, ‘오늘의 운세’로 하루를 시작해요.</p></section>
+
+  <section class="sc see"><h2>이 모든 게<br><em>한 화면</em>에 있어요</h2>
+    <div class="shot rise"><img src="recruit/shot/hub.jpg" alt="스영툴 첫 화면" loading="lazy"></div>
+    <p class="cap">돈되는 정보, 수수료 계산기, 미팅 장소 추천, 비밀서재까지 휴대폰 하나로 열어요.</p></section>
+
+  <p class="punch see">혼자 시작하지 마세요.<br><em>스영툴이랑 같이</em> 시작해요.</p>
+
+  <section id="how"><h2>가입은 <em>세 단계</em>면 끝나요</h2>
+    <div class="ready"><b>사번 9자리</b>를 먼저 준비해 주세요. 사번이 아이디가 돼요.</div>
+    <ol>
+      <li><i>1</i><div><h3>가입 신청하기</h3><p>첫 질문에서 ‘예’를 누르고 칸을 채워요.</p>
+        <dl><div><dt>비밀번호</dt><dd>내가 정하는 숫자 4자리</dd></div><div><dt>본부</dt><dd>네 개 중 내 본부를 누르기</dd></div><div><dt>휴대폰</dt><dd>통신사를 고르고 번호 입력</dd></div></dl></div></li>
+      <li><i>2</i><div><h3>승인 기다리기</h3><p>관리자가 확인하고 승인해요. 승인 전에는 로그인이 안 돼요.</p></div></li>
+      <li><i>3</i><div><h3>로그인하고 시작하기</h3><p>사번과 비밀번호 4자리를 넣으면 바로 쓸 수 있어요.</p></div></li>
+    </ol>
+  </section>
+  <p class="bye"><b>첫걸음을 응원할게요!</b>궁금한 점은 이 링크를 보내 준 분께 편하게 물어보세요.<br>이미 가입했다면 <a href="https://sytool.bojang-plan.workers.dev/login">로그인</a></p>
+</main>
+<div class="cta"><a href="https://sytool.bojang-plan.workers.dev/signup">스영툴 가입하기</a></div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('openGift'),main=document.getElementById('main'),cta=document.querySelector('.cta');
+  main.inert=cta.inert=true;
+  function confetti(){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var colors=['#e11d38','#ffb84d','#ff8fa0','#fff','#7cc6a4'];
+    for(var i=0;i<46;i++){var s=document.createElement('span'),a=Math.random()*Math.PI*2,d=120+Math.random()*320;
+      s.className='cf';s.style.background=colors[i%colors.length];
+      s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d-80+'px');s.style.setProperty('--r',Math.random()*900+'deg');
+      document.body.appendChild(s);setTimeout(function(el){el.remove()},1700,s)}
+  }
+  btn.addEventListener('click',function(){
+    btn.disabled=true;root.classList.add('pop');confetti();
+    setTimeout(function(){root.classList.add('open');main.inert=cta.inert=false;scrollTo(0,0);main.focus({preventScroll:true})},380);
+  });
+  // 화면에 들어온 장면부터 움직임
+  var see=document.querySelectorAll('.see');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});see.forEach(function(x){io.observe(x)})}
+  else see.forEach(function(x){x.classList.add('in')});
+  // 언어 바꿔 보기
+  var langs=document.querySelector('.langs'),pic=document.getElementById('langShot');
+  langs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    langs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});pic.src='recruit/shot/sur_'+b.dataset.l+'.jpg'});
+  // 레벨 올리기 맛보기
+  var lv=1,n=0,bar=document.getElementById('lvBar'),msg=document.getElementById('lvMsg'),say=['좋아요! 두 번 남았어요.','한 번만 더!'];
+  document.getElementById('touch').addEventListener('click',function(){
+    n++;bar.style.transform='scaleX('+n/3+')';
+    if(n<3){msg.textContent=say[n-1];return}
+    n=0;lv++;document.getElementById('lvNo').textContent='LV.'+lv;msg.textContent='레벨 업! 축하해요 🎉';confetti();
+    setTimeout(function(){if(!n)bar.style.transform='scaleX(0)'},650);
+  });
+})();
+</script>
+<script src="https://cksejin-alt.github.io/card-news/track/sytrack.js" data-tool="hi" data-role="cust" defer></script>
+</body></html>

@@ -31,13 +31,13 @@ async function signup(request, env) {
   const id = clean(b.id, 9);
   const pin = String(b.pin || '');
   const name = clean(b.name, 20);
-  const bonbu = clean(b.bonbu, 30);   // 지점까지 적은 그대로 저장, 본부 배정은 보여 줄 때 hqOf
+  const bonbu = hqOf(clean(b.bonbu, 30));   // 정해진 4개 본부 이름으로만 저장 (2026-12-17 사용자)
   const phone = clean(b.phone, 13).replace(/[^\d]/g, '');
   const carrier = clean(b.carrier, 10);
   if (!/^\d{9}$/.test(id)) return fail('사번은 숫자 9자리로 넣어 주세요.');
   if (!/^\d{4}$/.test(pin)) return fail('비밀번호는 숫자 4자리로 넣어 주세요.');
   if (name.length < 2) return fail('이름을 넣어 주세요.');
-  if (bonbu.length < 2) return fail('본부명을 넣어 주세요.');
+  if (!bonbu) return fail('본부를 천안본부·천안다솔본부·천안탑본부·천안가람본부 중에서 골라 주세요.');
   if (!/^01\d{8,9}$/.test(phone)) return fail('휴대폰 번호를 확인해 주세요.');
   if (!CARRIERS.includes(carrier)) return fail('통신사를 골라 주세요.');
   if (b.consent !== true) return fail('개인정보 수집·이용에 동의해 주세요.');
