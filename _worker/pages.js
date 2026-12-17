@@ -115,7 +115,9 @@ export function adminPage() {
   return page('회원 관리', `
 <div class="card">
   <div class="tabs"><button aria-pressed="true">회원 관리</button><a href="/admin/usage"><button>사용 현황</button></a></div><h1>회원 관리</h1><p class="lead">가입 신청을 확인하고 승인해 주세요. 승인한 사람만 스영툴을 쓸 수 있어요.</p>
+  <input id="q" type="search" placeholder="이름으로 찾기 (사번·전화번호도 돼요)" aria-label="회원 찾기" autocomplete="off" style="margin:0 0 12px">
   <div class="tabs" id="tabs"><button data-s="pending" aria-pressed="true">승인 대기</button><button data-s="approved">사용 중</button><button data-s="rejected">거절·초기화</button><button data-s="all">전체</button></div>
+  <p class="lead" id="found" role="status" style="margin:0"></p>
   <div id="rows"></div>
   <div class="msg" id="msg"></div>
   <div class="alt"><a href="/">스영툴로</a> · <a href="/api/logout">로그아웃</a></div>
@@ -127,10 +129,15 @@ const tel=p=>p.replace(/^(\\d{3})(\\d{3,4})(\\d{4})$/,'$1-$2-$3');
 function btns(u){const a=[];if(u.status!=='approved')a.push(['approve','승인','yes']);if(u.status==='pending'||u.status==='approved')a.push(['reject',u.status==='approved'?'사용 중지':'거절','']);
  if(u.locked_until>Date.now())a.push(['unlock','잠금 풀기','']);if(u.status==='approved')a.push(['reset','비밀번호 초기화','']);a.push(['remove','삭제',''])
  return a.map(x=>'<button class="'+x[2]+'" data-a="'+x[0]+'" data-id="'+u.id+'">'+x[1]+'</button>').join('')}
-function draw(){const list=all.filter(u=>show==='all'||u.status===show||(show==='rejected'&&u.status==='reset'));
- $('rows').innerHTML=list.length?list.map(u=>'<div class="u"><div class="top"><b>'+esc(u.name)+'</b><span class="tag '+u.status+'">'+L[u.status]+'</span></div><div class="meta">사번 '+esc(u.id)+' · '+esc(u.bonbu)+'<br>'+esc(tel(u.phone))+' ('+esc(u.carrier)+') · 신청 '+day(u.created_at)+(u.last_login?' · 최근 접속 '+day(u.last_login):'')+'</div><div class="act">'+btns(u)+'</div></div>').join(''):'<p style="color:#71717a">없어요.</p>'}
+// 검색어가 있으면 탭과 상관없이 전체 회원에서 찾음 (띄어쓰기·대소문자·전화번호 '-' 무시)
+const norm=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[\\s-]/g,'');
+const hit=(u,q)=>[u.name,u.id,u.phone].some(v=>norm(v).includes(q));
+function draw(){const q=norm($('q').value);const list=all.filter(u=>q?hit(u,q):show==='all'||u.status===show||(show==='rejected'&&u.status==='reset'));
+ $('found').textContent=q?'전체 회원에서 '+list.length+'명 찾았어요.':'';$('tabs').style.opacity=q?.45:1;
+ $('rows').innerHTML=list.length?list.map(u=>'<div class="u"><div class="top"><b>'+esc(u.name)+'</b><span class="tag '+u.status+'">'+L[u.status]+'</span></div><div class="meta">사번 '+esc(u.id)+' · '+esc(u.bonbu)+'<br>'+esc(tel(u.phone))+' ('+esc(u.carrier)+') · 신청 '+day(u.created_at)+(u.last_login?' · 최근 접속 '+day(u.last_login):'')+'</div><div class="act">'+btns(u)+'</div></div>').join(''):'<p style="color:#71717a">'+(q?'찾는 회원이 없어요. 이름을 다시 확인해 주세요.':'없어요.')+'</p>'}
 async function load(){const r=await fetch('/api/admin/users');const j=await r.json();if(!j.ok){$('msg').textContent=j.error;return}all=j.users;draw()}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show=b.dataset.s;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('q').addEventListener('input',draw);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show=b.dataset.s;$('q').value='';$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('rows').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;
  if((b.dataset.a==='remove'||b.dataset.a==='reset')&&!confirm(b.textContent+' 할까요?'))return;
  const j=await post('/api/admin/action',{id:b.dataset.id,action:b.dataset.a});if(!j.ok)$('msg').textContent=j.error;load()});
