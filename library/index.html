@@ -81,6 +81,47 @@ h1 .s{display:block;background:linear-gradient(180deg,#fff7e6,#d9b675);-webkit-b
 .me .bar{width:110px;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
 .me .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .8s}
 
+/* ── 주제 검색 ── */
+.finder{margin:26px auto 0;max-width:760px;text-align:center}
+.finder .fl{font-family:var(--serif);font-size:clamp(20px,3vw,24px);color:var(--gold2);margin-bottom:12px}
+.fbox{position:relative;display:flex;align-items:center;border-radius:18px;padding:4px 6px 4px 18px;
+  background:rgba(255,255,255,.06);border:2px solid rgba(232,180,90,.55);box-shadow:0 0 0 6px rgba(232,180,90,.08),0 18px 40px rgba(0,0,0,.35);transition:border-color .2s, box-shadow .2s}
+.fbox:focus-within{border-color:var(--gold2);box-shadow:0 0 0 6px rgba(232,180,90,.18),0 18px 40px rgba(0,0,0,.35)}
+.fbox .ic{font-size:22px;margin-right:8px}
+.fbox input{flex:1;min-width:0;padding:15px 4px;background:none;border:0;outline:none;color:var(--cream);font:inherit;font-size:18px;font-weight:600}
+.fbox input::placeholder{color:#9c8b72;font-weight:500}
+.fbox input::-webkit-search-cancel-button{display:none}
+.fclear{display:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.1);font-size:18px}
+.fbox.has .fclear{display:block}
+.hot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.hot b{flex:none;color:var(--muted);font-size:13px;font-weight:700;align-self:center;margin-right:2px}
+.hot button{padding:7px 13px;border-radius:99px;font-size:14px;font-weight:700;color:var(--gold2);border:1px solid rgba(232,180,90,.35);background:rgba(232,180,90,.08)}
+.hot button:hover{background:rgba(232,180,90,.2)}
+#results{display:none;margin-top:26px}
+body.searching #results{display:block}
+body.searching #spot, body.searching .tools, body.searching #shelves{display:none}
+.rsum{font-size:15px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.rsum b{color:var(--gold2);font-size:17px}
+.rbook{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px;margin-bottom:14px;border-radius:18px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.rbook .rc{border-radius:4px 8px 8px 4px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.55);cursor:pointer;align-self:start}
+.rbook .rc img{width:100%;aspect-ratio:1/1.414;object-fit:cover}
+.rbook .rc.ls img{aspect-ratio:16/9}
+.rbook .rt2{font-weight:800;font-size:17px;line-height:1.35;cursor:pointer}
+.rbook .rs{margin-top:4px;color:var(--muted);font-size:13px}
+.rbook .rs em{font-style:normal;color:var(--gold)}
+.rpages{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.rpg{display:flex;gap:10px;align-items:baseline;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);font-size:14.5px;line-height:1.45;color:var(--cream)}
+.rpg:hover{border-color:var(--gold)}
+.rpg[hidden]{display:none}
+.rpg i{flex:none;font-style:normal;font-weight:900;color:#2a1a08;background:var(--gold);border-radius:7px;padding:2px 7px;font-size:12.5px}
+.rpg span{min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rpg mark{background:rgba(232,180,90,.35);color:#fff;border-radius:3px;padding:0 2px}
+.rmore{margin-top:4px;align-self:flex-start;padding:7px 12px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--gold2);background:rgba(232,180,90,.1)}
+.rnone{padding:34px 18px;text-align:center;color:var(--muted);line-height:1.7;border-radius:18px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.15)}
+.rnone b{color:var(--cream)}
+.rback{margin-top:10px;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:700}
+
 /* ── 오늘의 1권 ── */
 .spot{margin:28px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding:22px;border-radius:24px;
   background:linear-gradient(135deg,rgba(232,180,90,.14),rgba(255,255,255,.02));border:1px solid rgba(232,180,90,.28);
@@ -102,8 +143,6 @@ h1 .s{display:block;background:linear-gradient(180deg,#fff7e6,#d9b675);-webkit-b
 .tools .in::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:9px 14px;border-radius:99px;font-size:14px;font-weight:700;color:var(--muted);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
 .chip.on{background:var(--gold);color:#2a1a08;border-color:var(--gold)}
-.search{flex:none;width:170px;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--cream);font:inherit;font-size:14px;outline:none}
-.search:focus{border-color:var(--gold)}
 
 /* ── 책장 ── */
 .tools .in.sub{margin-top:8px}
@@ -219,7 +258,8 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
   .book{width:220px}
   .book.pt{width:160px}
   .row{gap:16px}
-  .search{width:130px}
+  .rbook{grid-template-columns:70px 1fr;gap:12px;padding:12px}
+  .fbox input{font-size:16.5px}
   .nav{width:30%}
 }
 @media (prefers-reduced-motion:reduce){
@@ -247,6 +287,18 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
     <div class="stats" id="stats"></div>
     <div class="me" id="me"></div>
   </header>
+
+  <section class="finder" role="search">
+    <div class="fl">🔍 무엇을 찾으세요?</div>
+    <div class="fbox" id="fbox">
+      <span class="ic" aria-hidden="true">🗝️</span>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="레켐비, 다빈치, 임플란트, 실손…" aria-label="서재 안 주제 검색">
+      <button type="button" class="fclear" id="qclear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="hot" id="hot"></div>
+  </section>
+
+  <section id="results" aria-live="polite"></section>
 
   <section class="spot" id="spot"></section>
 
@@ -288,7 +340,7 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
   <button class="cta" id="gotOk">다음 책 고르기</button>
 </div></div>
 
-<script src="books.js?v=17"></script>
+<script src="books.js?v=18"></script>
 <script>
 (function () {
   'use strict';
@@ -411,7 +463,7 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
   }
 
   // ── 필터 ──
-  var room = 'all', sub = 'all', query = '';
+  var room = 'all', sub = 'all';
   function chip(key, label, cur, attr) {
     return '<button class="chip' + (key === cur ? ' on' : '') + '" ' + attr + '="' + key + '">' + label + '</button>';
   }
@@ -421,8 +473,7 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
     if (room !== 'all') subs = subs.concat(SHELVES.filter(function (x) { return x.room === room; })
       .map(function (x) { return [x.key, x.icon + ' ' + x.name]; }));
     document.getElementById('chips').innerHTML =
-      top.map(function (c) { return chip(c[0], c[1], room, 'data-room'); }).join('') +
-      '<input class="search" id="q" type="search" placeholder="책 찾기" value="' + esc(query) + '">';
+      top.map(function (c) { return chip(c[0], c[1], room, 'data-room'); }).join('');
     document.getElementById('subchips').innerHTML = subs.map(function (c) { return chip(c[0], c[1], sub, 'data-sub'); }).join('');
   }
   function pass(b) {
@@ -430,10 +481,6 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
     if (sub === 'new' && !isNew(b)) return false;
     if (sub === 'unread' && state.read[b.id]) return false;
     if (['all', 'new', 'unread'].indexOf(sub) < 0 && b.shelf !== sub) return false;
-    if (query) {
-      var hay = (b.title + ' ' + b.sub + ' ' + b.hook + ' ' + shelfOf(b).name).toLowerCase();
-      if (hay.indexOf(query.toLowerCase()) < 0) return false;
-    }
     return true;
   }
 
@@ -479,6 +526,145 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
 
   function renderAll() { renderHead(); renderSpot(); renderChips(); renderShelves(); }
 
+  // ── 주제 검색: 책 제목뿐 아니라 책 안 모든 장의 글(search.js 색인)에서 찾음 ──
+  // 색인은 tools/library/build_index.js 로 만듦. 새 책을 넣으면 색인도 다시 만들 것.
+  var HOT = ['레켐비', '표적항암', '다빈치', '양성자', '뇌졸중', '실손', '간병인', '임플란트', '수술비', '시민안전보험', '연말정산', '노란우산'];
+  // 고객·설계사가 흔히 쓰는 다른 말 → 자료 속 말
+  var SYN = {
+    '실비': ['실손'], '실비보험': ['실손'], '로봇수술': ['다빈치'], '로봇': ['다빈치'], '중풍': ['뇌졸중', '뇌경색', '뇌출혈'],
+    '심장마비': ['심근경색', '심정지'], '이빨': ['치아'], '치매약': ['레켐비', '알츠하이머'], '알츠하이머': ['레켐비', '치매'],
+    '레캠비': ['레켐비'], '아이': ['어린이', '태아'], '자녀': ['어린이', '태아'], '아기': ['태아', '신생아'], '임산부': ['태아', '임신'],
+    '불': ['화재'], '물샘': ['누수'], '빚': ['채무', '연체', '대출'], '세금': ['세액공제', '소득공제', '연말정산'],
+    '면역치료': ['면역항암'], '방사선': ['양성자', '중입자'], '시민보험': ['시민안전보험'], '안전보험': ['시민안전보험'],
+    '틀니': ['임플란트', '치아'], '간병비': ['간병인', '간병']
+  };
+  var idxNorm = null, finderTimer = null, idxLoading = false, lastQ = '';
+  function norm(s) { return String(s || '').toLowerCase().replace(/[\s·•,.'"“”‘’()\[\]?!~\-–:/]+/g, ''); }
+  function loadIndex(then) {
+    if (idxNorm) { then(); return; }
+    if (idxLoading) return;
+    idxLoading = true;
+    var sc = document.createElement('script');
+    // 책이 늘거나 장 수가 바뀌면 주소가 바뀌어 새 색인을 받음
+    sc.src = 'search.js?v=' + (window.BOOKS || []).length + '-' + (window.BOOKS || []).reduce(function (a, b) { return a + b.pages; }, 0);
+    sc.onload = function () {
+      var raw = window.LIB_INDEX || {};
+      idxNorm = {};
+      Object.keys(raw).forEach(function (id) {
+        idxNorm[id] = raw[id].map(function (pg) {
+          var lines = pg[1] ? pg[1].split('\n') : [];
+          return { head: pg[0], lines: lines, n: norm(pg[0] + ' ' + lines.join(' ')) };
+        });
+      });
+      idxLoading = false; then();
+    };
+    // 색인을 못 받아도 책 제목·소개로는 찾음
+    sc.onerror = function () { idxLoading = false; idxNorm = {}; then(); };
+    document.head.appendChild(sc);
+  }
+  function variants(term) {
+    var t = norm(term), v = [t];
+    (SYN[t] || []).forEach(function (x) { var n = norm(x); if (n && v.indexOf(n) < 0) v.push(n); });
+    return v.filter(Boolean);
+  }
+  function hasAny(hay, vs) { for (var i = 0; i < vs.length; i++) if (hay.indexOf(vs[i]) >= 0) return true; return false; }
+  function bookMeta(b) {
+    var s = shelfOf(b), r = ROOMS.filter(function (x) { return x.key === s.room; })[0] || {};
+    return norm([b.title, b.sub, b.hook, s.name, s.hint, r.name].concat(b.tags || []).join(' '));
+  }
+  function pageHits(b, terms, meta) {
+    var hits = [];
+    ((idxNorm && idxNorm[b.id]) || []).forEach(function (pg, i) {
+      var inPage = 0, ok = true;
+      terms.forEach(function (vs) { if (hasAny(pg.n, vs)) inPage++; else if (!hasAny(meta, vs)) ok = false; });
+      if (ok && inPage) hits.push({ p: i + 1, pg: pg, head: terms.some(function (vs) { return hasAny(norm(pg.head), vs); }) });
+    });
+    return hits.sort(function (a, c) { return (c.head - a.head) || (a.p - c.p); });
+  }
+  function search(q) {
+    var terms = q.split(/\s+/).map(variants).filter(function (v) { return v.length; });
+    if (!terms.length) return [];
+    var out = [];
+    BOOKS.forEach(function (b) {
+      var meta = bookMeta(b), hits = pageHits(b, terms, meta);
+      var metaAll = terms.every(function (vs) { return hasAny(meta, vs); });
+      if (!hits.length && !metaAll) return;
+      var titleHit = terms.every(function (vs) { return hasAny(norm(b.title), vs); });
+      var heads = hits.filter(function (h) { return h.head; }).length;
+      out.push({ b: b, hits: hits, score: (titleHit ? 1000 : 0) + (metaAll ? 200 : 0) + heads * 20 + Math.min(hits.length, 30) });
+    });
+    return out.sort(function (a, c) { return c.score - a.score || (a.b.date < c.b.date ? 1 : -1); });
+  }
+  function markWords(q) {
+    var words = q.split(/\s+/).filter(Boolean), all = words.slice();
+    words.forEach(function (w) { (SYN[norm(w)] || []).forEach(function (x) { all.push(x); }); });
+    return all;
+  }
+  function snippet(pg, q) {
+    var vsAll = [];
+    q.split(/\s+/).filter(Boolean).forEach(function (w) { vsAll = vsAll.concat(variants(w)); });
+    var line = '';
+    for (var i = 0; i < pg.lines.length && !line; i++) {
+      var L = pg.lines[i];
+      if (L.charAt(0) !== '~' && hasAny(norm(L), vsAll)) line = L;
+    }
+    var text = line || pg.head || '이 장에 나와요';
+    if (pg.head && line && pg.head.length < 26 && line.indexOf(pg.head) < 0 && pg.head.indexOf(line) < 0) text = pg.head + ' — ' + line;
+    var h = esc(text.length > 90 ? text.slice(0, 88) + '…' : text);
+    markWords(q).forEach(function (w) {
+      var re = new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      h = h.replace(re, '<mark>$1</mark>');
+    });
+    return h;
+  }
+  var SHOW_PAGES = 4;
+  function resultHtml(r, q) {
+    var b = r.b, s = shelfOf(b), n = r.hits.length;
+    var list = r.hits.map(function (h, i) {
+      return '<button class="rpg" data-open="' + b.id + '" data-page="' + h.p + '"' + (i >= SHOW_PAGES ? ' hidden' : '') + '>' +
+        '<i>' + h.p + '장</i><span>' + snippet(h.pg, q) + '</span></button>';
+    }).join('');
+    return '<div class="rbook">' +
+      '<div class="rc' + (b.portrait ? '' : ' ls') + '" data-open="' + b.id + '"><img loading="lazy" src="' + src(b, 1) + '" alt="' + esc(b.title) + ' 표지"></div>' +
+      '<div><div class="rt2" data-open="' + b.id + '">' + esc(b.title) + '</div>' +
+      '<div class="rs">' + s.icon + ' ' + esc(s.name) + ' · ' + b.pages + '장' + (n ? ' · <em>' + n + '장에서 찾았어요</em>' : '') + '</div>' +
+      (n ? '<div class="rpages">' + list + (n > SHOW_PAGES ? '<button class="rmore" data-more>' + (n - SHOW_PAGES) + '장 더 보기 ▾</button>' : '') + '</div>' : '') +
+      '</div></div>';
+  }
+  function renderResults() {
+    var q = document.getElementById('q').value.trim(), box = document.getElementById('results');
+    document.getElementById('fbox').classList.toggle('has', !!q);
+    document.body.classList.toggle('searching', !!q);
+    if (!q) { box.innerHTML = ''; lastQ = ''; return; }
+    if (!idxNorm) { box.innerHTML = '<p class="rsum">책장을 뒤지는 중…</p>'; loadIndex(renderResults); return; }
+    if (q === lastQ) return;
+    lastQ = q;
+    var res = search(q), pages = res.reduce(function (a, r) { return a + r.hits.length; }, 0);
+    box.innerHTML = res.length
+      ? '<p class="rsum">“' + esc(q) + '” · <b>' + res.length + '</b>권' + (pages ? ', <b>' + pages + '</b>장' : '') + '에서 찾았어요. 장을 누르면 그 장부터 열려요.</p>' + res.map(function (r) { return resultHtml(r, q); }).join('')
+      : '<div class="rnone">“<b>' + esc(q) + '</b>”는 아직 서재에 없어요.<br>더 짧게 (예: “표적항암제” → “표적”) 또는 다른 말로 찾아보세요.<br><button class="rback" data-clear>책장 둘러보기</button></div>';
+  }
+  function setQuery(v) {
+    document.getElementById('q').value = v;
+    renderResults();
+    window.scrollTo({ top: document.querySelector('.finder').offsetTop - 10, behavior: 'smooth' });
+  }
+  function initFinder() {
+    var el = document.getElementById('q');
+    document.getElementById('hot').innerHTML = '<b>많이 찾는 주제</b>' + HOT.map(function (w) { return '<button type="button" data-hot="' + esc(w) + '">' + esc(w) + '</button>'; }).join('');
+    el.addEventListener('focus', function () { loadIndex(function () {}); });
+    el.addEventListener('input', function () { clearTimeout(finderTimer); finderTimer = setTimeout(renderResults, 180); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { el.blur(); renderResults(); } });
+    document.getElementById('qclear').onclick = function () { setQuery(''); el.focus(); };
+    document.addEventListener('click', function (e) {
+      var h = e.target.closest('[data-hot]');
+      if (h) { setQuery(h.getAttribute('data-hot')); return; }
+      if (e.target.closest('[data-clear]')) { setQuery(''); return; }
+      var m = e.target.closest('[data-more]');
+      if (m) { [].forEach.call(m.parentNode.querySelectorAll('.rpg[hidden]'), function (x) { x.hidden = false; }); m.remove(); }
+    });
+  }
+
   // ── 읽기 창 ──
   var cur = null, page = 1, lastDir = 1;
   var reader = document.getElementById('reader'), img = document.getElementById('rimg');
@@ -507,11 +693,12 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
   function pageZoomed() {
     return !!(window.visualViewport && window.visualViewport.scale > 1.05);
   }
-  function openBook(id) {
+  function openBook(id, startPage) {
     var b = byId(id); if (!b) return;
     cur = b;
     var pos = state.pos[b.id];
     page = (!state.read[b.id] && pos && pos < b.pages) ? pos : 1;
+    if (startPage >= 1 && startPage <= b.pages) page = startPage; // 검색 결과에서 그 장으로 바로
     // 퀘스트에서 온 짧은 책은 처음부터 (오늘 전부 읽어야 1개라서)
     if (fromQuest && b.pages <= SHORT_MAX) page = 1;
     document.getElementById('rtitle').textContent = b.title;
@@ -569,14 +756,11 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
   // ── 이벤트 ──
   document.addEventListener('click', function (e) {
     var o = e.target.closest('[data-open]');
-    if (o) { openBook(o.getAttribute('data-open')); return; }
+    if (o) { openBook(o.getAttribute('data-open'), +o.getAttribute('data-page') || 0); return; }
     var r = e.target.closest('[data-room]');
     if (r) { room = r.getAttribute('data-room'); sub = 'all'; renderChips(); renderShelves(); return; }
     var f = e.target.closest('[data-sub]');
     if (f) { sub = f.getAttribute('data-sub'); renderChips(); renderShelves(); }
-  });
-  document.addEventListener('input', function (e) {
-    if (e.target.id === 'q') { query = e.target.value.trim(); renderShelves(); }
   });
   document.getElementById('rprev').onclick = function () { if (!pageZoomed()) go(-1); };
   document.getElementById('rnext').onclick = function () { if (!pageZoomed()) go(1); };
@@ -650,6 +834,7 @@ body:has(#toQuest) #syNav, body:has(#toQuest) .sy-split{display:none !important}
   };
 
   renderAll();
+  initFinder();
   if (location.hash && byId(location.hash.slice(1))) {
     var id = location.hash.slice(1);
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
