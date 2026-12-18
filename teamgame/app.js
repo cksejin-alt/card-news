@@ -429,7 +429,10 @@
       deck: game.deck || game.seed,
       turn: game.turn || 0,
       now: now, // 서버 시계에 맞춘 지금 (모든 폰이 같은 순간에 같은 문제를 보게)
+      max: game.max || 0, // 눈치게임에서 고를 수 있는 가장 큰 숫자
       pick: function (q, a) { send({ t: 'pick', q: q, a: a }); },
+      peek: function () { send({ t: 'peek' }); }, // 서버가 계산한 결과를 지금 알려 달라고
+
       myTeam: playing ? myself().team : -1,
       live: function () { return st.live || { teams: [], top: [] }; }, // 팀 평균·많이 한 사람 (서버가 0.4초마다 알려 줌)
       leftMs: function () { return game.endAt - now(); },

@@ -83,6 +83,7 @@ export class TeamRoom extends DurableObject {
       this.liveTimer = null;
       if (!this.room || this.room.phase !== 'play') return;
       this.lastLive = Date.now();
+      core.refresh(this.room, this.lastLive);
       this.broadcast(core.liveView(this.room, this.lastLive));
     }, wait);
   }
@@ -159,8 +160,14 @@ export class TeamRoom extends DurableObject {
     }
     if (msg.t === 'pick') {
       if (!core.submitPick(this.room, pid, msg.q, msg.a, now)) return;
+      core.refresh(this.room, now);
       this.queueLive(now);
       if (now - this.lastSave >= SAVE_EVERY_MS) await this.save();
+      return;
+    }
+    // 눈치게임: 고르기가 끝나면 폰들이 "결과 보여 줘"를 보낸다 → 그때 점수를 계산해 모두에게 알림
+    if (msg.t === 'peek') {
+      if (core.refresh(this.room, now)) this.queueLive(now);
       return;
     }
     if (msg.t === 'start') this.sweep(now);

@@ -567,6 +567,91 @@
   function surv(el, ctx) { return survGame(el, ctx, true); }
   function survWatch(el, ctx) { return survGame(el, ctx, false); }
 
+  /* 숫자 눈치게임 — 몰래 숫자 하나. 클수록 점수가 크지만 같은 숫자를 고른 사람끼리 나눠 가진다.
+   * 혼자만 고른 가장 큰 숫자 = 눈치왕 (점수는 서버가 계산, 고르는 동안에는 남의 선택이 안 보임) */
+  var NUN_ROUNDS = 3;
+  var NUN_ROUND_MS = 16000;
+  var NUN_PICK_MS = 10000;
+  var NUN_POINT = 10;
+  var NUN_KING = 100;
+  var NUN_PEEK_AFTER_MS = 700;   // 고르기가 끝나고 이만큼 뒤에 서버에 결과를 물어본다
+  var NUN_PEEK_EVERY_MS = 1000;  // 답이 안 오면 다시 물어보는 간격
+  var NUN_DEFAULT_MAX = 30;
+
+  function nunGame(el, ctx, canPlay) {
+    var max = ctx.max || NUN_DEFAULT_MAX;
+    var cols = max <= 20 ? 5 : max <= 30 ? 6 : 7;
+    var shown = -1;
+    var revealed = -1;
+    var locked = -1;
+    var mine = null;
+    var lastPeek = 0;
+    function say(id, text) { var box = el.querySelector(id); if (box) box.textContent = text; }
+    function ask(k) {
+      shown = k;
+      mine = null;
+      var cells = '';
+      for (var n = 1; n <= max; n++) cells += '<button type="button" data-n="' + n + '"' + (canPlay ? '' : ' disabled') + '><b>' + n + '</b><i></i></button>';
+      el.innerHTML = '<p class="g-hint">' + (k + 1) + ' / ' + NUN_ROUNDS + ' · 혼자만 고른 가장 큰 숫자가 눈치왕 👑</p><div class="g-bar"><i id="gBar"></i></div>' +
+        '<p class="nun-msg" id="gMsg"></p><div class="nun-grid" style="--cols:' + cols + '">' + cells + '</div><p class="nun-foot" id="gFoot"></p>';
+      say('#gMsg', canPlay ? '몰래 하나 고르세요! 겹치면 점수를 나눠 가져요' : '모두 몰래 고르는 중이에요 🤫');
+      runBar(el, NUN_PICK_MS);
+    }
+    function lock(k) {
+      locked = k;
+      el.querySelectorAll('.nun-grid button').forEach(function (b) { b.disabled = true; });
+      say('#gMsg', '두구두구… 숫자를 세는 중 🥁');
+      say('#gFoot', '');
+    }
+    function reveal(k, round) {
+      revealed = k;
+      el.querySelectorAll('.nun-grid button').forEach(function (b) {
+        var n = Number(b.dataset.n);
+        var c = round.counts[n - 1] || 0;
+        b.classList.add(n === round.king ? 'king' : c === 0 ? 'none' : c === 1 ? 'solo' : 'many');
+        b.querySelector('i').textContent = n === round.king ? '👑' : c > 1 ? c + '명' : '';
+      });
+      var text = round.king ? '이번 눈치왕은 누구?' : '눈치왕 없음! 혼자 고른 숫자가 없어요';
+      if (canPlay) {
+        var same = mine === null ? 0 : round.counts[mine - 1] || 0;
+        var pts = same ? Math.round((mine * NUN_POINT) / same) + (mine === round.king ? NUN_KING : 0) : 0;
+        text = !same ? '⏰ 못 골랐어요!' : mine === round.king ? '👑 눈치왕! +' + pts + '점' : same === 1 ? '🎉 혼자 골랐어요! +' + pts + '점' : '😅 ' + same + '명이 같이 골라 나눠 가져요 +' + pts + '점';
+        buzz(mine === round.king ? [60, 40, 120] : 10);
+      }
+      say('#gMsg', text);
+      say('#gFoot', round.king ? '👑 눈치왕 ' + (TEAMS[round.kingTeam] ? TEAMS[round.kingTeam].emoji + ' ' : '') + round.kingName + '님 (' + round.king + ')' : '큰 숫자는 다 겹쳤어요. 다음 판엔 눈치껏!');
+    }
+    function onPick(e) {
+      var b = e.target.closest('.nun-grid button');
+      if (!b || b.disabled || roundAt(ctx, NUN_ROUND_MS).ms >= NUN_PICK_MS) return;
+      var n = Number(b.dataset.n);
+      if (n === mine) return;
+      mine = n;
+      ctx.pick(shown, n);
+      el.querySelectorAll('.nun-grid button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      say('#gMsg', n + ' 골랐어요 · 시간 안에 바꿀 수 있어요');
+      buzz(8);
+    }
+    el.addEventListener('click', onPick);
+    var timer = setInterval(function () {
+      var r = roundAt(ctx, NUN_ROUND_MS);
+      if (r.k >= NUN_ROUNDS || ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish(canPlay ? '눈치 싸움 끝!' : '끝!'); return; }
+      if (r.k !== shown) ask(r.k);
+      var nun = ctx.live().nun || { rounds: [], picked: 0 };
+      if (r.ms < NUN_PICK_MS) {
+        if (nun.rounds.length === r.k && nun.picked) say('#gFoot', '🙋 ' + nun.picked + '명이 골랐어요');
+        return;
+      }
+      if (locked !== r.k) lock(r.k);
+      if (revealed === r.k) return;
+      if (nun.rounds[r.k]) return reveal(r.k, nun.rounds[r.k]);
+      if (r.ms >= NUN_PICK_MS + NUN_PEEK_AFTER_MS && Date.now() - lastPeek >= NUN_PEEK_EVERY_MS) { lastPeek = Date.now(); ctx.peek(); }
+    }, 150);
+    return function () { clearInterval(timer); el.removeEventListener('click', onPick); };
+  }
+  function nunchi(el, ctx) { return nunGame(el, ctx, true); }
+  function nunchiWatch(el, ctx) { return nunGame(el, ctx, false); }
+
   window.TG = {
     TEAMS: TEAMS,
     GAMES: {
@@ -574,6 +659,7 @@
       tug: { icon: '🪢', name: '줄다리기', desc: '두드려서 줄을 우리 쪽으로', sec: 15, play: tug, watch: tugWatch },
       same: { icon: '🤝', name: '이구동성', desc: '3초 안에! 우리 팀은 같은 답을 고를까?', sec: 32, play: same, watch: sameWatch },
       surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
+      nunchi: { icon: '👀', name: '숫자 눈치게임', desc: '혼자만 고른 가장 큰 숫자가 눈치왕', sec: 48, play: nunchi, watch: nunchiWatch },
       tap: { icon: '👊', name: '두드려라!', desc: '12초 동안 화면을 최대한 많이', sec: 12, play: tap },
       stop: { icon: '⏱️', name: '7.77초에 멈춰라', desc: '감으로 딱 맞춰 멈추기', sec: 20, play: stop },
       order: { icon: '🔢', name: '1부터 16까지', desc: '숫자를 순서대로 빨리', sec: 25, play: order },

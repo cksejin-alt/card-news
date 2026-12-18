@@ -24,6 +24,7 @@ export const GAMES = {
   // server: true = 점수를 폰이 아니라 서버가 계산 (팀원끼리 답을 비교해야 해서)
   same: { name: '이구동성', sec: 32, cap: 500, once: false, server: true },
   surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
+  nunchi: { name: '숫자 눈치게임', sec: 48, cap: 3 * (50 * 10 + 100), once: false, server: true },
 };
 
 export const SAME_ROUNDS = 5;        // 이구동성 문제 수
@@ -31,6 +32,15 @@ export const SAME_ROUND_MS = 6000;   // 한 문제: 3초 고르기 + 3초 결과
 export const SAME_PICK_MS = 3000;
 export const SURV_ROUND_MS = 7500;   // 서바이벌 한 문제: 5초 답하기 + 2.5초 결과 보기
 export const SURV_POINT = 100;       // 한 문제 살아남을 때마다
+
+export const NUN_ROUNDS = 3;         // 눈치게임 판 수
+export const NUN_ROUND_MS = 16000;   // 한 판: 10초 고르기 + 6초 결과 보기
+export const NUN_PICK_MS = 10000;
+export const NUN_LATE_MS = 500;      // 늦게 도착한 선택을 기다리는 시간
+export const NUN_POINT = 10;         // 고른 숫자 1마다 (같은 숫자를 고른 사람끼리 나눠 가짐)
+export const NUN_KING = 100;         // 눈치왕(혼자만 고른 가장 큰 숫자) 덤
+const NUN_MIN_NUMBERS = 10;
+const NUN_MAX_NUMBERS = 50;
 
 export const COUNTDOWN_MS = 4000;   // 시작 누른 뒤 3·2·1
 export const GRACE_MS = 1500;       // 끝난 뒤 늦게 도착하는 점수를 기다리는 시간
@@ -118,6 +128,7 @@ function startGame(room, id, now, rand) {
     room.game.turn = room.sameTurn || 0;
     room.sameTurn = room.game.turn + 1;
   }
+  if (id === 'nunchi') room.game.max = nunchiMax(Object.values(room.players).filter((p) => p.on).length);
   return { ok: true };
 }
 
@@ -140,7 +151,9 @@ export function submitScore(room, pid, value, now) {
 /* 이구동성: 문제마다 둘 중 하나 고르기. 그 문제 시간 안에, 한 번만 */
 export function submitPick(room, pid, q, a, now) {
   const game = room.game;
-  if (room.phase !== 'play' || !game || game.id !== 'same' || !room.players[pid]) return false;
+  if (room.phase !== 'play' || !game || !room.players[pid]) return false;
+  if (game.id === 'nunchi') return nunchiPick(game, pid, q, a, now);
+  if (game.id !== 'same') return false;
   if (!Number.isInteger(q) || q < 0 || q >= SAME_ROUNDS || (a !== 0 && a !== 1)) return false;
   const open = game.startAt + q * SAME_ROUND_MS;
   if (now < open || now > open + SAME_PICK_MS + 500) return false;
@@ -179,6 +192,75 @@ function sameScores(room) {
   return scores;
 }
 
+/* ---------- 숫자 눈치게임 ----------
+ * 모두 1~max 중 하나를 몰래 고른다. 점수 = 숫자 × 10 ÷ 같은 숫자를 고른 사람 수.
+ * 혼자만 고른 숫자 중 가장 큰 수를 고른 사람이 눈치왕(덤 100점). 고르는 동안에는 아무것도 밖으로 안 나간다 */
+
+/* 숫자 범위는 사람 수에 맞춘다 (5단위, 10~50): 사람이 많을수록 숫자도 많아야 혼자 고를 틈이 생김 */
+export function nunchiMax(people) {
+  return Math.min(NUN_MAX_NUMBERS, Math.max(NUN_MIN_NUMBERS, Math.ceil(people / 5) * 5));
+}
+
+/* 고르는 시간 안에서는 바꿀 수 있다 (마지막에 누른 숫자가 남음) */
+function nunchiPick(game, pid, q, a, now) {
+  if (!Number.isInteger(q) || q < 0 || q >= NUN_ROUNDS || !Number.isInteger(a) || a < 1 || a > game.max) return false;
+  const open = game.startAt + q * NUN_ROUND_MS;
+  if (now < open || now > open + NUN_PICK_MS + NUN_LATE_MS) return false;
+  const round = game.picks[q] || (game.picks[q] = {});
+  if (round[pid] === a) return false;
+  round[pid] = a;
+  return true;
+}
+
+/* 고르기가 끝난 판 수 */
+function nunchiClosed(game, now) {
+  const done = Math.floor((now - game.startAt - NUN_PICK_MS - NUN_LATE_MS) / NUN_ROUND_MS) + 1;
+  return Math.min(NUN_ROUNDS, Math.max(0, done));
+}
+
+/* 한 판 집계: counts[숫자] = 고른 사람 수, king = 혼자만 고른 가장 큰 숫자(없으면 0) */
+function nunchiRound(room, q) {
+  const game = room.game;
+  const counts = Array.from({ length: game.max + 1 }, () => 0);
+  const picks = Object.entries(game.picks[q] || {}).filter(([pid]) => room.players[pid] && room.players[pid].team < room.teamCount);
+  for (const [, a] of picks) counts[a] += 1;
+  const king = Math.max(0, counts.lastIndexOf(1));
+  const kingPid = king ? picks.find(([, a]) => a === king)[0] : '';
+  return { counts, king, kingPid, picks };
+}
+
+/* 끝난 판만 점수에 넣는다 (고르는 중인 판이 팀 점수로 새어 나가지 않게) */
+function nunchiScores(room, now) {
+  const scores = {};
+  const closed = nunchiClosed(room.game, now);
+  for (let q = 0; q < closed; q++) {
+    const r = nunchiRound(room, q);
+    for (const [pid, a] of r.picks) {
+      scores[pid] = (scores[pid] || 0) + Math.round((a * NUN_POINT) / r.counts[a]) + (a === r.king ? NUN_KING : 0);
+    }
+  }
+  return scores;
+}
+
+/* 눈치게임은 시간이 흘러야 점수가 정해진다 → 알리기 전에 한 번씩 부른다. 눈치게임 중이면 true */
+export function refresh(room, now) {
+  if (room.phase !== 'play' || !room.game || room.game.id !== 'nunchi') return false;
+  room.game.scores = nunchiScores(room, now);
+  return true;
+}
+
+function nunchiLive(room, now) {
+  const game = room.game;
+  const closed = nunchiClosed(game, now);
+  const rounds = [];
+  for (let q = 0; q < closed; q++) {
+    const r = nunchiRound(room, q);
+    const who = room.players[r.kingPid];
+    rounds.push({ counts: r.counts.slice(1), king: r.king, kingName: who ? who.name : '', kingTeam: who ? who.team : -1 });
+  }
+  return { rounds, picked: closed < NUN_ROUNDS ? Object.keys(game.picks[closed] || {}).length : 0 };
+}
+
 /* 서바이벌: 지금까지 끝난 문제를 모두 맞힌(=살아 있는) 사람 수, 팀별 */
 function survAlive(room, now) {
   const game = room.game;
@@ -210,6 +292,7 @@ export function teamAverages(room) {
 export function finishGame(room) {
   const game = room.game;
   if (room.phase !== 'play' || !game) return false;
+  refresh(room, game.endAt + GRACE_MS);
   const ranked = teamAverages(room).filter((t) => t.members > 0).sort((a, b) => b.avg - a.avg);
   let rank = 0;
   const ranks = ranked.map((t, i) => {
@@ -282,7 +365,7 @@ export function view(room, now) {
     hostNo: room.players[room.hostPid] ? room.players[room.hostPid].no : 0,
     phase: room.phase, round: room.round, teamCount: room.teamCount,
     players: Object.entries(room.players).map(([, p]) => ({ no: p.no, name: p.name, bonbu: p.bonbu, team: p.team, on: p.on })),
-    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn } : null,
+    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn, max: room.game.max } : null,
     last: room.last,
     names: Array.from({ length: room.teamCount }, (_, i) => (room.names && room.names[i]) || ''),
     totals: Array.from({ length: room.teamCount }, (_, i) => room.totals[i] || 0),
@@ -296,6 +379,7 @@ export function liveView(room, now) {
     .map(([pid, score]) => ({ name: room.players[pid].name, team: room.players[pid].team, score }));
   const live = { t: 'live', now, teams: teamAverages(room).map((x) => x.avg), top, done: Object.keys(scores).length };
   if (room.game && room.game.id === 'same') live.tally = sameTally(room);
+  if (room.game && room.game.id === 'nunchi') live.nun = nunchiLive(room, now);
   if (room.game && room.game.id === 'surv') live.alive = survAlive(room, now);
   return live;
 }
