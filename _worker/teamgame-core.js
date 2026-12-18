@@ -18,9 +18,9 @@ export const GAMES = {
   bak: { name: '박 터트리기', sec: 15, cap: 15 * 20, once: false },
   tap: { name: '두드려라!', sec: 12, cap: 12 * 20, once: false },
   stop: { name: '7.77초에 멈춰라', sec: 20, cap: 1000, once: true },
-  order: { name: '1부터 16까지', sec: 25, cap: 16 * 50 + 25 * 20, once: false },
+  order: { name: '1부터 16까지', sec: 16, cap: 16 * 50 + 16 * 20, once: false },
   quiz: { name: '보험 OX 스피드', sec: 45, cap: 6 * 150, once: false },
-  tug: { name: '줄다리기', sec: 15, cap: 15 * 20, once: false },
+  tug: { name: '줄다리기', sec: 10, cap: 10 * 20, once: false }, // sec = 한 경기. 전체 시간은 경기 수에 따라 달라짐
   // server: true = 점수를 폰이 아니라 서버가 계산 (팀원끼리 답을 비교해야 해서)
   same: { name: '이구동성', sec: 32, cap: 500, once: false, server: true },
   surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
@@ -53,6 +53,12 @@ const RELAY_TAPS_PER_SEC = 6;        // 보통 사람이 1초에 두드리는 �
 const RELAY_FASTEST_PER_SEC = 16;    // 이보다 빠르면 사람이 아님 (장난 막기)
 const RELAY_BURST = 4;
 const RELAY_MSG_MAX = 8;
+const RELAY_GOAL_SEC = 28;           // 보통 팀이 이쯤이면 결승선에 닿게 거리를 잡는다
+const RELAY_EARLY_POINT_MS = 100;    // 결승선에 일찍 닿을수록 덤: 남은 0.1초마다 1점
+
+export const TUG_PLAY_MS = 10000;     // 줄다리기 한 경기
+export const TUG_BREAK_MS = 3000;     // 경기 사이: 결과 보고 다음 팀 준비
+export const TUG_WIN_BONUS = [200, 100, 0]; // 경기 안에서 1·2·3등이 받는 덤 (2팀 경기는 1등만)
 
 export const BOMB_TAPS = 5;           // 폭탄 돌리기: 이만큼 두드리면 다른 팀으로 넘어감
 export const BOMB_BASE = 500;        // 팀 기본 점수
@@ -150,6 +156,10 @@ function startGame(room, id, now, rand) {
     room.game.deck = room.deck || 1;
     room.game.turn = room.sameTurn || 0;
     room.sameTurn = room.game.turn + 1;
+  }
+  if (id === 'tug') {
+    room.game.bouts = tugBouts(room, rand);
+    room.game.endAt = startAt + room.game.bouts.length * (TUG_PLAY_MS + TUG_BREAK_MS) - TUG_BREAK_MS;
   }
   if (id === 'relay') startRelay(room, rand);
   if (id === 'bomb') startBomb(room, rand);
@@ -288,6 +298,8 @@ function startRelay(room, rand) {
     return { order, idx: 0, leg: 0, dist: 0, begin: game.startAt, since: game.startAt };
   });
   game.leg = relayLeg(Math.max(...game.relay.map((r) => r.order.length)), GAMES.relay.sec);
+  // 결승선까지 거리: 구간 몇 개를 이어 달리면 되는지 (구간 길이의 배수)
+  game.goal = Math.max(2, Math.floor(RELAY_GOAL_SEC / (game.leg / RELAY_TAPS_PER_SEC + RELAY_HANDOFF_SEC))) * game.leg;
   game.personal = {};
 }
 
@@ -302,7 +314,7 @@ function relayPass(r, now) {
 /* 주자가 가만히 있으면(폰을 내려놨거나 끊김) 다음 사람에게 넘긴다. 달리던 구간은 이어서 뛴다 */
 function relaySkip(game, now) {
   for (const r of game.relay) {
-    if (r.order.length > 1 && now - r.since > RELAY_SKIP_MS) relayPass(r, now);
+    if (!r.done && r.order.length > 1 && now - r.since > RELAY_SKIP_MS) relayPass(r, now);
   }
 }
 
@@ -310,7 +322,8 @@ function relayScores(room) {
   const scores = {};
   for (const [pid, p] of Object.entries(room.players)) {
     const r = room.game.relay[p.team];
-    if (r && r.order.length) scores[pid] = r.dist;
+    // 결승선에 닿은 팀은 일찍 닿은 만큼 덤 → 먼저 들어온 팀이 반드시 위
+    if (r && r.order.length) scores[pid] = r.dist + (r.done ? Math.round((room.game.endAt - r.done) / RELAY_EARLY_POINT_MS) : 0);
   }
   return scores;
 }
@@ -325,15 +338,16 @@ export function submitRun(room, pid, n, now, rand = Math.random) {
   const r = game.relay[p.team];
   if (!r) return false;
   relaySkip(game, now);
-  if (relayRunner(r) !== pid) return false;
+  if (r.done || relayRunner(r) !== pid) return false;
   const human = Math.floor(((now - r.begin) / 1000) * RELAY_FASTEST_PER_SEC) + RELAY_BURST - r.leg;
-  const add = Math.min(n, RELAY_MSG_MAX, game.leg - r.leg, human);
+  const add = Math.min(n, RELAY_MSG_MAX, game.leg - r.leg, human, game.goal - r.dist);
   if (add < 1) return false;
   r.leg += add;
   r.dist += add;
   r.since = now;
   game.personal[pid] = (game.personal[pid] || 0) + add;
-  if (r.leg >= game.leg) { r.leg = 0; relayPass(r, now); }
+  if (r.dist >= game.goal) { r.done = now; r.place = game.relay.filter((x) => x.done).length; }
+  else if (r.leg >= game.leg) { r.leg = 0; relayPass(r, now); }
   game.scores = relayScores(room);
   return true;
 }
@@ -341,10 +355,44 @@ export function submitRun(room, pid, n, now, rand = Math.random) {
 function relayLive(room) {
   const who = (pid) => (room.players[pid] ? room.players[pid] : { no: 0, name: '' });
   return room.game.relay.map((r) => ({
-    dist: r.dist, leg: r.leg, lap: r.idx, size: r.order.length, since: r.since,
+    dist: r.dist, leg: r.leg, lap: r.idx, size: r.order.length, since: r.since, place: r.place || 0,
     no: who(relayRunner(r)).no, name: who(relayRunner(r)).name,
     nextNo: who(relayRunner(r, 1)).no, next: who(relayRunner(r, 1)).name,
   }));
+}
+
+/* ---------- 줄다리기 대진 ----------
+ * 한 번에 두 팀만 1:1로 붙고 나머지는 구경한다. 팀 수가 홀수면 마지막 경기는 세 팀이 함께 */
+export function tugBouts(room, rand) {
+  const teams = Array.from({ length: room.teamCount }, (_, i) => i)
+    .filter((i) => Object.values(room.players).some((p) => p.on && p.team === i));
+  for (let i = teams.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [teams[i], teams[j]] = [teams[j], teams[i]];
+  }
+  const bouts = [];
+  while (teams.length > 3) bouts.push(teams.splice(0, 2));
+  bouts.push(teams);
+  return bouts;
+}
+
+/* 경기마다 이긴 팀에 덤을 준다 → 1:1에서 이긴 팀이 진 팀보다 반드시 위에 온다. 에이스는 덤을 빼고 당긴 횟수로 */
+function tugSettle(room) {
+  const game = room.game;
+  game.personal = { ...game.scores };
+  const avg = teamAverages(room).map((t) => t.avg);
+  for (const bout of game.bouts || []) {
+    if (bout.length < 2) continue;
+    const order = bout.slice().sort((a, b) => avg[b] - avg[a]);
+    order.forEach((team, i) => {
+      const place = order.findIndex((t) => avg[t] === avg[team]); // 동점이면 같은 등수
+      const bonus = avg[team] > 0 ? TUG_WIN_BONUS[bout.length === 2 && place > 0 ? 2 : place] : 0;
+      if (!bonus || i < 0) return;
+      for (const [pid, p] of Object.entries(room.players)) {
+        if (p.team === team && (game.scores[pid] !== undefined || p.on)) game.scores[pid] = (game.scores[pid] || 0) + bonus;
+      }
+    });
+  }
 }
 
 /* ---------- 폭탄 돌리기 ----------
@@ -518,6 +566,7 @@ export function finishGame(room) {
   const game = room.game;
   if (room.phase !== 'play' || !game) return false;
   refresh(room, game.endAt + GRACE_MS);
+  if (game.id === 'tug') tugSettle(room);
   const ranked = teamAverages(room).filter((t) => t.members > 0).sort((a, b) => b.avg - a.avg);
   let rank = 0;
   const ranks = ranked.map((t, i) => {
@@ -591,7 +640,7 @@ export function view(room, now) {
     hostNo: room.players[room.hostPid] ? room.players[room.hostPid].no : 0,
     phase: room.phase, round: room.round, teamCount: room.teamCount,
     players: Object.entries(room.players).map(([, p]) => ({ no: p.no, name: p.name, bonbu: p.bonbu, team: p.team, on: p.on })),
-    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn, max: room.game.max, leg: room.game.leg } : null,
+    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn, max: room.game.max, leg: room.game.leg, goal: room.game.goal, bouts: room.game.bouts } : null,
     last: room.last,
     names: Array.from({ length: room.teamCount }, (_, i) => (room.names && room.names[i]) || ''),
     totals: Array.from({ length: room.teamCount }, (_, i) => room.totals[i] || 0),

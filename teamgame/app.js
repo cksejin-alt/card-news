@@ -431,6 +431,8 @@
       now: now, // 서버 시계에 맞춘 지금 (모든 폰이 같은 순간에 같은 문제를 보게)
       max: game.max || 0, // 눈치게임에서 고를 수 있는 가장 큰 숫자
       leg: game.leg || 0, // 이어달리기에서 한 사람이 두드릴 횟수
+      goal: game.goal || 0, // 이어달리기 결승선까지 거리
+      bouts: game.bouts || [], // 줄다리기 대진 (경기마다 붙는 팀 번호들)
       myNo: st.hello ? st.hello.no : 0,
       people: s.players.length,
       run: function (n) { send({ t: 'run', n: n }); },

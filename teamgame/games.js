@@ -253,7 +253,7 @@
       if (next > ORDER_CELLS) {
         var bonus = Math.floor((ctx.leftMs() / 1000) * ORDER_BONUS_PER_SEC);
         ctx.report(score + bonus);
-        finish('전부 눌렀어요! 덤 +' + bonus + '점 🎉');
+        finish('🎉 성공! 전부 눌렀어요 · 덤 +' + bonus + '점');
         return;
       }
       label.textContent = next;
@@ -261,7 +261,7 @@
     });
     var guard = setInterval(function () {
       if (done) { clearInterval(guard); return; }
-      if (ctx.leftMs() <= 0) { clearInterval(guard); finish((next - 1) + '까지 눌렀어요'); }
+      if (ctx.leftMs() <= 0) { clearInterval(guard); finish('💀 탈락! ' + (next - 1) + '까지 눌렀어요'); }
     }, 200);
     return function () { clearInterval(guard); };
   }
@@ -322,11 +322,10 @@
   /* 줄다리기 — 두드린 만큼 줄이 우리 쪽으로 온다. 상대는 "우리 말고 가장 센 팀" (2팀이면 그대로 맞대결) */
   var TUG_SPAN = 25; // 팀 평균이 이만큼 앞서면 깃발이 끝까지 끌려옴
 
-  function tugField(el) {
-    el.innerHTML = '<div class="tug"><div class="tug-side" id="tgL"></div>' +
-      '<div class="tug-rope"><i class="tug-mid"></i><span class="tug-flag" id="tgFlag">🚩</span></div>' +
-      '<div class="tug-side" id="tgR"></div></div><p class="bak-rank" id="gRank"></p><p class="bak-top" id="gTop"></p>';
-  }
+  var TUG_PLAY_MS = 10000;   // 한 경기
+  var TUG_BOUT_MS = 13000;   // 한 경기 + 쉬는 시간(결과 보고 다음 팀 준비)
+  var TUG_ROPE = '<div class="tug"><div class="tug-side" id="tgL"></div>' +
+    '<div class="tug-rope"><i class="tug-mid"></i><span class="tug-flag" id="tgFlag">🚩</span></div><div class="tug-side" id="tgR"></div></div>';
   function tugSide(node, i, value, label) {
     var t = TEAMS[i];
     node.style.setProperty('--c', t.color);
@@ -342,63 +341,94 @@
     el.querySelector('#tgFlag').style.left = (50 - pos * 42) + '%';
     return a - b;
   }
-  function strongestOther(teams, count, me) {
-    var best = -1;
-    for (var i = 0; i < count; i++) {
-      if (i !== me && (best < 0 || (teams[i] || 0) > (teams[best] || 0))) best = i;
-    }
-    return best;
-  }
   function topLine(live) {
     return (live.top || []).length
       ? '많이 당긴 사람  ' + live.top.map(function (p, k) { return ['🥇', '🥈', '🥉'][k] + TEAMS[p.team].emoji + p.name + ' ' + p.score; }).join('  ')
       : '';
   }
 
-  function tug(el, ctx) {
-    tugField(el);
-    el.insertAdjacentHTML('beforeend', '<div class="g-big bak-n" id="gN">0</div><p class="g-hint">화면을 빠르게 두드려 줄을 당기세요! 영차!</p>');
-    var n = 0;
-    var sent = 0;
-    var num = el.querySelector('#gN');
-    var rope = el.querySelector('.tug');
-    function hit(e) {
-      e.preventDefault();
-      if (ctx.leftMs() <= 0) return;
-      n += 1;
-      num.textContent = n;
-      rope.classList.remove('pull'); void rope.offsetWidth; rope.classList.add('pull');
-      buzz(6);
-    }
-    el.addEventListener('pointerdown', hit);
-    var timer = setInterval(function () {
-      if (n !== sent) { sent = n; ctx.report(n); }
-      var live = ctx.live();
-      var rival = strongestOther(live.teams || [], ctx.teamCount, ctx.myTeam);
-      if (rival >= 0) {
-        var diff = tugDraw(el, ctx.myTeam, rival, live.teams || [], '우리 팀');
-        var rank = el.querySelector('#gRank');
-        rank.textContent = diff > 0 ? '💪 이기고 있어요! +' + Math.round(diff) : diff < 0 ? '😱 밀리고 있어요! ' + Math.round(-diff) + '개 더 당겨요' : '팽팽해요! 조금만 더!';
-        rank.classList.toggle('first', diff > 0);
-      }
-      el.querySelector('#gTop').textContent = topLine(live);
-      if (ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish(n + '번 당겼어요! 영차!'); }
-    }, REPORT_EVERY_MS);
-    return function () { clearInterval(timer); el.removeEventListener('pointerdown', hit); };
+  function tugNames(bout) {
+    return bout.map(function (i) { return TEAMS[i].emoji + ' ' + TEAMS[i].name; }).join('  vs  ');
+  }
+  function tugLeader(bout, teams) {
+    return bout.slice().sort(function (a, b) { return (teams[b] || 0) - (teams[a] || 0); })[0];
+  }
+  /* 세 팀이 함께 붙는 경기: 줄 대신 막대 세 개, 가장 앞선 팀에 깃발 */
+  function tug3Draw(el, bout, teams, myTeam) {
+    var max = 1;
+    bout.forEach(function (i) { max = Math.max(max, teams[i] || 0); });
+    var lead = tugLeader(bout, teams);
+    el.querySelector('#tgField').innerHTML = bout.map(function (i) {
+      var v = teams[i] || 0;
+      return '<div class="tug3-row' + (i === myTeam ? ' ours' : '') + '" style="--c:' + TEAMS[i].color + '"><span>' + TEAMS[i].emoji + '</span>' +
+        '<div class="tug3-bar"><i style="width:' + Math.max(4, (v / max) * 100) + '%"></i></div><b>' + Math.round(v) + '</b><em>' + (v > 0 && i === lead ? '🚩' : '') + '</em></div>';
+    }).join('');
   }
 
-  function tugWatch(el, ctx) {
-    tugField(el);
+  /* 줄다리기: 한 번에 두 팀만 1:1로 붙고(홀수면 마지막은 세 팀) 나머지 팀은 구경한다. 대진은 서버가 정해 준다 */
+  function tugGame(el, ctx, canPlay) {
+    var all = [];
+    for (var i = 0; i < ctx.teamCount; i++) all.push(i);
+    var bouts = ctx.bouts && ctx.bouts.length ? ctx.bouts : [all];
+    var myBout = -1;
+    bouts.forEach(function (b, k) { if (b.indexOf(ctx.myTeam) >= 0) myBout = k; });
+    el.innerHTML = '<p class="tug-sched" id="tgSched"></p><div id="tgField" class="tug-field"></div><p class="bak-rank" id="gRank"></p><p class="bak-top" id="gTop"></p>' +
+      (canPlay ? '<div class="g-big bak-n" id="gN">0</div><p class="g-hint" id="gHint"></p>' : '');
+    var field = el.querySelector('#tgField');
+    var num = el.querySelector('#gN');
+    var n = 0;
+    var sent = 0;
+    var shown = -1;
+    var pulling = false; // 지금 우리 팀이 당길 차례인지
+    function say(id, text) { var box = el.querySelector(id); if (box && box.textContent !== text) box.textContent = text; }
+    function hit(e) {
+      e.preventDefault();
+      if (!pulling || ctx.leftMs() <= 0) return;
+      n += 1;
+      num.textContent = n;
+      var rope = el.querySelector('.tug');
+      if (rope) { rope.classList.remove('pull'); void rope.offsetWidth; rope.classList.add('pull'); }
+      buzz(6);
+    }
+    if (canPlay) el.addEventListener('pointerdown', hit);
     var timer = setInterval(function () {
+      if (n !== sent) { sent = n; ctx.report(n); }
+      if (ctx.leftMs() <= 0) { clearInterval(timer); pulling = false; ctx.finish(canPlay ? n + '번 당겼어요! 영차!' : '끝!'); return; }
+      var t = Math.max(0, ctx.now() - ctx.startAt);
+      var k = Math.min(bouts.length - 1, Math.floor(t / TUG_BOUT_MS));
+      var playing = t - k * TUG_BOUT_MS < TUG_PLAY_MS;
+      var bout = bouts[k];
+      var inBout = canPlay && k === myBout;
+      pulling = inBout && playing;
+      if (k !== shown) { shown = k; field.innerHTML = bout.length === 2 ? TUG_ROPE : ''; }
       var live = ctx.live();
       var teams = live.teams || [];
-      var first = strongestOther(teams, ctx.teamCount, -1);
-      var second = strongestOther(teams, ctx.teamCount, first);
-      if (first >= 0 && second >= 0) tugDraw(el, first, second, teams);
-      el.querySelector('#gTop').textContent = topLine(live);
-    }, REPORT_EVERY_MS);
-    return function () { clearInterval(timer); };
+      var lead = tugLeader(bout, teams);
+      var diff = 0;
+      if (bout.length === 2) {
+        var left = inBout ? ctx.myTeam : bout[0];
+        diff = tugDraw(el, left, bout[0] === left ? bout[1] : bout[0], teams, inBout ? '우리 팀' : '');
+      } else tug3Draw(el, bout, teams, ctx.myTeam);
+      say('#tgSched', (bouts.length > 1 ? (k + 1) + '경기 / ' + bouts.length + '경기 · ' : '') + tugNames(bout));
+      var rank = el.querySelector('#gRank');
+      var text;
+      if (!playing) text = ((teams[lead] || 0) > 0 ? '🏆 ' + TEAMS[lead].name + '팀 승!' : '경기 끝!') + (bouts[k + 1] ? '  다음 경기: ' + tugNames(bouts[k + 1]) : '');
+      else if (!inBout) text = '📣 ' + TEAMS[lead].emoji + ' ' + TEAMS[lead].name + '팀이 앞서요! 응원해요';
+      else if (bout.length === 2) text = diff > 0 ? '💪 이기고 있어요! +' + Math.round(diff) : diff < 0 ? '😱 밀리고 있어요! ' + Math.round(-diff) + '개 더 당겨요' : '팽팽해요! 조금만 더!';
+      else text = lead === ctx.myTeam ? '💪 1등이에요! 계속 당겨요' : '😱 ' + TEAMS[lead].name + '팀이 앞서요! 더 당겨요';
+      say('#gRank', text);
+      rank.classList.toggle('first', playing && inBout && (bout.length === 2 ? diff > 0 : lead === ctx.myTeam));
+      say('#gTop', topLine(live));
+      if (!canPlay) return;
+      el.classList.toggle('tug-rest', !pulling);
+      say('#gHint', pulling ? '화면을 빠르게 두드려 줄을 당기세요! 영차!'
+        : myBout > k || (inBout && !playing && t < TUG_PLAY_MS) ? '우리 팀은 ' + (myBout + 1) + '경기예요. 응원하며 기다려요 📣'
+          : myBout === k + 1 ? '다음이 우리 차례! 손가락 준비 💪' : '우리 경기는 끝났어요. 응원해 주세요 📣');
+    }, 150);
+    return function () { clearInterval(timer); el.removeEventListener('pointerdown', hit); };
   }
+  function tug(el, ctx) { return tugGame(el, ctx, true); }
+  function tugWatch(el, ctx) { return tugGame(el, ctx, false); }
 
   /* 같은 순간에 모든 폰이 같은 문제를 보게: 서버 시계 기준으로 지금 몇 번째 문제이고 그 문제가 열린 지 몇 ms 인지 */
   function roundAt(ctx, roundMs) {
@@ -659,26 +689,33 @@
   var RELAY_ASK_EVERY_MS = 1000;   // 소식이 없을 때 서버에 지금 상황을 물어보는 간격
   var RELAY_STALE_MS = 3300;       // 주자가 이만큼 가만히 있으면 다음 사람으로 넘겨 달라고 물어본다
   var RELAY_RESYNC_MS = 1200;      // 다 뛰었는데 바통이 안 넘어가면 서버 숫자에 다시 맞춘다
-  var RELAY_MIN_TRACK = 3;         // 트랙 길이 = 적어도 이만큼의 구간
+  var RELAY_FINISH_DEG = 350;      // 한 바퀴를 거의 다 돌면 결승선 (출발선과 겹치지 않게 조금 앞)
+  var RELAY_LANE_OUT = 44;         // 가장 바깥·안쪽 레인의 크기(%)
+  var RELAY_LANE_IN = 30;
 
-  function relayLanes(list, count, myTeam, leg) {
-    var far = RELAY_MIN_TRACK * leg;
-    for (var i = 0; i < count; i++) far = Math.max(far, ((list[i] || {}).dist || 0) * 1.08);
-    var html = '';
-    for (var k = 0; k < count; k++) {
-      var r = list[k] || { dist: 0, lap: 0, name: '' };
-      html += '<div class="relay-lane' + (k === myTeam ? ' mine' : '') + '" style="--c:' + TEAMS[k].color + '"><span class="relay-e">' + TEAMS[k].emoji + '</span>' +
-        '<div class="relay-track"><i style="width:' + Math.min(100, (r.dist / far) * 100) + '%"></i><em style="left:' + Math.min(100, (r.dist / far) * 100) + '%">🏃</em></div>' +
-        '<b>' + r.dist + '</b><small data-who="' + k + '"></small></div>';
+  /* 원형 트랙 위의 자리(%): 꼭대기가 출발선이자 결승선, 시계 방향으로 한 바퀴 돌면 도착 */
+  function relaySpot(frac, radius) {
+    var a = ((-90 + Math.min(1, frac) * RELAY_FINISH_DEG) * Math.PI) / 180;
+    return { x: 50 + radius * Math.cos(a), y: 50 + radius * Math.sin(a) };
+  }
+  function relayLane(team, count) {
+    return count < 2 ? (RELAY_LANE_OUT + RELAY_LANE_IN) / 2 : RELAY_LANE_OUT - ((RELAY_LANE_OUT - RELAY_LANE_IN) / (count - 1)) * team;
+  }
+  function relayRing(count, myTeam) {
+    var html = '<i class="relay-flag">🏁</i><div class="relay-mid" id="gMid"></div>';
+    for (var i = 0; i < count; i++) {
+      var p = relaySpot(0, relayLane(i, count));
+      html += '<span class="relay-run' + (i === myTeam ? ' ours' : '') + '" data-team="' + i + '" style="--c:' + TEAMS[i].color + ';left:' + p.x + '%;top:' + p.y + '%">' + TEAMS[i].emoji + '</span>';
     }
-    return html;
+    return '<div class="relay-ring" id="gRing">' + html + '</div>';
   }
 
   function relayGame(el, ctx, canPlay) {
     var leg = ctx.leg || 10;
-    el.innerHTML = '<div class="relay-lanes" id="gLanes"></div>' +
-      (canPlay ? '<p class="relay-msg" id="gMsg"></p><button type="button" class="g-tap relay-go" id="gGo" disabled>🏃</button><p class="g-hint" id="gNext"></p>' : '');
-    var lanes = el.querySelector('#gLanes');
+    var goal = ctx.goal || leg * 6;
+    el.innerHTML = relayRing(ctx.teamCount, ctx.myTeam) + '<p class="relay-order" id="gOrder"></p>' +
+      (canPlay ? '<p class="relay-msg" id="gMsg"></p><button type="button" class="g-tap relay-go" id="gGo" disabled>🏃</button><p class="g-hint" id="gNext"></p>' : '<div class="relay-list" id="gList"></div>');
+    var ring = el.querySelector('#gRing');
     var go = el.querySelector('#gGo');
     var pending = 0;       // 두드렸지만 아직 서버에 안 보낸 횟수
     var myLap = -1;        // 내가 뛰고 있는 차례 번호
@@ -711,7 +748,7 @@
       } else if (doneAt && Date.now() - doneAt > RELAY_RESYNC_MS) { // 서버가 덜 받았으면 남은 만큼 더 뛰게
         base = r.leg; local = 0; doneAt = 0;
       }
-      var left = Math.max(0, leg - base - local);
+      var left = Math.max(0, Math.min(leg - base - local, goal - r.dist));
       go.disabled = left < 1;
       go.classList.add('on');
       say('#gMsg', left ? '내 차례! 달려요 🔥 ' + left + '번 남음' : '바통 넘기는 중…');
@@ -721,22 +758,45 @@
       myLap = -1;
       go.disabled = true;
       go.classList.remove('on');
+      if (r.place) { say('#gMsg', '🏁 완주! ' + r.place + '등으로 들어왔어요'); say('#gNext', '다른 팀을 기다려요'); return; }
       say('#gMsg', r.nextNo === ctx.myNo ? '👀 다음이 내 차례! 준비하세요' : r.size ? '📣 ' + r.name + '님 달리는 중! 응원해요' : '');
       say('#gNext', r.nextNo === ctx.myNo ? r.name + '님이 달리는 중' : r.size ? '다음 주자: ' + r.next + '님' : '');
+    }
+    /* 트랙 위 선수를 옮기고, 가운데에 우리 팀(큰 화면은 1등 팀)이 결승선까지 얼마나 남았는지 적는다 */
+    function draw(list) {
+      var order = [];
+      list.forEach(function (r, k) {
+        var dot = ring.querySelector('.relay-run[data-team="' + k + '"]');
+        var p = relaySpot(r.dist / goal, relayLane(k, ctx.teamCount));
+        dot.style.left = p.x + '%';
+        dot.style.top = p.y + '%';
+        dot.classList.toggle('done', !!r.place);
+        if (r.size) order.push(k);
+        if (!r.place && r.size > 1 && ctx.now() - r.since > RELAY_STALE_MS) ask();
+      });
+      order.sort(function (a, b) { return (list[a].place || 99) - (list[b].place || 99) || list[b].dist - list[a].dist; });
+      say('#gOrder', order.map(function (k, i) { return (i + 1) + '등 ' + TEAMS[k].emoji + (list[k].place ? '🏁' : ''); }).join('   '));
+      var focus = list[ctx.myTeam] && list[ctx.myTeam].size ? ctx.myTeam : order[0];
+      var f = list[focus];
+      var mid = ring.querySelector('#gMid');
+      if (f && mid) {
+        mid.style.setProperty('--c', TEAMS[focus].color);
+        mid.innerHTML = '<small>' + TEAMS[focus].emoji + ' ' + (focus === ctx.myTeam ? '우리 팀' : TEAMS[focus].name + '팀') + '</small><b>' + (f.place ? f.place + '등 🏁' : goal - f.dist) + '</b><small>' + (f.place ? '완주!' : '결승선까지') + '</small>';
+      }
+      var box = el.querySelector('#gList');
+      if (box) {
+        box.innerHTML = order.map(function (k) { return '<p style="--c:' + TEAMS[k].color + '"><span>' + TEAMS[k].emoji + ' ' + TEAMS[k].name + '팀</span><em data-who="' + k + '"></em><b>' + (list[k].place ? list[k].place + '등 🏁' : list[k].dist + ' / ' + goal) + '</b></p>'; }).join('');
+        order.forEach(function (k) { box.querySelector('[data-who="' + k + '"]').textContent = list[k].place ? '완주!' : (list[k].lap + 1) + '번째 주자 · ' + list[k].name; });
+      }
     }
     var timer = setInterval(function () {
       if (ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish(canPlay ? '끝! 수고했어요 🏁' : '끝!'); return; }
       var list = ctx.live().relay;
       if (!list) return ask();
-      lanes.innerHTML = relayLanes(list, ctx.teamCount, ctx.myTeam, leg);
-      list.forEach(function (r, k) {
-        var who = lanes.querySelector('[data-who="' + k + '"]');
-        if (who) who.textContent = r.size ? (r.lap + 1) + '번째 주자 · ' + r.name : '선수 없음';
-        if (r.size > 1 && ctx.now() - r.since > RELAY_STALE_MS) ask();
-      });
+      draw(list);
       var mine = list[ctx.myTeam];
       if (!canPlay || !mine) return;
-      if (mine.no === ctx.myNo) mineTurn(mine); else waitTurn(mine);
+      if (mine.no === ctx.myNo && !mine.place) mineTurn(mine); else waitTurn(mine);
     }, 150);
     return function () { clearInterval(timer); clearInterval(sender); if (go) go.removeEventListener('pointerdown', hit); };
   }
@@ -994,16 +1054,16 @@
     TEAMS: TEAMS,
     GAMES: {
       bak: { icon: '🎊', name: '박 터트리기', desc: '콩주머니를 던져 우리 팀 박을 터트려요', sec: 15, play: bak, watch: bakWatch },
-      tug: { icon: '🪢', name: '줄다리기', desc: '두드려서 줄을 우리 쪽으로', sec: 15, play: tug, watch: tugWatch },
+      tug: { icon: '🪢', name: '줄다리기', desc: '1:1 대결! 다른 팀은 응원해요 · 한 경기', sec: 10, play: tug, watch: tugWatch },
       same: { icon: '🤝', name: '이구동성', desc: '3초 안에! 우리 팀은 같은 답을 고를까?', sec: 32, play: same, watch: sameWatch },
       surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
       bomb: { icon: '💣', name: '폭탄 돌리기', desc: '폭탄이 오면 빨리 넘겨요! 언제 터질지 몰라요', sec: 60, play: bomb, watch: bombWatch },
       memory: { icon: '🧠', name: '순서 기억하기', desc: '불 켜진 순서를 그대로! 두 번 틀리면 탈락', sec: 30, play: memory },
-      relay: { icon: '🏃', name: '이어달리기', desc: '한 명씩 차례로! 내 차례에 두드려 바통 넘기기', sec: 35, play: relay, watch: relayWatch },
+      relay: { icon: '🏃', name: '이어달리기', desc: '한 명씩 차례로 달려 결승선까지! 내 차례에 두드려요', sec: 35, play: relay, watch: relayWatch },
       nunchi: { icon: '👀', name: '숫자 눈치게임', desc: '혼자만 고른 가장 큰 숫자가 눈치왕', sec: 30, play: nunchi, watch: nunchiWatch },
       tap: { icon: '👊', name: '두드려라!', desc: '12초 동안 화면을 최대한 많이', sec: 12, play: tap },
       stop: { icon: '⏱️', name: '7.77초에 멈춰라', desc: '감으로 딱 맞춰 멈추기', sec: 20, play: stop },
-      order: { icon: '🔢', name: '1부터 16까지', desc: '숫자를 순서대로 빨리', sec: 25, play: order },
+      order: { icon: '🔢', name: '1부터 16까지', desc: '16초 안에 다 못 누르면 탈락!', sec: 16, play: order },
       quiz: { icon: '⭕', name: '보험 OX 스피드', desc: '보험 상식 6문제', sec: 45, play: quiz },
     },
   };
