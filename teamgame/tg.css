@@ -293,6 +293,29 @@ h1, h2, h3, p, ol { margin: 0; padding: 0; }
 .same-bar { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 28%, #fff); overflow: hidden; }
 .same-bar i { display: block; height: 100%; background: var(--c); }
 
+/* 이어달리기 */
+.relay-lanes { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.relay-lane { display: grid; grid-template-columns: 26px 1fr 40px; align-items: center; column-gap: 6px; padding: 5px 8px; border-radius: 12px; }
+.relay-lane.mine { background: #fff; box-shadow: 0 0 0 2px var(--c); color: var(--ink); }
+.relay-e { font-size: 20px; }
+.relay-track { position: relative; height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--c) 22%, #fff); margin-right: 14px; }
+.relay-track i { display: block; height: 100%; border-radius: 999px; background: var(--c); transition: width .3s ease-out; }
+.relay-track em { position: absolute; top: 50%; font-style: normal; font-size: 22px; transform: translate(-50%, -55%) scaleX(-1); transition: left .3s ease-out; }
+.relay-lane b { text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; }
+.relay-lane small { grid-column: 2 / 4; font-size: 12px; font-weight: 700; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.relay-msg { text-align: center; font-size: 20px; font-weight: 900; min-height: 28px; word-break: keep-all; }
+.relay-go { width: min(56vw, 220px); font-size: 78px; }
+.relay-go:disabled { background: #E4E4E7; box-shadow: 0 10px 0 #D4D4D8; filter: grayscale(1); opacity: .6; }
+.relay-go.on:not(:disabled) { animation: relayready .6s ease-in-out infinite; }
+@keyframes relayready { 50% { box-shadow: 0 14px 0 #8F0B21, 0 0 0 14px rgba(200, 16, 46, .18); } }
+.screen .relay-lanes { gap: 14px; }
+.screen .relay-lane { grid-template-columns: 60px 1fr 110px; padding: 12px 16px; }
+.screen .relay-e { font-size: 46px; }
+.screen .relay-track { height: 30px; margin-right: 30px; }
+.screen .relay-track em { font-size: 50px; }
+.screen .relay-lane b { font-size: 40px; }
+.screen .relay-lane small { font-size: 26px; color: var(--ink); }
+
 /* 숫자 눈치게임 */
 .nun-msg { text-align: center; font-size: 17px; font-weight: 800; min-height: 24px; word-break: keep-all; }
 .nun-foot { text-align: center; font-size: 15px; font-weight: 700; color: var(--sub); min-height: 22px; word-break: keep-all; }

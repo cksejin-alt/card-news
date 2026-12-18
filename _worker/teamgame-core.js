@@ -24,6 +24,7 @@ export const GAMES = {
   // server: true = 점수를 폰이 아니라 서버가 계산 (팀원끼리 답을 비교해야 해서)
   same: { name: '이구동성', sec: 32, cap: 500, once: false, server: true },
   surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
+  relay: { name: '이어달리기', sec: 35, cap: 35 * 20, once: false, server: true },
   nunchi: { name: '숫자 눈치게임', sec: 30, cap: 3 * (50 * 10 + 100), once: false, server: true },
 };
 
@@ -41,6 +42,15 @@ export const NUN_POINT = 10;         // 고른 숫자 1마다 (같은 숫자를 
 export const NUN_KING = 100;         // 눈치왕(혼자만 고른 가장 큰 숫자) 덤
 const NUN_MIN_NUMBERS = 10;
 const NUN_MAX_NUMBERS = 50;
+
+export const RELAY_SKIP_MS = 3000;   // 이어달리기: 주자가 이만큼 가만히 있으면 다음 사람에게 넘어감
+export const RELAY_MIN_LEG = 5;      // 한 사람이 달리는 구간(두드리는 횟수)의 최소·최대
+export const RELAY_MAX_LEG = 20;
+const RELAY_HANDOFF_SEC = 0.8;       // 바통 넘기는 데 드는 시간 어림
+const RELAY_TAPS_PER_SEC = 6;        // 보통 사람이 1초에 두드리는 횟수 어림
+const RELAY_FASTEST_PER_SEC = 16;    // 이보다 빠르면 사람이 아님 (장난 막기)
+const RELAY_BURST = 4;
+const RELAY_MSG_MAX = 8;
 
 export const COUNTDOWN_MS = 4000;   // 시작 누른 뒤 3·2·1
 export const GRACE_MS = 1500;       // 끝난 뒤 늦게 도착하는 점수를 기다리는 시간
@@ -128,6 +138,7 @@ function startGame(room, id, now, rand) {
     room.game.turn = room.sameTurn || 0;
     room.sameTurn = room.game.turn + 1;
   }
+  if (id === 'relay') startRelay(room, rand);
   if (id === 'nunchi') room.game.max = nunchiMax(Object.values(room.players).filter((p) => p.on).length);
   return { ok: true };
 }
@@ -242,11 +253,96 @@ function nunchiScores(room, now) {
   return scores;
 }
 
-/* 눈치게임은 시간이 흘러야 점수가 정해진다 → 알리기 전에 한 번씩 부른다. 눈치게임 중이면 true */
-export function refresh(room, now) {
-  if (room.phase !== 'play' || !room.game || room.game.id !== 'nunchi') return false;
-  room.game.scores = nunchiScores(room, now);
+/* ---------- 이어달리기 ----------
+ * 팀마다 한 번에 한 사람만 달린다(두드린다). 구간(leg)을 다 채우면 다음 사람에게 바통이 넘어간다.
+ * 한 번에 한 명만 뛰므로 팀 인원이 달라도 공평하다. 팀 점수 = 팀이 달린 거리(두드린 횟수 합) */
+
+/* 구간 길이: 가장 큰 팀도 시간 안에 모두 한 번씩 뛸 수 있게 사람이 많을수록 짧게 */
+export function relayLeg(biggestTeam, sec) {
+  const perRunnerSec = sec / Math.max(1, biggestTeam) - RELAY_HANDOFF_SEC;
+  return Math.min(RELAY_MAX_LEG, Math.max(RELAY_MIN_LEG, Math.floor(perRunnerSec * RELAY_TAPS_PER_SEC)));
+}
+
+function startRelay(room, rand) {
+  const game = room.game;
+  game.relay = Array.from({ length: room.teamCount }, (_, team) => {
+    const order = Object.keys(room.players).filter((pid) => room.players[pid].on && room.players[pid].team === team);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return { order, idx: 0, leg: 0, dist: 0, begin: game.startAt, since: game.startAt };
+  });
+  game.leg = relayLeg(Math.max(...game.relay.map((r) => r.order.length)), GAMES.relay.sec);
+  game.personal = {};
+}
+
+const relayRunner = (r, step = 0) => (r.order.length ? r.order[(r.idx + step) % r.order.length] : '');
+
+function relayPass(r, now) {
+  r.idx += 1;
+  r.begin = now;
+  r.since = now;
+}
+
+/* 주자가 가만히 있으면(폰을 내려놨거나 끊김) 다음 사람에게 넘긴다. 달리던 구간은 이어서 뛴다 */
+function relaySkip(game, now) {
+  for (const r of game.relay) {
+    if (r.order.length > 1 && now - r.since > RELAY_SKIP_MS) relayPass(r, now);
+  }
+}
+
+function relayScores(room) {
+  const scores = {};
+  for (const [pid, p] of Object.entries(room.players)) {
+    const r = room.game.relay[p.team];
+    if (r && r.order.length) scores[pid] = r.dist;
+  }
+  return scores;
+}
+
+/* 달리기(두드림 n번): 지금 우리 팀 주자만, 사람이 낼 수 있는 빠르기까지만, 자기 구간 끝까지만 */
+export function submitRun(room, pid, n, now) {
+  const game = room.game;
+  const p = room.players[pid];
+  if (room.phase !== 'play' || !game || game.id !== 'relay' || !p) return false;
+  if (now < game.startAt || now > game.endAt || !Number.isInteger(n) || n < 1) return false;
+  const r = game.relay[p.team];
+  if (!r) return false;
+  relaySkip(game, now);
+  if (relayRunner(r) !== pid) return false;
+  const human = Math.floor(((now - r.begin) / 1000) * RELAY_FASTEST_PER_SEC) + RELAY_BURST - r.leg;
+  const add = Math.min(n, RELAY_MSG_MAX, game.leg - r.leg, human);
+  if (add < 1) return false;
+  r.leg += add;
+  r.dist += add;
+  r.since = now;
+  game.personal[pid] = (game.personal[pid] || 0) + add;
+  if (r.leg >= game.leg) { r.leg = 0; relayPass(r, now); }
+  game.scores = relayScores(room);
   return true;
+}
+
+function relayLive(room) {
+  const who = (pid) => (room.players[pid] ? room.players[pid] : { no: 0, name: '' });
+  return room.game.relay.map((r) => ({
+    dist: r.dist, leg: r.leg, lap: r.idx, size: r.order.length, since: r.since,
+    no: who(relayRunner(r)).no, name: who(relayRunner(r)).name,
+    nextNo: who(relayRunner(r, 1)).no, next: who(relayRunner(r, 1)).name,
+  }));
+}
+
+/* 서버가 점수를 내는 게임은 시간이 흘러야 바뀌는 게 있다 → 알리기 전에 한 번씩 부른다. 그런 게임 중이면 true */
+export function refresh(room, now) {
+  const game = room.game;
+  if (room.phase !== 'play' || !game) return false;
+  if (game.id === 'nunchi') { game.scores = nunchiScores(room, now); return true; }
+  if (game.id === 'relay') {
+    if (now >= game.startAt && now <= game.endAt) relaySkip(game, now);
+    game.scores = relayScores(room);
+    return true;
+  }
+  return false;
 }
 
 function nunchiLive(room, now) {
@@ -301,7 +397,8 @@ export function finishGame(room) {
     room.totals[t.team] = (room.totals[t.team] || 0) + pts;
     return { team: t.team, avg: t.avg, rank: rank + 1, pts };
   });
-  const best = Object.entries(game.scores).sort((a, b) => b[1] - a[1]).slice(0, 3)
+  // 에이스: 이어달리기는 팀 점수가 모두 같으므로 각자 달린 거리(personal)로 뽑는다
+  const best = Object.entries(game.personal || game.scores).sort((a, b) => b[1] - a[1]).slice(0, 3)
     .filter(([pid]) => room.players[pid])
     .map(([pid, score]) => ({ name: room.players[pid].name, team: room.players[pid].team, score }));
   room.last = { id: game.id, round: room.round, ranks, best };
@@ -365,7 +462,7 @@ export function view(room, now) {
     hostNo: room.players[room.hostPid] ? room.players[room.hostPid].no : 0,
     phase: room.phase, round: room.round, teamCount: room.teamCount,
     players: Object.entries(room.players).map(([, p]) => ({ no: p.no, name: p.name, bonbu: p.bonbu, team: p.team, on: p.on })),
-    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn, max: room.game.max } : null,
+    game: room.game ? { id: room.game.id, seed: room.game.seed, startAt: room.game.startAt, endAt: room.game.endAt, deck: room.game.deck, turn: room.game.turn, max: room.game.max, leg: room.game.leg } : null,
     last: room.last,
     names: Array.from({ length: room.teamCount }, (_, i) => (room.names && room.names[i]) || ''),
     totals: Array.from({ length: room.teamCount }, (_, i) => room.totals[i] || 0),
@@ -373,12 +470,13 @@ export function view(room, now) {
 }
 
 export function liveView(room, now) {
-  const scores = (room.game && room.game.scores) || {};
+  const scores = (room.game && (room.game.personal || room.game.scores)) || {};
   // top = 지금 가장 점수가 높은 세 사람 (이름·팀·점수만, 사번은 안 나감)
   const top = Object.entries(scores).filter(([pid]) => room.players[pid]).sort((a, b) => b[1] - a[1]).slice(0, 3)
     .map(([pid, score]) => ({ name: room.players[pid].name, team: room.players[pid].team, score }));
   const live = { t: 'live', now, teams: teamAverages(room).map((x) => x.avg), top, done: Object.keys(scores).length };
   if (room.game && room.game.id === 'same') live.tally = sameTally(room);
+  if (room.game && room.game.id === 'relay') live.relay = relayLive(room);
   if (room.game && room.game.id === 'nunchi') live.nun = nunchiLive(room, now);
   if (room.game && room.game.id === 'surv') live.alive = survAlive(room, now);
   return live;

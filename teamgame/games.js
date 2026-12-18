@@ -652,6 +652,97 @@
   function nunchi(el, ctx) { return nunGame(el, ctx, true); }
   function nunchiWatch(el, ctx) { return nunGame(el, ctx, false); }
 
+  /* 이어달리기 — 팀마다 한 번에 한 사람만 달린다. 내 차례에만 버튼이 켜지고, 구간을 다 채우면 다음 사람에게 넘어간다.
+   * 누가 주자인지와 달린 거리는 서버가 정한다 (폰은 두드린 횟수만 보냄) */
+  var RELAY_SEND_EVERY_MS = 120;
+  var RELAY_SEND_MAX = 8;
+  var RELAY_ASK_EVERY_MS = 1000;   // 소식이 없을 때 서버에 지금 상황을 물어보는 간격
+  var RELAY_STALE_MS = 3300;       // 주자가 이만큼 가만히 있으면 다음 사람으로 넘겨 달라고 물어본다
+  var RELAY_RESYNC_MS = 1200;      // 다 뛰었는데 바통이 안 넘어가면 서버 숫자에 다시 맞춘다
+  var RELAY_MIN_TRACK = 3;         // 트랙 길이 = 적어도 이만큼의 구간
+
+  function relayLanes(list, count, myTeam, leg) {
+    var far = RELAY_MIN_TRACK * leg;
+    for (var i = 0; i < count; i++) far = Math.max(far, ((list[i] || {}).dist || 0) * 1.08);
+    var html = '';
+    for (var k = 0; k < count; k++) {
+      var r = list[k] || { dist: 0, lap: 0, name: '' };
+      html += '<div class="relay-lane' + (k === myTeam ? ' mine' : '') + '" style="--c:' + TEAMS[k].color + '"><span class="relay-e">' + TEAMS[k].emoji + '</span>' +
+        '<div class="relay-track"><i style="width:' + Math.min(100, (r.dist / far) * 100) + '%"></i><em style="left:' + Math.min(100, (r.dist / far) * 100) + '%">🏃</em></div>' +
+        '<b>' + r.dist + '</b><small data-who="' + k + '"></small></div>';
+    }
+    return html;
+  }
+
+  function relayGame(el, ctx, canPlay) {
+    var leg = ctx.leg || 10;
+    el.innerHTML = '<div class="relay-lanes" id="gLanes"></div>' +
+      (canPlay ? '<p class="relay-msg" id="gMsg"></p><button type="button" class="g-tap relay-go" id="gGo" disabled>🏃</button><p class="g-hint" id="gNext"></p>' : '');
+    var lanes = el.querySelector('#gLanes');
+    var go = el.querySelector('#gGo');
+    var pending = 0;       // 두드렸지만 아직 서버에 안 보낸 횟수
+    var myLap = -1;        // 내가 뛰고 있는 차례 번호
+    var base = 0;          // 내 차례가 시작됐을 때 이미 채워져 있던 횟수
+    var local = 0;         // 이번 차례에 내가 두드린 횟수
+    var doneAt = 0;        // 다 뛰고 바통이 넘어가기를 기다리기 시작한 때
+    var lastAsk = 0;
+    function say(id, text) { var box = el.querySelector(id); if (box && box.textContent !== text) box.textContent = text; }
+    function ask() { if (Date.now() - lastAsk >= RELAY_ASK_EVERY_MS) { lastAsk = Date.now(); ctx.peek(); } }
+    function hit(e) {
+      e.preventDefault();
+      if (!go || go.disabled || ctx.leftMs() <= 0 || base + local >= leg) return;
+      local += 1;
+      pending += 1;
+      go.classList.remove('pop'); void go.offsetWidth; go.classList.add('pop');
+      buzz(6);
+      if (base + local >= leg) { doneAt = Date.now(); go.disabled = true; }
+    }
+    if (go) go.addEventListener('pointerdown', hit);
+    var sender = setInterval(function () {
+      if (pending < 1) return;
+      var n = Math.min(pending, RELAY_SEND_MAX);
+      pending -= n;
+      ctx.run(n);
+    }, RELAY_SEND_EVERY_MS);
+    function mineTurn(r) {
+      if (r.lap !== myLap) { // 새로 내 차례가 됨
+        myLap = r.lap; base = r.leg; local = 0; pending = 0; doneAt = 0;
+        buzz([120, 60, 120]);
+      } else if (doneAt && Date.now() - doneAt > RELAY_RESYNC_MS) { // 서버가 덜 받았으면 남은 만큼 더 뛰게
+        base = r.leg; local = 0; doneAt = 0;
+      }
+      var left = Math.max(0, leg - base - local);
+      go.disabled = left < 1;
+      go.classList.add('on');
+      say('#gMsg', left ? '내 차례! 달려요 🔥 ' + left + '번 남음' : '바통 넘기는 중…');
+      say('#gNext', r.size > 1 ? '다음 주자: ' + r.next + '님' : '혼자라서 계속 달려요');
+    }
+    function waitTurn(r) {
+      myLap = -1;
+      go.disabled = true;
+      go.classList.remove('on');
+      say('#gMsg', r.nextNo === ctx.myNo ? '👀 다음이 내 차례! 준비하세요' : r.size ? '📣 ' + r.name + '님 달리는 중! 응원해요' : '');
+      say('#gNext', r.nextNo === ctx.myNo ? r.name + '님이 달리는 중' : r.size ? '다음 주자: ' + r.next + '님' : '');
+    }
+    var timer = setInterval(function () {
+      if (ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish(canPlay ? '끝! 수고했어요 🏁' : '끝!'); return; }
+      var list = ctx.live().relay;
+      if (!list) return ask();
+      lanes.innerHTML = relayLanes(list, ctx.teamCount, ctx.myTeam, leg);
+      list.forEach(function (r, k) {
+        var who = lanes.querySelector('[data-who="' + k + '"]');
+        if (who) who.textContent = r.size ? (r.lap + 1) + '번째 주자 · ' + r.name : '선수 없음';
+        if (r.size > 1 && ctx.now() - r.since > RELAY_STALE_MS) ask();
+      });
+      var mine = list[ctx.myTeam];
+      if (!canPlay || !mine) return;
+      if (mine.no === ctx.myNo) mineTurn(mine); else waitTurn(mine);
+    }, 150);
+    return function () { clearInterval(timer); clearInterval(sender); if (go) go.removeEventListener('pointerdown', hit); };
+  }
+  function relay(el, ctx) { return relayGame(el, ctx, true); }
+  function relayWatch(el, ctx) { return relayGame(el, ctx, false); }
+
   window.TG = {
     TEAMS: TEAMS,
     GAMES: {
@@ -659,6 +750,7 @@
       tug: { icon: '🪢', name: '줄다리기', desc: '두드려서 줄을 우리 쪽으로', sec: 15, play: tug, watch: tugWatch },
       same: { icon: '🤝', name: '이구동성', desc: '3초 안에! 우리 팀은 같은 답을 고를까?', sec: 32, play: same, watch: sameWatch },
       surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
+      relay: { icon: '🏃', name: '이어달리기', desc: '한 명씩 차례로! 내 차례에 두드려 바통 넘기기', sec: 35, play: relay, watch: relayWatch },
       nunchi: { icon: '👀', name: '숫자 눈치게임', desc: '혼자만 고른 가장 큰 숫자가 눈치왕', sec: 30, play: nunchi, watch: nunchiWatch },
       tap: { icon: '👊', name: '두드려라!', desc: '12초 동안 화면을 최대한 많이', sec: 12, play: tap },
       stop: { icon: '⏱️', name: '7.77초에 멈춰라', desc: '감으로 딱 맞춰 멈추기', sec: 20, play: stop },

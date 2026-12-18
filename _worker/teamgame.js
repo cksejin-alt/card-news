@@ -158,6 +158,12 @@ export class TeamRoom extends DurableObject {
       if (now - this.lastSave >= SAVE_EVERY_MS) await this.save();
       return;
     }
+    if (msg.t === 'run') {
+      if (!core.submitRun(this.room, pid, msg.n, now)) return;
+      this.queueLive(now);
+      if (now - this.lastSave >= SAVE_EVERY_MS) await this.save();
+      return;
+    }
     if (msg.t === 'pick') {
       if (!core.submitPick(this.room, pid, msg.q, msg.a, now)) return;
       core.refresh(this.room, now);
@@ -165,7 +171,7 @@ export class TeamRoom extends DurableObject {
       if (now - this.lastSave >= SAVE_EVERY_MS) await this.save();
       return;
     }
-    // 눈치게임: 고르기가 끝나면 폰들이 "결과 보여 줘"를 보낸다 → 그때 점수를 계산해 모두에게 알림
+    // 눈치게임·이어달리기: 폰들이 "지금 상황 알려 줘"를 보낸다 → 그때 계산해 모두에게 알림
     if (msg.t === 'peek') {
       if (core.refresh(this.room, now)) this.queueLive(now);
       return;
