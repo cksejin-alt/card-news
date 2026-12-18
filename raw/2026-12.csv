@@ -7785,56 +7785,117 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-18,8,금,hub_click,0,fc,,card,11 ,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-18,8,금,hub_click,0,fc,,card,13 ,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-18,8,금,hub_click,0,fc,,card,guinness ,3,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-18,9,금,action,1,fc,ko,click,인쇄 · PDF 저장,1,sy1/fc/ko/click/인쇄 · PDF 저장,스영툴 1 보장 제안서 · 설계사 · click · 인쇄 · PDF 저장
+2026-12-18,9,금,action,1,fc,ko,click,제안서 만들기,1,sy1/fc/ko/click/제안서 만들기,스영툴 1 보장 제안서 · 설계사 · click · 제안서 만들기
+2026-12-18,9,금,action,1,fc,ko,click,제안서 보기,1,sy1/fc/ko/click/제안서 보기,스영툴 1 보장 제안서 · 설계사 · click · 제안서 보기
+2026-12-18,9,금,action,1,fc,ko,click,지우고 새로 시작,1,sy1/fc/ko/click/지우고 새로 시작,스영툴 1 보장 제안서 · 설계사 · click · 지우고 새로 시작
+2026-12-18,9,금,action,1,fc,ko,click,확인하고 반영하기,1,sy1/fc/ko/click/확인하고 반영하기,스영툴 1 보장 제안서 · 설계사 · click · 확인하고 반영하기
+2026-12-18,9,금,open,1,fc,ko,open,page,3,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-18,9,금,action,1,fc,ko,pick,해지·삭제하는 계약이 없습니다,1,sy1/fc/ko/pick/해지·삭제하는 계약이 없습니다,스영툴 1 보장 제안서 · 설계사 · pick · 해지·삭제하는 계약이 없습니다
 2026-12-18,9,금,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
 2026-12-18,9,금,action,10,fc,ko,nav,home,1,sy10/fc/ko/nav/home,스영툴 10 오늘의 운세 · 설계사 · nav · home
-2026-12-18,9,금,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
-2026-12-18,9,금,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-18,9,금,action,11,fc,ko,click,#번 카드 고르기,4,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-18,9,금,action,11,fc,ko,click,+ 고객 추가,2,sy11/fc/ko/click/+ 고객 추가,스영툴 11  · 설계사 · click · + 고객 추가
+2026-12-18,9,금,action,11,fc,ko,click,그룹 만들기,1,sy11/fc/ko/click/그룹 만들기,스영툴 11  · 설계사 · click · 그룹 만들기
+2026-12-18,9,금,action,11,fc,ko,click,그룹 설정,1,sy11/fc/ko/click/그룹 설정,스영툴 11  · 설계사 · click · 그룹 설정
+2026-12-18,9,금,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,1,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
+2026-12-18,9,금,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
+2026-12-18,9,금,action,11,fc,ko,click,닫기,3,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-18,9,금,action,11,fc,ko,click,만들기,1,sy11/fc/ko/click/만들기,스영툴 11  · 설계사 · click · 만들기
+2026-12-18,9,금,action,11,fc,ko,click,명부에 넣기,1,sy11/fc/ko/click/명부에 넣기,스영툴 11  · 설계사 · click · 명부에 넣기
+2026-12-18,9,금,action,11,fc,ko,click,변호사 보내주는 운전자보험,1,sy11/fc/ko/click/변호사 보내주는 운전자보험,스영툴 11  · 설계사 · click · 변호사 보내주는 운전자보험
+2026-12-18,9,금,action,11,fc,ko,click,보기,1,sy11/fc/ko/click/보기,스영툴 11  · 설계사 · click · 보기
+2026-12-18,9,금,action,11,fc,ko,click,엑셀로 저장,1,sy11/fc/ko/click/엑셀로 저장,스영툴 11  · 설계사 · click · 엑셀로 저장
+2026-12-18,9,금,action,11,fc,ko,click,여러 명 한 번에 넣기,1,sy11/fc/ko/click/여러 명 한 번에 넣기,스영툴 11  · 설계사 · click · 여러 명 한 번에 넣기
+2026-12-18,9,금,action,11,fc,ko,click,저장,1,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
+2026-12-18,9,금,open,11,fc,ko,open,page,6,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-18,9,금,action,11,fc,ko,pick,+ 가족·지인,1,sy11/fc/ko/pick/+ 가족·지인,스영툴 11  · 설계사 · pick · + 가족·지인
+2026-12-18,9,금,action,11,fc,ko,pick,가족·지인#,1,sy11/fc/ko/pick/가족·지인#,스영툴 11  · 설계사 · pick · 가족·지인#
+2026-12-18,9,금,action,11,fc,ko,pick,갑작스러운,1,sy11/fc/ko/pick/갑작스러운,스영툴 11  · 설계사 · pick · 갑작스러운
+2026-12-18,9,금,action,11,fc,ko,pick,고객 명부,4,sy11/fc/ko/pick/고객 명부,스영툴 11  · 설계사 · pick · 고객 명부
+2026-12-18,9,금,action,11,fc,ko,pick,근엄하게,1,sy11/fc/ko/pick/근엄하게,스영툴 11  · 설계사 · pick · 근엄하게
+2026-12-18,9,금,action,11,fc,ko,pick,꾸미기,2,sy11/fc/ko/pick/꾸미기,스영툴 11  · 설계사 · pick · 꾸미기
+2026-12-18,9,금,action,11,fc,ko,pick,내 정보,1,sy11/fc/ko/pick/내 정보,스영툴 11  · 설계사 · pick · 내 정보
+2026-12-18,9,금,action,11,fc,ko,pick,누군가에게,1,sy11/fc/ko/pick/누군가에게,스영툴 11  · 설계사 · pick · 누군가에게
+2026-12-18,9,금,action,11,fc,ko,pick,뒷면 (내 이름·번호),1,sy11/fc/ko/pick/뒷면 (내 이름·번호),스영툴 11  · 설계사 · pick · 뒷면 (내 이름·번호)
+2026-12-18,9,금,action,11,fc,ko,pick,만들기,3,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
+2026-12-18,9,금,action,11,fc,ko,pick,명랑하게,1,sy11/fc/ko/pick/명랑하게,스영툴 11  · 설계사 · pick · 명랑하게
+2026-12-18,9,금,action,11,fc,ko,pick,문구,1,sy11/fc/ko/pick/문구,스영툴 11  · 설계사 · pick · 문구
+2026-12-18,9,금,action,11,fc,ko,pick,보관함,2,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
+2026-12-18,9,금,action,11,fc,ko,pick,보험스쿨 초대,1,sy11/fc/ko/pick/보험스쿨 초대,스영툴 11  · 설계사 · pick · 보험스쿨 초대
+2026-12-18,9,금,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
+2026-12-18,9,금,action,11,fc,ko,pick,앞면,1,sy11/fc/ko/pick/앞면,스영툴 11  · 설계사 · pick · 앞면
 2026-12-18,9,금,action,11,fc,ko,pick,오랜만의 안부,1,sy11/fc/ko/pick/오랜만의 안부,스영툴 11  · 설계사 · pick · 오랜만의 안부
+2026-12-18,9,금,action,11,fc,ko,pick,요즘 내 일 이야기,2,sy11/fc/ko/pick/요즘 내 일 이야기,스영툴 11  · 설계사 · pick · 요즘 내 일 이야기
+2026-12-18,9,금,action,11,fc,ko,pick,이관 첫인사,1,sy11/fc/ko/pick/이관 첫인사,스영툴 11  · 설계사 · pick · 이관 첫인사
+2026-12-18,9,금,action,11,fc,ko,pick,정중하게,1,sy11/fc/ko/pick/정중하게,스영툴 11  · 설계사 · pick · 정중하게
 2026-12-18,9,금,action,11,fc,ko,pick,지급 완료 후 안부,1,sy11/fc/ko/pick/지급 완료 후 안부,스영툴 11  · 설계사 · pick · 지급 완료 후 안부
+2026-12-18,9,금,action,11,fc,ko,pick,지난 돈되는 정보,1,sy11/fc/ko/pick/지난 돈되는 정보,스영툴 11  · 설계사 · pick · 지난 돈되는 정보
+2026-12-18,9,금,action,11,fc,ko,pick,짧고 담백하게,1,sy11/fc/ko/pick/짧고 담백하게,스영툴 11  · 설계사 · pick · 짧고 담백하게
+2026-12-18,9,금,action,11,fc,ko,pick,친근하게,1,sy11/fc/ko/pick/친근하게,스영툴 11  · 설계사 · pick · 친근하게
+2026-12-18,9,금,action,11,fc,ko,pick,한파 안부,1,sy11/fc/ko/pick/한파 안부,스영툴 11  · 설계사 · pick · 한파 안부
+2026-12-18,9,금,action,11,fc,ko,share,단체 문자 보내기,1,sy11/fc/ko/share/단체 문자 보내기,스영툴 11  · 설계사 · share · 단체 문자 보내기
+2026-12-18,9,금,action,11,fc,ko,share,영업자료 보내기,3,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
 2026-12-18,9,금,action,12,fc,ko,click,#~#대 필수 꿀담보,1,sy12/fc/ko/click/#~#대 필수 꿀담보,스영툴 12  · 설계사 · click · #~#대 필수 꿀담보
 2026-12-18,9,금,action,12,fc,ko,click,NEW,1,sy12/fc/ko/click/NEW,스영툴 12  · 설계사 · click · NEW
 2026-12-18,9,금,action,12,fc,ko,click,간병인,1,sy12/fc/ko/click/간병인,스영툴 12  · 설계사 · click · 간병인
 2026-12-18,9,금,action,12,fc,ko,click,노란우산,1,sy12/fc/ko/click/노란우산,스영툴 12  · 설계사 · click · 노란우산
 2026-12-18,9,금,action,12,fc,ko,click,다음 장,2,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
-2026-12-18,9,금,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-18,9,금,action,12,fc,ko,click,다음 책 고르기,2,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-18,9,금,action,12,fc,ko,click,보험이야기,1,sy12/fc/ko/click/보험이야기,스영툴 12  · 설계사 · click · 보험이야기
-2026-12-18,9,금,action,12,fc,ko,click,비밀서재 들어가기,3,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-18,9,금,action,12,fc,ko,click,비밀서재 들어가기,5,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
 2026-12-18,9,금,action,12,fc,ko,click,의료기술 고객설명 #장,1,sy12/fc/ko/click/의료기술 고객설명 #장,스영툴 12  · 설계사 · click · 의료기술 고객설명 #장
 2026-12-18,9,금,action,12,fc,ko,click,🔑 읽음,1,sy12/fc/ko/click/🔑 읽음,스영툴 12  · 설계사 · click · 🔑 읽음
-2026-12-18,9,금,open,12,fc,ko,open,page,3,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-18,9,금,action,12,fc,ko,nav,home,1,sy12/fc/ko/nav/home,스영툴 12  · 설계사 · nav · home
+2026-12-18,9,금,open,12,fc,ko,open,page,5,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-18,9,금,action,13,fc,ko,click,# 새 소식예전 실비를 #세대로 바꾸면 보험…,1,sy13/fc/ko/click/# 새 소식예전 실비를 #세대로 바꾸면 보험…,스영툴 13  · 설계사 · click · # 새 소식예전 실비를 #세대로 바꾸면 보험…
 2026-12-18,9,금,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
-2026-12-18,9,금,action,14,fc,ko,click,💌,2,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2026-12-18,9,금,action,14,fc,ko,click,✏️ 수정하기,1,sy14/fc/ko/click/✏️ 수정하기,스영툴 14  · 설계사 · click · ✏️ 수정하기
+2026-12-18,9,금,action,14,fc,ko,click,저장,1,sy14/fc/ko/click/저장,스영툴 14  · 설계사 · click · 저장
+2026-12-18,9,금,action,14,fc,ko,click,🎯,1,sy14/fc/ko/click/🎯,스영툴 14  · 설계사 · click · 🎯
+2026-12-18,9,금,action,14,fc,ko,click,👤,1,sy14/fc/ko/click/👤,스영툴 14  · 설계사 · click · 👤
+2026-12-18,9,금,action,14,fc,ko,click,💌,3,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
 2026-12-18,9,금,action,14,fc,ko,click,💰,2,sy14/fc/ko/click/💰,스영툴 14  · 설계사 · click · 💰
-2026-12-18,9,금,open,14,fc,ko,open,page,3,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-18,9,금,action,14,fc,ko,click,🛡️,1,sy14/fc/ko/click/🛡️,스영툴 14  · 설계사 · click · 🛡️
+2026-12-18,9,금,open,14,fc,ko,open,page,4,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2026-12-18,9,금,action,15,fc,ko,click,⏱️,1,sy15/fc/ko/click/⏱️,스영툴 15  · 설계사 · click · ⏱️
 2026-12-18,9,금,action,15,fc,ko,click,▶ #초에 멈춰라 시작,1,sy15/fc/ko/click/▶ #초에 멈춰라 시작,스영툴 15  · 설계사 · click · ▶ #초에 멈춰라 시작
 2026-12-18,9,금,action,15,fc,ko,click,멈춰!,1,sy15/fc/ko/click/멈춰!,스영툴 15  · 설계사 · click · 멈춰!
-2026-12-18,9,금,action,15,fc,ko,click,＋ 내가 방 만들기 (진행자),1,sy15/fc/ko/click/＋ 내가 방 만들기 (진행자),스영툴 15  · 설계사 · click · ＋ 내가 방 만들기 (진행자)
+2026-12-18,9,금,action,15,fc,ko,click,＋ 내가 방 만들기 (진행자),2,sy15/fc/ko/click/＋ 내가 방 만들기 (진행자),스영툴 15  · 설계사 · click · ＋ 내가 방 만들기 (진행자)
 2026-12-18,9,금,action,15,fc,ko,click,🪢,1,sy15/fc/ko/click/🪢,스영툴 15  · 설계사 · click · 🪢
-2026-12-18,9,금,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
+2026-12-18,9,금,open,15,fc,ko,open,page,2,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
 2026-12-18,9,금,open,16,cust,ko,open,page,2,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
-2026-12-18,9,금,open,16,fc,ko,open,page,1,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
+2026-12-18,9,금,action,16,fc,ko,click,스영툴 처음으로,1,sy16/fc/ko/click/스영툴 처음으로,스영툴 16  · 설계사 · click · 스영툴 처음으로
+2026-12-18,9,금,open,16,fc,ko,open,page,5,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
 2026-12-18,9,금,action,17,fc,ko,click,경남,1,sy17/fc/ko/click/경남,스영툴 17  · 설계사 · click · 경남
 2026-12-18,9,금,action,17,fc,ko,click,경북,1,sy17/fc/ko/click/경북,스영툴 17  · 설계사 · click · 경북
 2026-12-18,9,금,action,17,fc,ko,click,부산,1,sy17/fc/ko/click/부산,스영툴 17  · 설계사 · click · 부산
 2026-12-18,9,금,action,17,fc,ko,click,서울,1,sy17/fc/ko/click/서울,스영툴 17  · 설계사 · click · 서울
+2026-12-18,9,금,action,17,fc,ko,click,세종,2,sy17/fc/ko/click/세종,스영툴 17  · 설계사 · click · 세종
 2026-12-18,9,금,action,17,fc,ko,click,지자체 원문 안내 보기,1,sy17/fc/ko/click/지자체 원문 안내 보기,스영툴 17  · 설계사 · click · 지자체 원문 안내 보기
-2026-12-18,9,금,action,17,fc,ko,click,충남,9,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
+2026-12-18,9,금,action,17,fc,ko,click,충남,11,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
 2026-12-18,9,금,action,17,fc,ko,click,충북,1,sy17/fc/ko/click/충북,스영툴 17  · 설계사 · click · 충북
 2026-12-18,9,금,action,17,fc,ko,click,헷갈리면 물어보기,2,sy17/fc/ko/click/헷갈리면 물어보기,스영툴 17  · 설계사 · click · 헷갈리면 물어보기
-2026-12-18,9,금,open,17,fc,ko,open,page,11,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
-2026-12-18,9,금,action,17,fc,ko,out,⬇ 보험약관,1,sy17/fc/ko/out/⬇ 보험약관,스영툴 17  · 설계사 · out · ⬇ 보험약관
-2026-12-18,9,금,action,17,fc,ko,out,⬇ 청구서류·양식,1,sy17/fc/ko/out/⬇ 청구서류·양식,스영툴 17  · 설계사 · out · ⬇ 청구서류·양식
-2026-12-18,9,금,action,17,fc,ko,share,고객에게 보내기 (그림+안내),7,sy17/fc/ko/share/고객에게 보내기 (그림+안내),스영툴 17  · 설계사 · share · 고객에게 보내기 (그림+안내)
+2026-12-18,9,금,open,17,fc,ko,open,page,15,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
+2026-12-18,9,금,action,17,fc,ko,out,⬇ 보험약관,2,sy17/fc/ko/out/⬇ 보험약관,스영툴 17  · 설계사 · out · ⬇ 보험약관
+2026-12-18,9,금,action,17,fc,ko,out,⬇ 청구서류·양식,2,sy17/fc/ko/out/⬇ 청구서류·양식,스영툴 17  · 설계사 · out · ⬇ 청구서류·양식
+2026-12-18,9,금,action,17,fc,ko,share,고객에게 보내기 (그림+안내),8,sy17/fc/ko/share/고객에게 보내기 (그림+안내),스영툴 17  · 설계사 · share · 고객에게 보내기 (그림+안내)
 2026-12-18,9,금,action,2,cust,ko,click,# · 직원 #명 이하라면 원천세 신고를 #…,2,sy2/cust/ko/click/# · 직원 #명 이하라면 원천세 신고를 #…,스영툴 2 돈되는 정보 · 고객 · click · # · 직원 #명 이하라면 원천세 신고를 #…
+2026-12-18,9,금,action,2,cust,ko,click,생활비 절약,1,sy2/cust/ko/click/생활비 절약,스영툴 2 돈되는 정보 · 고객 · click · 생활비 절약
 2026-12-18,9,금,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
-2026-12-18,9,금,open,2,cust,ko,open,page,5,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
-2026-12-18,9,금,action,2,cust,ko,pick,지원금·환급#,2,sy2/cust/ko/pick/지원금·환급#,스영툴 2 돈되는 정보 · 고객 · pick · 지원금·환급#
+2026-12-18,9,금,open,2,cust,ko,open,page,7,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-18,9,금,action,2,cust,ko,pick,금리·대출·부동산#,1,sy2/cust/ko/pick/금리·대출·부동산#,스영툴 2 돈되는 정보 · 고객 · pick · 금리·대출·부동산#
+2026-12-18,9,금,action,2,cust,ko,pick,마감 임박,1,sy2/cust/ko/pick/마감 임박,스영툴 2 돈되는 정보 · 고객 · pick · 마감 임박
+2026-12-18,9,금,action,2,cust,ko,pick,생활비 절약#,1,sy2/cust/ko/pick/생활비 절약#,스영툴 2 돈되는 정보 · 고객 · pick · 생활비 절약#
+2026-12-18,9,금,action,2,cust,ko,pick,세금·절세#,1,sy2/cust/ko/pick/세금·절세#,스영툴 2 돈되는 정보 · 고객 · pick · 세금·절세#
+2026-12-18,9,금,action,2,cust,ko,pick,연금·노후#,1,sy2/cust/ko/pick/연금·노후#,스영툴 2 돈되는 정보 · 고객 · pick · 연금·노후#
+2026-12-18,9,금,action,2,cust,ko,pick,지원금·환급#,3,sy2/cust/ko/pick/지원금·환급#,스영툴 2 돈되는 정보 · 고객 · pick · 지원금·환급#
 2026-12-18,9,금,action,2,cust,ko,share,고객에게 보내기,1,sy2/cust/ko/share/고객에게 보내기,스영툴 2 돈되는 정보 · 고객 · share · 고객에게 보내기
 2026-12-18,9,금,action,2,fc,ko,click,금리·대출·부동산,1,sy2/fc/ko/click/금리·대출·부동산,스영툴 2 돈되는 정보 · 설계사 · click · 금리·대출·부동산
 2026-12-18,9,금,action,2,fc,ko,click,생활비 절약,2,sy2/fc/ko/click/생활비 절약,스영툴 2 돈되는 정보 · 설계사 · click · 생활비 절약
 2026-12-18,9,금,action,2,fc,ko,click,세금·절세,1,sy2/fc/ko/click/세금·절세,스영툴 2 돈되는 정보 · 설계사 · click · 세금·절세
 2026-12-18,9,금,action,2,fc,ko,click,지원금·환급,2,sy2/fc/ko/click/지원금·환급,스영툴 2 돈되는 정보 · 설계사 · click · 지원금·환급
+2026-12-18,9,금,action,2,fc,ko,nav,home,1,sy2/fc/ko/nav/home,스영툴 2 돈되는 정보 · 설계사 · nav · home
 2026-12-18,9,금,open,2,fc,ko,open,page,3,sy2/fc/ko/open/page,스영툴 2 돈되는 정보 · 설계사 · open · page
 2026-12-18,9,금,action,2,fc,ko,pick,디지털 온누리상품권 #월 #일까지 #% 할인,1,sy2/fc/ko/pick/디지털 온누리상품권 #월 #일까지 #% 할인,스영툴 2 돈되는 정보 · 설계사 · pick · 디지털 온누리상품권 #월 #일까지 #% 할인
 2026-12-18,9,금,action,2,fc,ko,pick,숨은 내 돈 찾기 공식 조회처 #곳 무료,1,sy2/fc/ko/pick/숨은 내 돈 찾기 공식 조회처 #곳 무료,스영툴 2 돈되는 정보 · 설계사 · pick · 숨은 내 돈 찾기 공식 조회처 #곳 무료
@@ -7854,14 +7915,21 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-18,9,금,action,5,fc,ko,pick,룸 필요,1,sy5/fc/ko/pick/룸 필요,스영툴 5 미팅 장소 추천 · 설계사 · pick · 룸 필요
 2026-12-18,9,금,action,5,fc,ko,pick,한식,1,sy5/fc/ko/pick/한식,스영툴 5 미팅 장소 추천 · 설계사 · pick · 한식
 2026-12-18,9,금,action,5,fc,ko,pick,회식,1,sy5/fc/ko/pick/회식,스영툴 5 미팅 장소 추천 · 설계사 · pick · 회식
-2026-12-18,9,금,open,6,fc,ko,open,page,1,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
-2026-12-18,9,금,hub_click,0,fc,,card,12 ,3,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
+2026-12-18,9,금,open,6,fc,ko,open,page,6,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
+2026-12-18,9,금,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2026-12-18,9,금,open,9,fc,ko,open,page,3,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-18,9,금,action,9,fc,ko,pick,통합#대 + #대순환계 진단비,1,sy9/fc/ko/pick/통합#대 + #대순환계 진단비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 통합#대 + #대순환계 진단비
+2026-12-18,9,금,hub_click,0,fc,,card,1 보장 제안서,3,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
+2026-12-18,9,금,hub_click,0,fc,,card,11 ,5,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-18,9,금,hub_click,0,fc,,card,12 ,5,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
 2026-12-18,9,금,hub_click,0,fc,,card,13 ,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
-2026-12-18,9,금,hub_click,0,fc,,card,15 ,1,sytool-click-15,스영툴 · 카드 클릭: 으쌰으쌰
-2026-12-18,9,금,hub_click,0,fc,,card,16 ,1,sytool-click-16,스영툴 · 카드 클릭: 동료 초대장
-2026-12-18,9,금,hub_click,0,fc,,card,17 ,10,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
-2026-12-18,9,금,hub_click,0,fc,,card,2 돈되는 정보,4,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-18,9,금,hub_click,0,fc,,card,15 ,2,sytool-click-15,스영툴 · 카드 클릭: 으쌰으쌰
+2026-12-18,9,금,hub_click,0,fc,,card,16 ,4,sytool-click-16,스영툴 · 카드 클릭: 동료 초대장
+2026-12-18,9,금,hub_click,0,fc,,card,17 ,14,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
+2026-12-18,9,금,hub_click,0,fc,,card,2 돈되는 정보,6,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-18,9,금,hub_click,0,fc,,card,3 간병인보험 제안서,2,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2026-12-18,9,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
-2026-12-18,9,금,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
-2026-12-18,9,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-18,9,금,hub_click,0,fc,,card,6 운전자보험 제안서,6,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-18,9,금,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
+2026-12-18,9,금,hub_click,0,fc,,card,9 ,3,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-18,9,금,hub_click,0,fc,,card,guinness ,5,sytool-click-guinness,스영툴 · 12월 기네스 배너
