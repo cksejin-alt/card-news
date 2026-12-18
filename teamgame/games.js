@@ -847,23 +847,36 @@
   var BOMB_ASK_MIN_MS = 600;
   var BOMB_ASK_MAX_MS = 3000;
   var BOMB_NEWS_MS = 2200;         // 폭발 소식을 보여 주는 시간
+  var BOMB_FX_MS = 900;            // 퐝! 불꽃이 보이는 시간
+  var BOMB_TEAM_R = 39;            // 팀이 놓이는 원의 크기(%)
+  var BOMB_DOT_R = 20;             // 폭탄이 놓이는 안쪽 원의 크기(%)
+  var BOMB_SPREAD_DEG = 22;        // 한 팀에 폭탄이 여러 개일 때 벌리는 각도
+  var BOMB_SPREAD_MAX_DEG = 110;
 
-  function bombTeams(info, teams, count, myTeam) {
+  /* 원 위의 자리(%): 팀은 바깥 원에, 그 팀이 든 폭탄은 안쪽 원에 둔다 */
+  function bombSpot(team, count, radius, shiftDeg) {
+    var a = ((-90 + (360 / count) * team + (shiftDeg || 0)) * Math.PI) / 180;
+    return { x: 50 + radius * Math.cos(a), y: 50 + radius * Math.sin(a) };
+  }
+
+  function bombArena(count, myTeam) {
     var html = '';
     for (var i = 0; i < count; i++) {
-      var s = info.stat[i] || { boom: 0, pass: 0 };
-      var held = info.bombs.filter(function (b) { return b.team === i; }).length;
-      html += '<div class="bomb-team' + (i === myTeam ? ' mine' : '') + (held ? ' hot' : '') + '" style="--c:' + TEAMS[i].color + '"><span class="bomb-e">' + TEAMS[i].emoji + '</span>' +
-        '<span class="bomb-held">' + (held ? '💣' + (held > 1 ? '×' + held : '') : '') + '</span><small>넘김 ' + s.pass + ' · 💥 ' + s.boom + '</small><b>' + Math.round(teams[i] || 0) + '</b></div>';
+      var p = bombSpot(i, count, BOMB_TEAM_R);
+      html += '<div class="bomb-node' + (i === myTeam ? ' ours' : '') + '" data-team="' + i + '" style="--c:' + TEAMS[i].color + ';left:' + p.x + '%;top:' + p.y + '%">' +
+        '<span>' + TEAMS[i].emoji + '</span><em>' + TEAMS[i].name + '</em><b>0</b><small></small></div>';
     }
-    return html;
+    return '<div class="bomb-arena" id="gArena">' + html + '</div>';
   }
 
   function bombGame(el, ctx, canPlay) {
-    el.innerHTML = '<div class="bomb-teams" id="gTeams"></div><p class="bomb-news" id="gNews"></p>' +
+    el.innerHTML = bombArena(ctx.teamCount, ctx.myTeam) + '<p class="bomb-news" id="gNews"></p>' +
       (canPlay ? '<p class="relay-msg" id="gMsg"></p><button type="button" class="g-tap bomb-btn" id="gGo" disabled>💣</button>' +
         '<p class="g-hint">폭탄이 오면 ' + BOMB_TAPS + '번 눌러 다른 팀에 넘겨요 · 넘기면 +10, 터지면 −50</p>' : '');
+    var arena = el.querySelector('#gArena');
     var go = el.querySelector('#gGo');
+    var dots = {};         // 폭탄 번호 → 화면의 폭탄
+    var waits = [];
     var pending = 0;
     var holding = false;
     var local = 0;         // 지금 든 폭탄을 내가 두드린 횟수
@@ -889,16 +902,61 @@
       pending = 0;
       ctx.run(n);
     }, 120);
-    function news(info) {
+    /* 새로 터진 폭탄 소식만 골라 돌려준다 (게임 도중에 들어와 처음 본 소식은 지나간 일) */
+    function freshNews(info) {
       var last = info.news[info.news.length - 1];
-      if (lastNews < 0) { lastNews = last ? last.k : 0; return; } // 처음 본 소식은 지나간 일
-      if (!last || last.k <= lastNews) return;
-      var mineBoom = info.news.some(function (x) { return x.k > lastNews && x.no === ctx.myNo; });
+      if (lastNews < 0) { lastNews = last ? last.k : 0; return []; }
+      var fresh = info.news.filter(function (x) { return x.k > lastNews; });
+      if (!fresh.length) return fresh;
       lastNews = last.k;
       newsUntil = Date.now() + BOMB_NEWS_MS;
-      say('#gNews', '💥 펑! ' + TEAMS[last.team].emoji + ' ' + last.name + '님 손에서 터졌어요');
-      el.classList.remove('boom'); void el.offsetWidth; el.classList.add('boom');
-      if (mineBoom) { buzz([200, 80, 200]); say('#gMsg', '💥 내 손에서 터졌어요… 우리 팀 −50'); }
+      say('#gNews', '💥 퐝! ' + TEAMS[last.team].emoji + ' ' + last.name + '님 손에서 터졌어요');
+      if (fresh.some(function (x) { return x.no === ctx.myNo; })) { buzz([200, 80, 200]); say('#gMsg', '💥 내 손에서 터졌어요… 우리 팀 −50'); }
+      return fresh;
+    }
+    /* 퐝! — 터진 팀 앞에서 불꽃이 커졌다 사라지고 그 팀이 흔들린다 */
+    function explode(team) {
+      var p = bombSpot(team, ctx.teamCount, BOMB_DOT_R);
+      var fx = document.createElement('div');
+      fx.className = 'bomb-fx';
+      fx.style.left = p.x + '%';
+      fx.style.top = p.y + '%';
+      fx.innerHTML = '<span>💥</span><b>퐝!</b>';
+      arena.appendChild(fx);
+      var node = arena.querySelector('.bomb-node[data-team="' + team + '"]');
+      if (node) { node.classList.remove('hit'); void node.offsetWidth; node.classList.add('hit'); }
+      waits.push(setTimeout(function () { fx.remove(); }, BOMB_FX_MS));
+    }
+    function draw(info, teams, fresh) {
+      var held = {};
+      info.bombs.forEach(function (b) { held[b.team] = (held[b.team] || 0) + 1; });
+      for (var i = 0; i < ctx.teamCount; i++) {
+        var node = arena.querySelector('.bomb-node[data-team="' + i + '"]');
+        var stat = info.stat[i] || { boom: 0 };
+        node.classList.toggle('hot', !!held[i]);
+        node.querySelector('b').textContent = Math.round(teams[i] || 0);
+        node.querySelector('small').textContent = stat.boom ? '💥' + stat.boom : '';
+      }
+      var slot = {};
+      info.bombs.forEach(function (b) {
+        var n = held[b.team];
+        var j = slot[b.team] || 0;
+        slot[b.team] = j + 1;
+        var p = bombSpot(b.team, ctx.teamCount, BOMB_DOT_R, (j - (n - 1) / 2) * Math.min(BOMB_SPREAD_DEG, BOMB_SPREAD_MAX_DEG / n));
+        var dot = dots[b.id];
+        var reborn = fresh.some(function (x) { return x.b === b.id; });
+        if (!dot || reborn) { // 처음 나온 폭탄·터지고 새로 생긴 폭탄은 날아오지 않고 그 자리에 뿅 나타남
+          if (dot) dot.remove();
+          dot = dots[b.id] = document.createElement('i');
+          dot.className = 'bomb-dot';
+          dot.textContent = '💣';
+          arena.appendChild(dot);
+        }
+        dot.style.left = p.x + '%'; // 팀이 바뀌면 원을 가로질러 날아간다 (CSS transition)
+        dot.style.top = p.y + '%';
+        dot.classList.toggle('me', b.no === ctx.myNo);
+      });
+      fresh.forEach(function (x) { explode(x.team); });
     }
     function mine(info) {
       var b = info.bombs.filter(function (x) { return x.no === ctx.myNo; })[0];
@@ -915,19 +973,19 @@
       go.classList.add('on');
       say('#gMsg', thrownAt ? '슝~ 넘기는 중!' : '💣 폭탄이다! ' + Math.max(1, BOMB_TAPS - local) + '번 눌러 넘겨요');
     }
+    var seen = null;
     var timer = setInterval(function () {
       if (ctx.leftMs() <= 0) { clearInterval(timer); ctx.finish(canPlay ? '끝! 살아남았어요 😅' : '끝!'); return; }
       if (Date.now() - lastAsk >= askEvery) { lastAsk = Date.now(); ctx.peek(); }
       var live = ctx.live();
       var info = live.bomb;
       if (!info) return;
-      el.querySelector('#gTeams').innerHTML = bombTeams(info, live.teams || [], ctx.teamCount, ctx.myTeam);
-      news(info);
+      if (live !== seen) { seen = live; draw(info, live.teams || [], freshNews(info)); } // 서버 소식이 새로 왔을 때만 다시 그림
       if (Date.now() > newsUntil) say('#gNews', '');
       if (canPlay) mine(info);
-    }, 150);
+    }, 100);
     ctx.peek();
-    return function () { clearInterval(timer); clearInterval(sender); if (go) go.removeEventListener('pointerdown', hit); };
+    return function () { clearInterval(timer); clearInterval(sender); waits.forEach(clearTimeout); if (go) go.removeEventListener('pointerdown', hit); };
   }
   function bomb(el, ctx) { return bombGame(el, ctx, true); }
   function bombWatch(el, ctx) { return bombGame(el, ctx, false); }

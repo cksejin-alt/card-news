@@ -409,13 +409,13 @@ function bombScores(room) {
 /* 시간이 지나 터진 폭탄과, 들고 가만히 있는 사람의 폭탄을 처리한다 */
 function bombTick(room, now, rand) {
   const game = room.game;
-  for (const b of game.bombs) {
+  for (const [id, b] of game.bombs.entries()) {
     const p = room.players[b.holder];
     if (!p) continue;
     if (now >= b.boomAt) {
       game.stat[p.team].boom += 1;
       game.newsSeq += 1;
-      game.news = game.news.concat({ k: game.newsSeq, no: p.no, name: p.name, team: p.team }).slice(-BOMB_NEWS);
+      game.news = game.news.concat({ k: game.newsSeq, b: id, no: p.no, name: p.name, team: p.team }).slice(-BOMB_NEWS);
       bombGive(b, bombNext(room, b.holder, rand), now);
       b.boomAt = bombFuse(now, rand);
     } else if (now - b.touch > BOMB_IDLE_MS) {
@@ -449,7 +449,9 @@ function bombToss(room, pid, n, now, rand) {
 function bombLive(room) {
   const game = room.game;
   return {
-    bombs: game.bombs.filter((b) => room.players[b.holder]).map((b) => ({ no: room.players[b.holder].no, team: room.players[b.holder].team, taps: b.taps })),
+    // id = 폭탄 번호 (화면이 같은 폭탄이 어디로 날아갔는지 따라가려고)
+    bombs: game.bombs.map((b, id) => ({ id, holder: b.holder, taps: b.taps })).filter((b) => room.players[b.holder])
+      .map((b) => ({ id: b.id, no: room.players[b.holder].no, team: room.players[b.holder].team, taps: b.taps })),
     stat: game.stat, news: game.news,
   };
 }
