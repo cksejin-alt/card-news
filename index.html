@@ -401,8 +401,8 @@
     </a>
     <section class="reveal mb-2.5 sm:mb-4" style="--i:3" id="feature" aria-label="feature"></section>
 
-    <!-- 도구: 모두 같은 크기 (9번은 위 배너). 휴대폰은 3칸 작은 타일로 한 화면에 -->
-    <section class="grid auto-rows-fr grid-cols-3 gap-2 sm:auto-rows-auto sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-4" aria-label="tools" id="tools"></section>
+    <!-- 도구: 테마별 묶음 (2026-12-18 사용자 "배너 3개 빼고 헷갈려해요 → 테마별 정렬"). 9번은 위 배너 -->
+    <section class="space-y-5 sm:space-y-8" aria-label="tools" id="tools"></section>
 
     <footer class="reveal mt-auto flex items-center justify-center gap-2 pt-10 text-center text-sm text-zinc-400" style="--i:10">
       <iconify-icon icon="solar:star-linear" width="16"></iconify-icon>
@@ -627,7 +627,7 @@
             '<div class="icon-tile shrink-0 ' + t.tone + '"><iconify-icon icon="' + t.icon + '" width="18"></iconify-icon></div>' +
             '<span class="font-display text-[11px] font-bold tracking-[0.1em] text-rose">' + (t.key.length < 2 ? '0' : '') + t.key + '</span>' +
           '</div>' +
-          '<h2 class="mt-auto line-clamp-2 break-keep pt-1 text-[12px] font-bold leading-[1.2] tracking-tight">' + esc(name[0]) + '</h2>' +
+          '<h2 class="mt-auto line-clamp-2 break-keep pt-1 text-[11px] font-bold leading-[1.2] tracking-tight">' + esc(name[0]) + '</h2>' +
         '</div>';
     }
 
@@ -667,17 +667,43 @@
         '</a>';
     }
 
-    /* 요약 카드: 휴대폰은 숨김, 태블릿(3칸)·PC(4칸)는 마지막 줄 남은 두 칸을 채우는 가로 띠 */
-    function aboutHtml(txt) {
+    /* 테마 묶음: 도구 번호(key) 순서대로. 제목·설명은 언어별 (없으면 한국어) */
+    var GROUPS = [
+      { keys: ['1', '3', '6', '7'], icon: 'solar:document-add-bold-duotone',
+        ko: ['고객 제안서 만들기', '이름·나이·보험료만 넣으면 고객에게 보낼 링크 완성'],
+        zh: ['制作客户方案书', '输入姓名·年龄·保费，即可生成发给客户的链接'],
+        vi: ['Tạo đề xuất cho khách', 'Nhập tên·tuổi·phí là có link gửi khách'],
+        ru: ['Предложения клиентам', 'Имя, возраст и взнос — ссылка для клиента готова'] },
+      { keys: ['13', '17', '2'], icon: 'solar:magnifer-bold-duotone',
+        ko: ['보상·정보 찾기', '고객이 물어볼 때 바로 찾아 답해요'],
+        zh: ['查理赔·查资讯', '客户提问时，马上查到答案'],
+        vi: ['Tra bồi thường·thông tin', 'Khách hỏi là tra ngay để trả lời'],
+        ru: ['Выплаты и полезное', 'Быстрый ответ на вопрос клиента'] },
+      { keys: ['11', '10', '5', '8'], icon: 'solar:chat-round-like-bold-duotone',
+        ko: ['고객 만남·인사', '안부 인사부터 만날 장소까지'],
+        zh: ['客户会面·问候', '从问候到见面地点'],
+        vi: ['Gặp gỡ·chào hỏi khách', 'Từ lời hỏi thăm đến nơi gặp mặt'],
+        ru: ['Встречи и приветствия', 'От поздравления до места встречи'] },
+      { keys: ['4', '12', '16', '15'], icon: 'solar:users-group-two-rounded-bold-duotone',
+        ko: ['나와 우리 팀', '수수료·공부·동료 초대·팀게임'],
+        zh: ['我和我们团队', '佣金·学习·邀请同事·团队游戏'],
+        vi: ['Tôi và đội của tôi', 'Hoa hồng·học tập·mời đồng nghiệp·trò chơi'],
+        ru: ['Я и моя команда', 'Комиссия, обучение, приглашения, игры'] }
+    ];
+    function groupHtml(g, gi, txt) {
+      var head = g[lang] || g.ko;
+      var cards = g.keys.map(function (k) {
+        var i = TOOLS.findIndex(function (t) { return t.key === k; });
+        return i < 0 ? '' : cardHtml(TOOLS[i], i, txt);
+      }).join('');
       return '' +
-        '<div class="about hidden sm:block sm:col-span-2">' +
-          '<div class="flex h-full flex-col justify-between rounded-[1.75rem] bg-gradient-to-br from-rose to-[#b3122b] p-4 text-white shadow-[0_24px_50px_-24px_rgba(225,29,56,.7)] sm:min-h-[220px] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-5">' +
-            '<span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/15 sm:h-12 sm:w-12"><iconify-icon icon="solar:sun-2-bold-duotone" width="28"></iconify-icon></span>' +
-            '<div class="pt-3 lg:pt-0">' +
-              '<p class="text-[15px] font-bold leading-snug sm:text-lg">' + esc(txt.aboutTitle) + '</p>' +
-              '<p class="mt-1.5 hidden text-[12px] leading-snug text-white/80 sm:block sm:text-sm sm:leading-relaxed">' + esc(txt.aboutText) + '</p>' +
-            '</div>' +
+        '<div class="tgroup" style="--g:' + gi + '">' +
+          '<div class="mb-2 flex items-center gap-2 sm:mb-3">' +
+            '<span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose text-white sm:h-8 sm:w-8"><iconify-icon icon="' + g.icon + '" width="17"></iconify-icon></span>' +
+            '<h3 class="text-[15px] font-extrabold tracking-tight sm:text-lg">' + esc(head[0]) + '</h3>' +
+            '<span class="hidden truncate text-[13px] text-zinc-400 sm:inline">' + esc(head[1]) + '</span>' +
           '</div>' +
+          '<div class="grid auto-rows-fr ' + (lang === 'ru' || lang === 'vi' ? 'grid-cols-3' : 'grid-cols-4') + ' gap-1.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">' + cards + '</div>' +
         '</div>';
     }
 
@@ -724,7 +750,7 @@
     function renderTools() {
       var txt = T[lang];
       var box = document.getElementById('tools');
-      box.innerHTML = TOOLS.map(function (t, i) { return t.banner ? '' : cardHtml(t, i, txt); }).join('') + aboutHtml(txt);
+      box.innerHTML = GROUPS.map(function (g, gi) { return groupHtml(g, gi, txt); }).join('');
       var feat = document.getElementById('feature');
       feat.innerHTML = featureHtml(txt);
       var recent = load(RECENT_KEY);
