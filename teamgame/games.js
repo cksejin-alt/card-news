@@ -743,21 +743,22 @@
   function relay(el, ctx) { return relayGame(el, ctx, true); }
   function relayWatch(el, ctx) { return relayGame(el, ctx, false); }
 
-  /* 순서 기억하기 — 불이 켜진 순서를 보고 그대로 누른다. 맞히면 하나 더 길어지고, 틀리면 같은 길이로 다시.
-   * 각자 자기 속도로 30초 동안. 점수 = 맞힌 판의 길이 × 10 을 더한 것 */
+  /* 순서 기억하기 — 불이 켜진 순서를 보고 그대로 누른다. 맞히면 하나 더 길어진다.
+   * 다시 할 기회는 한 판 통틀어 딱 한 번, 그다음에 또 틀리면 탈락(그때까지 점수는 남음). 각자 자기 속도로 30초 동안. 점수 = 맞힌 판의 길이 × 10 을 더한 것 */
   var MEM_START = 3;
   var MEM_POINT = 10;
   var MEM_FLASH_MS = 420;    // 한 칸이 켜져 있는 시간
   var MEM_GAP_MS = 130;      // 칸과 칸 사이 쉬는 시간
   var MEM_READY_MS = 600;    // 보여 주기 전 숨 고르기
   var MEM_RETRY_MS = 800;
+  var MEM_CHANCES = 1;       // 다시 할 기회 (한 판 통틀어)
   var MEM_TAP_LIGHT_MS = 160;
   var MEM_PADS = [{ e: '🍎', c: '#EF4444' }, { e: '🐳', c: '#3B82F6' }, { e: '🍀', c: '#10B981' }, { e: '⭐', c: '#F59E0B' }];
 
   function memory(el, ctx) {
     el.innerHTML = '<div class="g-big" id="gN">0</div><p class="mem-msg" id="gMsg"></p><div class="mem-pads">' +
       MEM_PADS.map(function (p, i) { return '<button type="button" data-i="' + i + '" style="--c:' + p.c + '">' + p.e + '</button>'; }).join('') +
-      '</div><p class="g-hint">맞히면 하나씩 길어져요 · 틀려도 다시 도전!</p>';
+      '</div><p class="g-hint" id="gLife"></p>';
     var rand = seeded(ctx.seed);
     var pads = el.querySelectorAll('.mem-pads button');
     var box = el.querySelector('.mem-pads');
@@ -768,7 +769,12 @@
     var at = 0;
     var canTap = false;
     var score = 0;
+    var chances = MEM_CHANCES;
+    var out = false;
     var waits = [];
+    var life = el.querySelector('#gLife');
+    function showLife() { life.textContent = chances > 0 ? '💚 다시 할 기회 ' + chances + '번 · 또 틀리면 탈락' : '💔 기회 없음 · 틀리면 탈락!'; }
+    showLife();
     function later(fn, ms) { waits.push(setTimeout(fn, ms)); }
     function light(i, ms) {
       pads[i].classList.add('lit');
@@ -798,8 +804,15 @@
         canTap = false;
         box.classList.remove('go');
         box.classList.add('bad');
-        msg.textContent = '😅 아깝다! ' + len + '개 다시 한 번';
         buzz([80, 40, 80]);
+        if (chances < 1) { // 기회를 다 썼으면 여기서 끝 (점수는 그대로)
+          out = true;
+          ctx.finish('💀 탈락! ' + (score ? score + '점 · ' + (len - 1) + '개까지 기억했어요' : '다음엔 더 잘할 수 있어요'));
+          return;
+        }
+        chances -= 1;
+        showLife();
+        msg.textContent = '😅 아깝다! 마지막 기회, ' + len + '개 다시';
         later(show, MEM_RETRY_MS);
         return;
       }
@@ -817,9 +830,10 @@
     el.addEventListener('pointerdown', onTap);
     show();
     var timer = setInterval(function () {
-      if (ctx.leftMs() > 0) return;
+      if (ctx.leftMs() > 0 && !out) return;
       clearInterval(timer);
       canTap = false;
+      if (out) return;
       ctx.finish(score ? score + '점! ' + (len - 1) + '개까지 기억했어요 🧠' : '다음엔 더 잘할 수 있어요!');
     }, 200);
     return function () { clearInterval(timer); waits.forEach(clearTimeout); el.removeEventListener('pointerdown', onTap); };
@@ -926,7 +940,7 @@
       same: { icon: '🤝', name: '이구동성', desc: '3초 안에! 우리 팀은 같은 답을 고를까?', sec: 32, play: same, watch: sameWatch },
       surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
       bomb: { icon: '💣', name: '폭탄 돌리기', desc: '폭탄이 오면 빨리 넘겨요! 언제 터질지 몰라요', sec: 60, play: bomb, watch: bombWatch },
-      memory: { icon: '🧠', name: '순서 기억하기', desc: '불 켜진 순서를 그대로! 맞히면 하나씩 길어져요', sec: 30, play: memory },
+      memory: { icon: '🧠', name: '순서 기억하기', desc: '불 켜진 순서를 그대로! 두 번 틀리면 탈락', sec: 30, play: memory },
       relay: { icon: '🏃', name: '이어달리기', desc: '한 명씩 차례로! 내 차례에 두드려 바통 넘기기', sec: 35, play: relay, watch: relayWatch },
       nunchi: { icon: '👀', name: '숫자 눈치게임', desc: '혼자만 고른 가장 큰 숫자가 눈치왕', sec: 30, play: nunchi, watch: nunchiWatch },
       tap: { icon: '👊', name: '두드려라!', desc: '12초 동안 화면을 최대한 많이', sec: 12, play: tap },
