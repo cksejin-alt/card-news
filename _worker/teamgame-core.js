@@ -25,7 +25,7 @@ export const GAMES = {
   same: { name: '이구동성', sec: 32, cap: 500, once: false, server: true },
   surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
   memory: { name: '순서 기억하기', sec: 30, cap: 750, once: false }, // 3~12개를 모두 맞히면 750점
-  bomb: { name: '폭탄 돌리기', sec: 60, cap: 5000, once: false, server: true },
+  bomb: { name: '폭탄 돌리기', sec: 40, cap: 5000, once: false, server: true },
   relay: { name: '이어달리기', sec: 35, cap: 35 * 20, once: false, server: true },
   nunchi: { name: '숫자 눈치게임', sec: 30, cap: 3 * (50 * 10 + 100), once: false, server: true },
 };

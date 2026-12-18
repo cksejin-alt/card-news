@@ -1057,7 +1057,7 @@
       tug: { icon: '🪢', name: '줄다리기', desc: '1:1 대결! 다른 팀은 응원해요 · 한 경기', sec: 10, play: tug, watch: tugWatch },
       same: { icon: '🤝', name: '이구동성', desc: '3초 안에! 우리 팀은 같은 답을 고를까?', sec: 32, play: same, watch: sameWatch },
       surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
-      bomb: { icon: '💣', name: '폭탄 돌리기', desc: '폭탄이 오면 빨리 넘겨요! 언제 터질지 몰라요', sec: 60, play: bomb, watch: bombWatch },
+      bomb: { icon: '💣', name: '폭탄 돌리기', desc: '폭탄이 오면 빨리 넘겨요! 언제 터질지 몰라요', sec: 40, play: bomb, watch: bombWatch },
       memory: { icon: '🧠', name: '순서 기억하기', desc: '불 켜진 순서를 그대로! 두 번 틀리면 탈락', sec: 30, play: memory },
       relay: { icon: '🏃', name: '이어달리기', desc: '한 명씩 차례로 달려 결승선까지! 내 차례에 두드려요', sec: 35, play: relay, watch: relayWatch },
       nunchi: { icon: '👀', name: '숫자 눈치게임', desc: '혼자만 고른 가장 큰 숫자가 눈치왕', sec: 30, play: nunchi, watch: nunchiWatch },
