@@ -293,6 +293,15 @@ h1, h2, h3, p, ol { margin: 0; padding: 0; }
 .same-bar { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 28%, #fff); overflow: hidden; }
 .same-bar i { display: block; height: 100%; background: var(--c); }
 
+/* 순서 기억하기 */
+.mem-msg { text-align: center; font-size: 20px; font-weight: 900; min-height: 28px; word-break: keep-all; }
+.mem-pads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(84vw, 330px); }
+.mem-pads button { aspect-ratio: 1.15; border-radius: 24px; font-size: 54px; background: color-mix(in srgb, var(--c) 30%, #fff); border: 3px solid color-mix(in srgb, var(--c) 45%, #fff); box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 45%, #fff); filter: saturate(.55); opacity: .7; touch-action: none; transition: transform .06s; }
+.mem-pads.go button { opacity: 1; filter: saturate(.8); }
+.mem-pads button.lit { background: var(--c); border-color: #fff; box-shadow: 0 0 0 5px var(--c), 0 0 26px var(--c); filter: none; opacity: 1; transform: scale(1.06); }
+.mem-pads.bad { animation: memshake .35s; }
+@keyframes memshake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
 /* 이어달리기 */
 .relay-lanes { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .relay-lane { display: grid; grid-template-columns: 26px 1fr 40px; align-items: center; column-gap: 6px; padding: 5px 8px; border-radius: 12px; }
