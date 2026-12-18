@@ -570,11 +570,11 @@
   /* 숫자 눈치게임 — 몰래 숫자 하나. 클수록 점수가 크지만 같은 숫자를 고른 사람끼리 나눠 가진다.
    * 혼자만 고른 가장 큰 숫자 = 눈치왕 (점수는 서버가 계산, 고르는 동안에는 남의 선택이 안 보임) */
   var NUN_ROUNDS = 3;
-  var NUN_ROUND_MS = 16000;
-  var NUN_PICK_MS = 10000;
+  var NUN_ROUND_MS = 10000;
+  var NUN_PICK_MS = 6000;
   var NUN_POINT = 10;
   var NUN_KING = 100;
-  var NUN_PEEK_AFTER_MS = 700;   // 고르기가 끝나고 이만큼 뒤에 서버에 결과를 물어본다
+  var NUN_PEEK_AFTER_MS = 600;   // 고르기가 끝나고 이만큼 뒤에 서버에 결과를 물어본다
   var NUN_PEEK_EVERY_MS = 1000;  // 답이 안 오면 다시 물어보는 간격
   var NUN_DEFAULT_MAX = 30;
 
@@ -659,7 +659,7 @@
       tug: { icon: '🪢', name: '줄다리기', desc: '두드려서 줄을 우리 쪽으로', sec: 15, play: tug, watch: tugWatch },
       same: { icon: '🤝', name: '이구동성', desc: '3초 안에! 우리 팀은 같은 답을 고를까?', sec: 32, play: same, watch: sameWatch },
       surv: { icon: '🙆', name: 'OX 서바이벌', desc: '틀리면 탈락! 끝까지 살아남기', sec: 60, play: surv, watch: survWatch },
-      nunchi: { icon: '👀', name: '숫자 눈치게임', desc: '혼자만 고른 가장 큰 숫자가 눈치왕', sec: 48, play: nunchi, watch: nunchiWatch },
+      nunchi: { icon: '👀', name: '숫자 눈치게임', desc: '혼자만 고른 가장 큰 숫자가 눈치왕', sec: 30, play: nunchi, watch: nunchiWatch },
       tap: { icon: '👊', name: '두드려라!', desc: '12초 동안 화면을 최대한 많이', sec: 12, play: tap },
       stop: { icon: '⏱️', name: '7.77초에 멈춰라', desc: '감으로 딱 맞춰 멈추기', sec: 20, play: stop },
       order: { icon: '🔢', name: '1부터 16까지', desc: '숫자를 순서대로 빨리', sec: 25, play: order },

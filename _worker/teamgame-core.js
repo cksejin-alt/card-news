@@ -24,7 +24,7 @@ export const GAMES = {
   // server: true = 점수를 폰이 아니라 서버가 계산 (팀원끼리 답을 비교해야 해서)
   same: { name: '이구동성', sec: 32, cap: 500, once: false, server: true },
   surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
-  nunchi: { name: '숫자 눈치게임', sec: 48, cap: 3 * (50 * 10 + 100), once: false, server: true },
+  nunchi: { name: '숫자 눈치게임', sec: 30, cap: 3 * (50 * 10 + 100), once: false, server: true },
 };
 
 export const SAME_ROUNDS = 5;        // 이구동성 문제 수
@@ -34,8 +34,8 @@ export const SURV_ROUND_MS = 7500;   // 서바이벌 한 문제: 5초 답하기 
 export const SURV_POINT = 100;       // 한 문제 살아남을 때마다
 
 export const NUN_ROUNDS = 3;         // 눈치게임 판 수
-export const NUN_ROUND_MS = 16000;   // 한 판: 10초 고르기 + 6초 결과 보기
-export const NUN_PICK_MS = 10000;
+export const NUN_ROUND_MS = 10000;   // 한 판: 6초 고르기 + 4초 결과 보기
+export const NUN_PICK_MS = 6000;
 export const NUN_LATE_MS = 500;      // 늦게 도착한 선택을 기다리는 시간
 export const NUN_POINT = 10;         // 고른 숫자 1마다 (같은 숫자를 고른 사람끼리 나눠 가짐)
 export const NUN_KING = 100;         // 눈치왕(혼자만 고른 가장 큰 숫자) 덤
