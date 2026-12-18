@@ -25,6 +25,7 @@ export const GAMES = {
   same: { name: '이구동성', sec: 32, cap: 500, once: false, server: true },
   surv: { name: 'OX 서바이벌', sec: 60, cap: 8 * 100 + 200, once: false },
   memory: { name: '순서 기억하기', sec: 30, cap: 750, once: false }, // 3~12개를 모두 맞히면 750점
+  bomb: { name: '폭탄 돌리기', sec: 60, cap: 5000, once: false, server: true },
   relay: { name: '이어달리기', sec: 35, cap: 35 * 20, once: false, server: true },
   nunchi: { name: '숫자 눈치게임', sec: 30, cap: 3 * (50 * 10 + 100), once: false, server: true },
 };
@@ -52,6 +53,17 @@ const RELAY_TAPS_PER_SEC = 6;        // 보통 사람이 1초에 두드리는 �
 const RELAY_FASTEST_PER_SEC = 16;    // 이보다 빠르면 사람이 아님 (장난 막기)
 const RELAY_BURST = 4;
 const RELAY_MSG_MAX = 8;
+
+export const BOMB_TAPS = 5;           // 폭탄 돌리기: 이만큼 두드리면 다른 팀으로 넘어감
+export const BOMB_BASE = 500;        // 팀 기본 점수
+export const BOMB_PASS_POINT = 10;   // 넘길 때마다 +
+export const BOMB_BOOM_POINT = 50;   // 우리 팀에서 터질 때마다 -
+export const BOMB_IDLE_MS = 4000;    // 폭탄을 들고 이만큼 가만히 있으면 같은 팀 다른 사람에게 옮김 (자리 비운 사람 대비)
+export const BOMB_FUSE_MIN_MS = 6000;   // 폭탄이 터지기까지: 6~14초 사이, 아무도 모름
+export const BOMB_FUSE_MAX_MS = 14000;
+const BOMB_PEOPLE_PER_BOMB = 4;      // 네 명에 폭탄 하나
+const BOMB_MAX = 40;
+const BOMB_NEWS = 6;                 // 화면에 알려 줄 최근 폭발 수
 
 export const COUNTDOWN_MS = 4000;   // 시작 누른 뒤 3·2·1
 export const GRACE_MS = 1500;       // 끝난 뒤 늦게 도착하는 점수를 기다리는 시간
@@ -140,6 +152,7 @@ function startGame(room, id, now, rand) {
     room.sameTurn = room.game.turn + 1;
   }
   if (id === 'relay') startRelay(room, rand);
+  if (id === 'bomb') startBomb(room, rand);
   if (id === 'nunchi') room.game.max = nunchiMax(Object.values(room.players).filter((p) => p.on).length);
   return { ok: true };
 }
@@ -303,9 +316,10 @@ function relayScores(room) {
 }
 
 /* 달리기(두드림 n번): 지금 우리 팀 주자만, 사람이 낼 수 있는 빠르기까지만, 자기 구간 끝까지만 */
-export function submitRun(room, pid, n, now) {
+export function submitRun(room, pid, n, now, rand = Math.random) {
   const game = room.game;
   const p = room.players[pid];
+  if (room.phase === 'play' && game && game.id === 'bomb') return bombToss(room, pid, n, now, rand);
   if (room.phase !== 'play' || !game || game.id !== 'relay' || !p) return false;
   if (now < game.startAt || now > game.endAt || !Number.isInteger(n) || n < 1) return false;
   const r = game.relay[p.team];
@@ -333,14 +347,126 @@ function relayLive(room) {
   }));
 }
 
+/* ---------- 폭탄 돌리기 ----------
+ * 폭탄 여러 개가 사람 손에 있다. 든 사람이 5번 두드리면 다른 팀의 아무에게나 넘어간다.
+ * 폭탄마다 터지는 때가 숨겨져 있고(밖으로 안 나감), 터지면 그때 들고 있던 사람의 팀이 감점. 터진 폭탄은 다른 팀에서 다시 시작 */
+
+function bombFuse(now, rand) {
+  return now + BOMB_FUSE_MIN_MS + Math.floor(rand() * (BOMB_FUSE_MAX_MS - BOMB_FUSE_MIN_MS));
+}
+
+/* 그 팀에서 폭탄 받을 사람: 들어와 있는 사람 중, 되도록 빈손인 사람 */
+function bombMember(room, team, rand, notPid) {
+  const busy = new Set((room.game.bombs || []).map((b) => b.holder));
+  const members = Object.keys(room.players).filter((pid) => room.players[pid].on && room.players[pid].team === team && pid !== notPid);
+  const free = members.filter((pid) => !busy.has(pid));
+  const pool = free.length ? free : members;
+  return pool.length ? pool[Math.floor(rand() * pool.length)] : '';
+}
+
+/* 다른 팀의 누군가. 다른 팀에 사람이 없으면 우리 팀 다른 사람, 그것도 없으면 그대로 */
+function bombNext(room, pid, rand) {
+  const team = room.players[pid].team;
+  const others = Array.from({ length: room.teamCount }, (_, i) => i).filter((i) => i !== team && bombMember(room, i, rand, ''));
+  const to = others.length ? bombMember(room, others[Math.floor(rand() * others.length)], rand, '') : '';
+  return to || bombMember(room, team, rand, pid) || pid;
+}
+
+function bombGive(b, pid, now) {
+  b.holder = pid;
+  b.taps = 0;
+  b.recv = now;
+  b.touch = now;
+}
+
+function startBomb(room, rand) {
+  const game = room.game;
+  const people = Object.values(room.players).filter((p) => p.on && p.team < room.teamCount).length;
+  const count = Math.min(BOMB_MAX, people, Math.max(1, Math.ceil(people / BOMB_PEOPLE_PER_BOMB)));
+  game.bombs = [];
+  game.stat = Array.from({ length: room.teamCount }, () => ({ boom: 0, pass: 0 }));
+  game.news = [];
+  game.newsSeq = 0;
+  game.personal = {};
+  const teams = Array.from({ length: room.teamCount }, (_, i) => i).filter((i) => bombMember(room, i, rand, ''));
+  for (let i = 0; i < count; i++) {
+    const b = { holder: '', taps: 0, recv: 0, touch: 0, boomAt: bombFuse(game.startAt, rand) };
+    bombGive(b, bombMember(room, teams[i % teams.length], rand, ''), game.startAt);
+    game.bombs.push(b);
+  }
+  game.scores = bombScores(room);
+}
+
+function bombScores(room) {
+  const scores = {};
+  for (const [pid, p] of Object.entries(room.players)) {
+    const s = room.game.stat[p.team];
+    if (s) scores[pid] = Math.max(0, BOMB_BASE + s.pass * BOMB_PASS_POINT - s.boom * BOMB_BOOM_POINT);
+  }
+  return scores;
+}
+
+/* 시간이 지나 터진 폭탄과, 들고 가만히 있는 사람의 폭탄을 처리한다 */
+function bombTick(room, now, rand) {
+  const game = room.game;
+  for (const b of game.bombs) {
+    const p = room.players[b.holder];
+    if (!p) continue;
+    if (now >= b.boomAt) {
+      game.stat[p.team].boom += 1;
+      game.newsSeq += 1;
+      game.news = game.news.concat({ k: game.newsSeq, no: p.no, name: p.name, team: p.team }).slice(-BOMB_NEWS);
+      bombGive(b, bombNext(room, b.holder, rand), now);
+      b.boomAt = bombFuse(now, rand);
+    } else if (now - b.touch > BOMB_IDLE_MS) {
+      const mate = bombMember(room, p.team, rand, b.holder);
+      if (mate) { const taps = b.taps; bombGive(b, mate, now); b.taps = taps; }
+    }
+  }
+}
+
+/* 폭탄 두드리기: 폭탄을 든 사람만, 사람이 낼 수 있는 빠르기까지만 */
+function bombToss(room, pid, n, now, rand) {
+  const game = room.game;
+  if (!room.players[pid] || now < game.startAt || now > game.endAt || !Number.isInteger(n) || n < 1) return false;
+  bombTick(room, now, rand);
+  const b = game.bombs.find((x) => x.holder === pid);
+  if (!b) return false;
+  const human = Math.floor(((now - b.recv) / 1000) * RELAY_FASTEST_PER_SEC) + RELAY_BURST - b.taps;
+  const add = Math.min(n, RELAY_MSG_MAX, BOMB_TAPS - b.taps, human);
+  if (add < 1) return false;
+  b.taps += add;
+  b.touch = now;
+  if (b.taps >= BOMB_TAPS) {
+    game.stat[room.players[pid].team].pass += 1;
+    game.personal[pid] = (game.personal[pid] || 0) + 1;
+    bombGive(b, bombNext(room, pid, rand), now);
+  }
+  game.scores = bombScores(room);
+  return true;
+}
+
+function bombLive(room) {
+  const game = room.game;
+  return {
+    bombs: game.bombs.filter((b) => room.players[b.holder]).map((b) => ({ no: room.players[b.holder].no, team: room.players[b.holder].team, taps: b.taps })),
+    stat: game.stat, news: game.news,
+  };
+}
+
 /* 서버가 점수를 내는 게임은 시간이 흘러야 바뀌는 게 있다 → 알리기 전에 한 번씩 부른다. 그런 게임 중이면 true */
-export function refresh(room, now) {
+export function refresh(room, now, rand = Math.random) {
   const game = room.game;
   if (room.phase !== 'play' || !game) return false;
   if (game.id === 'nunchi') { game.scores = nunchiScores(room, now); return true; }
   if (game.id === 'relay') {
     if (now >= game.startAt && now <= game.endAt) relaySkip(game, now);
     game.scores = relayScores(room);
+    return true;
+  }
+  if (game.id === 'bomb') {
+    if (now >= game.startAt) bombTick(room, Math.min(now, game.endAt), rand);
+    game.scores = bombScores(room);
     return true;
   }
   return false;
@@ -478,6 +604,7 @@ export function liveView(room, now) {
   const live = { t: 'live', now, teams: teamAverages(room).map((x) => x.avg), top, done: Object.keys(scores).length };
   if (room.game && room.game.id === 'same') live.tally = sameTally(room);
   if (room.game && room.game.id === 'relay') live.relay = relayLive(room);
+  if (room.game && room.game.id === 'bomb') live.bomb = bombLive(room);
   if (room.game && room.game.id === 'nunchi') live.nun = nunchiLive(room, now);
   if (room.game && room.game.id === 'surv') live.alive = survAlive(room, now);
   return live;

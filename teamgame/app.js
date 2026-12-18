@@ -432,6 +432,7 @@
       max: game.max || 0, // 눈치게임에서 고를 수 있는 가장 큰 숫자
       leg: game.leg || 0, // 이어달리기에서 한 사람이 두드릴 횟수
       myNo: st.hello ? st.hello.no : 0,
+      people: s.players.length,
       run: function (n) { send({ t: 'run', n: n }); },
       pick: function (q, a) { send({ t: 'pick', q: q, a: a }); },
       peek: function () { send({ t: 'peek' }); }, // 서버가 계산한 결과를 지금 알려 달라고
