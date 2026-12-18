@@ -8735,3 +8735,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-19,0,토,action,13,fc,ko,click,의사 권유 없이 스스로 입원해도 실비 되나요…,1,sy13/fc/ko/click/의사 권유 없이 스스로 입원해도 실비 되나요…,스영툴 13  · 설계사 · click · 의사 권유 없이 스스로 입원해도 실비 되나요…
 2026-12-19,0,토,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2026-12-19,0,토,hub_click,0,fc,,card,13 ,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
+2026-12-19,1,토,open,9,cust,ko,open,page,2,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-19,1,토,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
+2026-12-19,1,토,action,9,cust,ko,pick,term,1,sy9/cust/ko/pick/term,스영툴 9 이달의 전략 제안 · 고객 · pick · term
+2026-12-19,1,토,action,9,fc,ko,click,새 창에서 보기,1,sy9/fc/ko/click/새 창에서 보기,스영툴 9 이달의 전략 제안 · 설계사 · click · 새 창에서 보기
+2026-12-19,1,토,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-19,1,토,action,9,fc,ko,pick,사망보험금 #억 (정기보험),1,sy9/fc/ko/pick/사망보험금 #억 (정기보험),스영툴 9 이달의 전략 제안 · 설계사 · pick · 사망보험금 #억 (정기보험)
+2026-12-19,1,토,hub_click,0,fc,,card,9 ,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-19,1,토,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
