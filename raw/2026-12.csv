@@ -10302,4 +10302,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-20,20,일,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
 2026-12-20,20,일,hub_click,0,fc,,card,1 보장 제안서,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
 2026-12-20,20,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-20,21,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-20,21,일,action,1,cust,ko,click,전화하기,1,sy1/cust/ko/click/전화하기,스영툴 1 보장 제안서 · 고객 · click · 전화하기
 2026-12-20,21,일,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-20,21,일,action,9,cust,zh,pick,cancer,1,sy9/cust/zh/pick/cancer,스영툴 9 이달의 전략 제안 · 고객 · pick · cancer
+2026-12-20,21,일,action,9,cust,zh,pick,carehelp,1,sy9/cust/zh/pick/carehelp,스영툴 9 이달의 전략 제안 · 고객 · pick · carehelp
+2026-12-20,21,일,action,9,cust,zh,pick,circ#,1,sy9/cust/zh/pick/circ#,스영툴 9 이달의 전략 제안 · 고객 · pick · circ#
+2026-12-20,22,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-20,22,일,action,1,fc,ko,click,지우고 새로 시작,1,sy1/fc/ko/click/지우고 새로 시작,스영툴 1 보장 제안서 · 설계사 · click · 지우고 새로 시작
+2026-12-20,22,일,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-20,22,일,action,14,fc,ko,click,보장 제안서 만들러 가기,1,sy14/fc/ko/click/보장 제안서 만들러 가기,스영툴 14  · 설계사 · click · 보장 제안서 만들러 가기
+2026-12-20,22,일,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
+2026-12-20,22,일,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
