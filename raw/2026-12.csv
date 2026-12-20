@@ -10361,3 +10361,23 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-21,2,월,action,9,cust,ko,pick,winter,1,sy9/cust/ko/pick/winter,스영툴 9 이달의 전략 제안 · 고객 · pick · winter
 2026-12-21,5,월,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-21,5,월,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
+2026-12-21,7,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-21,7,월,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-21,7,월,action,12,fc,ko,click,NEW,1,sy12/fc/ko/click/NEW,스영툴 12  · 설계사 · click · NEW
+2026-12-21,7,월,action,12,fc,ko,click,닫기,1,sy12/fc/ko/click/닫기,스영툴 12  · 설계사 · click · 닫기
+2026-12-21,7,월,open,16,cust,ko,open,page,1,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
+2026-12-21,7,월,action,19,fc,ko,click,닫기,1,sy19/fc/ko/click/닫기,스영툴 19  · 설계사 · click · 닫기
+2026-12-21,7,월,action,19,fc,ko,click,메리츠화재 제#조,1,sy19/fc/ko/click/메리츠화재 제#조,스영툴 19  · 설계사 · click · 메리츠화재 제#조
+2026-12-21,7,월,action,19,fc,ko,click,상황 문의,1,sy19/fc/ko/click/상황 문의,스영툴 19  · 설계사 · click · 상황 문의
+2026-12-21,7,월,action,19,fc,ko,click,신입 학습,1,sy19/fc/ko/click/신입 학습,스영툴 19  · 설계사 · click · 신입 학습
+2026-12-21,7,월,action,19,fc,ko,click,약관 검색,1,sy19/fc/ko/click/약관 검색,스영툴 19  · 설계사 · click · 약관 검색
+2026-12-21,7,월,action,19,fc,ko,click,회사 비교,1,sy19/fc/ko/click/회사 비교,스영툴 19  · 설계사 · click · 회사 비교
+2026-12-21,7,월,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
+2026-12-21,7,월,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
+2026-12-21,7,월,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-21,8,월,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-21,8,월,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2026-12-21,8,월,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-21,8,월,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
+2026-12-21,8,월,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-21,8,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
