@@ -27,7 +27,13 @@ KST = timezone(timedelta(hours=9))
 FIRST_DAY = date(2026, 11, 1)   # 처음 실행 때 여기서부터 받음
 REFETCH_DAYS = 3                # 매번 최근 며칠은 다시 받아 바꿔 씀
 TOOL_NAMES = {"0": "스영툴 첫 화면", "1": "보장 제안서", "2": "돈되는 정보", "3": "간병인보험 제안서", "4": "수수료 계산기",
-              "5": "미팅 장소 추천", "6": "운전자보험 제안서", "7": "수술비 제안서", "8": "모임 코스 짜기"}
+              "5": "미팅 장소 추천", "6": "운전자보험 제안서", "7": "수술비 제안서", "8": "모임 코스 짜기",
+              "9": "이달의 전략 제안", "10": "오늘의 운세", "11": "마음 배달 우체통", "12": "1등만 보는 비밀서재",
+              "13": "이거 보험금 나와요?", "14": "오늘의 터치 퀘스트", "15": "으쌰으쌰", "16": "동료 초대장",
+              "17": "우리 동네 시민안전보험", "18": "승격, 질문해도 돼요!", "19": "자동차보험의 모든것!"}
+HUB_PATHS = ("/", "/index.html", "/card-news/", "/card-news/index.html")   # 새 주소 + 옛 깃허브 주소의 첫 화면
+WINDOW_DAYS = 7                 # 한 번에 받는 날짜 수 (길면 경로가 많아져 요청 주소가 너무 길어짐)
+METHOD = "stats/hits v2 (한국 시간 하루 전체)"   # 이 값이 바뀌면 처음부터 다시 받는다
 # raw 칸 (순서 고정 — 바꾸지 말고 필요하면 뒤에만 덧붙일 것). 시각은 GoatCounter 계정 시간대 기준
 COLUMNS = ["date", "hour", "weekday", "kind", "tool", "role", "lang", "act", "label", "count", "path", "title"]
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
@@ -65,16 +71,30 @@ def classify(path, event):
     if event:
         return "other_event", "", "", "", "", path
     p = path.split("?")[0]
-    if p in ("/card-news/", "/card-news/index.html"):
+    if p in HUB_PATHS:
         return "pageview", "0", "fc", "", "visit", "스영툴 첫 화면"
     return "pageview", "", "", "", "visit", p
 
 
 def fetch(start, end):
-    """start~end(포함) 날짜의 경로별·시간대별 횟수 → raw 줄 목록"""
+    """start~end(포함) 날짜를 WINDOW_DAYS 씩 나눠 받은 raw 줄 목록"""
+    rows, day = [], start
+    while day <= end:
+        last = min(day + timedelta(days=WINDOW_DAYS - 1), end)
+        rows.extend(fetch_window(day, last))
+        day = last + timedelta(days=1)
+    return rows
+
+
+def fetch_window(start, end):
+    """start~end(포함) 날짜의 경로별·시간대별 횟수 → raw 줄 목록
+
+    API 는 start·end 를 UTC 자정으로 보므로(한국 오전 9시) 앞뒤로 하루씩 넓게 받고 필요한 날짜만 남긴다
+    """
     rows, seen, pages = [], [], 0
+    wanted = (start.isoformat(), end.isoformat())
     while True:
-        params = {"start": start.isoformat(), "end": end.isoformat(), "limit": 100}
+        params = {"start": (start - timedelta(days=1)).isoformat(), "end": (end + timedelta(days=1)).isoformat(), "limit": 100}
         if seen:
             params["exclude_paths"] = ",".join(str(i) for i in seen)
         d = api("/stats/hits", params, allow_404=bool(seen))
@@ -91,6 +111,8 @@ def fetch(start, end):
                 continue  # 스영툴과 상관없는 다른 페이지(돈되는 정보 각 호 등)는 보관하지 않음
             for st in h.get("stats") or []:
                 day = st.get("day")
+                if not wanted[0] <= day <= wanted[1]:
+                    continue
                 hourly = st.get("hourly") or []
                 wd = WEEKDAYS[date.fromisoformat(day).weekday()]
                 if hourly:
@@ -102,8 +124,10 @@ def fetch(start, end):
                     rows.append({"date": day, "hour": "", "weekday": wd, "kind": kind, "tool": tool, "role": role, "lang": lang,
                                  "act": act, "label": label, "count": st["daily"], "path": path, "title": title})
         pages += 1
-        if not d.get("more") or not hits or pages > 50:
+        if not d.get("more") or not hits:
             break
+        if pages >= 50:
+            raise SystemExit(f"::error::{wanted[0]}~{wanted[1]} 경로가 너무 많아 다 받지 못함")
     return rows
 
 
@@ -201,13 +225,13 @@ def main():
     rows = []
     if os.environ.get("GOATCOUNTER_TOKEN"):
         today = datetime.now(KST).date()
-        if state.get("synced_until"):
+        if state.get("synced_until") and state.get("method") == METHOD:
             start = max(FIRST_DAY, date.fromisoformat(state["synced_until"]) - timedelta(days=REFETCH_DAYS))
         else:
             start = FIRST_DAY
         rows = fetch(start, today)
         write_raw(folder, rows, start, today)
-        state = {"method": "stats/hits (경로×날짜×시간대 합계)", "synced_until": today.isoformat(),
+        state = {"method": METHOD, "synced_until": today.isoformat(),
                  "last_run": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "last_window": [start.isoformat(), today.isoformat()]}
         json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"::notice::{start}~{today} 받은 줄 {len(rows)}", flush=True)
