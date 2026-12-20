@@ -10314,3 +10314,19 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-20,22,일,action,14,fc,ko,click,보장 제안서 만들러 가기,1,sy14/fc/ko/click/보장 제안서 만들러 가기,스영툴 14  · 설계사 · click · 보장 제안서 만들러 가기
 2026-12-20,22,일,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
 2026-12-20,22,일,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-20,23,일,action,18,fc,ko,click,기준 충족,1,sy18/fc/ko/click/기준 충족,스영툴 18  · 설계사 · click · 기준 충족
+2026-12-20,23,일,action,18,fc,ko,click,닫기,1,sy18/fc/ko/click/닫기,스영툴 18  · 설계사 · click · 닫기
+2026-12-20,23,일,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2026-12-20,23,일,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-20,23,일,action,18,fc,ko,pick,도전권,1,sy18/fc/ko/pick/도전권,스영툴 18  · 설계사 · pick · 도전권
+2026-12-20,23,일,action,18,fc,ko,pick,상위 직책 도전,1,sy18/fc/ko/pick/상위 직책 도전,스영툴 18  · 설계사 · pick · 상위 직책 도전
+2026-12-20,23,일,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-20,23,일,action,18,fc,ko,pick,조금만 더,1,sy18/fc/ko/pick/조금만 더,스영툴 18  · 설계사 · pick · 조금만 더
+2026-12-20,23,일,action,18,fc,ko,pick,지점장 도전과정,1,sy18/fc/ko/pick/지점장 도전과정,스영툴 18  · 설계사 · pick · 지점장 도전과정
+2026-12-20,23,일,action,18,fc,ko,pick,한눈에,1,sy18/fc/ko/pick/한눈에,스영툴 18  · 설계사 · pick · 한눈에
+2026-12-20,23,일,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-20,23,일,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-20,23,일,action,4,fc,ko,pick,천안가람본부,1,sy4/fc/ko/pick/천안가람본부,스영툴 4 수수료 계산기 · 설계사 · pick · 천안가람본부
+2026-12-20,23,일,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-20,23,일,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-20,23,일,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
