@@ -11387,3 +11387,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-21,19,월,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
 2026-12-21,19,월,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-21,20,월,open,1,cust,ko,open,page,3,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-21,20,월,action,1,fc,ko,click,① 요약형,1,sy1/fc/ko/click/① 요약형,스영툴 1 보장 제안서 · 설계사 · click · ① 요약형
+2026-12-21,20,월,action,1,fc,ko,click,② PT형 (발표),1,sy1/fc/ko/click/② PT형 (발표),스영툴 1 보장 제안서 · 설계사 · click · ② PT형 (발표)
+2026-12-21,20,월,action,1,fc,ko,click,이어서 쓰기,1,sy1/fc/ko/click/이어서 쓰기,스영툴 1 보장 제안서 · 설계사 · click · 이어서 쓰기
+2026-12-21,20,월,action,1,fc,ko,click,📄 PDF·사진으로 만들기,1,sy1/fc/ko/click/📄 PDF·사진으로 만들기,스영툴 1 보장 제안서 · 설계사 · click · 📄 PDF·사진으로 만들기
+2026-12-21,20,월,action,1,fc,ko,nav,prev,1,sy1/fc/ko/nav/prev,스영툴 1 보장 제안서 · 설계사 · nav · prev
+2026-12-21,20,월,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
