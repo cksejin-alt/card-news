@@ -11454,3 +11454,4 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-22,1,화,hub_click,0,fc,,card,15 으쌰으쌰,1,sytool-click-15,스영툴 · 카드 클릭: 으쌰으쌰
 2026-12-22,1,화,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-22,1,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-22,3,화,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
