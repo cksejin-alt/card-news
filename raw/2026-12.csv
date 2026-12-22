@@ -12426,4 +12426,14 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-22,23,화,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-12-22,23,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-23,0,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-23,0,수,action,12,fc,ko,click,표적항암,1,sy12/fc/ko/click/표적항암,스영툴 12  · 설계사 · click · 표적항암
 2026-12-23,0,수,open,16,cust,ko,open,page,2,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
+2026-12-23,0,수,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-23,0,수,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-23,0,수,action,18,fc,ko,pick,지점장 도전과정,1,sy18/fc/ko/pick/지점장 도전과정,스영툴 18  · 설계사 · pick · 지점장 도전과정
+2026-12-23,0,수,action,5,fc,ko,pick,내 위치 근처 켜짐 (끄기),1,sy5/fc/ko/pick/내 위치 근처 켜짐 (끄기),스영툴 5 미팅 장소 추천 · 설계사 · pick · 내 위치 근처 켜짐 (끄기)
+2026-12-23,0,수,action,5,fc,ko,pick,내 위치에서 가까운 곳,1,sy5/fc/ko/pick/내 위치에서 가까운 곳,스영툴 5 미팅 장소 추천 · 설계사 · pick · 내 위치에서 가까운 곳
+2026-12-23,0,수,action,5,fc,ko,pick,쌍용동,1,sy5/fc/ko/pick/쌍용동,스영툴 5 미팅 장소 추천 · 설계사 · pick · 쌍용동
+2026-12-23,0,수,action,5,fc,ko,pick,전체,1,sy5/fc/ko/pick/전체,스영툴 5 미팅 장소 추천 · 설계사 · pick · 전체
+2026-12-23,0,수,action,5,fc,ko,pick,조용한 상담,1,sy5/fc/ko/pick/조용한 상담,스영툴 5 미팅 장소 추천 · 설계사 · pick · 조용한 상담
+2026-12-23,0,수,hub_click,0,fc,,card,12 1등만 보는 비밀서재,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
