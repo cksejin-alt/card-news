@@ -12461,6 +12461,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,4,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-23,4,수,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-23,4,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-23,5,수,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
+2026-12-23,5,수,action,10,fc,ko,click,사주팔자도 볼까요?,1,sy10/fc/ko/click/사주팔자도 볼까요?,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자도 볼까요?
+2026-12-23,5,수,action,10,fc,ko,click,호랑이띠로 가기,1,sy10/fc/ko/click/호랑이띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 호랑이띠로 가기
+2026-12-23,5,수,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
+2026-12-23,5,수,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
 2026-12-23,5,수,action,11,fc,ko,pick,내 정보,1,sy11/fc/ko/pick/내 정보,스영툴 11  · 설계사 · pick · 내 정보
 2026-12-23,5,수,action,11,fc,ko,pick,보관함,1,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
 2026-12-23,5,수,action,11,fc,ko,pick,지난 돈되는 정보,1,sy11/fc/ko/pick/지난 돈되는 정보,스영툴 11  · 설계사 · pick · 지난 돈되는 정보
@@ -12470,6 +12475,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,5,수,action,13,fc,ko,click,"기관지 확장증, 실비 되나요?",1,"sy13/fc/ko/click/기관지 확장증, 실비 되나요?","스영툴 13  · 설계사 · click · 기관지 확장증, 실비 되나요?"
 2026-12-23,5,수,action,13,fc,ko,click,"기타뇌경색증(I#), 뇌졸중 진단비 거절당했…",1,"sy13/fc/ko/click/기타뇌경색증(I#), 뇌졸중 진단비 거절당했…","스영툴 13  · 설계사 · click · 기타뇌경색증(I#), 뇌졸중 진단비 거절당했…"
 2026-12-23,5,수,action,13,fc,ko,click,"뇌동맥류 코일색전술·클립결찰술, 수술비 나오…",1,"sy13/fc/ko/click/뇌동맥류 코일색전술·클립결찰술, 수술비 나오…","스영툴 13  · 설계사 · click · 뇌동맥류 코일색전술·클립결찰술, 수술비 나오…"
+2026-12-23,5,수,action,13,fc,ko,click,"뇌수막염 치료, 실비 되나요?",1,"sy13/fc/ko/click/뇌수막염 치료, 실비 되나요?","스영툴 13  · 설계사 · click · 뇌수막염 치료, 실비 되나요?"
 2026-12-23,5,수,action,13,fc,ko,click,"보험사 조사 나왔을 때, 서명 전에 확인할 …",1,"sy13/fc/ko/click/보험사 조사 나왔을 때, 서명 전에 확인할 …","스영툴 13  · 설계사 · click · 보험사 조사 나왔을 때, 서명 전에 확인할 …"
 2026-12-23,5,수,action,13,fc,ko,click,암 진단비는 어떤 기준으로 나오나요?,1,sy13/fc/ko/click/암 진단비는 어떤 기준으로 나오나요?,스영툴 13  · 설계사 · click · 암 진단비는 어떤 기준으로 나오나요?
 2026-12-23,5,수,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
@@ -12481,5 +12487,6 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,5,수,action,2,cust,ko,click,생활비 절약,1,sy2/cust/ko/click/생활비 절약,스영툴 2 돈되는 정보 · 고객 · click · 생활비 절약
 2026-12-23,5,수,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
 2026-12-23,5,수,action,2,cust,ko,click,지원금·환급,1,sy2/cust/ko/click/지원금·환급,스영툴 2 돈되는 정보 · 고객 · click · 지원금·환급
+2026-12-23,5,수,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
 2026-12-23,5,수,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-23,5,수,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
