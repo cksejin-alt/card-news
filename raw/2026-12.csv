@@ -11814,6 +11814,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-22,11,화,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-22,11,화,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-22,11,화,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-22,12,화,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-22,12,화,action,1,fc,ko,click,지우고 새로 시작,1,sy1/fc/ko/click/지우고 새로 시작,스영툴 1 보장 제안서 · 설계사 · click · 지우고 새로 시작
 2026-12-22,12,화,action,11,fc,ko,click,#월 보험 점검,1,sy11/fc/ko/click/#월 보험 점검,스영툴 11  · 설계사 · click · #월 보험 점검
 2026-12-22,12,화,action,11,fc,ko,click,갑상선암(초기제외) 진단비,1,sy11/fc/ko/click/갑상선암(초기제외) 진단비,스영툴 11  · 설계사 · click · 갑상선암(초기제외) 진단비
@@ -11821,7 +11822,34 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-22,12,화,action,11,fc,ko,click,유사암 보험료납입지원,1,sy11/fc/ko/click/유사암 보험료납입지원,스영툴 11  · 설계사 · click · 유사암 보험료납입지원
 2026-12-22,12,화,action,11,fc,ko,click,인쇄하기,1,sy11/fc/ko/click/인쇄하기,스영툴 11  · 설계사 · click · 인쇄하기
 2026-12-22,12,화,action,14,fc,ko,click,심장보험 있는데 #원? 대동맥,1,sy14/fc/ko/click/심장보험 있는데 #원? 대동맥,스영툴 14  · 설계사 · click · 심장보험 있는데 #원? 대동맥
+2026-12-22,12,화,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-22,12,화,action,16,fc,ko,copy,링크 복사,1,sy16/fc/ko/copy/링크 복사,스영툴 16  · 설계사 · copy · 링크 복사
+2026-12-22,12,화,action,18,fc,ko,click,닫기,1,sy18/fc/ko/click/닫기,스영툴 18  · 설계사 · click · 닫기
+2026-12-22,12,화,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2026-12-22,12,화,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
 2026-12-22,12,화,action,19,fc,ko,click,주차된 차를 누가 긁고 도망갔어요. 자차로 …,1,sy19/fc/ko/click/주차된 차를 누가 긁고 도망갔어요. 자차로 …,스영툴 19  · 설계사 · click · 주차된 차를 누가 긁고 도망갔어요. 자차로 …
-2026-12-22,12,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-22,12,화,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-22,12,화,action,2,cust,ko,pick,금리·대출·부동산#,1,sy2/cust/ko/pick/금리·대출·부동산#,스영툴 2 돈되는 정보 · 고객 · pick · 금리·대출·부동산#
+2026-12-22,12,화,action,2,cust,ko,pick,마감 임박,1,sy2/cust/ko/pick/마감 임박,스영툴 2 돈되는 정보 · 고객 · pick · 마감 임박
+2026-12-22,12,화,action,2,cust,ko,pick,세금·절세#,1,sy2/cust/ko/pick/세금·절세#,스영툴 2 돈되는 정보 · 고객 · pick · 세금·절세#
+2026-12-22,12,화,action,2,cust,ko,pick,연금·노후#,1,sy2/cust/ko/pick/연금·노후#,스영툴 2 돈되는 정보 · 고객 · pick · 연금·노후#
+2026-12-22,12,화,action,2,cust,ko,pick,지원금·환급#,1,sy2/cust/ko/pick/지원금·환급#,스영툴 2 돈되는 정보 · 고객 · pick · 지원금·환급#
+2026-12-22,12,화,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-22,12,화,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-22,12,화,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
+2026-12-22,12,화,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-22,12,화,hub_click,0,fc,,card,guinness ,3,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-22,12,화,hub_lang,0,fc,ko,lang,ko,1,sytool-lang-ko,스영툴 · 언어 선택: ko
 2026-12-22,12,화,hub_lang,0,fc,ru,lang,ru,1,sytool-lang-ru,스영툴 · 언어 선택: ru
+2026-12-22,13,화,action,14,fc,ko,click,새로고침,1,sy14/fc/ko/click/새로고침,스영툴 14  · 설계사 · click · 새로고침
+2026-12-22,13,화,action,14,fc,ko,click,🛡️,1,sy14/fc/ko/click/🛡️,스영툴 14  · 설계사 · click · 🛡️
+2026-12-22,13,화,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-22,13,화,action,14,fc,ko,pick,본부 현황,1,sy14/fc/ko/pick/본부 현황,스영툴 14  · 설계사 · pick · 본부 현황
+2026-12-22,13,화,action,14,fc,ko,pick,선물,1,sy14/fc/ko/pick/선물,스영툴 14  · 설계사 · pick · 선물
+2026-12-22,13,화,action,14,fc,ko,pick,승인 대기,1,sy14/fc/ko/pick/승인 대기,스영툴 14  · 설계사 · pick · 승인 대기
+2026-12-22,13,화,action,14,fc,ko,pick,📊 현황판,1,sy14/fc/ko/pick/📊 현황판,스영툴 14  · 설계사 · pick · 📊 현황판
+2026-12-22,13,화,open,16,cust,ko,open,page,2,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
+2026-12-22,13,화,action,20,fc,ko,click,스영툴 처음,1,sy20/fc/ko/click/스영툴 처음,스영툴 20  · 설계사 · click · 스영툴 처음
+2026-12-22,13,화,action,20,fc,ko,pick,설정,1,sy20/fc/ko/pick/설정,스영툴 20  · 설계사 · pick · 설정
+2026-12-22,13,화,action,20,fc,ko,pick,참가자,1,sy20/fc/ko/pick/참가자,스영툴 20  · 설계사 · pick · 참가자
+2026-12-22,13,화,action,20,fc,ko,pick,확인할 것,1,sy20/fc/ko/pick/확인할 것,스영툴 20  · 설계사 · pick · 확인할 것
