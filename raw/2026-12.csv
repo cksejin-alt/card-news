@@ -12376,6 +12376,19 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-22,21,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-22,22,화,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
 2026-12-22,22,화,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-22,22,화,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,1,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
+2026-12-22,22,화,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-22,22,화,action,11,fc,ko,click,변호사 보내주는 운전자보험,1,sy11/fc/ko/click/변호사 보내주는 운전자보험,스영툴 11  · 설계사 · click · 변호사 보내주는 운전자보험
+2026-12-22,22,화,action,11,fc,ko,click,저장,1,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
+2026-12-22,22,화,action,11,fc,ko,click,처음으로,1,sy11/fc/ko/click/처음으로,스영툴 11  · 설계사 · click · 처음으로
+2026-12-22,22,화,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-22,22,화,action,11,fc,ko,pick,고객 명부,1,sy11/fc/ko/pick/고객 명부,스영툴 11  · 설계사 · pick · 고객 명부
+2026-12-22,22,화,action,11,fc,ko,pick,뒷면 (내 이름·번호),1,sy11/fc/ko/pick/뒷면 (내 이름·번호),스영툴 11  · 설계사 · pick · 뒷면 (내 이름·번호)
+2026-12-22,22,화,action,11,fc,ko,pick,앞면,1,sy11/fc/ko/pick/앞면,스영툴 11  · 설계사 · pick · 앞면
+2026-12-22,22,화,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-22,22,화,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-22,22,화,action,12,fc,ko,click,앞 장,1,sy12/fc/ko/click/앞 장,스영툴 12  · 설계사 · click · 앞 장
+2026-12-22,22,화,action,12,fc,ko,click,🔑 읽음,1,sy12/fc/ko/click/🔑 읽음,스영툴 12  · 설계사 · click · 🔑 읽음
 2026-12-22,22,화,action,13,fc,ko,click,"가벼운 교통사고, 자동차부상치료비 받으려면 …",1,"sy13/fc/ko/click/가벼운 교통사고, 자동차부상치료비 받으려면 …","스영툴 13  · 설계사 · click · 가벼운 교통사고, 자동차부상치료비 받으려면 …"
 2026-12-22,22,화,action,13,fc,ko,click,교통사고,1,sy13/fc/ko/click/교통사고,스영툴 13  · 설계사 · click · 교통사고
 2026-12-22,22,화,action,13,fc,ko,click,목록으로,1,sy13/fc/ko/click/목록으로,스영툴 13  · 설계사 · click · 목록으로
@@ -12396,8 +12409,14 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-22,22,화,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
 2026-12-22,22,화,action,8,fc,ko,pick,가볍게 한잔,1,sy8/fc/ko/pick/가볍게 한잔,스영툴 8 모임 코스 짜기 · 설계사 · pick · 가볍게 한잔
 2026-12-22,22,화,action,8,fc,ko,share,카카오맵,1,sy8/fc/ko/share/카카오맵,스영툴 8 모임 코스 짜기 · 설계사 · share · 카카오맵
+2026-12-22,22,화,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-22,22,화,action,9,cust,ko,pick,carehelp,1,sy9/cust/ko/pick/carehelp,스영툴 9 이달의 전략 제안 · 고객 · pick · carehelp
+2026-12-22,22,화,hub_click,0,fc,,card,12 1등만 보는 비밀서재,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
 2026-12-22,22,화,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-22,22,화,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
 2026-12-22,22,화,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-22,22,화,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-22,22,화,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
+2026-12-22,23,화,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-22,23,화,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-22,23,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
