@@ -13151,10 +13151,35 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,14,수,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-23,14,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-23,15,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,15,수,action,1,fc,ko,click,① 요약형,1,sy1/fc/ko/click/① 요약형,스영툴 1 보장 제안서 · 설계사 · click · ① 요약형
+2026-12-23,15,수,action,1,fc,ko,click,✅ 반영했어요 · 고치면 다시 눌러 주세요,1,sy1/fc/ko/click/✅ 반영했어요 · 고치면 다시 눌러 주세요,스영툴 1 보장 제안서 · 설계사 · click · ✅ 반영했어요 · 고치면 다시 눌러 주세요
 2026-12-23,15,수,action,1,fc,ko,click,숫자 고치기,1,sy1/fc/ko/click/숫자 고치기,스영툴 1 보장 제안서 · 설계사 · click · 숫자 고치기
+2026-12-23,15,수,action,1,fc,ko,nav,home,1,sy1/fc/ko/nav/home,스영툴 1 보장 제안서 · 설계사 · nav · home
+2026-12-23,15,수,action,1,fc,ko,nav,prev,1,sy1/fc/ko/nav/prev,스영툴 1 보장 제안서 · 설계사 · nav · prev
+2026-12-23,15,수,action,1,fc,ko,pick,DB손보 · 나에게맞춘간편건강보험#월 #원,1,sy1/fc/ko/pick/DB손보 · 나에게맞춘간편건강보험#월 #원,스영툴 1 보장 제안서 · 설계사 · pick · DB손보 · 나에게맞춘간편건강보험#월 #원
+2026-12-23,15,수,action,1,fc,ko,pick,삼성생명 · 삼성# 인생대표건강보험(#)(무…,1,sy1/fc/ko/pick/삼성생명 · 삼성# 인생대표건강보험(#)(무…,스영툴 1 보장 제안서 · 설계사 · pick · 삼성생명 · 삼성# 인생대표건강보험(#)(무…
+2026-12-23,15,수,action,1,fc,ko,pick,한국어,1,sy1/fc/ko/pick/한국어,스영툴 1 보장 제안서 · 설계사 · pick · 한국어
+2026-12-23,15,수,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2026-12-23,15,수,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-23,15,수,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
 2026-12-23,15,수,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-23,15,수,action,11,fc,ko,click,"치매 주사 레켐비, 맞을 수 있는 때가 따로…",1,"sy11/fc/ko/click/치매 주사 레켐비, 맞을 수 있는 때가 따로…","스영툴 11  · 설계사 · click · 치매 주사 레켐비, 맞을 수 있는 때가 따로…"
 2026-12-23,15,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-23,15,수,action,11,fc,ko,pick,머리맡 양말,1,sy11/fc/ko/pick/머리맡 양말,스영툴 11  · 설계사 · pick · 머리맡 양말
+2026-12-23,15,수,action,11,fc,ko,pick,안부 인사,1,sy11/fc/ko/pick/안부 인사,스영툴 11  · 설계사 · pick · 안부 인사
+2026-12-23,15,수,action,11,fc,ko,pick,창밖 불빛이,1,sy11/fc/ko/pick/창밖 불빛이,스영툴 11  · 설계사 · pick · 창밖 불빛이
+2026-12-23,15,수,action,11,fc,ko,pick,통화·만남 후 감사,1,sy11/fc/ko/pick/통화·만남 후 감사,스영툴 11  · 설계사 · pick · 통화·만남 후 감사
 2026-12-23,15,수,action,11,fc,ko,share,영상자료 보내기 (#),1,sy11/fc/ko/share/영상자료 보내기 (#),스영툴 11  · 설계사 · share · 영상자료 보내기 (#)
 2026-12-23,15,수,action,11,fc,ko,share,🎄 크리스마스 카드 보내기,1,sy11/fc/ko/share/🎄 크리스마스 카드 보내기,스영툴 11  · 설계사 · share · 🎄 크리스마스 카드 보내기
 2026-12-23,15,수,action,11,fc,ko,share,🎅 움직이는 메리산타 보내기,1,sy11/fc/ko/share/🎅 움직이는 메리산타 보내기,스영툴 11  · 설계사 · share · 🎅 움직이는 메리산타 보내기
-2026-12-23,15,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-23,15,수,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
+2026-12-23,15,수,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-23,16,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,16,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,16,수,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-23,16,수,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-23,16,수,action,1,fc,ko,pick,📋 담보 목록,1,sy1/fc/ko/pick/📋 담보 목록,스영툴 1 보장 제안서 · 설계사 · pick · 📋 담보 목록
+2026-12-23,16,수,action,13,fc,ko,click,AI에게 질문하기,1,sy13/fc/ko/click/AI에게 질문하기,스영툴 13  · 설계사 · click · AI에게 질문하기
+2026-12-23,16,수,action,13,fc,ko,click,닫기,1,sy13/fc/ko/click/닫기,스영툴 13  · 설계사 · click · 닫기
+2026-12-23,16,수,action,13,fc,ko,click,상황별 보상,1,sy13/fc/ko/click/상황별 보상,스영툴 13  · 설계사 · click · 상황별 보상
+2026-12-23,16,수,hub_click,0,fc,,card,1 보장 제안서,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
