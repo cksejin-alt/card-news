@@ -13435,9 +13435,66 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,20,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-23,20,수,hub_click,0,fc,,card,4 수수료 계산기,2,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-23,20,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-23,21,수,pageview,0,fc,,visit,스영툴 첫 화면,3,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,21,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-23,21,수,action,1,cust,ko,click,나머지 #가지 더 보기,1,sy1/cust/ko/click/나머지 #가지 더 보기,스영툴 1 보장 제안서 · 고객 · click · 나머지 #가지 더 보기
-2026-12-23,21,수,action,1,cust,ko,click,병마다 받는 돈 보기,1,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
-2026-12-23,21,수,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
-2026-12-23,21,수,action,1,fc,ko,click,📄 PDF·사진으로 만들기,1,sy1/fc/ko/click/📄 PDF·사진으로 만들기,스영툴 1 보장 제안서 · 설계사 · click · 📄 PDF·사진으로 만들기
+2026-12-23,21,수,action,1,cust,ko,click,병마다 받는 돈 보기,2,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
+2026-12-23,21,수,open,1,cust,ko,open,page,2,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-23,21,수,action,1,cust,zh,click,按阶段查看,1,sy1/cust/zh/click/按阶段查看,스영툴 1 보장 제안서 · 고객 · click · 按阶段查看
+2026-12-23,21,수,action,1,cust,zh,click,查看各疾病能领的钱,1,sy1/cust/zh/click/查看各疾病能领的钱,스영툴 1 보장 제안서 · 고객 · click · 查看各疾病能领的钱
+2026-12-23,21,수,open,1,cust,zh,open,page,1,sy1/cust/zh/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-23,21,수,action,1,fc,ko,click,📄 PDF·사진으로 만들기,2,sy1/fc/ko/click/📄 PDF·사진으로 만들기,스영툴 1 보장 제안서 · 설계사 · click · 📄 PDF·사진으로 만들기
 2026-12-23,21,수,action,1,fc,ko,click,🔗 고객에게 보낼 링크 만들기,1,sy1/fc/ko/click/🔗 고객에게 보낼 링크 만들기,스영툴 1 보장 제안서 · 설계사 · click · 🔗 고객에게 보낼 링크 만들기
+2026-12-23,21,수,action,1,fc,ko,copy,글+링크 복사,1,sy1/fc/ko/copy/글+링크 복사,스영툴 1 보장 제안서 · 설계사 · copy · 글+링크 복사
 2026-12-23,21,수,action,1,fc,ko,nav,prev,1,sy1/fc/ko/nav/prev,스영툴 1 보장 제안서 · 설계사 · nav · prev
+2026-12-23,21,수,action,1,fc,ko,pick,삼성화재 · 무배당삼성올라이프Super보험Ⅱ…,1,sy1/fc/ko/pick/삼성화재 · 무배당삼성올라이프Super보험Ⅱ…,스영툴 1 보장 제안서 · 설계사 · pick · 삼성화재 · 무배당삼성올라이프Super보험Ⅱ…
+2026-12-23,21,수,action,1,fc,ko,pick,삼성화재 · 무배당삼성화재간편보험#·#유병장…,1,sy1/fc/ko/pick/삼성화재 · 무배당삼성화재간편보험#·#유병장…,스영툴 1 보장 제안서 · 설계사 · pick · 삼성화재 · 무배당삼성화재간편보험#·#유병장…
+2026-12-23,21,수,action,1,fc,ko,share,📤 공유하기 (카톡·문자 고르기),1,sy1/fc/ko/share/📤 공유하기 (카톡·문자 고르기),스영툴 1 보장 제안서 · 설계사 · share · 📤 공유하기 (카톡·문자 고르기)
+2026-12-23,21,수,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
+2026-12-23,21,수,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-23,21,수,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-23,21,수,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,1,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
+2026-12-23,21,수,action,11,fc,ko,click,저장,1,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
+2026-12-23,21,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-23,21,수,action,11,fc,ko,share,고객 명부에서 여러 명에게 문자 보내기,1,sy11/fc/ko/share/고객 명부에서 여러 명에게 문자 보내기,스영툴 11  · 설계사 · share · 고객 명부에서 여러 명에게 문자 보내기
+2026-12-23,21,수,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
+2026-12-23,21,수,action,11,fc,ko,share,🎄 크리스마스 카드 보내기,1,sy11/fc/ko/share/🎄 크리스마스 카드 보내기,스영툴 11  · 설계사 · share · 🎄 크리스마스 카드 보내기
+2026-12-23,21,수,open,16,fc,ko,open,page,1,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
+2026-12-23,21,수,action,20,fc,ko,nav,home,1,sy20/fc/ko/nav/home,스영툴 20  · 설계사 · nav · home
+2026-12-23,21,수,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-23,21,수,action,20,fc,ko,pick,나는 뭘 할 때 좋을까?,1,sy20/fc/ko/pick/나는 뭘 할 때 좋을까?,스영툴 20  · 설계사 · pick · 나는 뭘 할 때 좋을까?
+2026-12-23,21,수,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-23,21,수,action,4,fc,ko,click,결과 이미지 저장,1,sy4/fc/ko/click/결과 이미지 저장,스영툴 4 수수료 계산기 · 설계사 · click · 결과 이미지 저장
+2026-12-23,21,수,action,4,fc,ko,click,닫기,1,sy4/fc/ko/click/닫기,스영툴 4 수수료 계산기 · 설계사 · click · 닫기
+2026-12-23,21,수,action,4,fc,ko,click,순수신인 PRO Max형선지급,1,sy4/fc/ko/click/순수신인 PRO Max형선지급,스영툴 4 수수료 계산기 · 설계사 · click · 순수신인 PRO Max형선지급
+2026-12-23,21,수,action,4,fc,ko,click,처음부터 다시 선택,1,sy4/fc/ko/click/처음부터 다시 선택,스영툴 4 수수료 계산기 · 설계사 · click · 처음부터 다시 선택
+2026-12-23,21,수,action,4,fc,ko,click,처음부터 새로,1,sy4/fc/ko/click/처음부터 새로,스영툴 4 수수료 계산기 · 설계사 · click · 처음부터 새로
+2026-12-23,21,수,action,4,fc,ko,nav,home,1,sy4/fc/ko/nav/home,스영툴 4 수수료 계산기 · 설계사 · nav · home
+2026-12-23,21,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-23,21,수,action,4,fc,ko,pick,천안탑본부,1,sy4/fc/ko/pick/천안탑본부,스영툴 4 수수료 계산기 · 설계사 · pick · 천안탑본부
+2026-12-23,21,수,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-23,21,수,action,4,fc,ko,share,공유하기 · 저장,1,sy4/fc/ko/share/공유하기 · 저장,스영툴 4 수수료 계산기 · 설계사 · share · 공유하기 · 저장
+2026-12-23,21,수,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
+2026-12-23,21,수,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-23,21,수,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
+2026-12-23,21,수,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2026-12-23,21,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-23,22,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,22,수,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,22,수,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-23,22,수,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,1,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
+2026-12-23,22,수,action,11,fc,ko,click,저장,1,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
+2026-12-23,22,수,action,11,fc,ko,click,처음으로,1,sy11/fc/ko/click/처음으로,스영툴 11  · 설계사 · click · 처음으로
+2026-12-23,22,수,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-23,22,수,action,11,fc,ko,share,🎅 움직이는 메리산타 보내기,1,sy11/fc/ko/share/🎅 움직이는 메리산타 보내기,스영툴 11  · 설계사 · share · 🎅 움직이는 메리산타 보내기
+2026-12-23,22,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-23,22,수,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-23,22,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-23,22,수,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-23,22,수,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-23,22,수,action,9,cust,ko,pick,driver,1,sy9/cust/ko/pick/driver,스영툴 9 이달의 전략 제안 · 고객 · pick · driver
+2026-12-23,22,수,action,9,cust,ko,pick,hosp,1,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
+2026-12-23,22,수,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
+2026-12-23,22,수,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-23,22,수,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2026-12-23,22,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
