@@ -13603,3 +13603,6 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,4,목,action,1,cust,ko,click,단계별로 보기,1,sy1/cust/ko/click/단계별로 보기,스영툴 1 보장 제안서 · 고객 · click · 단계별로 보기
 2026-12-24,4,목,action,1,cust,ko,click,병마다 받는 돈 보기,1,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
 2026-12-24,4,목,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-24,5,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,6,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,6,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
