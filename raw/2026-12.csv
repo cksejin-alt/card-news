@@ -12956,13 +12956,35 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,11,수,hub_click,0,fc,,card,1 보장 제안서,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
 2026-12-23,11,수,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-23,11,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-23,12,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,12,수,action,1,fc,ko,click,이어서 쓰기,1,sy1/fc/ko/click/이어서 쓰기,스영툴 1 보장 제안서 · 설계사 · click · 이어서 쓰기
+2026-12-23,12,수,action,1,fc,ko,copy,📋 고객에게 보낼 해지·삭제 안내 복사,1,sy1/fc/ko/copy/📋 고객에게 보낼 해지·삭제 안내 복사,스영툴 1 보장 제안서 · 설계사 · copy · 📋 고객에게 보낼 해지·삭제 안내 복사
+2026-12-23,12,수,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
 2026-12-23,12,수,action,11,fc,ko,click,변호사 보내주는 운전자보험,1,sy11/fc/ko/click/변호사 보내주는 운전자보험,스영툴 11  · 설계사 · click · 변호사 보내주는 운전자보험
 2026-12-23,12,수,action,11,fc,ko,click,카티·키트루다 비급여 투약 (암 통합치료비),1,sy11/fc/ko/click/카티·키트루다 비급여 투약 (암 통합치료비),스영툴 11  · 설계사 · click · 카티·키트루다 비급여 투약 (암 통합치료비)
+2026-12-23,12,수,action,11,fc,ko,copy,문구 복사,1,sy11/fc/ko/copy/문구 복사,스영툴 11  · 설계사 · copy · 문구 복사
 2026-12-23,12,수,action,11,fc,ko,copy,보낼 문구 복사,1,sy11/fc/ko/copy/보낼 문구 복사,스영툴 11  · 설계사 · copy · 보낼 문구 복사
-2026-12-23,12,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-23,12,수,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-23,12,수,action,11,fc,ko,pick,고객 명부,1,sy11/fc/ko/pick/고객 명부,스영툴 11  · 설계사 · pick · 고객 명부
 2026-12-23,12,수,action,11,fc,ko,pick,뒷면 (내 이름·번호),1,sy11/fc/ko/pick/뒷면 (내 이름·번호),스영툴 11  · 설계사 · pick · 뒷면 (내 이름·번호)
 2026-12-23,12,수,action,11,fc,ko,pick,앞면,1,sy11/fc/ko/pick/앞면,스영툴 11  · 설계사 · pick · 앞면
 2026-12-23,12,수,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
 2026-12-23,12,수,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
-2026-12-23,12,수,action,11,fc,ko,share,🎄 크리스마스 카드 보내기,1,sy11/fc/ko/share/🎄 크리스마스 카드 보내기,스영툴 11  · 설계사 · share · 🎄 크리스마스 카드 보내기
+2026-12-23,12,수,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
+2026-12-23,12,수,action,11,fc,ko,share,🎄 크리스마스 카드 보내기,2,sy11/fc/ko/share/🎄 크리스마스 카드 보내기,스영툴 11  · 설계사 · share · 🎄 크리스마스 카드 보내기
+2026-12-23,12,수,action,4,fc,ko,click,순수신인 PRO Max형선지급,1,sy4/fc/ko/click/순수신인 PRO Max형선지급,스영툴 4 수수료 계산기 · 설계사 · click · 순수신인 PRO Max형선지급
+2026-12-23,12,수,action,4,fc,ko,click,추가 항목 (선택),1,sy4/fc/ko/click/추가 항목 (선택),스영툴 4 수수료 계산기 · 설계사 · click · 추가 항목 (선택)
+2026-12-23,12,수,action,4,fc,ko,pick,천안본부우수인증,1,sy4/fc/ko/pick/천안본부우수인증,스영툴 4 수수료 계산기 · 설계사 · pick · 천안본부우수인증
+2026-12-23,12,수,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-23,12,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-23,13,수,pageview,0,fc,,visit,스영툴 첫 화면,3,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-23,13,수,action,1,fc,ko,nav,prev,1,sy1/fc/ko/nav/prev,스영툴 1 보장 제안서 · 설계사 · nav · prev
+2026-12-23,13,수,open,1,fc,ko,open,page,2,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-23,13,수,action,11,fc,ko,click,변호사 보내주는 운전자보험,1,sy11/fc/ko/click/변호사 보내주는 운전자보험,스영툴 11  · 설계사 · click · 변호사 보내주는 운전자보험
+2026-12-23,13,수,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-23,13,수,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-23,13,수,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
+2026-12-23,13,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-23,13,수,action,16,fc,ko,click,스영툴 처음으로,1,sy16/fc/ko/click/스영툴 처음으로,스영툴 16  · 설계사 · click · 스영툴 처음으로
+2026-12-23,13,수,open,16,fc,ko,open,page,1,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
+2026-12-23,13,수,hub_click,0,fc,,card,1 보장 제안서,2,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
