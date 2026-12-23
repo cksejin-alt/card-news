@@ -13343,7 +13343,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,18,수,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2026-12-23,18,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",2,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-23,18,수,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-12-23,18,수,hub_click,0,fc,,card,20 ,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
+2026-12-23,18,수,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
 2026-12-23,18,수,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-23,18,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-23,19,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
