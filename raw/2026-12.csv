@@ -13561,3 +13561,42 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-23,23,수,hub_click,0,fc,,card,12 1등만 보는 비밀서재,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
 2026-12-23,23,수,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
 2026-12-23,23,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-24,1,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,1,목,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-24,1,목,action,11,fc,ko,click,고친 내용 저장,1,sy11/fc/ko/click/고친 내용 저장,스영툴 11  · 설계사 · click · 고친 내용 저장
+2026-12-24,1,목,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
+2026-12-24,1,목,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-24,1,목,action,11,fc,ko,click,달력에서 행사 고르기,1,sy11/fc/ko/click/달력에서 행사 고르기,스영툴 11  · 설계사 · click · 달력에서 행사 고르기
+2026-12-24,1,목,action,11,fc,ko,click,보관함에 저장,1,sy11/fc/ko/click/보관함에 저장,스영툴 11  · 설계사 · click · 보관함에 저장
+2026-12-24,1,목,action,11,fc,ko,click,사진 저장,1,sy11/fc/ko/click/사진 저장,스영툴 11  · 설계사 · click · 사진 저장
+2026-12-24,1,목,action,11,fc,ko,click,상황 바꾸기,1,sy11/fc/ko/click/상황 바꾸기,스영툴 11  · 설계사 · click · 상황 바꾸기
+2026-12-24,1,목,action,11,fc,ko,click,🖼️ 다른 사진도 보기,1,sy11/fc/ko/click/🖼️ 다른 사진도 보기,스영툴 11  · 설계사 · click · 🖼️ 다른 사진도 보기
+2026-12-24,1,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-24,1,목,action,11,fc,ko,pick,개구쟁이,1,sy11/fc/ko/pick/개구쟁이,스영툴 11  · 설계사 · pick · 개구쟁이
+2026-12-24,1,목,action,11,fc,ko,pick,갤러리,1,sy11/fc/ko/pick/갤러리,스영툴 11  · 설계사 · pick · 갤러리
+2026-12-24,1,목,action,11,fc,ko,pick,검은고딕,1,sy11/fc/ko/pick/검은고딕,스영툴 11  · 설계사 · pick · 검은고딕
+2026-12-24,1,목,action,11,fc,ko,pick,그림 위 아래쪽,1,sy11/fc/ko/pick/그림 위 아래쪽,스영툴 11  · 설계사 · pick · 그림 위 아래쪽
+2026-12-24,1,목,action,11,fc,ko,pick,기본 종이,1,sy11/fc/ko/pick/기본 종이,스영툴 11  · 설계사 · pick · 기본 종이
+2026-12-24,1,목,action,11,fc,ko,pick,꾸미기,1,sy11/fc/ko/pick/꾸미기,스영툴 11  · 설계사 · pick · 꾸미기
+2026-12-24,1,목,action,11,fc,ko,pick,눈 오는 밤 통나무집 그림으로 바꾸기,1,sy11/fc/ko/pick/눈 오는 밤 통나무집 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 눈 오는 밤 통나무집 그림으로 바꾸기
+2026-12-24,1,목,action,11,fc,ko,pick,돈되는 정보,1,sy11/fc/ko/pick/돈되는 정보,스영툴 11  · 설계사 · pick · 돈되는 정보
+2026-12-24,1,목,action,11,fc,ko,pick,방문 약속,1,sy11/fc/ko/pick/방문 약속,스영툴 11  · 설계사 · pick · 방문 약속
+2026-12-24,1,목,action,11,fc,ko,pick,벽난로와 큰 트리 그림으로 바꾸기,1,sy11/fc/ko/pick/벽난로와 큰 트리 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 벽난로와 큰 트리 그림으로 바꾸기
+2026-12-24,1,목,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
+2026-12-24,1,목,action,11,fc,ko,pick,사진 통째로,1,sy11/fc/ko/pick/사진 통째로,스영툴 11  · 설계사 · pick · 사진 통째로
+2026-12-24,1,목,action,11,fc,ko,pick,송년 인사,1,sy11/fc/ko/pick/송년 인사,스영툴 11  · 설계사 · pick · 송년 인사
+2026-12-24,1,목,action,11,fc,ko,pick,스노볼 속 마을 그림으로 바꾸기,1,sy11/fc/ko/pick/스노볼 속 마을 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 스노볼 속 마을 그림으로 바꾸기
+2026-12-24,1,목,action,11,fc,ko,pick,액자,1,sy11/fc/ko/pick/액자,스영툴 11  · 설계사 · pick · 액자
+2026-12-24,1,목,action,11,fc,ko,pick,연락처 저장 부탁,1,sy11/fc/ko/pick/연락처 저장 부탁,스영툴 11  · 설계사 · pick · 연락처 저장 부탁
+2026-12-24,1,목,action,11,fc,ko,pick,이관 택배 발송,1,sy11/fc/ko/pick/이관 택배 발송,스영툴 11  · 설계사 · pick · 이관 택배 발송
+2026-12-24,1,목,action,11,fc,ko,pick,종이 질감·금박,1,sy11/fc/ko/pick/종이 질감·금박,스영툴 11  · 설계사 · pick · 종이 질감·금박
+2026-12-24,1,목,action,11,fc,ko,pick,주아체,1,sy11/fc/ko/pick/주아체,스영툴 11  · 설계사 · pick · 주아체
+2026-12-24,1,목,action,11,fc,ko,pick,청구 가능 확인,1,sy11/fc/ko/pick/청구 가능 확인,스영툴 11  · 설계사 · pick · 청구 가능 확인
+2026-12-24,1,목,action,11,fc,ko,pick,청구 도와드림 안내,1,sy11/fc/ko/pick/청구 도와드림 안내,스영툴 11  · 설계사 · pick · 청구 도와드림 안내
+2026-12-24,1,목,action,11,fc,ko,pick,크리스마스,1,sy11/fc/ko/pick/크리스마스,스영툴 11  · 설계사 · pick · 크리스마스
+2026-12-24,1,목,action,11,fc,ko,pick,편지지,1,sy11/fc/ko/pick/편지지,스영툴 11  · 설계사 · pick · 편지지
+2026-12-24,1,목,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2026-12-24,1,목,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-24,2,목,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-24,2,목,action,9,cust,ko,pick,hosp,1,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
+2026-12-24,2,목,action,9,cust,ko,pick,surgery,1,sy9/cust/ko/pick/surgery,스영툴 9 이달의 전략 제안 · 고객 · pick · surgery
