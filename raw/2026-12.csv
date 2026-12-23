@@ -13600,3 +13600,6 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,2,목,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-24,2,목,action,9,cust,ko,pick,hosp,1,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
 2026-12-24,2,목,action,9,cust,ko,pick,surgery,1,sy9/cust/ko/pick/surgery,스영툴 9 이달의 전략 제안 · 고객 · pick · surgery
+2026-12-24,4,목,action,1,cust,ko,click,단계별로 보기,1,sy1/cust/ko/click/단계별로 보기,스영툴 1 보장 제안서 · 고객 · click · 단계별로 보기
+2026-12-24,4,목,action,1,cust,ko,click,병마다 받는 돈 보기,1,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
+2026-12-24,4,목,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
