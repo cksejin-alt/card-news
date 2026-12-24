@@ -14540,6 +14540,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,18,목,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
 2026-12-24,18,목,hub_click,0,fc,,card,11 마음 배달 우체통,3,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-24,18,목,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-24,19,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,19,목,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-24,19,목,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
 2026-12-24,19,목,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
 2026-12-24,19,목,action,20,fc,ko,pick,에겐·테토 테스트,1,sy20/fc/ko/pick/에겐·테토 테스트,스영툴 20  · 설계사 · pick · 에겐·테토 테스트
 2026-12-24,19,목,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
+2026-12-24,20,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
