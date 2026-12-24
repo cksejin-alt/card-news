@@ -14341,5 +14341,41 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,14,목,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-24,14,목,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-24,15,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,15,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,15,목,action,11,fc,ko,pick,내 정보,1,sy11/fc/ko/pick/내 정보,스영툴 11  · 설계사 · pick · 내 정보
+2026-12-24,15,목,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
+2026-12-24,15,목,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2026-12-24,15,목,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-24,15,목,action,20,fc,ko,nav,prev,2,sy20/fc/ko/nav/prev,스영툴 20  · 설계사 · nav · prev
+2026-12-24,15,목,action,20,fc,ko,pick,나는 뭘 할 때 좋을까?,1,sy20/fc/ko/pick/나는 뭘 할 때 좋을까?,스영툴 20  · 설계사 · pick · 나는 뭘 할 때 좋을까?
+2026-12-24,15,목,action,20,fc,ko,pick,나는 어떤 걸 좋아할까?,1,sy20/fc/ko/pick/나는 어떤 걸 좋아할까?,스영툴 20  · 설계사 · pick · 나는 어떤 걸 좋아할까?
+2026-12-24,15,목,action,20,fc,ko,pick,성격 유형 알기,1,sy20/fc/ko/pick/성격 유형 알기,스영툴 20  · 설계사 · pick · 성격 유형 알기
+2026-12-24,15,목,action,20,fc,ko,pick,에겐·테토 테스트,1,sy20/fc/ko/pick/에겐·테토 테스트,스영툴 20  · 설계사 · pick · 에겐·테토 테스트
+2026-12-24,15,목,action,20,fc,ko,share,결과 보내기,2,sy20/fc/ko/share/결과 보내기,스영툴 20  · 설계사 · share · 결과 보내기
+2026-12-24,15,목,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
 2026-12-24,15,목,open,6,fc,ko,open,page,1,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
+2026-12-24,15,목,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2026-12-24,15,목,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-24,15,목,action,9,fc,ko,pick,#-#종 수술비 (체증형),1,sy9/fc/ko/pick/#-#종 수술비 (체증형),스영툴 9 이달의 전략 제안 · 설계사 · pick · #-#종 수술비 (체증형)
+2026-12-24,15,목,action,9,fc,ko,pick,상해·질병 입원치료비,1,sy9/fc/ko/pick/상해·질병 입원치료비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 상해·질병 입원치료비
+2026-12-24,15,목,action,9,fc,ko,pick,통합#대 + #대순환계 진단비,1,sy9/fc/ko/pick/통합#대 + #대순환계 진단비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 통합#대 + #대순환계 진단비
+2026-12-24,15,목,action,9,fc,ko,share,카톡으로 보내기,1,sy9/fc/ko/share/카톡으로 보내기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡으로 보내기
+2026-12-24,15,목,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-24,15,목,hub_click,0,fc,,card,21 ,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-24,15,목,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-24,15,목,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
+2026-12-24,15,목,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-24,16,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,16,목,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2026-12-24,16,목,action,10,fc,ko,share,소띠 운세 보내기,1,sy10/fc/ko/share/소띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 소띠 운세 보내기
+2026-12-24,16,목,action,18,fc,ko,click,닫기,1,sy18/fc/ko/click/닫기,스영툴 18  · 설계사 · click · 닫기
+2026-12-24,16,목,action,18,fc,ko,share,보내기,1,sy18/fc/ko/share/보내기,스영툴 18  · 설계사 · share · 보내기
+2026-12-24,16,목,action,2,cust,ko,click,지원금·환급,1,sy2/cust/ko/click/지원금·환급,스영툴 2 돈되는 정보 · 고객 · click · 지원금·환급
+2026-12-24,16,목,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-24,16,목,action,21,fc,ko,click,계산 기준,1,sy21/fc/ko/click/계산 기준,스영툴 21  · 설계사 · click · 계산 기준
+2026-12-24,16,목,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2026-12-24,16,목,action,21,fc,ko,pick,#세대,1,sy21/fc/ko/pick/#세대,스영툴 21  · 설계사 · pick · #세대
+2026-12-24,16,목,action,9,fc,ko,pick,암통합치료비,1,sy9/fc/ko/pick/암통합치료비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 암통합치료비
+2026-12-24,16,목,action,9,fc,ko,pick,특정순환계질환 통합치료비 · #월 변화,1,sy9/fc/ko/pick/특정순환계질환 통합치료비 · #월 변화,스영툴 9 이달의 전략 제안 · 설계사 · pick · 특정순환계질환 통합치료비 · #월 변화
+2026-12-24,16,목,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-24,16,목,hub_click,0,fc,,card,21 ,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
