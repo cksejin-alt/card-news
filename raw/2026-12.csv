@@ -14610,3 +14610,5 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,23,목,action,11,fc,ko,pick,크리스마스,1,sy11/fc/ko/pick/크리스마스,스영툴 11  · 설계사 · pick · 크리스마스
 2026-12-24,23,목,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
 2026-12-24,23,목,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-25,0,금,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-25,0,금,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
