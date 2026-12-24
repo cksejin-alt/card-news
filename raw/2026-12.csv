@@ -14093,7 +14093,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,11,목,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
 2026-12-24,11,목,action,1,fc,ko,click,② PT형 (발표),1,sy1/fc/ko/click/② PT형 (발표),스영툴 1 보장 제안서 · 설계사 · click · ② PT형 (발표)
 2026-12-24,11,목,action,1,fc,ko,click,✅ 반영했어요 · 고치면 다시 눌러 주세요,1,sy1/fc/ko/click/✅ 반영했어요 · 고치면 다시 눌러 주세요,스영툴 1 보장 제안서 · 설계사 · click · ✅ 반영했어요 · 고치면 다시 눌러 주세요
+2026-12-24,11,목,action,1,fc,ko,click,간병인 빼기,1,sy1/fc/ko/click/간병인 빼기,스영툴 1 보장 제안서 · 설계사 · click · 간병인 빼기
+2026-12-24,11,목,action,1,fc,ko,click,병원 지도,1,sy1/fc/ko/click/병원 지도,스영툴 1 보장 제안서 · 설계사 · click · 병원 지도
+2026-12-24,11,목,action,1,fc,ko,click,병원 지도 빼기,1,sy1/fc/ko/click/병원 지도 빼기,스영툴 1 보장 제안서 · 설계사 · click · 병원 지도 빼기
 2026-12-24,11,목,action,1,fc,ko,click,인쇄 · PDF 저장,1,sy1/fc/ko/click/인쇄 · PDF 저장,스영툴 1 보장 제안서 · 설계사 · click · 인쇄 · PDF 저장
+2026-12-24,11,목,action,1,fc,ko,click,입원치료비,1,sy1/fc/ko/click/입원치료비,스영툴 1 보장 제안서 · 설계사 · click · 입원치료비
+2026-12-24,11,목,action,1,fc,ko,click,입원치료비 빼기,1,sy1/fc/ko/click/입원치료비 빼기,스영툴 1 보장 제안서 · 설계사 · click · 입원치료비 빼기
 2026-12-24,11,목,action,1,fc,ko,click,제안서 보기,1,sy1/fc/ko/click/제안서 보기,스영툴 1 보장 제안서 · 설계사 · click · 제안서 보기
 2026-12-24,11,목,action,1,fc,ko,click,확인하고 반영하기,1,sy1/fc/ko/click/확인하고 반영하기,스영툴 1 보장 제안서 · 설계사 · click · 확인하고 반영하기
 2026-12-24,11,목,action,1,fc,ko,click,📄 PDF·사진으로 만들기,1,sy1/fc/ko/click/📄 PDF·사진으로 만들기,스영툴 1 보장 제안서 · 설계사 · click · 📄 PDF·사진으로 만들기
@@ -14106,6 +14111,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,11,목,action,7,cust,ko,pick,🩹,1,sy7/cust/ko/pick/🩹,스영툴 7 수술비 제안서 · 고객 · pick · 🩹
 2026-12-24,11,목,action,7,fc,ko,copy,링크 복사,1,sy7/fc/ko/copy/링크 복사,스영툴 7 수술비 제안서 · 설계사 · copy · 링크 복사
 2026-12-24,11,목,action,7,fc,ko,share,카톡으로 보내기,1,sy7/fc/ko/share/카톡으로 보내기,스영툴 7 수술비 제안서 · 설계사 · share · 카톡으로 보내기
+2026-12-24,11,목,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
 2026-12-24,11,목,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
 2026-12-24,11,목,action,9,cust,ko,pick,circ,1,sy9/cust/ko/pick/circ,스영툴 9 이달의 전략 제안 · 고객 · pick · circ
 2026-12-24,11,목,action,9,cust,ko,pick,circ#,1,sy9/cust/ko/pick/circ#,스영툴 9 이달의 전략 제안 · 고객 · pick · circ#
