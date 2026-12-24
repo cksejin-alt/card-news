@@ -14579,7 +14579,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,21,목,hub_click,0,fc,,card,11 마음 배달 우체통,2,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-24,21,목,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-24,22,목,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-24,22,목,action,11,fc,ko,click,"막힌 뇌혈관을 뚫는 혈전제거술, 몇 시간 안…",1,"sy11/fc/ko/click/막힌 뇌혈관을 뚫는 혈전제거술, 몇 시간 안…","스영툴 11  · 설계사 · click · 막힌 뇌혈관을 뚫는 혈전제거술, 몇 시간 안…"
+2026-12-24,22,목,action,11,fc,ko,click,영상 저장,1,sy11/fc/ko/click/영상 저장,스영툴 11  · 설계사 · click · 영상 저장
 2026-12-24,22,목,action,11,fc,ko,click,포근한 겨울,1,sy11/fc/ko/click/포근한 겨울,스영툴 11  · 설계사 · click · 포근한 겨울
+2026-12-24,22,목,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
+2026-12-24,22,목,action,11,fc,ko,pick,보관함,1,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
+2026-12-24,22,목,action,11,fc,ko,share,영상자료 보내기 (#),1,sy11/fc/ko/share/영상자료 보내기 (#),스영툴 11  · 설계사 · share · 영상자료 보내기 (#)
 2026-12-24,22,목,action,18,fc,ko,click,기준 충족,1,sy18/fc/ko/click/기준 충족,스영툴 18  · 설계사 · click · 기준 충족
 2026-12-24,22,목,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
 2026-12-24,22,목,action,18,fc,ko,pick,도전권,1,sy18/fc/ko/pick/도전권,스영툴 18  · 설계사 · pick · 도전권
@@ -14591,3 +14596,17 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,22,목,action,18,fc,ko,pick,한눈에,1,sy18/fc/ko/pick/한눈에,스영툴 18  · 설계사 · pick · 한눈에
 2026-12-24,22,목,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
 2026-12-24,22,목,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-24,23,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,23,목,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-24,23,목,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-24,23,목,action,11,fc,ko,click,깜짝 선물,1,sy11/fc/ko/click/깜짝 선물,스영툴 11  · 설계사 · click · 깜짝 선물
+2026-12-24,23,목,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
+2026-12-24,23,목,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-24,23,목,action,11,fc,ko,click,따뜻한 포옹,1,sy11/fc/ko/click/따뜻한 포옹,스영툴 11  · 설계사 · click · 따뜻한 포옹
+2026-12-24,23,목,action,11,fc,ko,click,별을 누르는 깜짝 선물 카드,1,sy11/fc/ko/click/별을 누르는 깜짝 선물 카드,스영툴 11  · 설계사 · click · 별을 누르는 깜짝 선물 카드
+2026-12-24,23,목,action,11,fc,ko,click,선물 대소동,1,sy11/fc/ko/click/선물 대소동,스영툴 11  · 설계사 · click · 선물 대소동
+2026-12-24,23,목,action,11,fc,ko,click,포근한 겨울,1,sy11/fc/ko/click/포근한 겨울,스영툴 11  · 설계사 · click · 포근한 겨울
+2026-12-24,23,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-24,23,목,action,11,fc,ko,pick,크리스마스,1,sy11/fc/ko/pick/크리스마스,스영툴 11  · 설계사 · pick · 크리스마스
+2026-12-24,23,목,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
+2026-12-24,23,목,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
