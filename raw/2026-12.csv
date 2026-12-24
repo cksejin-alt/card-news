@@ -14361,7 +14361,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,15,목,action,9,fc,ko,pick,통합#대 + #대순환계 진단비,1,sy9/fc/ko/pick/통합#대 + #대순환계 진단비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 통합#대 + #대순환계 진단비
 2026-12-24,15,목,action,9,fc,ko,share,카톡으로 보내기,1,sy9/fc/ko/share/카톡으로 보내기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡으로 보내기
 2026-12-24,15,목,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-12-24,15,목,hub_click,0,fc,,card,21 ,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-24,15,목,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-24,15,목,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-24,15,목,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-24,15,목,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
@@ -14378,4 +14378,4 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,16,목,action,9,fc,ko,pick,암통합치료비,1,sy9/fc/ko/pick/암통합치료비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 암통합치료비
 2026-12-24,16,목,action,9,fc,ko,pick,특정순환계질환 통합치료비 · #월 변화,1,sy9/fc/ko/pick/특정순환계질환 통합치료비 · #월 변화,스영툴 9 이달의 전략 제안 · 설계사 · pick · 특정순환계질환 통합치료비 · #월 변화
 2026-12-24,16,목,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-12-24,16,목,hub_click,0,fc,,card,21 ,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-24,16,목,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
