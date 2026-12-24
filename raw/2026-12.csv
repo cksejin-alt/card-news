@@ -14471,12 +14471,75 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,17,목,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-24,17,목,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-24,17,목,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-12-24,18,목,pageview,0,fc,,visit,스영툴 첫 화면,2,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,18,목,pageview,0,fc,,visit,스영툴 첫 화면,3,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-24,18,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-24,18,목,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
-2026-12-24,18,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-24,18,목,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-24,18,목,action,11,fc,ko,click,"#분씩 쏘는 중입자치료, 비용은 얼마일까?",1,"sy11/fc/ko/click/#분씩 쏘는 중입자치료, 비용은 얼마일까?","스영툴 11  · 설계사 · click · #분씩 쏘는 중입자치료, 비용은 얼마일까?"
+2026-12-24,18,목,action,11,fc,ko,click,"#주택자 전세대출, #년 #월부터 달라지는 …",1,"sy11/fc/ko/click/#주택자 전세대출, #년 #월부터 달라지는 …","스영툴 11  · 설계사 · click · #주택자 전세대출, #년 #월부터 달라지는 …"
+2026-12-24,18,목,action,11,fc,ko,click,"가슴을 열지 않는 심장판막 타비 시술, 비용…",1,"sy11/fc/ko/click/가슴을 열지 않는 심장판막 타비 시술, 비용…","스영툴 11  · 설계사 · click · 가슴을 열지 않는 심장판막 타비 시술, 비용…"
+2026-12-24,18,목,action,11,fc,ko,click,"같은 발목, #배 차이 (골절 vs 인대)",1,"sy11/fc/ko/click/같은 발목, #배 차이 (골절 vs 인대)","스영툴 11  · 설계사 · click · 같은 발목, #배 차이 (골절 vs 인대)"
+2026-12-24,18,목,action,11,fc,ko,click,"내 암으로 만드는 모더나 암백신, 예상 약값…",1,"sy11/fc/ko/click/내 암으로 만드는 모더나 암백신, 예상 약값…","스영툴 11  · 설계사 · click · 내 암으로 만드는 모더나 암백신, 예상 약값…"
+2026-12-24,18,목,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,1,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
+2026-12-24,18,목,action,11,fc,ko,click,"다빈치 로봇 암수술, 비용은 얼마일까?",1,"sy11/fc/ko/click/다빈치 로봇 암수술, 비용은 얼마일까?","스영툴 11  · 설계사 · click · 다빈치 로봇 암수술, 비용은 얼마일까?"
+2026-12-24,18,목,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-24,18,목,action,11,fc,ko,click,달력에서 행사 고르기,1,sy11/fc/ko/click/달력에서 행사 고르기,스영툴 11  · 설계사 · click · 달력에서 행사 고르기
+2026-12-24,18,목,action,11,fc,ko,click,"막힌 심장 혈관을 뚫는 스텐트 시술, 내가 …",1,"sy11/fc/ko/click/막힌 심장 혈관을 뚫는 스텐트 시술, 내가 …","스영툴 11  · 설계사 · click · 막힌 심장 혈관을 뚫는 스텐트 시술, 내가 …"
+2026-12-24,18,목,action,11,fc,ko,click,"머리를 열지 않고 막는 뇌동맥류 시술, 비용…",1,"sy11/fc/ko/click/머리를 열지 않고 막는 뇌동맥류 시술, 비용…","스영툴 11  · 설계사 · click · 머리를 열지 않고 막는 뇌동맥류 시술, 비용…"
+2026-12-24,18,목,action,11,fc,ko,click,"방광암 신약 파드셉+키트루다, 내가 내는 돈…",1,"sy11/fc/ko/click/방광암 신약 파드셉+키트루다, 내가 내는 돈…","스영툴 11  · 설계사 · click · 방광암 신약 파드셉+키트루다, 내가 내는 돈…"
+2026-12-24,18,목,action,11,fc,ko,click,"부정맥 전기 시술(펄스장 절제술), 건강보험…",1,"sy11/fc/ko/click/부정맥 전기 시술(펄스장 절제술), 건강보험…","스영툴 11  · 설계사 · click · 부정맥 전기 시술(펄스장 절제술), 건강보험…"
+2026-12-24,18,목,action,11,fc,ko,click,사진 만들기,1,sy11/fc/ko/click/사진 만들기,스영툴 11  · 설계사 · click · 사진 만들기
+2026-12-24,18,목,action,11,fc,ko,click,"세계 판매 #위 항암제 키트루다, #년 약값…",1,"sy11/fc/ko/click/세계 판매 #위 항암제 키트루다, #년 약값…","스영툴 11  · 설계사 · click · 세계 판매 #위 항암제 키트루다, #년 약값…"
+2026-12-24,18,목,action,11,fc,ko,click,"숨은 내 돈 찾기, 휴대폰으로 무료 조회",1,"sy11/fc/ko/click/숨은 내 돈 찾기, 휴대폰으로 무료 조회","스영툴 11  · 설계사 · click · 숨은 내 돈 찾기, 휴대폰으로 무료 조회"
+2026-12-24,18,목,action,11,fc,ko,click,아직도 ISA 모르세요? 세금 #원 통장 #…,1,sy11/fc/ko/click/아직도 ISA 모르세요? 세금 #원 통장 #…,스영툴 11  · 설계사 · click · 아직도 ISA 모르세요? 세금 #원 통장 #…
+2026-12-24,18,목,action,11,fc,ko,click,"에너지바우처 #월 #일 신청 마감, 최대 #…",1,"sy11/fc/ko/click/에너지바우처 #월 #일 신청 마감, 최대 #…","스영툴 11  · 설계사 · click · 에너지바우처 #월 #일 신청 마감, 최대 #…"
+2026-12-24,18,목,action,11,fc,ko,click,영상 저장,1,sy11/fc/ko/click/영상 저장,스영툴 11  · 설계사 · click · 영상 저장
+2026-12-24,18,목,action,11,fc,ko,click,"유방암 주사 엔허투, 누구는 #% 누구는 #…",1,"sy11/fc/ko/click/유방암 주사 엔허투, 누구는 #% 누구는 #…","스영툴 11  · 설계사 · click · 유방암 주사 엔허투, 누구는 #% 누구는 #…"
+2026-12-24,18,목,action,11,fc,ko,click,이전 화면,1,sy11/fc/ko/click/이전 화면,스영툴 11  · 설계사 · click · 이전 화면
+2026-12-24,18,목,action,11,fc,ko,click,저장,1,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
+2026-12-24,18,목,action,11,fc,ko,click,"청약통장, #월 #일까지 넣은 돈 최대 #만…",1,"sy11/fc/ko/click/청약통장, #월 #일까지 넣은 돈 최대 #만…","스영툴 11  · 설계사 · click · 청약통장, #월 #일까지 넣은 돈 최대 #만…"
+2026-12-24,18,목,action,11,fc,ko,click,"췌장암 신약 다락손라십, 한국에서 지금 쓸 …",1,"sy11/fc/ko/click/췌장암 신약 다락손라십, 한국에서 지금 쓸 …","스영툴 11  · 설계사 · click · 췌장암 신약 다락손라십, 한국에서 지금 쓸 …"
+2026-12-24,18,목,action,11,fc,ko,click,"치매 주사 레켐비, 맞을 수 있는 때가 따로…",1,"sy11/fc/ko/click/치매 주사 레켐비, 맞을 수 있는 때가 따로…","스영툴 11  · 설계사 · click · 치매 주사 레켐비, 맞을 수 있는 때가 따로…"
+2026-12-24,18,목,action,11,fc,ko,click,"한 번에 #억 #천만 원, 내 면역세포로 싸…",1,"sy11/fc/ko/click/한 번에 #억 #천만 원, 내 면역세포로 싸…","스영툴 11  · 설계사 · click · 한 번에 #억 #천만 원, 내 면역세포로 싸…"
+2026-12-24,18,목,action,11,fc,ko,click,🖼️ 다른 사진도 보기,1,sy11/fc/ko/click/🖼️ 다른 사진도 보기,스영툴 11  · 설계사 · click · 🖼️ 다른 사진도 보기
+2026-12-24,18,목,open,11,fc,ko,open,page,3,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-24,18,목,action,11,fc,ko,pick,눈 오는 밤 통나무집 그림으로 바꾸기,1,sy11/fc/ko/pick/눈 오는 밤 통나무집 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 눈 오는 밤 통나무집 그림으로 바꾸기
+2026-12-24,18,목,action,11,fc,ko,pick,빛나는 난초 그림으로 바꾸기,1,sy11/fc/ko/pick/빛나는 난초 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 빛나는 난초 그림으로 바꾸기
+2026-12-24,18,목,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
+2026-12-24,18,목,action,11,fc,ko,pick,신규 계약 사진,1,sy11/fc/ko/pick/신규 계약 사진,스영툴 11  · 설계사 · pick · 신규 계약 사진
+2026-12-24,18,목,action,11,fc,ko,pick,이관 고객 사진,1,sy11/fc/ko/pick/이관 고객 사진,스영툴 11  · 설계사 · pick · 이관 고객 사진
+2026-12-24,18,목,action,11,fc,ko,pick,지난 돈되는 정보,1,sy11/fc/ko/pick/지난 돈되는 정보,스영툴 11  · 설계사 · pick · 지난 돈되는 정보
+2026-12-24,18,목,action,11,fc,ko,pick,크리스마스 사진,1,sy11/fc/ko/pick/크리스마스 사진,스영툴 11  · 설계사 · pick · 크리스마스 사진
+2026-12-24,18,목,action,11,fc,ko,share,영상자료 보내기 (#),2,sy11/fc/ko/share/영상자료 보내기 (#),스영툴 11  · 설계사 · share · 영상자료 보내기 (#)
+2026-12-24,18,목,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-24,18,목,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-24,18,목,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-24,18,목,action,12,fc,ko,click,🎯 퀘스트로 돌아가기,1,sy12/fc/ko/click/🎯 퀘스트로 돌아가기,스영툴 12  · 설계사 · click · 🎯 퀘스트로 돌아가기
+2026-12-24,18,목,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-24,18,목,action,14,fc,ko,click,#월이 마지막입니다 · #만원대로 #만원,1,sy14/fc/ko/click/#월이 마지막입니다 · #만원대로 #만원,스영툴 14  · 설계사 · click · #월이 마지막입니다 · #만원대로 #만원
+2026-12-24,18,목,action,14,fc,ko,click,변호사 보내주는 운전자보험,1,sy14/fc/ko/click/변호사 보내주는 운전자보험,스영툴 14  · 설계사 · click · 변호사 보내주는 운전자보험
+2026-12-24,18,목,action,14,fc,ko,click,보장 제안서 만들러 가기,1,sy14/fc/ko/click/보장 제안서 만들러 가기,스영툴 14  · 설계사 · click · 보장 제안서 만들러 가기
+2026-12-24,18,목,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
+2026-12-24,18,목,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
+2026-12-24,18,목,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
 2026-12-24,18,목,action,18,fc,ko,nav,home,1,sy18/fc/ko/nav/home,스영툴 18  · 설계사 · nav · home
+2026-12-24,18,목,action,2,cust,ko,click,기억이 안 나요,1,sy2/cust/ko/click/기억이 안 나요,스영툴 2 돈되는 정보 · 고객 · click · 기억이 안 나요
+2026-12-24,18,목,action,2,cust,ko,click,나도 있을까? #초 확인,1,sy2/cust/ko/click/나도 있을까? #초 확인,스영툴 2 돈되는 정보 · 고객 · click · 나도 있을까? #초 확인
+2026-12-24,18,목,action,2,cust,ko,click,"네, 있었어요",1,"sy2/cust/ko/click/네, 있었어요","스영툴 2 돈되는 정보 · 고객 · click · 네, 있었어요"
+2026-12-24,18,목,action,2,cust,ko,click,조회 방법,1,sy2/cust/ko/click/조회 방법,스영툴 2 돈되는 정보 · 고객 · click · 조회 방법
+2026-12-24,18,목,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
 2026-12-24,18,목,action,20,fc,ko,click,관리,1,sy20/fc/ko/click/관리,스영툴 20  · 설계사 · click · 관리
+2026-12-24,18,목,action,20,fc,ko,click,마음 배달 우체통 열기,1,sy20/fc/ko/click/마음 배달 우체통 열기,스영툴 20  · 설계사 · click · 마음 배달 우체통 열기
 2026-12-24,18,목,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-24,18,목,action,20,fc,ko,pick,나는 뭘 할 때 좋을까?,1,sy20/fc/ko/pick/나는 뭘 할 때 좋을까?,스영툴 20  · 설계사 · pick · 나는 뭘 할 때 좋을까?
+2026-12-24,18,목,action,20,fc,ko,pick,나의 상담 스타일,1,sy20/fc/ko/pick/나의 상담 스타일,스영툴 20  · 설계사 · pick · 나의 상담 스타일
+2026-12-24,18,목,open,9,cust,ko,open,page,2,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-24,18,목,action,9,cust,ko,pick,short-care,2,sy9/cust/ko/pick/short-care,스영툴 9 이달의 전략 제안 · 고객 · pick · short-care
+2026-12-24,18,목,action,9,cust,ko,pick,winter,1,sy9/cust/ko/pick/winter,스영툴 9 이달의 전략 제안 · 고객 · pick · winter
 2026-12-24,18,목,action,9,fc,ko,nav,home,1,sy9/fc/ko/nav/home,스영툴 9 이달의 전략 제안 · 설계사 · nav · home
 2026-12-24,18,목,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-24,18,목,hub_click,0,fc,,card,11 마음 배달 우체통,3,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-24,18,목,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-24,19,목,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-24,19,목,action,20,fc,ko,pick,에겐·테토 테스트,1,sy20/fc/ko/pick/에겐·테토 테스트,스영툴 20  · 설계사 · pick · 에겐·테토 테스트
+2026-12-24,19,목,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
