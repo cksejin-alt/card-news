@@ -15137,3 +15137,31 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,23,금,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-25,23,금,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-25,23,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-26,0,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-26,0,토,action,13,fc,ko,click,담보 변천,1,sy13/fc/ko/click/담보 변천,스영툴 13  · 설계사 · click · 담보 변천
+2026-12-26,0,토,action,13,fc,ko,click,또또암,1,sy13/fc/ko/click/또또암,스영툴 13  · 설계사 · click · 또또암
+2026-12-26,0,토,action,13,fc,ko,click,또또암간편,1,sy13/fc/ko/click/또또암간편,스영툴 13  · 설계사 · click · 또또암간편
+2026-12-26,0,토,action,13,fc,ko,click,"백내장 수술, 실비 되나요?",1,"sy13/fc/ko/click/백내장 수술, 실비 되나요?","스영툴 13  · 설계사 · click · 백내장 수술, 실비 되나요?"
+2026-12-26,0,토,action,13,fc,ko,click,병명으로 특약 찾기,1,sy13/fc/ko/click/병명으로 특약 찾기,스영툴 13  · 설계사 · click · 병명으로 특약 찾기
+2026-12-26,0,토,action,13,fc,ko,click,"선천성 백내장, 실비 되나요?",1,"sy13/fc/ko/click/선천성 백내장, 실비 되나요?","스영툴 13  · 설계사 · click · 선천성 백내장, 실비 되나요?"
+2026-12-26,0,토,action,13,fc,ko,click,운전자,2,sy13/fc/ko/click/운전자,스영툴 13  · 설계사 · click · 운전자
+2026-12-26,0,토,action,13,fc,ko,click,치아,1,sy13/fc/ko/click/치아,스영툴 13  · 설계사 · click · 치아
+2026-12-26,0,토,action,13,fc,ko,click,케어프리,2,sy13/fc/ko/click/케어프리,스영툴 13  · 설계사 · click · 케어프리
+2026-12-26,0,토,action,13,fc,ko,click,통합간편,1,sy13/fc/ko/click/통합간편,스영툴 13  · 설계사 · click · 통합간편
+2026-12-26,0,토,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
+2026-12-26,0,토,action,13,fc,ko,pick,실손(실비),1,sy13/fc/ko/pick/실손(실비),스영툴 13  · 설계사 · pick · 실손(실비)
+2026-12-26,0,토,action,13,fc,ko,pick,알릴의무·계약,1,sy13/fc/ko/pick/알릴의무·계약,스영툴 13  · 설계사 · pick · 알릴의무·계약
+2026-12-26,0,토,action,13,fc,ko,pick,청구 기본,1,sy13/fc/ko/pick/청구 기본,스영툴 13  · 설계사 · pick · 청구 기본
+2026-12-26,0,토,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-26,0,토,action,18,fc,ko,pick,상위 직책 도전,1,sy18/fc/ko/pick/상위 직책 도전,스영툴 18  · 설계사 · pick · 상위 직책 도전
+2026-12-26,0,토,action,18,fc,ko,pick,승격 예상,2,sy18/fc/ko/pick/승격 예상,스영툴 18  · 설계사 · pick · 승격 예상
+2026-12-26,0,토,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-26,0,토,action,18,fc,ko,pick,조금만 더,1,sy18/fc/ko/pick/조금만 더,스영툴 18  · 설계사 · pick · 조금만 더
+2026-12-26,0,토,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2026-12-26,0,토,action,21,fc,ko,pick,#세대,1,sy21/fc/ko/pick/#세대,스영툴 21  · 설계사 · pick · #세대
+2026-12-26,0,토,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2026-12-26,0,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
+2026-12-26,0,토,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-26,0,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-26,0,토,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
+2026-12-26,0,토,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
