@@ -14799,6 +14799,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,12,금,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-25,12,금,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-25,12,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
+2026-12-25,13,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-25,13,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-25,13,금,action,1,fc,ko,click,② PT형 (발표),1,sy1/fc/ko/click/② PT형 (발표),스영툴 1 보장 제안서 · 설계사 · click · ② PT형 (발표)
 2026-12-25,13,금,action,1,fc,ko,click,✅ 반영했어요 · 고치면 다시 눌러 주세요,1,sy1/fc/ko/click/✅ 반영했어요 · 고치면 다시 눌러 주세요,스영툴 1 보장 제안서 · 설계사 · click · ✅ 반영했어요 · 고치면 다시 눌러 주세요
@@ -14810,6 +14811,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,13,금,action,1,fc,ko,click,확인했어요,1,sy1/fc/ko/click/확인했어요,스영툴 1 보장 제안서 · 설계사 · click · 확인했어요
 2026-12-25,13,금,action,1,fc,ko,click,📄 PDF·사진으로 만들기,1,sy1/fc/ko/click/📄 PDF·사진으로 만들기,스영툴 1 보장 제안서 · 설계사 · click · 📄 PDF·사진으로 만들기
 2026-12-25,13,금,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-25,13,금,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-25,13,금,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-25,13,금,action,16,fc,ko,click,스영툴 처음으로,1,sy16/fc/ko/click/스영툴 처음으로,스영툴 16  · 설계사 · click · 스영툴 처음으로
+2026-12-25,13,금,open,16,fc,ko,open,page,1,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
 2026-12-25,13,금,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
 2026-12-25,13,금,action,20,fc,ko,click,관리,1,sy20/fc/ko/click/관리,스영툴 20  · 설계사 · click · 관리
 2026-12-25,13,금,action,20,fc,ko,click,입금 확인,1,sy20/fc/ko/click/입금 확인,스영툴 20  · 설계사 · click · 입금 확인
