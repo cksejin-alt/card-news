@@ -15114,7 +15114,26 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,21,금,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2026-12-25,21,금,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-25,21,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
-2026-12-25,23,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-25,23,금,pageview,0,fc,,visit,스영툴 첫 화면,2,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-25,23,금,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-25,23,금,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-25,23,금,action,14,fc,ko,click,✏️ 수정하기,1,sy14/fc/ko/click/✏️ 수정하기,스영툴 14  · 설계사 · click · ✏️ 수정하기
 2026-12-25,23,금,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-25,23,금,action,20,fc,ko,click,다른 테스트 보기,2,sy20/fc/ko/click/다른 테스트 보기,스영툴 20  · 설계사 · click · 다른 테스트 보기
+2026-12-25,23,금,action,20,fc,ko,click,마음 배달 우체통 열기,1,sy20/fc/ko/click/마음 배달 우체통 열기,스영툴 20  · 설계사 · click · 마음 배달 우체통 열기
+2026-12-25,23,금,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-25,23,금,action,20,fc,ko,pick,나는 뭘 할 때 좋을까?,1,sy20/fc/ko/pick/나는 뭘 할 때 좋을까?,스영툴 20  · 설계사 · pick · 나는 뭘 할 때 좋을까?
+2026-12-25,23,금,action,20,fc,ko,pick,나는 어떤 걸 좋아할까?,1,sy20/fc/ko/pick/나는 어떤 걸 좋아할까?,스영툴 20  · 설계사 · pick · 나는 어떤 걸 좋아할까?
+2026-12-25,23,금,action,20,fc,ko,pick,나는 어떻게 쉬는 걸 좋아할까?,1,sy20/fc/ko/pick/나는 어떻게 쉬는 걸 좋아할까?,스영툴 20  · 설계사 · pick · 나는 어떻게 쉬는 걸 좋아할까?
+2026-12-25,23,금,action,20,fc,ko,pick,나의 상담 스타일,1,sy20/fc/ko/pick/나의 상담 스타일,스영툴 20  · 설계사 · pick · 나의 상담 스타일
+2026-12-25,23,금,action,20,fc,ko,pick,성격 유형 알기,1,sy20/fc/ko/pick/성격 유형 알기,스영툴 20  · 설계사 · pick · 성격 유형 알기
+2026-12-25,23,금,action,20,fc,ko,pick,우리 팀에서 나의 역할,1,sy20/fc/ko/pick/우리 팀에서 나의 역할,스영툴 20  · 설계사 · pick · 우리 팀에서 나의 역할
+2026-12-25,23,금,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-25,23,금,open,6,fc,ko,open,page,1,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
+2026-12-25,23,금,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2026-12-25,23,금,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
+2026-12-25,23,금,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
+2026-12-25,23,금,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
+2026-12-25,23,금,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-25,23,금,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-25,23,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
