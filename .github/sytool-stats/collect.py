@@ -188,7 +188,9 @@ def summarize(rows):
         else:
             T["actions"] += n
             T["acts"][r["act"]] += n
-            T["top"][(r["role"], r["act"], r["label"])] += n
+            # 플래니로 이름이 바뀌기 전에 누른 단추도 지금 단추 이름으로 합침
+            label = r["label"].replace("보장 제안서 만들러", "플래니로 제안서 만들러").replace("보장 제안서", "플래니")
+            T["top"][(r["role"], r["act"], label)] += n
             days[d]["actions"] += n
             if str(r["hour"]) != "":
                 hours[int(r["hour"])] += n
