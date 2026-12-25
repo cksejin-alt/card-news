@@ -15165,3 +15165,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,0,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-26,0,토,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-26,0,토,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-26,4,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-26,4,토,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-26,4,토,action,4,fc,ko,click,TA관리형선지급,1,sy4/fc/ko/click/TA관리형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA관리형선지급
+2026-12-26,4,토,action,4,fc,ko,click,닫기,1,sy4/fc/ko/click/닫기,스영툴 4 수수료 계산기 · 설계사 · click · 닫기
+2026-12-26,4,토,action,4,fc,ko,click,처음부터 다시 선택,1,sy4/fc/ko/click/처음부터 다시 선택,스영툴 4 수수료 계산기 · 설계사 · click · 처음부터 다시 선택
+2026-12-26,4,토,action,4,fc,ko,click,처음부터 새로,1,sy4/fc/ko/click/처음부터 새로,스영툴 4 수수료 계산기 · 설계사 · click · 처음부터 새로
+2026-12-26,4,토,open,4,fc,ko,open,page,2,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-26,4,토,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,2,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-26,4,토,hub_click,0,fc,,card,4 수수료 계산기,2,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
