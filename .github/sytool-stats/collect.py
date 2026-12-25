@@ -26,7 +26,7 @@ SITE = "https://moneyweekly.goatcounter.com"
 KST = timezone(timedelta(hours=9))
 FIRST_DAY = date(2026, 11, 1)   # 처음 실행 때 여기서부터 받음
 REFETCH_DAYS = 3                # 매번 최근 며칠은 다시 받아 바꿔 씀
-TOOL_NAMES = {"0": "스영툴 첫 화면", "1": "보장 제안서", "2": "돈되는 정보", "3": "간병인보험 제안서", "4": "수수료 계산기",
+TOOL_NAMES = {"0": "스영툴 첫 화면", "1": "플래니", "2": "돈되는 정보", "3": "간병인보험 제안서", "4": "수수료 계산기",
               "5": "미팅 장소 추천", "6": "운전자보험 제안서", "7": "수술비 제안서", "8": "모임 코스 짜기",
               "9": "이달의 전략 제안", "10": "오늘의 운세", "11": "마음 배달 우체통", "12": "1등만 보는 비밀서재",
               "13": "이거 보험금 나와요?", "14": "오늘의 터치 퀘스트", "15": "으쌰으쌰", "16": "동료 초대장",
@@ -175,7 +175,8 @@ def summarize(rows):
             days[d]["hub_visits"] += n
             continue
         if k == "hub_click":
-            hub_cards[r["label"]] += n
+            num = r["label"].split(" ")[0]  # 이름이 바뀐 도구의 옛 기록도 지금 이름으로 합침
+            hub_cards[(num + " " + TOOL_NAMES[num]) if num in TOOL_NAMES else r["label"]] += n
             days[d]["hub_clicks"] += n
             continue
         if k not in ("open", "action") or t not in tools:
