@@ -2,7 +2,7 @@
    스영툴 공통 track/sytrack.js 가 주소에 ?tcl= 이 있거나 이 탭이 라운지에서 열린 적이 있을 때만 불러옴 (평소엔 아무것도 안 함)
    라운지에서 연 도구에서 '공유하기·복사·문자 열기'로 보내면 localStorage 'tc.sent.v1'에 남김 → 라운지가 서버에 기록하고 경험치.
    인정 기준 (사용자 요청 "보장제안서 들어가서 결과지 링크까지 발송되야지 인정"):
-     plan(보장 제안서)  : 만든 결과 링크(window.LINK)가 들어간 것을 공유·복사했을 때만
+     plan(플래니)  : 만든 결과 링크(window.LINK)가 들어간 것을 공유·복사했을 때만
      money(돈되는 정보): 정보 링크(money-weekly/…ref=kakao-)를 공유·복사했을 때
      postal(우체통)     : 카드·문구를 공유·복사·문자로 보냈을 때
    고객 이름은 다루지 않음 (라운지가 남긴 고객 번호 cid만 그대로 돌려줌) */
@@ -17,7 +17,7 @@
   // 라운지는 스영툴 새 주소에만 있음 (깃허브 옛 주소엔 없음) — '← 라운지로'가 가는 곳
   var BASE = /github\.io$/.test(location.hostname) ? 'https://sytool.bojang-plan.workers.dev' : location.origin;
 
-  // ── 고객 쪽: 보장 제안서(plan-tool/?s=짧은 번호)·돈되는 정보(?tco=표) 링크가 고객 휴대폰에서 열림 → 서버에 '열람' 알림
+  // ── 고객 쪽: 플래니(plan-tool/?s=짧은 번호)·돈되는 정보(?tco=표) 링크가 고객 휴대폰에서 열림 → 서버에 '열람' 알림
   //    (사용자 "보장제안서랑 돈되는 정보만 고객이 링크를 열었을 때로") 보내는 건 링크 표뿐, 고객 정보는 안 보냄
   var Q = location.search, mt = Q.match(/[?&]tco=([a-z0-9]{6,24})/), ms = /\/plan-tool\//.test(location.pathname) && Q.match(/[?&]s=([A-Za-z0-9]{5,12})/);
   var openRef = mt ? 'n:' + mt[1] : ms ? 's:' + ms[1] : '';
@@ -44,12 +44,12 @@
   if (!ctx || !ctx.n || !ctx.cid || Date.now() - ctx.at > 6 * 36e5) return;
 
   var XP = { plan: 50, money: 20, postal: 20, unse: 10 };
-  var NAME = { plan: '보장 제안서', money: '돈되는 정보', postal: '마음 배달 우체통', unse: '오늘의 운세' };
+  var NAME = { plan: '플래니', money: '돈되는 정보', postal: '마음 배달 우체통', unse: '오늘의 운세' };
   var HOW = { plan: '결과 링크를 보내고 고객이 열면', money: '정보 링크를 보내고 고객이 열면', postal: '카드나 문구를 보내면', unse: '운세 결과를 보내면' };
   var OPEN = { plan: 1, money: 1 };   // 고객이 열어야 경험치
   var note = '';
 
-  // 보장 제안서의 짧은 링크 번호 (go.bojang-plan.workers.dev/<번호>#열쇠) — 고객이 열면 plan-tool/?s=<번호>로 옴
+  // 플래니의 짧은 링크 번호 (go.bojang-plan.workers.dev/<번호>#열쇠) — 고객이 열면 plan-tool/?s=<번호>로 옴
   function planSid() { var x = String(window.LINK || '').match(/workers\.dev\/([A-Za-z0-9]{5,12})(?:[?#]|$)/); return x ? x[1] : ''; }
   // 돈되는 정보 링크에 열람 표(tco) 붙이기
   function tag(text) {

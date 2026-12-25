@@ -336,7 +336,7 @@
     if (!mine && !sessionStorage.getItem('tc.link')) return;
     var s = document.createElement('script');
     // 2026-12-14: 라운지 폴더가 로그인 잠금이 돼서 고객 휴대폰에서도 열리는 track 폴더로 옮김
-    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/track/lounge-link.js?v=5';
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/track/lounge-link.js?v=6';
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();
@@ -350,7 +350,7 @@
     var fromQuest = /[?&]tq=1\b/.test(location.search) || sessionStorage.getItem('tq.from') === '1';
     if (!localStorage.getItem('tq_token') && !fromQuest) return;
     var s = document.createElement('script');
-    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/sent.js?v=4';
+    s.src = (/github\.io$/.test(location.hostname) ? 'https://cksejin-alt.github.io/card-news' : location.origin) + '/touch-quest/sent.js?v=5';
     document.head.appendChild(s);
   } catch (e) { /* 저장소 막힘 */ }
 })();
