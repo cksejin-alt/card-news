@@ -15080,8 +15080,31 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,19,금,hub_lang,0,fc,ru,lang,ru,1,sytool-lang-ru,스영툴 · 언어 선택: ru
 2026-12-25,19,금,hub_lang,0,fc,vi,lang,vi,1,sytool-lang-vi,스영툴 · 언어 선택: vi
 2026-12-25,19,금,hub_lang,0,fc,zh,lang,zh,1,sytool-lang-zh,스영툴 · 언어 선택: zh
-2026-12-25,20,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-25,20,금,pageview,0,fc,,visit,스영툴 첫 화면,3,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-25,20,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-25,20,금,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
 2026-12-25,20,금,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-25,20,금,action,11,fc,ko,pick,와 주셔서 감사,1,sy11/fc/ko/pick/와 주셔서 감사,스영툴 11  · 설계사 · pick · 와 주셔서 감사
+2026-12-25,20,금,action,20,fc,ko,click,구경,1,sy20/fc/ko/click/구경,스영툴 20  · 설계사 · click · 구경
+2026-12-25,20,금,action,20,fc,ko,click,근육은 쉬는 동안 자라요,1,sy20/fc/ko/click/근육은 쉬는 동안 자라요,스영툴 20  · 설계사 · click · 근육은 쉬는 동안 자라요
+2026-12-25,20,금,action,20,fc,ko,click,내 기록,1,sy20/fc/ko/click/내 기록,스영툴 20  · 설계사 · click · 내 기록
+2026-12-25,20,금,action,20,fc,ko,click,다 읽었어요,1,sy20/fc/ko/click/다 읽었어요,스영툴 20  · 설계사 · click · 다 읽었어요
+2026-12-25,20,금,action,20,fc,ko,click,"단백질, 하루에 얼마나?",1,"sy20/fc/ko/click/단백질, 하루에 얼마나?","스영툴 20  · 설계사 · click · 단백질, 하루에 얼마나?"
+2026-12-25,20,금,action,20,fc,ko,click,마시는 설탕을 줄여요,1,sy20/fc/ko/click/마시는 설탕을 줄여요,스영툴 20  · 설계사 · click · 마시는 설탕을 줄여요
+2026-12-25,20,금,action,20,fc,ko,click,손바닥으로 양 재기,1,sy20/fc/ko/click/손바닥으로 양 재기,스영툴 20  · 설계사 · click · 손바닥으로 양 재기
+2026-12-25,20,금,action,20,fc,ko,click,수업,1,sy20/fc/ko/click/수업,스영툴 20  · 설계사 · click · 수업
+2026-12-25,20,금,action,20,fc,ko,click,순위,1,sy20/fc/ko/click/순위,스영툴 20  · 설계사 · click · 순위
+2026-12-25,20,금,action,20,fc,ko,click,편의점에서 고르는 법,1,sy20/fc/ko/click/편의점에서 고르는 법,스영툴 20  · 설계사 · click · 편의점에서 고르는 법
+2026-12-25,20,금,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-25,20,금,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
+2026-12-25,20,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-25,20,금,hub_click,0,fc,,card,todo ,1,sytool-click-todo,스영툴 · 오늘 할 일 한 문장
+2026-12-25,21,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-25,21,금,action,18,fc,ko,click,나는 승격까지 얼마나 남았어요?,1,sy18/fc/ko/click/나는 승격까지 얼마나 남았어요?,스영툴 18  · 설계사 · click · 나는 승격까지 얼마나 남았어요?
+2026-12-25,21,금,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2026-12-25,21,금,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-25,21,금,action,18,fc,ko,share,보내기,1,sy18/fc/ko/share/보내기,스영툴 18  · 설계사 · share · 보내기
+2026-12-25,21,금,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-25,21,금,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-25,21,금,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
+2026-12-25,21,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
