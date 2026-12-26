@@ -15475,4 +15475,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,18,토,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
 2026-12-26,19,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,19,토,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-26,20,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,20,토,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-26,20,토,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2026-12-26,20,토,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-26,20,토,action,24,fc,ko,pick,내 인생 전체 사주풀이,1,sy24/fc/ko/pick/내 인생 전체 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · 내 인생 전체 사주풀이
+2026-12-26,20,토,action,24,fc,ko,pick,둘 다 보기,1,sy24/fc/ko/pick/둘 다 보기,스영툴 24 정통 사주 책 · 설계사 · pick · 둘 다 보기
+2026-12-26,20,토,hub_click,0,fc,,card,24 ,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
