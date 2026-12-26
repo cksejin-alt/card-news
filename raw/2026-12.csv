@@ -15509,3 +15509,18 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,0,일,action,9,cust,zh,pick,carehelp,1,sy9/cust/zh/pick/carehelp,스영툴 9 이달의 전략 제안 · 고객 · pick · carehelp
 2026-12-27,0,일,action,9,cust,zh,pick,circ#,1,sy9/cust/zh/pick/circ#,스영툴 9 이달의 전략 제안 · 고객 · pick · circ#
 2026-12-27,3,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-27,6,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-27,6,일,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-27,6,일,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
+2026-12-27,6,일,open,17,fc,ko,open,page,1,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
+2026-12-27,6,일,action,19,fc,ko,click,태풍으로 지하주차장에서 차가 잠겼어요,1,sy19/fc/ko/click/태풍으로 지하주차장에서 차가 잠겼어요,스영툴 19  · 설계사 · click · 태풍으로 지하주차장에서 차가 잠겼어요
+2026-12-27,6,일,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
+2026-12-27,6,일,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-27,6,일,action,5,fc,ko,click,쌍용동,1,sy5/fc/ko/click/쌍용동,스영툴 5 미팅 장소 추천 · 설계사 · click · 쌍용동
+2026-12-27,6,일,open,5,fc,ko,open,page,1,sy5/fc/ko/open/page,스영툴 5 미팅 장소 추천 · 설계사 · open · page
+2026-12-27,6,일,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
+2026-12-27,6,일,hub_click,0,fc,,card,15 으쌰으쌰,1,sytool-click-15,스영툴 · 카드 클릭: 으쌰으쌰
+2026-12-27,6,일,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
+2026-12-27,6,일,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
+2026-12-27,6,일,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-27,6,일,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
