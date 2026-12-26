@@ -15500,3 +15500,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,22,토,action,21,fc,ko,pick,#세대,1,sy21/fc/ko/pick/#세대,스영툴 21  · 설계사 · pick · #세대
 2026-12-26,22,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-26,22,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-26,23,토,action,1,cust,ko,click,#만원,1,sy1/cust/ko/click/#만원,스영툴 1 플래니 · 고객 · click · #만원
+2026-12-26,23,토,action,1,cust,ko,click,단계별로 보기,1,sy1/cust/ko/click/단계별로 보기,스영툴 1 보장 제안서 · 고객 · click · 단계별로 보기
+2026-12-26,23,토,action,1,cust,ko,click,병마다 받는 돈 보기,1,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
+2026-12-26,23,토,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
