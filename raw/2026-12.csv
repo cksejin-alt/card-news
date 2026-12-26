@@ -15464,7 +15464,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,17,토,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-26,17,토,hub_click,0,fc,,card,23 ,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
 2026-12-26,17,토,hub_click,0,fc,,card,todo ,1,sytool-click-todo,스영툴 · 오늘 할 일 한 문장
+2026-12-26,18,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-26,18,토,open,1,cust,ko,open,page,2,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-26,18,토,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
+2026-12-26,18,토,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
 2026-12-26,18,토,action,11,fc,ko,click,그룹 만들기,1,sy11/fc/ko/click/그룹 만들기,스영툴 11  · 설계사 · click · 그룹 만들기
 2026-12-26,18,토,action,11,fc,ko,pick,ㄴㄱ닞ㄱㅈ,1,sy11/fc/ko/pick/ㄴㄱ닞ㄱㅈ,스영툴 11  · 설계사 · pick · ㄴㄱ닞ㄱㅈ
 2026-12-26,18,토,action,11,fc,ko,pick,ㄴㄱ닞ㄱㅈ#,1,sy11/fc/ko/pick/ㄴㄱ닞ㄱㅈ#,스영툴 11  · 설계사 · pick · ㄴㄱ닞ㄱㅈ#
 2026-12-26,18,토,action,11,fc,ko,pick,보관함,1,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
+2026-12-26,18,토,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
