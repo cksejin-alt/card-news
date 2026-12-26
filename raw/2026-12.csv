@@ -15290,7 +15290,25 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,10,토,hub_click,0,fc,,card,8 모임 코스 짜기,2,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
 2026-12-26,10,토,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-26,10,토,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-26,11,토,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-26,11,토,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
+2026-12-26,11,토,action,11,fc,ko,click,다른 카드 #장 더 보기,1,sy11/fc/ko/click/다른 카드 #장 더 보기,스영툴 11  · 설계사 · click · 다른 카드 #장 더 보기
+2026-12-26,11,토,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-26,11,토,action,11,fc,ko,click,사진 저장,1,sy11/fc/ko/click/사진 저장,스영툴 11  · 설계사 · click · 사진 저장
+2026-12-26,11,토,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-26,11,토,action,11,fc,ko,pick,겨울 코코아 그림으로 바꾸기,1,sy11/fc/ko/pick/겨울 코코아 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 겨울 코코아 그림으로 바꾸기
+2026-12-26,11,토,action,11,fc,ko,pick,문구,1,sy11/fc/ko/pick/문구,스영툴 11  · 설계사 · pick · 문구
+2026-12-26,11,토,action,11,fc,ko,pick,보험금 청구 사진,1,sy11/fc/ko/pick/보험금 청구 사진,스영툴 11  · 설계사 · pick · 보험금 청구 사진
+2026-12-26,11,토,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
+2026-12-26,11,토,action,11,fc,ko,pick,일상·안부,1,sy11/fc/ko/pick/일상·안부,스영툴 11  · 설계사 · pick · 일상·안부
+2026-12-26,11,토,action,11,fc,ko,pick,추운 날,1,sy11/fc/ko/pick/추운 날,스영툴 11  · 설계사 · pick · 추운 날
+2026-12-26,11,토,action,11,fc,ko,pick,한파 안부,1,sy11/fc/ko/pick/한파 안부,스영툴 11  · 설계사 · pick · 한파 안부
 2026-12-26,11,토,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-26,11,토,open,17,fc,ko,open,page,1,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
+2026-12-26,11,토,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
 2026-12-26,11,토,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
 2026-12-26,11,토,open,3,cust,ko,open,page,1,sy3/cust/ko/open/page,스영툴 3 간병인보험 제안서 · 고객 · open · page
+2026-12-26,11,토,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
+2026-12-26,11,토,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-26,11,토,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2026-12-26,11,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
