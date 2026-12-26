@@ -15487,3 +15487,16 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,21,토,action,24,fc,ko,pick,우리 아이 사주,1,sy24/fc/ko/pick/우리 아이 사주,스영툴 24 정통 사주 책 · 설계사 · pick · 우리 아이 사주
 2026-12-26,21,토,action,24,fc,ko,share,링크 보내기,1,sy24/fc/ko/share/링크 보내기,스영툴 24 정통 사주 책 · 설계사 · share · 링크 보내기
 2026-12-26,21,토,hub_click,0,fc,,card,24 ,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-26,22,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-26,22,토,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-26,22,토,action,13,fc,ko,click,"골절 수술 후 핀 제거, 실비 되나요?",1,"sy13/fc/ko/click/골절 수술 후 핀 제거, 실비 되나요?","스영툴 13  · 설계사 · click · 골절 수술 후 핀 제거, 실비 되나요?"
+2026-12-26,22,토,action,13,fc,ko,click,"신의료기술 치료, 실비·수술비 되나요?",1,"sy13/fc/ko/click/신의료기술 치료, 실비·수술비 되나요?","스영툴 13  · 설계사 · click · 신의료기술 치료, 실비·수술비 되나요?"
+2026-12-26,22,토,action,13,fc,ko,click,"우울증·공황장애 정신과 치료, 실비 되나요?",1,"sy13/fc/ko/click/우울증·공황장애 정신과 치료, 실비 되나요?","스영툴 13  · 설계사 · click · 우울증·공황장애 정신과 치료, 실비 되나요?"
+2026-12-26,22,토,action,13,fc,ko,click,의사 권유 없이 스스로 입원해도 실비 되나요…,1,sy13/fc/ko/click/의사 권유 없이 스스로 입원해도 실비 되나요…,스영툴 13  · 설계사 · click · 의사 권유 없이 스스로 입원해도 실비 되나요…
+2026-12-26,22,토,action,13,fc,ko,click,"하지정맥류 레이저 시술, 실비 되나요?",1,"sy13/fc/ko/click/하지정맥류 레이저 시술, 실비 되나요?","스영툴 13  · 설계사 · click · 하지정맥류 레이저 시술, 실비 되나요?"
+2026-12-26,22,토,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
+2026-12-26,22,토,action,13,fc,ko,share,바로 보내기,1,sy13/fc/ko/share/바로 보내기,스영툴 13  · 설계사 · share · 바로 보내기
+2026-12-26,22,토,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2026-12-26,22,토,action,21,fc,ko,pick,#세대,1,sy21/fc/ko/pick/#세대,스영툴 21  · 설계사 · pick · #세대
+2026-12-26,22,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
+2026-12-26,22,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
