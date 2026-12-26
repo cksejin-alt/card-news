@@ -15420,6 +15420,14 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,15,토,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-26,15,토,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2026-12-26,15,토,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-26,16,토,action,1,fc,ko,click,✕,1,sy1/fc/ko/click/✕,스영툴 1 플래니 · 설계사 · click · ✕
+2026-12-26,16,토,action,1,fc,ko,click,이어서 쓰기,1,sy1/fc/ko/click/이어서 쓰기,스영툴 1 보장 제안서 · 설계사 · click · 이어서 쓰기
+2026-12-26,16,토,action,1,fc,ko,click,🎓 처음이세요? 연습용 고객으로 해보기,1,sy1/fc/ko/click/🎓 처음이세요? 연습용 고객으로 해보기,스영툴 1 플래니 · 설계사 · click · 🎓 처음이세요? 연습용 고객으로 해보기
+2026-12-26,16,토,action,1,fc,ko,click,🔗 고객에게 보낼 링크,1,sy1/fc/ko/click/🔗 고객에게 보낼 링크,스영툴 1 보장 제안서 · 설계사 · click · 🔗 고객에게 보낼 링크
+2026-12-26,16,토,action,1,fc,ko,click,🗂️ 고객 보관함 #,1,sy1/fc/ko/click/🗂️ 고객 보관함 #,스영툴 1 플래니 · 설계사 · click · 🗂️ 고객 보관함 #
+2026-12-26,16,토,open,1,fc,ko,open,page,2,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-26,16,토,action,1,fc,ko,pick,📋 담보 목록,1,sy1/fc/ko/pick/📋 담보 목록,스영툴 1 보장 제안서 · 설계사 · pick · 📋 담보 목록
+2026-12-26,16,토,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-26,16,토,action,2,cust,ko,click,NEW,1,sy2/cust/ko/click/NEW,스영툴 2 돈되는 정보 · 고객 · click · NEW
 2026-12-26,16,토,action,2,cust,ko,click,지원금·환급,1,sy2/cust/ko/click/지원금·환급,스영툴 2 돈되는 정보 · 고객 · click · 지원금·환급
 2026-12-26,16,토,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
@@ -15427,4 +15435,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,16,토,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
 2026-12-26,16,토,action,20,fc,ko,pick,참가자,1,sy20/fc/ko/pick/참가자,스영툴 20  · 설계사 · pick · 참가자
 2026-12-26,16,토,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2026-12-26,16,토,action,8,fc,ko,click,놀거리,1,sy8/fc/ko/click/놀거리,스영툴 8 모임 코스 짜기 · 설계사 · click · 놀거리
+2026-12-26,16,토,action,8,fc,ko,click,찾기,1,sy8/fc/ko/click/찾기,스영툴 8 모임 코스 짜기 · 설계사 · click · 찾기
+2026-12-26,16,토,action,8,fc,ko,pick,강남역,1,sy8/fc/ko/pick/강남역,스영툴 8 모임 코스 짜기 · 설계사 · pick · 강남역
+2026-12-26,16,토,action,8,fc,ko,pick,놀거리,1,sy8/fc/ko/pick/놀거리,스영툴 8 모임 코스 짜기 · 설계사 · pick · 놀거리
+2026-12-26,16,토,action,8,fc,ko,pick,대전 둔산동,1,sy8/fc/ko/pick/대전 둔산동,스영툴 8 모임 코스 짜기 · 설계사 · pick · 대전 둔산동
+2026-12-26,16,토,action,8,fc,ko,pick,이자카야,1,sy8/fc/ko/pick/이자카야,스영툴 8 모임 코스 짜기 · 설계사 · pick · 이자카야
+2026-12-26,16,토,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
 2026-12-26,16,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
