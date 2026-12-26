@@ -15524,3 +15524,5 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,6,일,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
 2026-12-27,6,일,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-27,6,일,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
+2026-12-27,7,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-27,7,일,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
