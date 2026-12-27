@@ -15595,6 +15595,40 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,11,일,action,26,fc,ko,pick,중국어 함께 보기 显示中文,2,sy26/fc/ko/pick/중국어 함께 보기 显示中文,스영툴 26  · 설계사 · pick · 중국어 함께 보기 显示中文
 2026-12-27,11,일,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
 2026-12-27,11,일,hub_click,0,fc,,card,26 ,2,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
+2026-12-27,12,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,12,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-27,12,일,action,18,fc,ko,click,나는 승격까지 얼마나 남았어요?,1,sy18/fc/ko/click/나는 승격까지 얼마나 남았어요?,스영툴 18  · 설계사 · click · 나는 승격까지 얼마나 남았어요?
+2026-12-27,12,일,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2026-12-27,12,일,action,18,fc,ko,click,유실적은 어떻게 인정돼요?,1,sy18/fc/ko/click/유실적은 어떻게 인정돼요?,스영툴 18  · 설계사 · click · 유실적은 어떻게 인정돼요?
+2026-12-27,12,일,action,18,fc,ko,click,최종 발표는 언제예요?,1,sy18/fc/ko/click/최종 발표는 언제예요?,스영툴 18  · 설계사 · click · 최종 발표는 언제예요?
+2026-12-27,12,일,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-27,12,일,action,18,fc,ko,share,보내기,1,sy18/fc/ko/share/보내기,스영툴 18  · 설계사 · share · 보내기
+2026-12-27,12,일,action,25,fc,ko,click,구경,1,sy25/fc/ko/click/구경,스영툴 25  · 설계사 · click · 구경
+2026-12-27,12,일,action,25,fc,ko,click,내 기록,1,sy25/fc/ko/click/내 기록,스영툴 25  · 설계사 · click · 내 기록
+2026-12-27,12,일,action,25,fc,ko,click,수업,1,sy25/fc/ko/click/수업,스영툴 25  · 설계사 · click · 수업
+2026-12-27,12,일,action,25,fc,ko,click,순위,1,sy25/fc/ko/click/순위,스영툴 25  · 설계사 · click · 순위
+2026-12-27,12,일,open,25,fc,ko,open,page,2,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
+2026-12-27,12,일,action,26,fc,ko,click,노트,1,sy26/fc/ko/click/노트,스영툴 26  · 설계사 · click · 노트
+2026-12-27,12,일,action,26,fc,ko,click,모의시험,1,sy26/fc/ko/click/모의시험,스영툴 26  · 설계사 · click · 모의시험
+2026-12-27,12,일,action,26,fc,ko,click,문제,1,sy26/fc/ko/click/문제,스영툴 26  · 설계사 · click · 문제
 2026-12-27,12,일,action,26,fc,ko,click,암기,1,sy26/fc/ko/click/암기,스영툴 26  · 설계사 · click · 암기
+2026-12-27,12,일,action,26,fc,ko,pick,중국어 끄기 关闭中文,1,sy26/fc/ko/pick/중국어 끄기 关闭中文,스영툴 26  · 설계사 · pick · 중국어 끄기 关闭中文
+2026-12-27,12,일,action,26,fc,ko,pick,중국어 함께 보기 显示中文,1,sy26/fc/ko/pick/중국어 함께 보기 显示中文,스영툴 26  · 설계사 · pick · 중국어 함께 보기 显示中文
+2026-12-27,12,일,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-27,12,일,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-27,12,일,hub_click,0,fc,,card,26 ,1,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
+2026-12-27,12,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-27,13,일,action,11,fc,ko,click,세배 꾸벅,1,sy11/fc/ko/click/세배 꾸벅,스영툴 11  · 설계사 · click · 세배 꾸벅
+2026-12-27,13,일,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-27,13,일,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-27,13,일,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2026-12-27,13,일,action,21,fc,ko,pick,받을 보험금,1,sy21/fc/ko/pick/받을 보험금,스영툴 21  · 설계사 · pick · 받을 보험금
+2026-12-27,13,일,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-27,13,일,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-27,13,일,action,4,fc,ko,pick,#주차,1,sy4/fc/ko/pick/#주차,스영툴 4 수수료 계산기 · 설계사 · pick · #주차
+2026-12-27,13,일,action,4,fc,ko,pick,대리점 설계사 내 코드가 #(으)로 시작해요…,1,sy4/fc/ko/pick/대리점 설계사 내 코드가 #(으)로 시작해요…,스영툴 4 수수료 계산기 · 설계사 · pick · 대리점 설계사 내 코드가 #(으)로 시작해요…
+2026-12-27,13,일,action,4,fc,ko,pick,월 공통,1,sy4/fc/ko/pick/월 공통,스영툴 4 수수료 계산기 · 설계사 · pick · 월 공통
+2026-12-27,13,일,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
+2026-12-27,13,일,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-27,13,일,hub_click,0,fc,,card,23 ,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
+2026-12-27,13,일,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
