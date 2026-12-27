@@ -16044,5 +16044,21 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,23,일,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2026-12-28,0,월,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-28,1,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
-2026-12-28,5,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,5,월,pageview,0,fc,,visit,스영툴 첫 화면,2,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,5,월,action,21,fc,ko,click,계산 방법과 자료,1,sy21/fc/ko/click/계산 방법과 자료,스영툴 21  · 설계사 · click · 계산 방법과 자료
+2026-12-28,5,월,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2026-12-28,5,월,action,26,fc,ko,click,스영툴 처음으로 回到首页,1,sy26/fc/ko/click/스영툴 처음으로 回到首页,스영툴 26  · 설계사 · click · 스영툴 처음으로 回到首页
+2026-12-28,5,월,open,26,fc,ko,open,page,1,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
+2026-12-28,5,월,action,27,fc,ko,click,보험금 청구 창구,1,sy27/fc/ko/click/보험금 청구 창구,스영툴 27  · 설계사 · click · 보험금 청구 창구
+2026-12-28,5,월,action,27,fc,ko,click,청구 서류 만들기,1,sy27/fc/ko/click/청구 서류 만들기,스영툴 27  · 설계사 · click · 청구 서류 만들기
+2026-12-28,5,월,open,27,fc,ko,open,page,1,sy27/fc/ko/open/page,스영툴 27  · 설계사 · open · page
+2026-12-28,5,월,action,27,fc,ko,pick,수술,1,sy27/fc/ko/pick/수술,스영툴 27  · 설계사 · pick · 수술
+2026-12-28,5,월,action,29,fc,ko,click,#개 더 보기,1,sy29/fc/ko/click/#개 더 보기,스영툴 29  · 설계사 · click · #개 더 보기
+2026-12-28,5,월,action,29,fc,ko,click,플랜별로 다른 조건 (#년 #월 인수가이드),1,sy29/fc/ko/click/플랜별로 다른 조건 (#년 #월 인수가이드),스영툴 29  · 설계사 · click · 플랜별로 다른 조건 (#년 #월 인수가이드)
+2026-12-28,5,월,action,29,fc,ko,nav,prev,1,sy29/fc/ko/nav/prev,스영툴 29  · 설계사 · nav · prev
+2026-12-28,5,월,open,29,fc,ko,open,page,1,sy29/fc/ko/open/page,스영툴 29  · 설계사 · open · page
+2026-12-28,5,월,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-28,5,월,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
+2026-12-28,5,월,hub_click,0,fc,,card,29 유병자 예외질환 검색,1,sytool-click-29,스영툴 · 카드 클릭: 유병자 예외질환 검색
+2026-12-28,5,월,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-28,5,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
