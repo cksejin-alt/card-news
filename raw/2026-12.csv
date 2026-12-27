@@ -15898,3 +15898,37 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,19,일,hub_click,0,fc,,card,24 정통 사주 책,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-27,19,일,hub_click,0,fc,,card,29 유병자 예외질환 검색,1,sytool-click-29,스영툴 · 카드 클릭: 유병자 예외질환 검색
 2026-12-27,19,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-27,20,일,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-27,20,일,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
+2026-12-27,20,일,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-27,20,일,action,24,fc,ko,click,PDF 만들기,1,sy24/fc/ko/click/PDF 만들기,스영툴 24 정통 사주 책 · 설계사 · click · PDF 만들기
+2026-12-27,20,일,action,24,fc,ko,nav,home,1,sy24/fc/ko/nav/home,스영툴 24 정통 사주 책 · 설계사 · nav · home
+2026-12-27,20,일,open,24,fc,ko,open,page,2,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2026-12-27,20,일,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-27,20,일,action,24,fc,ko,pick,둘 다 보기,1,sy24/fc/ko/pick/둘 다 보기,스영툴 24 정통 사주 책 · 설계사 · pick · 둘 다 보기
+2026-12-27,20,일,action,24,fc,ko,pick,우리 아이 사주,1,sy24/fc/ko/pick/우리 아이 사주,스영툴 24 정통 사주 책 · 설계사 · pick · 우리 아이 사주
+2026-12-27,20,일,action,24,fc,ko,share,링크 보내기,1,sy24/fc/ko/share/링크 보내기,스영툴 24 정통 사주 책 · 설계사 · share · 링크 보내기
+2026-12-27,20,일,action,24,fc,ko,share,사주 책,1,sy24/fc/ko/share/사주 책,스영툴 24 정통 사주 책 · 설계사 · share · 사주 책
+2026-12-27,20,일,open,26,fc,ko,open,page,2,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
+2026-12-27,20,일,action,27,fc,ko,nav,home,1,sy27/fc/ko/nav/home,스영툴 27  · 설계사 · nav · home
+2026-12-27,20,일,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-27,20,일,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-27,20,일,hub_click,0,fc,,card,23 오늘 연락할 고객,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
+2026-12-27,20,일,hub_click,0,fc,,card,26 보험 시험 세 바퀴 공부법,2,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
+2026-12-27,21,일,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
+2026-12-27,21,일,action,11,fc,ko,click,카운트다운,1,sy11/fc/ko/click/카운트다운,스영툴 11  · 설계사 · click · 카운트다운
+2026-12-27,21,일,action,12,fc,ko,click,뇌 · 세일즈북 #부,1,sy12/fc/ko/click/뇌 · 세일즈북 #부,스영툴 12  · 설계사 · click · 뇌 · 세일즈북 #부
+2026-12-27,21,일,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-27,21,일,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-27,21,일,action,12,fc,ko,click,🔍 크게,1,sy12/fc/ko/click/🔍 크게,스영툴 12  · 설계사 · click · 🔍 크게
+2026-12-27,21,일,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-27,21,일,action,15,fc,ko,click,＋ 내가 방 만들기 (진행자),1,sy15/fc/ko/click/＋ 내가 방 만들기 (진행자),스영툴 15  · 설계사 · click · ＋ 내가 방 만들기 (진행자)
+2026-12-27,21,일,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
+2026-12-27,21,일,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-27,21,일,action,26,fc,ko,click,스영툴 처음으로 回到首页,1,sy26/fc/ko/click/스영툴 처음으로 回到首页,스영툴 26  · 설계사 · click · 스영툴 처음으로 回到首页
+2026-12-27,21,일,open,26,fc,ko,open,page,1,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
+2026-12-27,21,일,action,26,fc,ko,pick,중국어 끄기 关闭中文,1,sy26/fc/ko/pick/중국어 끄기 关闭中文,스영툴 26  · 설계사 · pick · 중국어 끄기 关闭中文
+2026-12-27,21,일,hub_click,0,fc,,card,12 1등만 보는 비밀서재,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
+2026-12-27,21,일,hub_click,0,fc,,card,15 으쌰으쌰,1,sytool-click-15,스영툴 · 카드 클릭: 으쌰으쌰
+2026-12-27,21,일,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
+2026-12-27,21,일,hub_click,0,fc,,card,23 오늘 연락할 고객,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
