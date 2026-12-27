@@ -15531,3 +15531,25 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,8,일,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
 2026-12-27,8,일,action,24,fc,ko,share,링크 보내기,1,sy24/fc/ko/share/링크 보내기,스영툴 24 정통 사주 책 · 설계사 · share · 링크 보내기
 2026-12-27,8,일,hub_click,0,fc,,card,24 ,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-27,9,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-27,9,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-27,9,일,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-27,9,일,action,17,fc,ko,click,충남,1,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
+2026-12-27,9,일,open,17,fc,ko,open,page,1,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
+2026-12-27,9,일,action,7,fc,ko,click,한국어,1,sy7/fc/ko/click/한국어,스영툴 7 수술비 제안서 · 설계사 · click · 한국어
+2026-12-27,9,일,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2026-12-27,9,일,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
+2026-12-27,9,일,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
+2026-12-27,10,일,action,1,fc,ko,click,① 요약형,1,sy1/fc/ko/click/① 요약형,스영툴 1 보장 제안서 · 설계사 · click · ① 요약형
+2026-12-27,10,일,action,1,fc,ko,click,간병인,1,sy1/fc/ko/click/간병인,스영툴 1 플래니 · 설계사 · click · 간병인
+2026-12-27,10,일,action,1,fc,ko,click,담보군별 보장 그래프,1,sy1/fc/ko/click/담보군별 보장 그래프,스영툴 1 플래니 · 설계사 · click · 담보군별 보장 그래프
+2026-12-27,10,일,action,1,fc,ko,click,보장 범위,1,sy1/fc/ko/click/보장 범위,스영툴 1 보장 제안서 · 설계사 · click · 보장 범위
+2026-12-27,10,일,action,1,fc,ko,click,보험료·보장 요약,1,sy1/fc/ko/click/보험료·보장 요약,스영툴 1 보장 제안서 · 설계사 · click · 보험료·보장 요약
+2026-12-27,10,일,action,1,fc,ko,click,보험이 필요한 이유,1,sy1/fc/ko/click/보험이 필요한 이유,스영툴 1 보장 제안서 · 설계사 · click · 보험이 필요한 이유
+2026-12-27,10,일,action,1,fc,ko,click,수술비,1,sy1/fc/ko/click/수술비,스영툴 1 플래니 · 설계사 · click · 수술비
+2026-12-27,10,일,action,1,fc,ko,click,입원치료비,1,sy1/fc/ko/click/입원치료비,스영툴 1 보장 제안서 · 설계사 · click · 입원치료비
+2026-12-27,10,일,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-27,10,일,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2026-12-27,10,일,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-27,10,일,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
+2026-12-27,10,일,hub_click,0,fc,,card,24 ,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
