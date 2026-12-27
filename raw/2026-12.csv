@@ -14361,7 +14361,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,15,목,action,9,fc,ko,pick,통합#대 + #대순환계 진단비,1,sy9/fc/ko/pick/통합#대 + #대순환계 진단비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 통합#대 + #대순환계 진단비
 2026-12-24,15,목,action,9,fc,ko,share,카톡으로 보내기,1,sy9/fc/ko/share/카톡으로 보내기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡으로 보내기
 2026-12-24,15,목,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-12-24,15,목,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-24,15,목,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-24,15,목,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-24,15,목,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-24,15,목,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
@@ -14431,7 +14431,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-24,16,목,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2026-12-24,16,목,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
 2026-12-24,16,목,hub_click,0,fc,,card,2 돈되는 정보,2,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-12-24,16,목,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-24,16,목,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-24,16,목,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-24,17,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-24,17,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -14668,7 +14668,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,8,금,action,21,fc,ko,pick,#세대,1,sy21/fc/ko/pick/#세대,스영툴 21  · 설계사 · pick · #세대
 2026-12-25,8,금,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-25,8,금,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
-2026-12-25,8,금,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-25,8,금,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-25,8,금,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-25,9,금,pageview,0,fc,,visit,스영툴 첫 화면,4,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-25,9,금,pageview,0,fc,,visit,스영툴 첫 화면,4,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -14726,7 +14726,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,9,금,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-25,9,금,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",3,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-25,9,금,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
-2026-12-25,9,금,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-25,9,금,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-25,9,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-12-25,9,금,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-25,10,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -14748,7 +14748,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,10,금,action,20,fc,ko,pick,에겐·테토 테스트,1,sy20/fc/ko/pick/에겐·테토 테스트,스영툴 20  · 설계사 · pick · 에겐·테토 테스트
 2026-12-25,10,금,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-25,10,금,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
-2026-12-25,10,금,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-25,10,금,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-25,10,금,hub_click,0,fc,,card,guinness ,3,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-25,11,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-25,11,금,action,1,fc,ko,click,링크 만들기,1,sy1/fc/ko/click/링크 만들기,스영툴 1 보장 제안서 · 설계사 · click · 링크 만들기
@@ -14797,7 +14797,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,12,금,action,5,fc,ko,pick,내 위치에서 가까운 곳 찾기,1,sy5/fc/ko/pick/내 위치에서 가까운 곳 찾기,스영툴 5 미팅 장소 추천 · 설계사 · pick · 내 위치에서 가까운 곳 찾기
 2026-12-25,12,금,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
 2026-12-25,12,금,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
-2026-12-25,12,금,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-25,12,금,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-25,12,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-12-25,13,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-25,13,금,pageview,0,fc,,visit,스영툴 첫 화면,3,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -14890,7 +14890,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,15,금,action,8,fc,ko,share,카카오맵,1,sy8/fc/ko/share/카카오맵,스영툴 8 모임 코스 짜기 · 설계사 · share · 카카오맵
 2026-12-25,15,금,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-25,15,금,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",2,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
-2026-12-25,15,금,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-25,15,금,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-25,15,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
 2026-12-25,15,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-25,15,금,hub_click,0,fc,,card,todo ,1,sytool-click-todo,스영툴 · 오늘 할 일 한 문장
@@ -15068,8 +15068,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-25,19,금,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2026-12-25,19,금,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-25,19,금,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
-2026-12-25,19,금,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
-2026-12-25,19,금,hub_click,0,fc,,card,22 ,5,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-25,19,금,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-25,19,금,hub_click,0,fc,,card,22 트레이딩 데스크,5,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-25,19,금,hub_click,0,fc,,card,3 간병인보험 제안서,2,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2026-12-25,19,금,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-25,19,금,hub_click,0,fc,,card,5 미팅 장소 추천,1,sytool-click-5,스영툴 · 카드 클릭: 미팅 장소 추천
@@ -15162,7 +15162,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,0,토,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
 2026-12-26,0,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-26,0,토,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
-2026-12-26,0,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-26,0,토,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-26,0,토,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-26,0,토,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-26,4,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -15311,7 +15311,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,11,토,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
 2026-12-26,11,토,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-26,11,토,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
-2026-12-26,11,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-26,11,토,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-26,12,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,12,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,12,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?z=1798255912242,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -15417,7 +15417,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,15,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-26,15,토,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2026-12-26,15,토,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
-2026-12-26,15,토,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-26,15,토,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
 2026-12-26,15,토,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2026-12-26,15,토,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-26,16,토,action,1,fc,ko,click,✕,1,sy1/fc/ko/click/✕,스영툴 1 플래니 · 설계사 · click · ✕
@@ -15442,7 +15442,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,16,토,action,8,fc,ko,pick,대전 둔산동,1,sy8/fc/ko/pick/대전 둔산동,스영툴 8 모임 코스 짜기 · 설계사 · pick · 대전 둔산동
 2026-12-26,16,토,action,8,fc,ko,pick,이자카야,1,sy8/fc/ko/pick/이자카야,스영툴 8 모임 코스 짜기 · 설계사 · pick · 이자카야
 2026-12-26,16,토,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
-2026-12-26,16,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-26,16,토,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-26,17,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,17,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,17,토,action,11,fc,ko,click,그룹 설정,1,sy11/fc/ko/click/그룹 설정,스영툴 11  · 설계사 · click · 그룹 설정
@@ -15462,7 +15462,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,17,토,action,11,fc,ko,share,단체 문자 보내기,1,sy11/fc/ko/share/단체 문자 보내기,스영툴 11  · 설계사 · share · 단체 문자 보내기
 2026-12-26,17,토,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
 2026-12-26,17,토,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
-2026-12-26,17,토,hub_click,0,fc,,card,23 ,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
+2026-12-26,17,토,hub_click,0,fc,,card,23 오늘 연락할 고객,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
 2026-12-26,17,토,hub_click,0,fc,,card,todo ,1,sytool-click-todo,스영툴 · 오늘 할 일 한 문장
 2026-12-26,18,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,18,토,open,1,cust,ko,open,page,2,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
@@ -15481,12 +15481,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,20,토,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
 2026-12-26,20,토,action,24,fc,ko,pick,내 인생 전체 사주풀이,1,sy24/fc/ko/pick/내 인생 전체 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · 내 인생 전체 사주풀이
 2026-12-26,20,토,action,24,fc,ko,pick,둘 다 보기,1,sy24/fc/ko/pick/둘 다 보기,스영툴 24 정통 사주 책 · 설계사 · pick · 둘 다 보기
-2026-12-26,20,토,hub_click,0,fc,,card,24 ,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-26,20,토,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-26,21,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,21,토,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
 2026-12-26,21,토,action,24,fc,ko,pick,우리 아이 사주,1,sy24/fc/ko/pick/우리 아이 사주,스영툴 24 정통 사주 책 · 설계사 · pick · 우리 아이 사주
 2026-12-26,21,토,action,24,fc,ko,share,링크 보내기,1,sy24/fc/ko/share/링크 보내기,스영툴 24 정통 사주 책 · 설계사 · share · 링크 보내기
-2026-12-26,21,토,hub_click,0,fc,,card,24 ,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-26,21,토,hub_click,0,fc,,card,24 정통 사주 책,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-26,22,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-26,22,토,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 보장 제안서 · 고객 · open · page
 2026-12-26,22,토,action,13,fc,ko,click,"골절 수술 후 핀 제거, 실비 되나요?",1,"sy13/fc/ko/click/골절 수술 후 핀 제거, 실비 되나요?","스영툴 13  · 설계사 · click · 골절 수술 후 핀 제거, 실비 되나요?"
@@ -15499,7 +15499,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-26,22,토,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
 2026-12-26,22,토,action,21,fc,ko,pick,#세대,1,sy21/fc/ko/pick/#세대,스영툴 21  · 설계사 · pick · #세대
 2026-12-26,22,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
-2026-12-26,22,토,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-26,22,토,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
 2026-12-26,23,토,action,1,cust,ko,click,#만원,1,sy1/cust/ko/click/#만원,스영툴 1 플래니 · 고객 · click · #만원
 2026-12-26,23,토,action,1,cust,ko,click,단계별로 보기,1,sy1/cust/ko/click/단계별로 보기,스영툴 1 보장 제안서 · 고객 · click · 단계별로 보기
 2026-12-26,23,토,action,1,cust,ko,click,병마다 받는 돈 보기,1,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
@@ -15530,7 +15530,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,8,일,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
 2026-12-27,8,일,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
 2026-12-27,8,일,action,24,fc,ko,share,링크 보내기,1,sy24/fc/ko/share/링크 보내기,스영툴 24 정통 사주 책 · 설계사 · share · 링크 보내기
-2026-12-27,8,일,hub_click,0,fc,,card,24 ,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-27,8,일,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-27,9,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,9,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,9,일,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
@@ -15575,7 +15575,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,10,일,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
 2026-12-27,10,일,hub_click,0,fc,,card,1 플래니,2,sytool-click-1,스영툴 · 카드 클릭: 보장 제안서
 2026-12-27,10,일,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
-2026-12-27,10,일,hub_click,0,fc,,card,24 ,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-27,10,일,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-27,10,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-27,11,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,11,일,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -15594,7 +15594,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,11,일,action,26,fc,ko,pick,중국어 끄기 关闭中文,2,sy26/fc/ko/pick/중국어 끄기 关闭中文,스영툴 26  · 설계사 · pick · 중국어 끄기 关闭中文
 2026-12-27,11,일,action,26,fc,ko,pick,중국어 함께 보기 显示中文,2,sy26/fc/ko/pick/중국어 함께 보기 显示中文,스영툴 26  · 설계사 · pick · 중국어 함께 보기 显示中文
 2026-12-27,11,일,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
-2026-12-27,11,일,hub_click,0,fc,,card,26 ,2,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
+2026-12-27,11,일,hub_click,0,fc,,card,26 보험 시험 세 바퀴 공부법,2,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
 2026-12-27,12,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,12,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,12,일,action,18,fc,ko,click,나는 승격까지 얼마나 남았어요?,1,sy18/fc/ko/click/나는 승격까지 얼마나 남았어요?,스영툴 18  · 설계사 · click · 나는 승격까지 얼마나 남았어요?
@@ -15615,8 +15615,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,12,일,action,26,fc,ko,pick,중국어 끄기 关闭中文,1,sy26/fc/ko/pick/중국어 끄기 关闭中文,스영툴 26  · 설계사 · pick · 중국어 끄기 关闭中文
 2026-12-27,12,일,action,26,fc,ko,pick,중국어 함께 보기 显示中文,1,sy26/fc/ko/pick/중국어 함께 보기 显示中文,스영툴 26  · 설계사 · pick · 중국어 함께 보기 显示中文
 2026-12-27,12,일,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
-2026-12-27,12,일,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
-2026-12-27,12,일,hub_click,0,fc,,card,26 ,1,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
+2026-12-27,12,일,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-27,12,일,hub_click,0,fc,,card,26 보험 시험 세 바퀴 공부법,1,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
 2026-12-27,12,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-27,13,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,13,일,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -15686,11 +15686,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,13,일,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2026-12-27,13,일,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2026-12-27,13,일,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
-2026-12-27,13,일,hub_click,0,fc,,card,21 실손보험료 갱신 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
-2026-12-27,13,일,hub_click,0,fc,,card,22 ,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
-2026-12-27,13,일,hub_click,0,fc,,card,23 ,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
-2026-12-27,13,일,hub_click,0,fc,,card,24 ,3,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
-2026-12-27,13,일,hub_click,0,fc,,card,29 ,1,sytool-click-29,스영툴 · 카드 클릭: 유병자 예외질환 검색
+2026-12-27,13,일,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험료 갱신 계산기
+2026-12-27,13,일,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-27,13,일,hub_click,0,fc,,card,23 오늘 연락할 고객,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
+2026-12-27,13,일,hub_click,0,fc,,card,24 정통 사주 책,3,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-27,13,일,hub_click,0,fc,,card,29 유병자 예외질환 검색,1,sytool-click-29,스영툴 · 카드 클릭: 유병자 예외질환 검색
 2026-12-27,13,일,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-27,13,일,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-27,14,일,pageview,0,fc,,visit,스영툴 첫 화면,4,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
@@ -15721,7 +15721,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,14,일,action,9,fc,ko,share,카톡으로 보내기,1,sy9/fc/ko/share/카톡으로 보내기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡으로 보내기
 2026-12-27,14,일,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2026-12-27,14,일,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
-2026-12-27,14,일,hub_click,0,fc,,card,24 ,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-27,14,일,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-27,14,일,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-27,15,일,pageview,0,fc,,visit,스영툴 첫 화면,4,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,15,일,action,1,fc,ko,click,고치기,1,sy1/fc/ko/click/고치기,스영툴 1 보장 제안서 · 설계사 · click · 고치기
@@ -15765,9 +15765,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-27,15,일,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
 2026-12-27,15,일,hub_click,0,fc,,card,16 동료 초대장,1,sytool-click-16,스영툴 · 카드 클릭: 동료 초대장
 2026-12-27,15,일,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
-2026-12-27,15,일,hub_click,0,fc,,card,24 ,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
-2026-12-27,15,일,hub_click,0,fc,,card,26 ,1,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
-2026-12-27,15,일,hub_click,0,fc,,card,27 ,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
+2026-12-27,15,일,hub_click,0,fc,,card,24 정통 사주 책,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-27,15,일,hub_click,0,fc,,card,26 보험 시험 세 바퀴 공부법,1,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
+2026-12-27,15,일,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
 2026-12-27,16,일,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-27,16,일,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
 2026-12-27,16,일,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
