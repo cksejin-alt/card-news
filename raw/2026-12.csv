@@ -17184,13 +17184,23 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-28,21,월,hub_click,0,fc,,card,30 질병 통계 그림,1,sytool-click-30,스영툴 · 카드 클릭: 질병 통계 그림
 2026-12-28,21,월,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
 2026-12-28,21,월,hub_click,0,fc,,card,todo ,1,sytool-click-todo,스영툴 · 오늘 할 일 한 문장
+2026-12-28,22,월,pageview,0,fc,,visit,스영툴 첫 화면,2,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,22,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-28,22,월,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
+2026-12-28,22,월,action,17,fc,ko,click,충남,1,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
+2026-12-28,22,월,open,17,fc,ko,open,page,1,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
 2026-12-28,22,월,action,19,fc,ko,click,물어보기,1,sy19/fc/ko/click/물어보기,스영툴 19  · 설계사 · click · 물어보기
 2026-12-28,22,월,action,19,fc,ko,click,신입 설계사라면 여기부터,1,sy19/fc/ko/click/신입 설계사라면 여기부터,스영툴 19  · 설계사 · click · 신입 설계사라면 여기부터
 2026-12-28,22,월,action,19,fc,ko,click,친구 차를 빌려 운전하다 사고가 났어요,1,sy19/fc/ko/click/친구 차를 빌려 운전하다 사고가 났어요,스영툴 19  · 설계사 · click · 친구 차를 빌려 운전하다 사고가 났어요
 2026-12-28,22,월,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
 2026-12-28,22,월,action,27,fc,ko,click,청구 서류 만들기,1,sy27/fc/ko/click/청구 서류 만들기,스영툴 27  · 설계사 · click · 청구 서류 만들기
 2026-12-28,22,월,open,27,fc,ko,open,page,1,sy27/fc/ko/open/page,스영툴 27  · 설계사 · open · page
+2026-12-28,22,월,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-28,22,월,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2026-12-28,22,월,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
 2026-12-28,22,월,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
+2026-12-28,22,월,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2026-12-28,22,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-28,23,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,23,월,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-28,23,월,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
