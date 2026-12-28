@@ -17064,12 +17064,17 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-28,17,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-28,18,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-28,18,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,18,월,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-28,18,월,action,15,fc,ko,click,들어가기,1,sy15/fc/ko/click/들어가기,스영툴 15  · 설계사 · click · 들어가기
+2026-12-28,18,월,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
 2026-12-28,18,월,action,2,cust,ko,click,새로 입학할 예정이에요 (고#·재수생·편입 …,1,sy2/cust/ko/click/새로 입학할 예정이에요 (고#·재수생·편입 …,스영툴 2 돈되는 정보 · 고객 · click · 새로 입학할 예정이에요 (고#·재수생·편입 …
 2026-12-28,18,월,action,2,cust,ko,click,신청 방법 보기,1,sy2/cust/ko/click/신청 방법 보기,스영툴 2 돈되는 정보 · 고객 · click · 신청 방법 보기
 2026-12-28,18,월,action,2,cust,ko,click,아직이에요,1,sy2/cust/ko/click/아직이에요,스영툴 2 돈되는 정보 · 고객 · click · 아직이에요
 2026-12-28,18,월,open,2,cust,ko,open,page,2,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-28,18,월,action,24,fc,ko,nav,home,1,sy24/fc/ko/nav/home,스영툴 24 정통 사주 책 · 설계사 · nav · home
 2026-12-28,18,월,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
 2026-12-28,18,월,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-28,18,월,action,24,fc,ko,pick,내 인생 전체 사주풀이,1,sy24/fc/ko/pick/내 인생 전체 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · 내 인생 전체 사주풀이
 2026-12-28,18,월,action,25,fc,ko,click,관리,1,sy25/fc/ko/click/관리,스영툴 25  · 설계사 · click · 관리
 2026-12-28,18,월,action,25,fc,ko,click,구경,1,sy25/fc/ko/click/구경,스영툴 25  · 설계사 · click · 구경
 2026-12-28,18,월,action,25,fc,ko,click,신청하기,1,sy25/fc/ko/click/신청하기,스영툴 25  · 설계사 · click · 신청하기
@@ -17081,10 +17086,27 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-28,18,월,action,25,fc,ko,pick,참가자,1,sy25/fc/ko/pick/참가자,스영툴 25  · 설계사 · pick · 참가자
 2026-12-28,18,월,open,30,fc,ko,open,page,1,sy30/fc/ko/open/page,스영툴 30  · 설계사 · open · page
 2026-12-28,18,월,open,31,fc,ko,open,page,1,sy31/fc/ko/open/page,스영툴 31  · 설계사 · open · page
+2026-12-28,18,월,action,8,fc,ko,click,횟집,1,sy8/fc/ko/click/횟집,스영툴 8 모임 코스 짜기 · 설계사 · click · 횟집
+2026-12-28,18,월,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
 2026-12-28,18,월,action,9,fc,ko,nav,home,1,sy9/fc/ko/nav/home,스영툴 9 이달의 전략 제안 · 설계사 · nav · home
 2026-12-28,18,월,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-28,18,월,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-28,18,월,hub_click,0,fc,,card,15 으쌰으쌰,1,sytool-click-15,스영툴 · 카드 클릭: 으쌰으쌰
 2026-12-28,18,월,hub_click,0,fc,,card,23 오늘 연락할 고객,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
 2026-12-28,18,월,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-28,18,월,hub_click,0,fc,,card,30 질병 통계 그림,1,sytool-click-30,스영툴 · 카드 클릭: 질병 통계 그림
 2026-12-28,18,월,hub_click,0,fc,,card,31 놓친 돈 5분 점검표,1,sytool-click-31,스영툴 · 카드 클릭: 놓친 돈 5분 점검표
+2026-12-28,18,월,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
 2026-12-28,18,월,hub_click,0,fc,,card,todo ,1,sytool-click-todo,스영툴 · 오늘 할 일 한 문장
+2026-12-28,19,월,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
+2026-12-28,19,월,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2026-12-28,19,월,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
+2026-12-28,19,월,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-28,19,월,action,10,fc,ko,share,토끼띠 운세 보내기,1,sy10/fc/ko/share/토끼띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 토끼띠 운세 보내기
+2026-12-28,19,월,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2026-12-28,19,월,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2026-12-28,19,월,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-28,19,월,action,24,fc,ko,pick,두 사람의 궁합,1,sy24/fc/ko/pick/두 사람의 궁합,스영툴 24 정통 사주 책 · 설계사 · pick · 두 사람의 궁합
+2026-12-28,19,월,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
+2026-12-28,19,월,hub_click,0,fc,,card,20 재미로 보는 심리 테스트,1,sytool-click-20,스영툴 · 카드 클릭: 재미로 보는 심리 테스트
+2026-12-28,19,월,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
