@@ -17133,6 +17133,23 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-28,19,월,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-28,19,월,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-28,19,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
-2026-12-28,20,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,20,월,pageview,0,fc,,visit,스영툴 첫 화면,3,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,20,월,pageview,0,fc,,visit,스영툴 첫 화면,3,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-28,20,월,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
 2026-12-28,20,월,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-28,20,월,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-28,20,월,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-28,20,월,action,24,fc,ko,click,PDF 만들기,2,sy24/fc/ko/click/PDF 만들기,스영툴 24 정통 사주 책 · 설계사 · click · PDF 만들기
+2026-12-28,20,월,open,24,fc,ko,open,page,8,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2026-12-28,20,월,action,24,fc,ko,pick,#년 사주풀이,7,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-28,20,월,action,24,fc,ko,pick,내 인생 전체 사주풀이,4,sy24/fc/ko/pick/내 인생 전체 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · 내 인생 전체 사주풀이
+2026-12-28,20,월,action,24,fc,ko,pick,두 사람의 궁합,2,sy24/fc/ko/pick/두 사람의 궁합,스영툴 24 정통 사주 책 · 설계사 · pick · 두 사람의 궁합
+2026-12-28,20,월,action,24,fc,ko,pick,둘 다 보기,1,sy24/fc/ko/pick/둘 다 보기,스영툴 24 정통 사주 책 · 설계사 · pick · 둘 다 보기
+2026-12-28,20,월,action,24,fc,ko,pick,이달의 운세,1,sy24/fc/ko/pick/이달의 운세,스영툴 24 정통 사주 책 · 설계사 · pick · 이달의 운세
+2026-12-28,20,월,open,26,fc,ko,open,page,1,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
+2026-12-28,20,월,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-28,20,월,hub_click,0,fc,,card,24 정통 사주 책,7,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-28,20,월,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-28,21,월,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-28,21,월,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2026-12-28,21,월,hub_click,0,fc,,card,7 수술비 제안서,1,sytool-click-7,스영툴 · 카드 클릭: 수술비 제안서
