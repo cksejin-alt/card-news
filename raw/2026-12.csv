@@ -18150,3 +18150,42 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,1,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,1,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
 2026-12-30,1,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-30,2,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,2,수,action,1,fc,ko,click,① 요약형,1,sy1/fc/ko/click/① 요약형,스영툴 1 보장 제안서 · 설계사 · click · ① 요약형
+2026-12-30,2,수,action,1,fc,ko,click,가입제안서·캡처 사진 넣기,1,sy1/fc/ko/click/가입제안서·캡처 사진 넣기,스영툴 1 플래니 · 설계사 · click · 가입제안서·캡처 사진 넣기
+2026-12-30,2,수,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
+2026-12-30,2,수,action,12,fc,ko,click,NEW,1,sy12/fc/ko/click/NEW,스영툴 12  · 설계사 · click · NEW
+2026-12-30,2,수,action,12,fc,ko,click,노란우산,1,sy12/fc/ko/click/노란우산,스영툴 12  · 설계사 · click · 노란우산
+2026-12-30,2,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-30,2,수,action,12,fc,ko,click,표적항암,1,sy12/fc/ko/click/표적항암,스영툴 12  · 설계사 · click · 표적항암
+2026-12-30,2,수,action,12,fc,ko,click,🎯 퀘스트로 돌아가기,1,sy12/fc/ko/click/🎯 퀘스트로 돌아가기,스영툴 12  · 설계사 · click · 🎯 퀘스트로 돌아가기
+2026-12-30,2,수,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-30,2,수,action,14,fc,ko,click,#월 천안 인기 담보 TOP #,1,sy14/fc/ko/click/#월 천안 인기 담보 TOP #,스영툴 14  · 설계사 · click · #월 천안 인기 담보 TOP #
+2026-12-30,2,수,action,14,fc,ko,click,✏️ 수정하기,1,sy14/fc/ko/click/✏️ 수정하기,스영툴 14  · 설계사 · click · ✏️ 수정하기
+2026-12-30,2,수,action,14,fc,ko,click,심장보험 있는데 #원? 대동맥,1,sy14/fc/ko/click/심장보험 있는데 #원? 대동맥,스영툴 14  · 설계사 · click · 심장보험 있는데 #원? 대동맥
+2026-12-30,2,수,action,14,fc,ko,click,저장,1,sy14/fc/ko/click/저장,스영툴 14  · 설계사 · click · 저장
+2026-12-30,2,수,action,14,fc,ko,click,적기,1,sy14/fc/ko/click/적기,스영툴 14  · 설계사 · click · 적기
+2026-12-30,2,수,action,14,fc,ko,click,플래니로 제안서 만들러 가기,1,sy14/fc/ko/click/플래니로 제안서 만들러 가기,스영툴 14  · 설계사 · click · 플래니로 제안서 만들러 가기
+2026-12-30,2,수,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2026-12-30,2,수,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
+2026-12-30,2,수,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
+2026-12-30,2,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-30,2,수,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
+2026-12-30,2,수,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-30,2,수,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-30,2,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,2,수,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
+2026-12-30,2,수,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-30,2,수,action,4,fc,ko,nav,prev,1,sy4/fc/ko/nav/prev,스영툴 4 수수료 계산기 · 설계사 · nav · prev
+2026-12-30,2,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-30,2,수,open,6,fc,ko,open,page,1,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
+2026-12-30,2,수,hub_click,0,fc,,card,12 1등만 보는 비밀서재,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
+2026-12-30,2,수,hub_click,0,fc,,card,15 으쌰으쌰,1,sytool-click-15,스영툴 · 카드 클릭: 으쌰으쌰
+2026-12-30,2,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-30,2,수,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-30,2,수,hub_click,0,fc,,card,23 오늘 연락할 고객,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
+2026-12-30,2,수,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
+2026-12-30,2,수,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2026-12-30,2,수,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
+2026-12-30,2,수,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2026-12-30,2,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
