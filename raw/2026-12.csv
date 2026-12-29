@@ -18214,3 +18214,37 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,5,수,action,2,cust,ko,click,세금·절세,1,sy2/cust/ko/click/세금·절세,스영툴 2 돈되는 정보 · 고객 · click · 세금·절세
 2026-12-30,5,수,action,2,cust,ko,click,지원금·환급,1,sy2/cust/ko/click/지원금·환급,스영툴 2 돈되는 정보 · 고객 · click · 지원금·환급
 2026-12-30,6,수,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-30,7,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,7,수,pageview,0,fc,,visit,스영툴 첫 화면,5,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,7,수,action,11,fc,ko,click,지우기,1,sy11/fc/ko/click/지우기,스영툴 11  · 설계사 · click · 지우기
+2026-12-30,7,수,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-30,7,수,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
+2026-12-30,7,수,action,11,fc,ko,pick,보관함 (#),1,sy11/fc/ko/pick/보관함 (#),스영툴 11  · 설계사 · pick · 보관함 (#)
+2026-12-30,7,수,action,18,fc,ko,click,닫기,1,sy18/fc/ko/click/닫기,스영툴 18  · 설계사 · click · 닫기
+2026-12-30,7,수,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2026-12-30,7,수,open,18,fc,ko,open,page,3,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-30,7,수,action,18,fc,ko,pick,기준·확인,1,sy18/fc/ko/pick/기준·확인,스영툴 18  · 설계사 · pick · 기준·확인
+2026-12-30,7,수,action,18,fc,ko,pick,상위 직책 도전,3,sy18/fc/ko/pick/상위 직책 도전,스영툴 18  · 설계사 · pick · 상위 직책 도전
+2026-12-30,7,수,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-30,7,수,action,18,fc,ko,pick,한눈에,1,sy18/fc/ko/pick/한눈에,스영툴 18  · 설계사 · pick · 한눈에
+2026-12-30,7,수,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-30,7,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-30,7,수,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-30,7,수,action,9,fc,ko,pick,특정순환계질환 통합치료비 · #월 변화,1,sy9/fc/ko/pick/특정순환계질환 통합치료비 · #월 변화,스영툴 9 이달의 전략 제안 · 설계사 · pick · 특정순환계질환 통합치료비 · #월 변화
+2026-12-30,7,수,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
+2026-12-30,7,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",2,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-30,7,수,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
+2026-12-30,7,수,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2026-12-30,7,수,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
+2026-12-30,7,수,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2026-12-30,7,수,hub_click,0,fc,,card,guinness ,4,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-30,8,수,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,8,수,action,18,fc,ko,click,실적에서 빠지는 계약은요?,1,sy18/fc/ko/click/실적에서 빠지는 계약은요?,스영툴 18  · 설계사 · click · 실적에서 빠지는 계약은요?
+2026-12-30,8,수,open,18,fc,ko,open,page,5,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-30,8,수,action,18,fc,ko,pick,상위 직책 도전,1,sy18/fc/ko/pick/상위 직책 도전,스영툴 18  · 설계사 · pick · 상위 직책 도전
+2026-12-30,8,수,action,18,fc,ko,pick,승격 예상,1,sy18/fc/ko/pick/승격 예상,스영툴 18  · 설계사 · pick · 승격 예상
+2026-12-30,8,수,action,18,fc,ko,pick,유지 도전,3,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-30,8,수,action,18,fc,ko,pick,한눈에,1,sy18/fc/ko/pick/한눈에,스영툴 18  · 설계사 · pick · 한눈에
+2026-12-30,8,수,action,9,cust,ko,pick,thyroid,1,sy9/cust/ko/pick/thyroid,스영툴 9 이달의 전략 제안 · 고객 · pick · thyroid
+2026-12-30,8,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-30,8,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
