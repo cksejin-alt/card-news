@@ -18146,3 +18146,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,0,수,action,4,fc,ko,pick,천안본부우수인증,1,sy4/fc/ko/pick/천안본부우수인증,스영툴 4 수수료 계산기 · 설계사 · pick · 천안본부우수인증
 2026-12-30,0,수,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
 2026-12-30,0,수,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2026-12-30,1,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,1,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,1,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-30,1,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
