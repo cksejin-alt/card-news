@@ -18108,6 +18108,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-29,23,화,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-29,23,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-30,0,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,0,수,action,11,cust,ko,click,영상 보기,1,sy11/cust/ko/click/영상 보기,스영툴 11  · 고객 · click · 영상 보기
+2026-12-30,0,수,open,11,cust,ko,open,page,1,sy11/cust/ko/open/page,스영툴 11  · 고객 · open · page
+2026-12-30,0,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-30,0,수,action,12,fc,ko,click,#위 표적항암약물허가치료비,1,sy12/fc/ko/click/#위 표적항암약물허가치료비,스영툴 12  · 설계사 · click · #위 표적항암약물허가치료비
 2026-12-30,0,수,action,12,fc,ko,click,#장 더 보기 ▾,1,sy12/fc/ko/click/#장 더 보기 ▾,스영툴 12  · 설계사 · click · #장 더 보기 ▾
 2026-12-30,0,수,action,12,fc,ko,click,A안 · 담보별로 보면 — 표적항암II #전,1,sy12/fc/ko/click/A안 · 담보별로 보면 — 표적항암II #전,스영툴 12  · 설계사 · click · A안 · 담보별로 보면 — 표적항암II #전
@@ -18115,6 +18118,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,0,수,action,12,fc,ko,click,그리고 치매 — 경도인지장#H의 치매로 이어…,1,sy12/fc/ko/click/그리고 치매 — 경도인지장#H의 치매로 이어…,스영툴 12  · 설계사 · click · 그리고 치매 — 경도인지장#H의 치매로 이어…
 2026-12-30,0,수,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-30,0,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-30,0,수,action,12,fc,ko,click,닫기,1,sy12/fc/ko/click/닫기,스영툴 12  · 설계사 · click · 닫기
 2026-12-30,0,수,action,12,fc,ko,click,대두 약 모두 해당되나요? — 역관 위쪽 약…,1,sy12/fc/ko/click/대두 약 모두 해당되나요? — 역관 위쪽 약…,스영툴 12  · 설계사 · click · 대두 약 모두 해당되나요? — 역관 위쪽 약…
 2026-12-30,0,수,action,12,fc,ko,click,레켐비,1,sy12/fc/ko/click/레켐비,스영툴 12  · 설계사 · click · 레켐비
 2026-12-30,0,수,action,12,fc,ko,click,레켐비를 맞을 때마다,1,sy12/fc/ko/click/레켐비를 맞을 때마다,스영툴 12  · 설계사 · click · 레켐비를 맞을 때마다
@@ -18129,5 +18133,16 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,0,수,action,12,fc,ko,click,표적항암약물허가치료비ll,1,sy12/fc/ko/click/표적항암약물허가치료비ll,스영툴 12  · 설계사 · click · 표적항암약물허가치료비ll
 2026-12-30,0,수,action,12,fc,ko,click,표적항암제가 뭔가요?,1,sy12/fc/ko/click/표적항암제가 뭔가요?,스영툴 12  · 설계사 · click · 표적항암제가 뭔가요?
 2026-12-30,0,수,action,12,fc,ko,click,🔍 크게,1,sy12/fc/ko/click/🔍 크게,스영툴 12  · 설계사 · click · 🔍 크게
-2026-12-30,0,수,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-30,0,수,action,12,fc,ko,nav,prev,1,sy12/fc/ko/nav/prev,스영툴 12  · 설계사 · nav · prev
+2026-12-30,0,수,open,12,fc,ko,open,page,2,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-30,0,수,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
+2026-12-30,0,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-30,0,수,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
+2026-12-30,0,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,0,수,action,4,fc,ko,click,순수신인 PRO Max형선지급,1,sy4/fc/ko/click/순수신인 PRO Max형선지급,스영툴 4 수수료 계산기 · 설계사 · click · 순수신인 PRO Max형선지급
+2026-12-30,0,수,action,4,fc,ko,click,순수신인 PRO형선지급,1,sy4/fc/ko/click/순수신인 PRO형선지급,스영툴 4 수수료 계산기 · 설계사 · click · 순수신인 PRO형선지급
+2026-12-30,0,수,action,4,fc,ko,click,처음부터 다시 선택,1,sy4/fc/ko/click/처음부터 다시 선택,스영툴 4 수수료 계산기 · 설계사 · click · 처음부터 다시 선택
+2026-12-30,0,수,action,4,fc,ko,click,추가 항목 (선택),1,sy4/fc/ko/click/추가 항목 (선택),스영툴 4 수수료 계산기 · 설계사 · click · 추가 항목 (선택)
+2026-12-30,0,수,action,4,fc,ko,pick,천안본부우수인증,1,sy4/fc/ko/pick/천안본부우수인증,스영툴 4 수수료 계산기 · 설계사 · pick · 천안본부우수인증
+2026-12-30,0,수,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
 2026-12-30,0,수,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
