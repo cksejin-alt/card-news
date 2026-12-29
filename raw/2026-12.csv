@@ -17969,16 +17969,50 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-29,17,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-29,17,화,hub_click,0,fc,,card,todo ,1,sytool-click-todo,스영툴 · 오늘 할 일 한 문장
 2026-12-29,18,화,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-29,18,화,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-29,18,화,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
 2026-12-29,18,화,action,1,fc,ko,pick,메리츠화재 · (무) 메리츠또걸려도또받는암보…,1,sy1/fc/ko/pick/메리츠화재 · (무) 메리츠또걸려도또받는암보…,스영툴 1 보장 제안서 · 설계사 · pick · 메리츠화재 · (무) 메리츠또걸려도또받는암보…
-2026-12-29,18,화,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-29,18,화,open,1,fc,ru,open,page,1,sy1/fc/ru/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-29,18,화,open,1,fc,vi,open,page,1,sy1/fc/vi/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-29,18,화,open,1,fc,zh,open,page,1,sy1/fc/zh/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
+2026-12-29,18,화,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-29,18,화,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-29,18,화,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
+2026-12-29,18,화,open,18,fc,ko,open,page,2,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-29,18,화,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-29,18,화,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
 2026-12-29,18,화,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-29,18,화,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
 2026-12-29,18,화,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
 2026-12-29,18,화,action,25,fc,ko,click,관리,1,sy25/fc/ko/click/관리,스영툴 25  · 설계사 · click · 관리
 2026-12-29,18,화,action,25,fc,ko,click,입금 확인,1,sy25/fc/ko/click/입금 확인,스영툴 25  · 설계사 · click · 입금 확인
 2026-12-29,18,화,open,25,fc,ko,open,page,1,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
+2026-12-29,18,화,open,26,fc,ko,open,page,1,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
 2026-12-29,18,화,open,27,fc,ko,open,page,1,sy27/fc/ko/open/page,스영툴 27  · 설계사 · open · page
+2026-12-29,18,화,open,29,fc,ko,open,page,1,sy29/fc/ko/open/page,스영툴 29  · 설계사 · open · page
+2026-12-29,18,화,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-29,18,화,open,30,fc,ko,open,page,1,sy30/fc/ko/open/page,스영툴 30  · 설계사 · open · page
+2026-12-29,18,화,action,30,fc,ko,pick,사망원인,1,sy30/fc/ko/pick/사망원인,스영툴 30  · 설계사 · pick · 사망원인
+2026-12-29,18,화,action,30,fc,ko,pick,심장,1,sy30/fc/ko/pick/심장,스영툴 30  · 설계사 · pick · 심장
+2026-12-29,18,화,action,30,fc,ko,pick,전체,1,sy30/fc/ko/pick/전체,스영툴 30  · 설계사 · pick · 전체
+2026-12-29,18,화,action,32,fc,ko,add,후보자 넣기,1,sy32/fc/ko/add/후보자 넣기,스영툴 32 위촉 진행판 · 설계사 · add · 후보자 넣기
+2026-12-29,18,화,action,32,fc,ko,move,설명회 단계,1,sy32/fc/ko/move/설명회 단계,스영툴 32 위촉 진행판 · 설계사 · move · 설명회 단계
+2026-12-29,18,화,action,32,fc,ko,move,시험 단계,1,sy32/fc/ko/move/시험 단계,스영툴 32 위촉 진행판 · 설계사 · move · 시험 단계
+2026-12-29,18,화,action,32,fc,ko,move,열람 단계,1,sy32/fc/ko/move/열람 단계,스영툴 32 위촉 진행판 · 설계사 · move · 열람 단계
+2026-12-29,18,화,action,32,fc,ko,move,위촉 단계,1,sy32/fc/ko/move/위촉 단계,스영툴 32 위촉 진행판 · 설계사 · move · 위촉 단계
+2026-12-29,18,화,open,32,fc,ko,open,page,1,sy32/fc/ko/open/page,스영툴 32 위촉 진행판 · 설계사 · open · page
+2026-12-29,18,화,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-29,18,화,open,6,fc,ko,open,page,1,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
+2026-12-29,18,화,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-29,18,화,action,9,cust,ko,pick,term,1,sy9/cust/ko/pick/term,스영툴 9 이달의 전략 제안 · 고객 · pick · term
 2026-12-29,18,화,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
 2026-12-29,18,화,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-29,18,화,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
-2026-12-29,18,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-29,18,화,hub_click,0,fc,,card,30 질병 통계 그림,1,sytool-click-30,스영툴 · 카드 클릭: 질병 통계 그림
+2026-12-29,18,화,hub_click,0,fc,,card,32 ,1,sytool-click-32,스영툴 · 카드 클릭: 위촉 진행판
+2026-12-29,18,화,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2026-12-29,18,화,hub_click,0,fc,,card,guinness ,3,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-29,19,화,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-29,19,화,action,16,fc,ko,copy,링크 복사,1,sy16/fc/ko/copy/링크 복사,스영툴 16  · 설계사 · copy · 링크 복사
+2026-12-29,19,화,open,16,fc,ko,open,page,1,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
+2026-12-29,19,화,hub_click,0,fc,,card,16 동료 초대장,1,sytool-click-16,스영툴 · 카드 클릭: 동료 초대장
