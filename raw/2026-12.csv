@@ -18189,3 +18189,27 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,2,수,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-30,2,수,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
 2026-12-30,2,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-30,4,수,action,10,fc,ko,click,사주팔자도 볼까요?,1,sy10/fc/ko/click/사주팔자도 볼까요?,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자도 볼까요?
+2026-12-30,4,수,action,10,fc,ko,nav,prev,1,sy10/fc/ko/nav/prev,스영툴 10 오늘의 운세 · 설계사 · nav · prev
+2026-12-30,4,수,action,2,cust,ko,click,# · #초 해당 확인 · 연 최대 #만 원…,1,sy2/cust/ko/click/# · #초 해당 확인 · 연 최대 #만 원…,스영툴 2 돈되는 정보 · 고객 · click · # · #초 해당 확인 · 연 최대 #만 원…
+2026-12-30,4,수,action,2,cust,ko,click,# · #초 확인 · 매출이 없어도 신고 ·…,1,sy2/cust/ko/click/# · #초 확인 · 매출이 없어도 신고 ·…,스영툴 2 돈되는 정보 · 고객 · click · # · #초 확인 · 매출이 없어도 신고 ·…
+2026-12-30,4,수,action,2,cust,ko,click,연금·노후,1,sy2/cust/ko/click/연금·노후,스영툴 2 돈되는 정보 · 고객 · click · 연금·노후
+2026-12-30,4,수,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
+2026-12-30,4,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,4,수,action,2,cust,ko,pick,마감 임박,1,sy2/cust/ko/pick/마감 임박,스영툴 2 돈되는 정보 · 고객 · pick · 마감 임박
+2026-12-30,4,수,action,23,fc,ko,nav,prev,1,sy23/fc/ko/nav/prev,스영툴 23 오늘 연락할 고객 · 설계사 · nav · prev
+2026-12-30,4,수,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
+2026-12-30,4,수,action,25,fc,ko,click,구경,1,sy25/fc/ko/click/구경,스영툴 25  · 설계사 · click · 구경
+2026-12-30,4,수,action,25,fc,ko,click,내 기록,1,sy25/fc/ko/click/내 기록,스영툴 25  · 설계사 · click · 내 기록
+2026-12-30,4,수,action,25,fc,ko,click,수업,1,sy25/fc/ko/click/수업,스영툴 25  · 설계사 · click · 수업
+2026-12-30,4,수,action,25,fc,ko,click,순위,1,sy25/fc/ko/click/순위,스영툴 25  · 설계사 · click · 순위
+2026-12-30,4,수,open,25,fc,ko,open,page,1,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
+2026-12-30,4,수,open,26,fc,ko,open,page,1,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
+2026-12-30,4,수,action,26,fc,ko,pick,중국어 끄기 关闭中文,1,sy26/fc/ko/pick/중국어 끄기 关闭中文,스영툴 26  · 설계사 · pick · 중국어 끄기 关闭中文
+2026-12-30,4,수,action,26,fc,ko,pick,중국어 함께 보기 显示中文,1,sy26/fc/ko/pick/중국어 함께 보기 显示中文,스영툴 26  · 설계사 · pick · 중국어 함께 보기 显示中文
+2026-12-30,4,수,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-30,4,수,hub_click,0,fc,,card,26 보험 시험 세 바퀴 공부법,1,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
+2026-12-30,4,수,hub_click,0,fc,,card,call ,1,sytool-click-call,스영툴 · 오늘 연락할 고객 한 줄
+2026-12-30,5,수,action,2,cust,ko,click,금리·대출·부동산,1,sy2/cust/ko/click/금리·대출·부동산,스영툴 2 돈되는 정보 · 고객 · click · 금리·대출·부동산
+2026-12-30,5,수,action,2,cust,ko,click,세금·절세,1,sy2/cust/ko/click/세금·절세,스영툴 2 돈되는 정보 · 고객 · click · 세금·절세
+2026-12-30,5,수,action,2,cust,ko,click,지원금·환급,1,sy2/cust/ko/click/지원금·환급,스영툴 2 돈되는 정보 · 고객 · click · 지원금·환급
