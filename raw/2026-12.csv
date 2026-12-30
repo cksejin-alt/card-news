@@ -18867,14 +18867,43 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,11,수,hub_click,0,fc,,card,6 운전자보험 제안서,1,sytool-click-6,스영툴 · 카드 클릭: 운전자보험 제안서
 2026-12-30,11,수,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2026-12-30,11,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
-2026-12-30,12,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2026-12-30,12,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,12,수,pageview,0,fc,,visit,스영툴 첫 화면,3,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,12,수,pageview,0,fc,,visit,스영툴 첫 화면,3,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,12,수,action,1,cust,ko,click,병마다 받는 돈 보기,1,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
+2026-12-30,12,수,open,1,cust,ko,open,page,4,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
+2026-12-30,12,수,action,1,fc,ko,click,가입제안서·캡처 사진 넣기,1,sy1/fc/ko/click/가입제안서·캡처 사진 넣기,스영툴 1 플래니 · 설계사 · click · 가입제안서·캡처 사진 넣기
+2026-12-30,12,수,action,1,fc,ko,click,보장분석 PDF 넣기,1,sy1/fc/ko/click/보장분석 PDF 넣기,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF 넣기
+2026-12-30,12,수,action,1,fc,ko,click,👨 남성으로 보기,1,sy1/fc/ko/click/👨 남성으로 보기,스영툴 1 플래니 · 설계사 · click · 👨 남성으로 보기
+2026-12-30,12,수,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
+2026-12-30,12,수,action,1,fc,ko,pick,메리츠화재 · (무) #오!간편건강보험(Ⅱ)…,1,sy1/fc/ko/pick/메리츠화재 · (무) #오!간편건강보험(Ⅱ)…,스영툴 1 보장 제안서 · 설계사 · pick · 메리츠화재 · (무) #오!간편건강보험(Ⅱ)…
+2026-12-30,12,수,action,10,fc,ko,click,개띠로 가기,1,sy10/fc/ko/click/개띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 개띠로 가기
+2026-12-30,12,수,action,10,fc,ko,click,쥐띠로 가기,1,sy10/fc/ko/click/쥐띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 쥐띠로 가기
+2026-12-30,12,수,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2026-12-30,12,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2026-12-30,12,수,action,12,fc,ko,click,보험이야기,1,sy12/fc/ko/click/보험이야기,스영툴 12  · 설계사 · click · 보험이야기
+2026-12-30,12,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-30,12,수,action,12,fc,ko,click,비법서 #권 · 암담보 특집,1,sy12/fc/ko/click/비법서 #권 · 암담보 특집,스영툴 12  · 설계사 · click · 비법서 #권 · 암담보 특집
+2026-12-30,12,수,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-30,12,수,action,14,fc,ko,click,🎯,1,sy14/fc/ko/click/🎯,스영툴 14  · 설계사 · click · 🎯
 2026-12-30,12,수,action,14,fc,ko,click,👤,1,sy14/fc/ko/click/👤,스영툴 14  · 설계사 · click · 👤
-2026-12-30,12,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
-2026-12-30,12,수,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-30,12,수,open,14,fc,ko,open,page,2,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-30,12,수,open,18,fc,ko,open,page,3,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-30,12,수,action,18,fc,ko,pick,유지 도전,3,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-30,12,수,open,24,fc,ko,open,page,2,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2026-12-30,12,수,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-30,12,수,action,24,fc,ko,pick,두 사람의 궁합,2,sy24/fc/ko/pick/두 사람의 궁합,스영툴 24 정통 사주 책 · 설계사 · pick · 두 사람의 궁합
 2026-12-30,12,수,open,34,fc,ko,open,page,1,sy34/fc/ko/open/page,스영툴 34 보험 레벨 테스트 · 설계사 · open · page
 2026-12-30,12,수,action,34,fc,ko,pick,도전,1,sy34/fc/ko/pick/도전,스영툴 34 보험 레벨 테스트 · 설계사 · pick · 도전
-2026-12-30,12,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2026-12-30,12,수,action,4,fc,ko,click,TA S형선지급,1,sy4/fc/ko/click/TA S형선지급,스영툴 4 수수료 계산기 · 설계사 · click · TA S형선지급
+2026-12-30,12,수,action,4,fc,ko,click,처음부터 다시 선택,1,sy4/fc/ko/click/처음부터 다시 선택,스영툴 4 수수료 계산기 · 설계사 · click · 처음부터 다시 선택
+2026-12-30,12,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2026-12-30,12,수,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2026-12-30,12,수,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 플래니
+2026-12-30,12,수,hub_click,0,fc,,card,12 1등만 보는 비밀서재,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
+2026-12-30,12,수,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",2,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
 2026-12-30,12,수,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-30,12,수,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-30,12,수,hub_click,0,fc,,card,34 ,1,sytool-click-34,스영툴 · 카드 클릭: 보험 레벨 테스트
+2026-12-30,12,수,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2026-12-30,12,수,hub_click,0,fc,,card,fav ,2,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2026-12-30,12,수,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
