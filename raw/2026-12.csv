@@ -19518,7 +19518,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,21,수,hub_click,0,fc,,card,24 정통 사주 책,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2026-12-30,21,수,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
 2026-12-30,22,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2026-12-30,22,수,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,22,수,pageview,0,fc,,visit,스영툴 첫 화면,3,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,22,수,action,1,fc,ko,click,① 요약형,1,sy1/fc/ko/click/① 요약형,스영툴 1 플래니 · 설계사 · click · ① 요약형
 2026-12-30,22,수,action,1,fc,ko,click,가입제안서·캡처 사진 넣기,1,sy1/fc/ko/click/가입제안서·캡처 사진 넣기,스영툴 1 플래니 · 설계사 · click · 가입제안서·캡처 사진 넣기
 2026-12-30,22,수,action,1,fc,ko,click,링크 만들기,1,sy1/fc/ko/click/링크 만들기,스영툴 1 플래니 · 설계사 · click · 링크 만들기
@@ -19527,15 +19527,89 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,22,수,action,1,fc,ko,click,🔗 고객에게 보낼 링크,1,sy1/fc/ko/click/🔗 고객에게 보낼 링크,스영툴 1 플래니 · 설계사 · click · 🔗 고객에게 보낼 링크
 2026-12-30,22,수,action,1,fc,ko,click,🗂️ 고객 보관함,1,sy1/fc/ko/click/🗂️ 고객 보관함,스영툴 1 플래니 · 설계사 · click · 🗂️ 고객 보관함
 2026-12-30,22,수,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
+2026-12-30,22,수,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-30,22,수,action,13,fc,ko,click,AI에게 질문하기,1,sy13/fc/ko/click/AI에게 질문하기,스영툴 13  · 설계사 · click · AI에게 질문하기
 2026-12-30,22,수,action,13,fc,ko,click,질문하기,1,sy13/fc/ko/click/질문하기,스영툴 13  · 설계사 · click · 질문하기
 2026-12-30,22,수,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
+2026-12-30,22,수,action,14,fc,ko,click,서재에서 다른 책 고르기,1,sy14/fc/ko/click/서재에서 다른 책 고르기,스영툴 14  · 설계사 · click · 서재에서 다른 책 고르기
+2026-12-30,22,수,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
+2026-12-30,22,수,action,17,fc,ko,click,보장 있는 곳,1,sy17/fc/ko/click/보장 있는 곳,스영툴 17  · 설계사 · click · 보장 있는 곳
+2026-12-30,22,수,action,17,fc,ko,click,실손보험 있으면?,1,sy17/fc/ko/click/실손보험 있으면?,스영툴 17  · 설계사 · click · 실손보험 있으면?
+2026-12-30,22,수,open,17,fc,ko,open,page,1,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
+2026-12-30,22,수,action,19,fc,ko,click,가족한정의 “가족”에 형제자매는 없다,1,sy19/fc/ko/click/가족한정의 “가족”에 형제자매는 없다,스영툴 19  · 설계사 · click · 가족한정의 “가족”에 형제자매는 없다
+2026-12-30,22,수,action,19,fc,ko,click,돈 받고 반복해서 쓰면 보상에서 빠진다,1,sy19/fc/ko/click/돈 받고 반복해서 쓰면 보상에서 빠진다,스영툴 19  · 설계사 · click · 돈 받고 반복해서 쓰면 보상에서 빠진다
+2026-12-30,22,수,action,19,fc,ko,click,무보험차상해는 걸어가다가도 적용된다,1,sy19/fc/ko/click/무보험차상해는 걸어가다가도 적용된다,스영툴 19  · 설계사 · click · 무보험차상해는 걸어가다가도 적용된다
+2026-12-30,22,수,action,19,fc,ko,click,보상 칸이 없다,1,sy19/fc/ko/click/보상 칸이 없다,스영툴 19  · 설계사 · click · 보상 칸이 없다
+2026-12-30,22,수,action,19,fc,ko,click,보험금은 정해진 날부터 #일 안에,1,sy19/fc/ko/click/보험금은 정해진 날부터 #일 안에,스영툴 19  · 설계사 · click · 보험금은 정해진 날부터 #일 안에
+2026-12-30,22,수,action,19,fc,ko,click,보험사에 먼저 알리고 동의를 받는다,1,sy19/fc/ko/click/보험사에 먼저 알리고 동의를 받는다,스영툴 19  · 설계사 · click · 보험사에 먼저 알리고 동의를 받는다
+2026-12-30,22,수,action,19,fc,ko,click,보험은 자정에 시작해 자정에 끝난다,1,sy19/fc/ko/click/보험은 자정에 시작해 자정에 끝난다,스영툴 19  · 설계사 · click · 보험은 자정에 시작해 자정에 끝난다
+2026-12-30,22,수,action,19,fc,ko,click,사고당 #만원,1,sy19/fc/ko/click/사고당 #만원,스영툴 19  · 설계사 · click · 사고당 #만원
+2026-12-30,22,수,action,19,fc,ko,click,사고당 #억원,1,sy19/fc/ko/click/사고당 #억원,스영툴 19  · 설계사 · click · 사고당 #억원
+2026-12-30,22,수,action,19,fc,ko,click,사실대로 적고 맞는 특약을 찾는다,1,sy19/fc/ko/click/사실대로 적고 맞는 특약을 찾는다,스영툴 19  · 설계사 · click · 사실대로 적고 맞는 특약을 찾는다
+2026-12-30,22,수,action,19,fc,ko,click,상황 문의,1,sy19/fc/ko/click/상황 문의,스영툴 19  · 설계사 · click · 상황 문의
+2026-12-30,22,수,action,19,fc,ko,click,신입 설계사라면 여기부터,1,sy19/fc/ko/click/신입 설계사라면 여기부터,스영툴 19  · 설계사 · click · 신입 설계사라면 여기부터
+2026-12-30,22,수,action,19,fc,ko,click,신입 학습,1,sy19/fc/ko/click/신입 학습,스영툴 19  · 설계사 · click · 신입 학습
+2026-12-30,22,수,action,19,fc,ko,click,안 된다,1,sy19/fc/ko/click/안 된다,스영툴 19  · 설계사 · click · 안 된다
+2026-12-30,22,수,action,19,fc,ko,click,"알릴 의무, 설계사가 막으면 일이 커진다",1,"sy19/fc/ko/click/알릴 의무, 설계사가 막으면 일이 커진다","스영툴 19  · 설계사 · click · 알릴 의무, 설계사가 막으면 일이 커진다"
+2026-12-30,22,수,action,19,fc,ko,click,원칙적으로 안 된다,1,sy19/fc/ko/click/원칙적으로 안 된다,스영툴 19  · 설계사 · click · 원칙적으로 안 된다
+2026-12-30,22,수,action,19,fc,ko,click,유상운송 특약 가입 가능 여부를 확인,1,sy19/fc/ko/click/유상운송 특약 가입 가능 여부를 확인,스영툴 19  · 설계사 · click · 유상운송 특약 가입 가능 여부를 확인
+2026-12-30,22,수,action,19,fc,ko,click,음주 사고는 보험이 있어도 억대가 된다,1,sy19/fc/ko/click/음주 사고는 보험이 있어도 억대가 된다,스영툴 19  · 설계사 · click · 음주 사고는 보험이 있어도 억대가 된다
+2026-12-30,22,수,action,19,fc,ko,click,친구 차를 운전할 때도 내 보험이 도울 수 …,1,sy19/fc/ko/click/친구 차를 운전할 때도 내 보험이 도울 수 …,스영툴 19  · 설계사 · click · 친구 차를 운전할 때도 내 보험이 도울 수 …
+2026-12-30,22,수,action,19,fc,ko,click,피보험자에 해당한다,1,sy19/fc/ko/click/피보험자에 해당한다,스영툴 19  · 설계사 · click · 피보험자에 해당한다
+2026-12-30,22,수,action,19,fc,ko,click,합의부터 하면 안 된다,1,sy19/fc/ko/click/합의부터 하면 안 된다,스영툴 19  · 설계사 · click · 합의부터 하면 안 된다
+2026-12-30,22,수,action,19,fc,ko,click,형제자매를 포함한 특약이 아니면 안 된다,1,sy19/fc/ko/click/형제자매를 포함한 특약이 아니면 안 된다,스영툴 19  · 설계사 · click · 형제자매를 포함한 특약이 아니면 안 된다
+2026-12-30,22,수,action,19,fc,ko,click,회사 비교,1,sy19/fc/ko/click/회사 비교,스영툴 19  · 설계사 · click · 회사 비교
+2026-12-30,22,수,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
+2026-12-30,22,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,22,수,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
 2026-12-30,22,수,action,24,fc,ko,click,PDF 만들기,1,sy24/fc/ko/click/PDF 만들기,스영툴 24 정통 사주 책 · 설계사 · click · PDF 만들기
 2026-12-30,22,수,action,24,fc,ko,nav,home,1,sy24/fc/ko/nav/home,스영툴 24 정통 사주 책 · 설계사 · nav · home
-2026-12-30,22,수,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2026-12-30,22,수,open,24,fc,ko,open,page,2,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
 2026-12-30,22,수,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2026-12-30,22,수,action,24,fc,ko,pick,두 사람의 궁합,1,sy24/fc/ko/pick/두 사람의 궁합,스영툴 24 정통 사주 책 · 설계사 · pick · 두 사람의 궁합
+2026-12-30,22,수,open,25,fc,ko,open,page,1,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
+2026-12-30,22,수,action,26,fc,ko,click,스영툴 처음으로 回到首页,1,sy26/fc/ko/click/스영툴 처음으로 回到首页,스영툴 26  · 설계사 · click · 스영툴 처음으로 回到首页
+2026-12-30,22,수,action,26,fc,ko,click,암기,1,sy26/fc/ko/click/암기,스영툴 26  · 설계사 · click · 암기
+2026-12-30,22,수,action,29,fc,ko,click,플랜별로 다른 조건 (#년 #월 인수가이드),1,sy29/fc/ko/click/플랜별로 다른 조건 (#년 #월 인수가이드),스영툴 29  · 설계사 · click · 플랜별로 다른 조건 (#년 #월 인수가이드)
+2026-12-30,22,수,action,29,fc,ko,nav,prev,1,sy29/fc/ko/nav/prev,스영툴 29  · 설계사 · nav · prev
+2026-12-30,22,수,open,29,fc,ko,open,page,1,sy29/fc/ko/open/page,스영툴 29  · 설계사 · open · page
+2026-12-30,22,수,open,30,fc,ko,open,page,1,sy30/fc/ko/open/page,스영툴 30  · 설계사 · open · page
+2026-12-30,22,수,action,33,fc,ko,click,영상 더 보기,1,sy33/fc/ko/click/영상 더 보기,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 영상 더 보기"
+2026-12-30,22,수,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2026-12-30,22,수,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
+2026-12-30,22,수,action,9,cust,ko,pick,cancer,1,sy9/cust/ko/pick/cancer,스영툴 9 이달의 전략 제안 · 고객 · pick · cancer
+2026-12-30,22,수,action,9,fc,ko,pick,특정순환계질환 통합치료비 · #월 변화,1,sy9/fc/ko/pick/특정순환계질환 통합치료비 · #월 변화,스영툴 9 이달의 전략 제안 · 설계사 · pick · 특정순환계질환 통합치료비 · #월 변화
 2026-12-30,22,수,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 플래니
+2026-12-30,22,수,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
 2026-12-30,22,수,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
-2026-12-30,22,수,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-30,22,수,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
+2026-12-30,22,수,hub_click,0,fc,,card,19 자동차보험의 모든것!,1,sytool-click-19,스영툴 · 카드 클릭: 자동차보험의 모든것!
+2026-12-30,22,수,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
+2026-12-30,22,수,hub_click,0,fc,,card,22 트레이딩 데스크,1,sytool-click-22,스영툴 · 카드 클릭: 트레이딩 데스크
+2026-12-30,22,수,hub_click,0,fc,,card,23 오늘 연락할 고객,1,sytool-click-23,스영툴 · 카드 클릭: 오늘 연락할 고객
+2026-12-30,22,수,hub_click,0,fc,,card,24 정통 사주 책,2,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2026-12-30,22,수,hub_click,0,fc,,card,29 유병자 예외질환 검색,1,sytool-click-29,스영툴 · 카드 클릭: 유병자 예외질환 검색
+2026-12-30,22,수,hub_click,0,fc,,card,30 질병 통계 그림,1,sytool-click-30,스영툴 · 카드 클릭: 질병 통계 그림
 2026-12-30,22,수,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
 2026-12-30,22,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2026-12-30,23,수,action,17,fc,ko,click,충남,1,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
+2026-12-30,23,수,action,17,fc,ko,nav,prev,1,sy17/fc/ko/nav/prev,스영툴 17  · 설계사 · nav · prev
+2026-12-30,23,수,action,19,fc,ko,click,보상된다,1,sy19/fc/ko/click/보상된다,스영툴 19  · 설계사 · click · 보상된다
+2026-12-30,23,수,action,19,fc,ko,click,보상하지 않는다,1,sy19/fc/ko/click/보상하지 않는다,스영툴 19  · 설계사 · click · 보상하지 않는다
+2026-12-30,23,수,action,19,fc,ko,click,업무용이라고 돈 받고 태워도 되는 것은 아니…,1,sy19/fc/ko/click/업무용이라고 돈 받고 태워도 되는 것은 아니…,스영툴 19  · 설계사 · click · 업무용이라고 돈 받고 태워도 되는 것은 아니…
+2026-12-30,23,수,action,19,fc,ko,click,유상운송 특약 여부를 확인한다,1,sy19/fc/ko/click/유상운송 특약 여부를 확인한다,스영툴 19  · 설계사 · click · 유상운송 특약 여부를 확인한다
+2026-12-30,23,수,action,19,fc,ko,click,트럭 사고에서 실은 짐은 대물로 보상되지 않…,1,sy19/fc/ko/click/트럭 사고에서 실은 짐은 대물로 보상되지 않…,스영툴 19  · 설계사 · click · 트럭 사고에서 실은 짐은 대물로 보상되지 않…
+2026-12-30,23,수,action,19,fc,ko,pick,업무용,1,sy19/fc/ko/pick/업무용,스영툴 19  · 설계사 · pick · 업무용
+2026-12-30,23,수,action,19,fc,ko,pick,영업용,1,sy19/fc/ko/pick/영업용,스영툴 19  · 설계사 · pick · 영업용
+2026-12-30,23,수,action,33,fc,ko,click,#년만 해 보라는 나를 대하는 법,1,sy33/fc/ko/click/#년만 해 보라는 나를 대하는 법,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · #년만 해 보라는 나를 대하는 법"
+2026-12-30,23,수,action,33,fc,ko,click,"#세 이후, 새로운 문을 여는 방법",1,"sy33/fc/ko/click/#세 이후, 새로운 문을 여는 방법","스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · #세 이후, 새로운 문을 여는 방법"
+2026-12-30,23,수,action,33,fc,ko,click,나를 위해 싸워 주는 친구가 있을지 모르니 …,1,sy33/fc/ko/click/나를 위해 싸워 주는 친구가 있을지 모르니 …,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 나를 위해 싸워 주는 친구가 있을지 모르니 …"
+2026-12-30,23,수,action,33,fc,ko,click,"남들보다 조금 더 했을 때, 그때부터 노력입…",1,"sy33/fc/ko/click/남들보다 조금 더 했을 때, 그때부터 노력입…","스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 남들보다 조금 더 했을 때, 그때부터 노력입…"
+2026-12-30,23,수,action,33,fc,ko,click,보기만 해도 웃긴 찐친 TOP#,1,sy33/fc/ko/click/보기만 해도 웃긴 찐친 TOP#,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 보기만 해도 웃긴 찐친 TOP#"
+2026-12-30,23,수,action,33,fc,ko,click,우재 표정 = 내 표정,1,sy33/fc/ko/click/우재 표정 = 내 표정,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 우재 표정 = 내 표정"
+2026-12-30,23,수,action,33,fc,ko,click,웃긴 할머니 인터뷰 모음,1,sy33/fc/ko/click/웃긴 할머니 인터뷰 모음,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 웃긴 할머니 인터뷰 모음"
+2026-12-30,23,수,action,33,fc,ko,click,이 또한 지나가는 거니까,1,sy33/fc/ko/click/이 또한 지나가는 거니까,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 이 또한 지나가는 거니까"
+2026-12-30,23,수,action,33,fc,ko,click,제자리걸음일 때 크는 근육이 따로 있어,1,sy33/fc/ko/click/제자리걸음일 때 크는 근육이 따로 있어,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 제자리걸음일 때 크는 근육이 따로 있어"
+2026-12-30,23,수,action,33,fc,ko,click,지금처럼만 하면 돼. 딱 좋아,1,sy33/fc/ko/click/지금처럼만 하면 돼. 딱 좋아,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 지금처럼만 하면 돼. 딱 좋아"
+2026-12-30,23,수,action,33,fc,ko,click,체육 시간에 전교생이 빵 터진 순간,1,sy33/fc/ko/click/체육 시간에 전교생이 빵 터진 순간,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 체육 시간에 전교생이 빵 터진 순간"
+2026-12-30,23,수,action,33,fc,ko,click,태세전환 할머니 재생,1,sy33/fc/ko/click/태세전환 할머니 재생,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 태세전환 할머니 재생"
