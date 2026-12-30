@@ -19661,3 +19661,17 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,4,목,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-31,4,목,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
 2026-12-31,4,목,action,9,cust,ko,pick,hosp,1,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
+2026-12-31,5,목,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
+2026-12-31,5,목,action,27,fc,ko,click,다음 쪽,1,sy27/fc/ko/click/다음 쪽,스영툴 27  · 설계사 · click · 다음 쪽
+2026-12-31,5,목,action,27,fc,ko,click,다음: 서류 넣기,1,sy27/fc/ko/click/다음: 서류 넣기,스영툴 27  · 설계사 · click · 다음: 서류 넣기
+2026-12-31,5,목,action,27,fc,ko,click,다음: 확인하기,1,sy27/fc/ko/click/다음: 확인하기,스영툴 27  · 설계사 · click · 다음: 확인하기
+2026-12-31,5,목,action,27,fc,ko,click,되돌리기,1,sy27/fc/ko/click/되돌리기,스영툴 27  · 설계사 · click · 되돌리기
+2026-12-31,5,목,action,27,fc,ko,click,서류에서 다시 읽기,1,sy27/fc/ko/click/서류에서 다시 읽기,스영툴 27  · 설계사 · click · 서류에서 다시 읽기
+2026-12-31,5,목,action,27,fc,ko,click,이전 쪽,1,sy27/fc/ko/click/이전 쪽,스영툴 27  · 설계사 · click · 이전 쪽
+2026-12-31,5,목,action,27,fc,ko,click,처음이세요? 가상 고객으로 연습하기,1,sy27/fc/ko/click/처음이세요? 가상 고객으로 연습하기,스영툴 27  · 설계사 · click · 처음이세요? 가상 고객으로 연습하기
+2026-12-31,5,목,action,27,fc,ko,click,청구 서류 만들기,1,sy27/fc/ko/click/청구 서류 만들기,스영툴 27  · 설계사 · click · 청구 서류 만들기
+2026-12-31,5,목,action,27,fc,ko,click,표지와 팩스 설정,1,sy27/fc/ko/click/표지와 팩스 설정,스영툴 27  · 설계사 · click · 표지와 팩스 설정
+2026-12-31,5,목,action,27,fc,ko,click,화면에서 고객 서명받기,1,sy27/fc/ko/click/화면에서 고객 서명받기,스영툴 27  · 설계사 · click · 화면에서 고객 서명받기
+2026-12-31,5,목,open,27,fc,ko,open,page,1,sy27/fc/ko/open/page,스영툴 27  · 설계사 · open · page
+2026-12-31,5,목,action,27,fc,ko,pick,"고객에게 서류 전달 동의를 받았고, 내용을 …",1,"sy27/fc/ko/pick/고객에게 서류 전달 동의를 받았고, 내용을 …","스영툴 27  · 설계사 · pick · 고객에게 서류 전달 동의를 받았고, 내용을 …"
+2026-12-31,5,목,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
