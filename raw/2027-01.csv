@@ -562,5 +562,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,23,금,action,20,fc,ko,pick,우리 팀에서 나의 역할,1,sy20/fc/ko/pick/우리 팀에서 나의 역할,스영툴 20  · 설계사 · pick · 우리 팀에서 나의 역할
 2027-01-01,23,금,action,20,fc,ko,save,그림으로 저장,1,sy20/fc/ko/save/그림으로 저장,스영툴 20  · 설계사 · save · 그림으로 저장
 2027-01-01,23,금,action,24,fc,ko,nav,home,1,sy24/fc/ko/nav/home,스영툴 24 정통 사주 책 · 설계사 · nav · home
+2027-01-02,0,토,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
 2027-01-02,0,토,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
 2027-01-02,0,토,action,24,fc,ko,pick,이달의 운세,1,sy24/fc/ko/pick/이달의 운세,스영툴 24 정통 사주 책 · 설계사 · pick · 이달의 운세
+2027-01-02,0,토,action,33,fc,ko,click,매일 공을 천 개씩 찼습니다 재생,1,sy33/fc/ko/click/매일 공을 천 개씩 찼습니다 재생,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 매일 공을 천 개씩 찼습니다 재생"
+2027-01-02,0,토,action,33,fc,ko,click,업어 줬더니 감기가 나았다?!,1,sy33/fc/ko/click/업어 줬더니 감기가 나았다?!,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 업어 줬더니 감기가 나았다?!"
+2027-01-02,0,토,action,33,fc,ko,click,영상 더 보기,1,sy33/fc/ko/click/영상 더 보기,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 영상 더 보기"
+2027-01-02,0,토,action,33,fc,ko,click,올해 안 되면 내년에 하면 됩니다,1,sy33/fc/ko/click/올해 안 되면 내년에 하면 됩니다,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 올해 안 되면 내년에 하면 됩니다"
+2027-01-02,0,토,open,33,fc,ko,open,page,1,sy33/fc/ko/open/page,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · open · page"
+2027-01-02,0,토,action,33,fc,ko,share,카톡 보내기,1,sy33/fc/ko/share/카톡 보내기,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · share · 카톡 보내기"
+2027-01-02,0,토,hub_click,0,fc,,card,33 ,1,sytool-click-33,"스영툴 · 카드 클릭: 오늘의 유머, 동기부여 영상"
+2027-01-02,0,토,hub_click,0,fc,,card,call ,1,sytool-click-call,스영툴 · 오늘 연락할 고객 한 줄
+2027-01-02,1,토,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
