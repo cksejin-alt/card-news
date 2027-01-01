@@ -325,21 +325,52 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,11,금,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2027-01-01,11,금,hub_click,0,fc,,card,33 ,1,sytool-click-33,"스영툴 · 카드 클릭: 오늘의 유머, 동기부여 영상"
 2027-01-01,11,금,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2027-01-01,12,금,pageview,0,fc,,visit,스영툴 첫 화면,2,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-01,12,금,pageview,0,fc,,visit,스영툴 첫 화면,3,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2027-01-01,12,금,action,11,fc,ko,click,GIF 저장,1,sy11/fc/ko/click/GIF 저장,스영툴 11  · 설계사 · click · GIF 저장
+2027-01-01,12,금,action,11,fc,ko,click,① 사진 먼저 저장하기,1,sy11/fc/ko/click/① 사진 먼저 저장하기,스영툴 11  · 설계사 · click · ① 사진 먼저 저장하기
+2027-01-01,12,금,action,11,fc,ko,click,② #명 문자창 열기,1,sy11/fc/ko/click/② #명 문자창 열기,스영툴 11  · 설계사 · click · ② #명 문자창 열기
+2027-01-01,12,금,action,11,fc,ko,click,고객 고르기,1,sy11/fc/ko/click/고객 고르기,스영툴 11  · 설계사 · click · 고객 고르기
 2027-01-01,12,금,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,1,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
+2027-01-01,12,금,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
 2027-01-01,12,금,action,11,fc,ko,click,명부에 넣기,1,sy11/fc/ko/click/명부에 넣기,스영툴 11  · 설계사 · click · 명부에 넣기
 2027-01-01,12,금,action,11,fc,ko,click,보관함에 저장,1,sy11/fc/ko/click/보관함에 저장,스영툴 11  · 설계사 · click · 보관함에 저장
 2027-01-01,12,금,action,11,fc,ko,click,복주머니,1,sy11/fc/ko/click/복주머니,스영툴 11  · 설계사 · click · 복주머니
+2027-01-01,12,금,action,11,fc,ko,click,열기,1,sy11/fc/ko/click/열기,스영툴 11  · 설계사 · click · 열기
 2027-01-01,12,금,action,11,fc,ko,click,영상 저장,1,sy11/fc/ko/click/영상 저장,스영툴 11  · 설계사 · click · 영상 저장
 2027-01-01,12,금,action,11,fc,ko,click,저장,1,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
+2027-01-01,12,금,action,11,fc,ko,click,첫 해돋이,1,sy11/fc/ko/click/첫 해돋이,스영툴 11  · 설계사 · click · 첫 해돋이
 2027-01-01,12,금,action,11,fc,ko,click,휴대폰 연락처에서 고르기,1,sy11/fc/ko/click/휴대폰 연락처에서 고르기,스영툴 11  · 설계사 · click · 휴대폰 연락처에서 고르기
 2027-01-01,12,금,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2027-01-01,12,금,action,11,fc,ko,pick,고객 명부,1,sy11/fc/ko/pick/고객 명부,스영툴 11  · 설계사 · pick · 고객 명부
+2027-01-01,12,금,action,11,fc,ko,pick,고객 명부 (#),1,sy11/fc/ko/pick/고객 명부 (#),스영툴 11  · 설계사 · pick · 고객 명부 (#)
 2027-01-01,12,금,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
 2027-01-01,12,금,action,11,fc,ko,pick,받는 분,1,sy11/fc/ko/pick/받는 분,스영툴 11  · 설계사 · pick · 받는 분
+2027-01-01,12,금,action,11,fc,ko,pick,보관함 (#),1,sy11/fc/ko/pick/보관함 (#),스영툴 11  · 설계사 · pick · 보관함 (#)
 2027-01-01,12,금,action,11,fc,ko,pick,신정·새해,1,sy11/fc/ko/pick/신정·새해,스영툴 11  · 설계사 · pick · 신정·새해
+2027-01-01,12,금,action,11,fc,ko,pick,인사 카드,1,sy11/fc/ko/pick/인사 카드,스영툴 11  · 설계사 · pick · 인사 카드
+2027-01-01,12,금,action,11,fc,ko,pick,처음 한 번만 확인해 주세요. 가족이나 동료…,1,sy11/fc/ko/pick/처음 한 번만 확인해 주세요. 가족이나 동료…,스영툴 11  · 설계사 · pick · 처음 한 번만 확인해 주세요. 가족이나 동료…
+2027-01-01,12,금,action,11,fc,ko,share,#명에게 한꺼번에 보내기,1,sy11/fc/ko/share/#명에게 한꺼번에 보내기,스영툴 11  · 설계사 · share · #명에게 한꺼번에 보내기
+2027-01-01,12,금,action,11,fc,ko,share,고른 #명에게 보내기,1,sy11/fc/ko/share/고른 #명에게 보내기,스영툴 11  · 설계사 · share · 고른 #명에게 보내기
 2027-01-01,12,금,action,11,fc,ko,share,단체 문자 보내기,1,sy11/fc/ko/share/단체 문자 보내기,스영툴 11  · 설계사 · share · 단체 문자 보내기
 2027-01-01,12,금,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
 2027-01-01,12,금,action,11,fc,ko,share,영업자료 보내기 새 자료 #,1,sy11/fc/ko/share/영업자료 보내기 새 자료 #,스영툴 11  · 설계사 · share · 영업자료 보내기 새 자료 #
+2027-01-01,12,금,action,11,fc,ko,share,전체 #명에게 단체 문자 보내기,1,sy11/fc/ko/share/전체 #명에게 단체 문자 보내기,스영툴 11  · 설계사 · share · 전체 #명에게 단체 문자 보내기
+2027-01-01,12,금,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
 2027-01-01,12,금,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
+2027-01-01,12,금,action,17,fc,ko,click,충남,1,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
+2027-01-01,12,금,open,17,fc,ko,open,page,1,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
+2027-01-01,12,금,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2027-01-01,12,금,hub_click,0,fc,,card,17 우리 동네 시민안전보험,1,sytool-click-17,스영툴 · 카드 클릭: 우리 동네 시민안전보험
 2027-01-01,12,금,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2027-01-01,12,금,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
+2027-01-01,13,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-01,13,금,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2027-01-01,13,금,action,24,fc,ko,pick,내 인생 전체 사주풀이,1,sy24/fc/ko/pick/내 인생 전체 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · 내 인생 전체 사주풀이
+2027-01-01,13,금,action,24,fc,ko,pick,둘 다 보기,1,sy24/fc/ko/pick/둘 다 보기,스영툴 24 정통 사주 책 · 설계사 · pick · 둘 다 보기
+2027-01-01,13,금,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2027-01-01,13,금,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
+2027-01-01,13,금,action,9,cust,ko,pick,cancer,1,sy9/cust/ko/pick/cancer,스영툴 9 이달의 전략 제안 · 고객 · pick · cancer
+2027-01-01,13,금,action,9,cust,ko,pick,hosp,1,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
+2027-01-01,13,금,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2027-01-01,13,금,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
