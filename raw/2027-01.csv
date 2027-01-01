@@ -421,3 +421,14 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,15,금,action,11,fc,ko,pick,제야의 종소리,1,sy11/fc/ko/pick/제야의 종소리,스영툴 11  · 설계사 · pick · 제야의 종소리
 2027-01-01,15,금,action,11,fc,ko,share,# 새해 인사 보내기,1,sy11/fc/ko/share/# 새해 인사 보내기,스영툴 11  · 설계사 · share · # 새해 인사 보내기
 2027-01-01,15,금,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
+2027-01-01,16,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-01,16,금,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2027-01-01,16,금,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2027-01-01,16,금,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
+2027-01-01,16,금,action,4,fc,ko,pick,회사소속 설계사 내 코드가 #(으)로 시작해…,1,sy4/fc/ko/pick/회사소속 설계사 내 코드가 #(으)로 시작해…,스영툴 4 수수료 계산기 · 설계사 · pick · 회사소속 설계사 내 코드가 #(으)로 시작해…
+2027-01-01,16,금,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
+2027-01-01,16,금,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
+2027-01-01,17,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-01,17,금,action,1,fc,ko,click,보장분석 PDF 넣기,1,sy1/fc/ko/click/보장분석 PDF 넣기,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF 넣기
+2027-01-01,17,금,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
+2027-01-01,17,금,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 플래니
