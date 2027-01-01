@@ -89,6 +89,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,7,금,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
 2027-01-01,7,금,action,9,cust,ko,pick,cancer,1,sy9/cust/ko/pick/cancer,스영툴 9 이달의 전략 제안 · 고객 · pick · cancer
 2027-01-01,7,금,action,9,cust,ko,pick,hosp,1,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
+2027-01-01,7,금,action,9,fc,ko,click,中文,1,sy9/fc/ko/click/中文,스영툴 9 이달의 전략 제안 · 설계사 · click · 中文
 2027-01-01,7,금,open,9,fc,ko,open,page,2,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
 2027-01-01,7,금,hub_click,0,fc,,card,11 마음 배달 우체통,2,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2027-01-01,7,금,hub_click,0,fc,,card,12 1등만 보는 비밀서재,1,sytool-click-12,스영툴 · 카드 클릭: 1등만 보는 비밀서재
@@ -115,11 +116,16 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,8,금,action,11,fc,ko,share,영업자료 보내기 새 자료 #,1,sy11/fc/ko/share/영업자료 보내기 새 자료 #,스영툴 11  · 설계사 · share · 영업자료 보내기 새 자료 #
 2027-01-01,8,금,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
 2027-01-01,8,금,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2027-01-01,8,금,action,14,fc,ko,click,승인,1,sy14/fc/ko/click/승인,스영툴 14  · 설계사 · click · 승인
 2027-01-01,8,금,action,14,fc,ko,click,🎯,1,sy14/fc/ko/click/🎯,스영툴 14  · 설계사 · click · 🎯
 2027-01-01,8,금,action,14,fc,ko,click,👤,1,sy14/fc/ko/click/👤,스영툴 14  · 설계사 · click · 👤
 2027-01-01,8,금,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
+2027-01-01,8,금,action,14,fc,ko,click,🛡️,1,sy14/fc/ko/click/🛡️,스영툴 14  · 설계사 · click · 🛡️
 2027-01-01,8,금,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2027-01-01,8,금,action,14,fc,ko,pick,본부 현황,1,sy14/fc/ko/pick/본부 현황,스영툴 14  · 설계사 · pick · 본부 현황
+2027-01-01,8,금,action,14,fc,ko,pick,선물,1,sy14/fc/ko/pick/선물,스영툴 14  · 설계사 · pick · 선물
 2027-01-01,8,금,action,14,fc,ko,pick,승인 대기 #,1,sy14/fc/ko/pick/승인 대기 #,스영툴 14  · 설계사 · pick · 승인 대기 #
+2027-01-01,8,금,action,14,fc,ko,pick,📊 현황판,1,sy14/fc/ko/pick/📊 현황판,스영툴 14  · 설계사 · pick · 📊 현황판
 2027-01-01,8,금,open,18,fc,ko,open,page,3,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
 2027-01-01,8,금,action,18,fc,ko,pick,상위 직책 도전,2,sy18/fc/ko/pick/상위 직책 도전,스영툴 18  · 설계사 · pick · 상위 직책 도전
 2027-01-01,8,금,action,18,fc,ko,pick,승격 예상,2,sy18/fc/ko/pick/승격 예상,스영툴 18  · 설계사 · pick · 승격 예상
@@ -199,10 +205,14 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,9,금,action,33,fc,ko,click,운이 안 풀릴 때 할 수 있는 일,1,sy33/fc/ko/click/운이 안 풀릴 때 할 수 있는 일,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 운이 안 풀릴 때 할 수 있는 일"
 2027-01-01,9,금,open,33,fc,ko,open,page,1,sy33/fc/ko/open/page,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · open · page"
 2027-01-01,9,금,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
+2027-01-01,9,금,action,9,cust,ko,click,sound,1,sy9/cust/ko/click/sound,스영툴 9 이달의 전략 제안 · 고객 · click · sound
 2027-01-01,9,금,open,9,cust,ko,open,page,2,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2027-01-01,9,금,action,9,cust,ko,pick,short-end,1,sy9/cust/ko/pick/short-end,스영툴 9 이달의 전략 제안 · 고객 · pick · short-end
 2027-01-01,9,금,action,9,cust,ko,pick,short-thyroid,2,sy9/cust/ko/pick/short-thyroid,스영툴 9 이달의 전략 제안 · 고객 · pick · short-thyroid
 2027-01-01,9,금,action,9,fc,ko,copy,쇼츠 링크 복사,1,sy9/fc/ko/copy/쇼츠 링크 복사,스영툴 9 이달의 전략 제안 · 설계사 · copy · 쇼츠 링크 복사
 2027-01-01,9,금,open,9,fc,ko,open,page,3,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2027-01-01,9,금,action,9,fc,ko,pick,암진단및치료비 (암.치.단.비),1,sy9/fc/ko/pick/암진단및치료비 (암.치.단.비),스영툴 9 이달의 전략 제안 · 설계사 · pick · 암진단및치료비 (암.치.단.비)
+2027-01-01,9,금,action,9,fc,ko,pick,유사암 보험료 납입지원,1,sy9/fc/ko/pick/유사암 보험료 납입지원,스영툴 9 이달의 전략 제안 · 설계사 · pick · 유사암 보험료 납입지원
 2027-01-01,9,금,hub_click,0,fc,,card,10 오늘의 운세,1,sytool-click-10,스영툴 · 카드 클릭: 오늘의 운세
 2027-01-01,9,금,hub_click,0,fc,,card,11 마음 배달 우체통,3,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2027-01-01,9,금,hub_click,0,fc,,card,"18 승격, 질문해도 돼요!",1,sytool-click-18,"스영툴 · 카드 클릭: 승격, 질문해도 돼요!"
@@ -222,8 +232,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,10,금,action,11,fc,ko,click,그룹 만들기,1,sy11/fc/ko/click/그룹 만들기,스영툴 11  · 설계사 · click · 그룹 만들기
 2027-01-01,10,금,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,1,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
 2027-01-01,10,금,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
+2027-01-01,10,금,action,11,fc,ko,click,다음 사람,1,sy11/fc/ko/click/다음 사람,스영툴 11  · 설계사 · click · 다음 사람
 2027-01-01,10,금,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
 2027-01-01,10,금,action,11,fc,ko,click,떡국,1,sy11/fc/ko/click/떡국,스영툴 11  · 설계사 · click · 떡국
+2027-01-01,10,금,action,11,fc,ko,click,문자 열기,1,sy11/fc/ko/click/문자 열기,스영툴 11  · 설계사 · click · 문자 열기
 2027-01-01,10,금,action,11,fc,ko,click,보관함에 저장,1,sy11/fc/ko/click/보관함에 저장,스영툴 11  · 설계사 · click · 보관함에 저장
 2027-01-01,10,금,action,11,fc,ko,click,복주머니,1,sy11/fc/ko/click/복주머니,스영툴 11  · 설계사 · click · 복주머니
 2027-01-01,10,금,action,11,fc,ko,click,붉은 양,2,sy11/fc/ko/click/붉은 양,스영툴 11  · 설계사 · click · 붉은 양
@@ -263,7 +275,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,10,금,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
 2027-01-01,10,금,action,20,fc,ko,click,닫기,1,sy20/fc/ko/click/닫기,스영툴 20  · 설계사 · click · 닫기
 2027-01-01,10,금,action,20,fc,ko,click,저장하기,1,sy20/fc/ko/click/저장하기,스영툴 20  · 설계사 · click · 저장하기
+2027-01-01,10,금,action,20,fc,ko,done,돈 쓰는 성격,1,sy20/fc/ko/done/돈 쓰는 성격,스영툴 20  · 설계사 · done · 돈 쓰는 성격
+2027-01-01,10,금,action,20,fc,ko,nav,home,1,sy20/fc/ko/nav/home,스영툴 20  · 설계사 · nav · home
 2027-01-01,10,금,open,20,fc,ko,open,page,1,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
+2027-01-01,10,금,action,20,fc,ko,pick,돈 쓰는 성격,1,sy20/fc/ko/pick/돈 쓰는 성격,스영툴 20  · 설계사 · pick · 돈 쓰는 성격
 2027-01-01,10,금,action,20,fc,ko,save,그림으로 저장,1,sy20/fc/ko/save/그림으로 저장,스영툴 20  · 설계사 · save · 그림으로 저장
 2027-01-01,10,금,action,23,fc,ko,nav,prev,1,sy23/fc/ko/nav/prev,스영툴 23 오늘 연락할 고객 · 설계사 · nav · prev
 2027-01-01,10,금,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
@@ -376,5 +391,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,13,금,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
 2027-01-01,13,금,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
 2027-01-01,13,금,hub_click,0,fc,,card,guinness ,2,sytool-click-guinness,스영툴 · 12월 기네스 배너
-2027-01-01,14,금,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
+2027-01-01,14,금,open,1,cust,ko,open,page,2,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
+2027-01-01,14,금,action,16,cust,ko,click,전화,1,sy16/cust/ko/click/전화,스영툴 16  · 고객 · click · 전화
 2027-01-01,14,금,open,16,cust,ko,open,page,2,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
+2027-01-01,14,금,action,17,fc,ko,nav,home,1,sy17/fc/ko/nav/home,스영툴 17  · 설계사 · nav · home
+2027-01-01,14,금,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
+2027-01-01,14,금,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2027-01-01,14,금,action,24,fc,ko,share,링크 보내기,1,sy24/fc/ko/share/링크 보내기,스영툴 24 정통 사주 책 · 설계사 · share · 링크 보내기
+2027-01-01,14,금,action,8,fc,ko,nav,home,1,sy8/fc/ko/nav/home,스영툴 8 모임 코스 짜기 · 설계사 · nav · home
+2027-01-01,14,금,action,8,fc,ko,nav,prev,1,sy8/fc/ko/nav/prev,스영툴 8 모임 코스 짜기 · 설계사 · nav · prev
+2027-01-01,14,금,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
+2027-01-01,14,금,hub_click,0,fc,,card,24 정통 사주 책,1,sytool-click-24,스영툴 · 카드 클릭: 정통 사주 책
+2027-01-01,14,금,hub_click,0,fc,,card,8 모임 코스 짜기,1,sytool-click-8,스영툴 · 카드 클릭: 모임 코스 짜기
