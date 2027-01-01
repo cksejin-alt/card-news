@@ -485,3 +485,34 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-01,20,금,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
 2027-01-01,21,금,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
 2027-01-01,21,금,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
+2027-01-01,22,금,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-01,22,금,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2027-01-01,22,금,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2027-01-01,22,금,action,10,fc,ko,share,카톡으로 보내기,1,sy10/fc/ko/share/카톡으로 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 카톡으로 보내기
+2027-01-01,22,금,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2027-01-01,22,금,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
+2027-01-01,22,금,action,11,fc,ko,click,새해 그림·카드·노래 영상 더 보기,1,sy11/fc/ko/click/새해 그림·카드·노래 영상 더 보기,스영툴 11  · 설계사 · click · 새해 그림·카드·노래 영상 더 보기
+2027-01-01,22,금,action,11,fc,ko,click,세배,1,sy11/fc/ko/click/세배,스영툴 11  · 설계사 · click · 세배
+2027-01-01,22,금,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2027-01-01,22,금,action,11,fc,ko,share,"#월 운세 이어서 보내기, #명",1,"sy11/fc/ko/share/#월 운세 이어서 보내기, #명","스영툴 11  · 설계사 · share · #월 운세 이어서 보내기, #명"
+2027-01-01,22,금,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
+2027-01-01,22,금,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
+2027-01-01,22,금,action,12,fc,ko,click,#장 더 보기 ▾,1,sy12/fc/ko/click/#장 더 보기 ▾,스영툴 12  · 설계사 · click · #장 더 보기 ▾
+2027-01-01,22,금,action,12,fc,ko,click,· 왜 두 약 모두 해당되나요? — 약관 뒤…,1,sy12/fc/ko/click/· 왜 두 약 모두 해당되나요? — 약관 뒤…,스영툴 12  · 설계사 · click · · 왜 두 약 모두 해당되나요? — 약관 뒤…
+2027-01-01,22,금,action,12,fc,ko,click,뇌졸중,1,sy12/fc/ko/click/뇌졸중,스영툴 12  · 설계사 · click · 뇌졸중
+2027-01-01,22,금,action,12,fc,ko,click,"뇌졸중 산정특례,",1,"sy12/fc/ko/click/뇌졸중 산정특례,","스영툴 12  · 설계사 · click · 뇌졸중 산정특례,"
+2027-01-01,22,금,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
+2027-01-01,22,금,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
+2027-01-01,22,금,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2027-01-01,22,금,action,12,fc,ko,click,앞 장,1,sy12/fc/ko/click/앞 장,스영툴 12  · 설계사 · click · 앞 장
+2027-01-01,22,금,action,12,fc,ko,click,의료기술 고객설명 #장,1,sy12/fc/ko/click/의료기술 고객설명 #장,스영툴 12  · 설계사 · click · 의료기술 고객설명 #장
+2027-01-01,22,금,action,12,fc,ko,click,표적항암,1,sy12/fc/ko/click/표적항암,스영툴 12  · 설계사 · click · 표적항암
+2027-01-01,22,금,action,12,fc,ko,click,🎯 퀘스트로 돌아가기,1,sy12/fc/ko/click/🎯 퀘스트로 돌아가기,스영툴 12  · 설계사 · click · 🎯 퀘스트로 돌아가기
+2027-01-01,22,금,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2027-01-01,22,금,action,14,fc,ko,click,자동차세 #월 연납,1,sy14/fc/ko/click/자동차세 #월 연납,스영툴 14  · 설계사 · click · 자동차세 #월 연납
+2027-01-01,22,금,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2027-01-01,22,금,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
+2027-01-01,22,금,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
+2027-01-01,22,금,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2027-01-01,22,금,action,24,fc,ko,nav,home,1,sy24/fc/ko/nav/home,스영툴 24 정통 사주 책 · 설계사 · nav · home
+2027-01-01,22,금,hub_click,0,fc,,card,fav ,1,sytool-click-fav,스영툴 · 자주 쓰는 도구
