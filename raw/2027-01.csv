@@ -575,3 +575,21 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-02,0,토,hub_click,0,fc,,card,call ,1,sytool-click-call,스영툴 · 오늘 연락할 고객 한 줄
 2027-01-02,1,토,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
 2027-01-02,4,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-02,7,토,action,13,fc,ko,click,AI에게 질문하기,1,sy13/fc/ko/click/AI에게 질문하기,스영툴 13  · 설계사 · click · AI에게 질문하기
+2027-01-02,7,토,action,13,fc,ko,click,질문하기,1,sy13/fc/ko/click/질문하기,스영툴 13  · 설계사 · click · 질문하기
+2027-01-02,7,토,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
+2027-01-02,7,토,action,27,fc,ko,click,다음: 서류 넣기,1,sy27/fc/ko/click/다음: 서류 넣기,스영툴 27  · 설계사 · click · 다음: 서류 넣기
+2027-01-02,7,토,action,27,fc,ko,click,청구 서류 만들기,1,sy27/fc/ko/click/청구 서류 만들기,스영툴 27  · 설계사 · click · 청구 서류 만들기
+2027-01-02,7,토,open,27,fc,ko,open,page,1,sy27/fc/ko/open/page,스영툴 27  · 설계사 · open · page
+2027-01-02,7,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
+2027-01-02,7,토,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
+2027-01-02,8,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-02,8,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-02,8,토,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2027-01-02,8,토,action,9,cust,ko,pick,plan#,1,sy9/cust/ko/pick/plan#,스영툴 9 이달의 전략 제안 · 고객 · pick · plan#
+2027-01-02,8,토,open,9,fc,ko,open,page,2,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2027-01-02,8,토,action,9,fc,ko,pick,더좋은 # (#년만기),1,sy9/fc/ko/pick/더좋은 # (#년만기),스영툴 9 이달의 전략 제안 · 설계사 · pick · 더좋은 # (#년만기)
+2027-01-02,8,토,action,9,fc,ko,pick,암진단및치료비 (암.치.단.비),1,sy9/fc/ko/pick/암진단및치료비 (암.치.단.비),스영툴 9 이달의 전략 제안 · 설계사 · pick · 암진단및치료비 (암.치.단.비)
+2027-01-02,8,토,action,9,fc,ko,pick,통합#대 + #대순환계 진단비,1,sy9/fc/ko/pick/통합#대 + #대순환계 진단비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 통합#대 + #대순환계 진단비
+2027-01-02,8,토,action,9,fc,ko,share,카톡으로 보내기,1,sy9/fc/ko/share/카톡으로 보내기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡으로 보내기
+2027-01-02,8,토,hub_click,0,fc,,card,9 이달의 전략 제안,2,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
