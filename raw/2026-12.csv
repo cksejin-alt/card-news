@@ -18108,23 +18108,39 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-29,23,화,hub_click,0,fc,,card,4 수수료 계산기,1,sytool-click-4,스영툴 · 카드 클릭: 수수료 계산기
 2026-12-29,23,화,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-30,0,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,0,수,action,11,cust,ko,click,영상 보기,1,sy11/cust/ko/click/영상 보기,스영툴 11  · 고객 · click · 영상 보기
+2026-12-30,0,수,open,11,cust,ko,open,page,1,sy11/cust/ko/open/page,스영툴 11  · 고객 · open · page
 2026-12-30,0,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-30,0,수,action,12,fc,ko,click,#위 표적항암약물허가치료비,1,sy12/fc/ko/click/#위 표적항암약물허가치료비,스영툴 12  · 설계사 · click · #위 표적항암약물허가치료비
 2026-12-30,0,수,action,12,fc,ko,click,#장 더 보기 ▾,1,sy12/fc/ko/click/#장 더 보기 ▾,스영툴 12  · 설계사 · click · #장 더 보기 ▾
+2026-12-30,0,수,action,12,fc,ko,click,A안 · 담보별로 보면 — 표적항암II #전,1,sy12/fc/ko/click/A안 · 담보별로 보면 — 표적항암II #전,스영툴 12  · 설계사 · click · A안 · 담보별로 보면 — 표적항암II #전
 2026-12-30,0,수,action,12,fc,ko,click,· 왜 두 약 모두 해당되나요? — 약관 뒤…,1,sy12/fc/ko/click/· 왜 두 약 모두 해당되나요? — 약관 뒤…,스영툴 12  · 설계사 · click · · 왜 두 약 모두 해당되나요? — 약관 뒤…
+2026-12-30,0,수,action,12,fc,ko,click,그리고 치매 — 경도인지장#H의 치매로 이어…,1,sy12/fc/ko/click/그리고 치매 — 경도인지장#H의 치매로 이어…,스영툴 12  · 설계사 · click · 그리고 치매 — 경도인지장#H의 치매로 이어…
 2026-12-30,0,수,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-30,0,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-30,0,수,action,12,fc,ko,click,닫기,1,sy12/fc/ko/click/닫기,스영툴 12  · 설계사 · click · 닫기
+2026-12-30,0,수,action,12,fc,ko,click,대두 약 모두 해당되나요? — 역관 위쪽 약…,1,sy12/fc/ko/click/대두 약 모두 해당되나요? — 역관 위쪽 약…,스영툴 12  · 설계사 · click · 대두 약 모두 해당되나요? — 역관 위쪽 약…
 2026-12-30,0,수,action,12,fc,ko,click,레켐비,1,sy12/fc/ko/click/레켐비,스영툴 12  · 설계사 · click · 레켐비
 2026-12-30,0,수,action,12,fc,ko,click,레켐비를 맞을 때마다,1,sy12/fc/ko/click/레켐비를 맞을 때마다,스영툴 12  · 설계사 · click · 레켐비를 맞을 때마다
+2026-12-30,0,수,action,12,fc,ko,click,메리츠가 가장 두껍게 — 주의 - 치매주요질…,1,sy12/fc/ko/click/메리츠가 가장 두껍게 — 주의 - 치매주요질…,스영툴 12  · 설계사 · click · 메리츠가 가장 두껍게 — 주의 - 치매주요질…
 2026-12-30,0,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-30,0,수,action,12,fc,ko,click,"새로운 선택, 권#템비 — 레켐비 핵심 한눈…",1,"sy12/fc/ko/click/새로운 선택, 권#템비 — 레켐비 핵심 한눈…","스영툴 12  · 설계사 · click · 새로운 선택, 권#템비 — 레켐비 핵심 한눈…"
+2026-12-30,0,수,action,12,fc,ko,click,"암 치료비, 또는 입원·간병을 채우는 금액대…",1,"sy12/fc/ko/click/암 치료비, 또는 입원·간병을 채우는 금액대…","스영툴 12  · 설계사 · click · 암 치료비, 또는 입원·간병을 채우는 금액대…"
+2026-12-30,0,수,action,12,fc,ko,click,암·순환계 치료비를 크게 퉘는 금액대 — 암…,1,sy12/fc/ko/click/암·순환계 치료비를 크게 퉘는 금액대 — 암…,스영툴 12  · 설계사 · click · 암·순환계 치료비를 크게 퉘는 금액대 — 암…
+2026-12-30,0,수,action,12,fc,ko,click,"초기 치료부터, — 초기 레켐비 치료 · #…",1,"sy12/fc/ko/click/초기 치료부터, — 초기 레켐비 치료 · #…","스영툴 12  · 설계사 · click · 초기 치료부터, — 초기 레켐비 치료 · #…"
+2026-12-30,0,수,action,12,fc,ko,click,치료 대상 # — 레켐비는 모든 치OH 환자…,1,sy12/fc/ko/click/치료 대상 # — 레켐비는 모든 치OH 환자…,스영툴 12  · 설계사 · click · 치료 대상 # — 레켐비는 모든 치OH 환자…
 2026-12-30,0,수,action,12,fc,ko,click,표적항암,1,sy12/fc/ko/click/표적항암,스영툴 12  · 설계사 · click · 표적항암
+2026-12-30,0,수,action,12,fc,ko,click,표적항암약물허가치료비ll,1,sy12/fc/ko/click/표적항암약물허가치료비ll,스영툴 12  · 설계사 · click · 표적항암약물허가치료비ll
+2026-12-30,0,수,action,12,fc,ko,click,표적항암제가 뭔가요?,1,sy12/fc/ko/click/표적항암제가 뭔가요?,스영툴 12  · 설계사 · click · 표적항암제가 뭔가요?
 2026-12-30,0,수,action,12,fc,ko,click,🔍 크게,1,sy12/fc/ko/click/🔍 크게,스영툴 12  · 설계사 · click · 🔍 크게
+2026-12-30,0,수,action,12,fc,ko,nav,prev,1,sy12/fc/ko/nav/prev,스영툴 12  · 설계사 · nav · prev
 2026-12-30,0,수,open,12,fc,ko,open,page,2,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-30,0,수,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
 2026-12-30,0,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2026-12-30,0,수,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
 2026-12-30,0,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
 2026-12-30,0,수,action,4,fc,ko,click,순수신인 PRO Max형선지급,1,sy4/fc/ko/click/순수신인 PRO Max형선지급,스영툴 4 수수료 계산기 · 설계사 · click · 순수신인 PRO Max형선지급
+2026-12-30,0,수,action,4,fc,ko,click,순수신인 PRO형선지급,1,sy4/fc/ko/click/순수신인 PRO형선지급,스영툴 4 수수료 계산기 · 설계사 · click · 순수신인 PRO형선지급
 2026-12-30,0,수,action,4,fc,ko,click,처음부터 다시 선택,1,sy4/fc/ko/click/처음부터 다시 선택,스영툴 4 수수료 계산기 · 설계사 · click · 처음부터 다시 선택
 2026-12-30,0,수,action,4,fc,ko,click,추가 항목 (선택),1,sy4/fc/ko/click/추가 항목 (선택),스영툴 4 수수료 계산기 · 설계사 · click · 추가 항목 (선택)
 2026-12-30,0,수,action,4,fc,ko,pick,천안본부우수인증,1,sy4/fc/ko/pick/천안본부우수인증,스영툴 4 수수료 계산기 · 설계사 · pick · 천안본부우수인증
@@ -18139,6 +18155,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,2,수,action,1,fc,ko,click,가입제안서·캡처 사진 넣기,1,sy1/fc/ko/click/가입제안서·캡처 사진 넣기,스영툴 1 플래니 · 설계사 · click · 가입제안서·캡처 사진 넣기
 2026-12-30,2,수,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
 2026-12-30,2,수,action,12,fc,ko,click,NEW,1,sy12/fc/ko/click/NEW,스영툴 12  · 설계사 · click · NEW
+2026-12-30,2,수,action,12,fc,ko,click,노란우산,1,sy12/fc/ko/click/노란우산,스영툴 12  · 설계사 · click · 노란우산
 2026-12-30,2,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-30,2,수,action,12,fc,ko,click,표적항암,1,sy12/fc/ko/click/표적항암,스영툴 12  · 설계사 · click · 표적항암
 2026-12-30,2,수,action,12,fc,ko,click,🎯 퀘스트로 돌아가기,1,sy12/fc/ko/click/🎯 퀘스트로 돌아가기,스영툴 12  · 설계사 · click · 🎯 퀘스트로 돌아가기
@@ -18174,8 +18191,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,2,수,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-30,4,수,action,10,fc,ko,click,사주팔자도 볼까요?,1,sy10/fc/ko/click/사주팔자도 볼까요?,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자도 볼까요?
 2026-12-30,4,수,action,10,fc,ko,nav,prev,1,sy10/fc/ko/nav/prev,스영툴 10 오늘의 운세 · 설계사 · nav · prev
+2026-12-30,4,수,action,2,cust,ko,click,# · #초 해당 확인 · 연 최대 #만 원…,1,sy2/cust/ko/click/# · #초 해당 확인 · 연 최대 #만 원…,스영툴 2 돈되는 정보 · 고객 · click · # · #초 해당 확인 · 연 최대 #만 원…
+2026-12-30,4,수,action,2,cust,ko,click,# · #초 확인 · 매출이 없어도 신고 ·…,1,sy2/cust/ko/click/# · #초 확인 · 매출이 없어도 신고 ·…,스영툴 2 돈되는 정보 · 고객 · click · # · #초 확인 · 매출이 없어도 신고 ·…
+2026-12-30,4,수,action,2,cust,ko,click,연금·노후,1,sy2/cust/ko/click/연금·노후,스영툴 2 돈되는 정보 · 고객 · click · 연금·노후
 2026-12-30,4,수,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
 2026-12-30,4,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,4,수,action,2,cust,ko,pick,마감 임박,1,sy2/cust/ko/pick/마감 임박,스영툴 2 돈되는 정보 · 고객 · pick · 마감 임박
 2026-12-30,4,수,action,23,fc,ko,nav,prev,1,sy23/fc/ko/nav/prev,스영툴 23 오늘 연락할 고객 · 설계사 · nav · prev
 2026-12-30,4,수,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
 2026-12-30,4,수,action,25,fc,ko,click,구경,1,sy25/fc/ko/click/구경,스영툴 25  · 설계사 · click · 구경
@@ -18184,6 +18205,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,4,수,action,25,fc,ko,click,순위,1,sy25/fc/ko/click/순위,스영툴 25  · 설계사 · click · 순위
 2026-12-30,4,수,open,25,fc,ko,open,page,1,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
 2026-12-30,4,수,open,26,fc,ko,open,page,1,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
+2026-12-30,4,수,action,26,fc,ko,pick,중국어 끄기 关闭中文,1,sy26/fc/ko/pick/중국어 끄기 关闭中文,스영툴 26  · 설계사 · pick · 중국어 끄기 关闭中文
 2026-12-30,4,수,action,26,fc,ko,pick,중국어 함께 보기 显示中文,1,sy26/fc/ko/pick/중국어 함께 보기 显示中文,스영툴 26  · 설계사 · pick · 중국어 함께 보기 显示中文
 2026-12-30,4,수,hub_click,0,fc,,card,2 돈되는 정보,1,sytool-click-2,스영툴 · 카드 클릭: 돈되는 정보
 2026-12-30,4,수,hub_click,0,fc,,card,26 보험 시험 세 바퀴 공부법,1,sytool-click-26,스영툴 · 카드 클릭: 보험 시험 세 바퀴 공부법
@@ -18194,6 +18216,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,6,수,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
 2026-12-30,7,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,7,수,pageview,0,fc,,visit,스영툴 첫 화면,5,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,7,수,action,11,fc,ko,click,지우기,1,sy11/fc/ko/click/지우기,스영툴 11  · 설계사 · click · 지우기
 2026-12-30,7,수,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-30,7,수,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
 2026-12-30,7,수,action,11,fc,ko,pick,보관함 (#),1,sy11/fc/ko/pick/보관함 (#),스영툴 11  · 설계사 · pick · 보관함 (#)
@@ -18217,6 +18240,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,7,수,hub_click,0,fc,,card,guinness ,4,sytool-click-guinness,스영툴 · 12월 기네스 배너
 2026-12-30,8,수,pageview,0,fc,,visit,스영툴 첫 화면,6,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,8,수,pageview,0,fc,,visit,스영툴 첫 화면,4,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,8,수,pageview,0,fc,,visit,스영툴 첫 화면,1,/?z=1798586247377,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,8,수,action,1,cust,ko,click,#만원,1,sy1/cust/ko/click/#만원,스영툴 1 플래니 · 고객 · click · #만원
 2026-12-30,8,수,action,1,cust,ko,click,단계별로 보기,1,sy1/cust/ko/click/단계별로 보기,스영툴 1 보장 제안서 · 고객 · click · 단계별로 보기
 2026-12-30,8,수,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
@@ -18230,14 +18254,18 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,8,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-30,8,수,action,12,fc,ko,click,보험이야기,1,sy12/fc/ko/click/보험이야기,스영툴 12  · 설계사 · click · 보험이야기
 2026-12-30,8,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-30,8,수,action,12,fc,ko,click,암 · 세일즈북 #부,1,sy12/fc/ko/click/암 · 세일즈북 #부,스영툴 12  · 설계사 · click · 암 · 세일즈북 #부
 2026-12-30,8,수,action,12,fc,ko,click,"카티·키트루다, 비급여로 맞으면 얼마?",1,"sy12/fc/ko/click/카티·키트루다, 비급여로 맞으면 얼마?","스영툴 12  · 설계사 · click · 카티·키트루다, 비급여로 맞으면 얼마?"
 2026-12-30,8,수,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-30,8,수,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
+2026-12-30,8,수,action,18,fc,ko,click,실적에서 빠지는 계약은요?,1,sy18/fc/ko/click/실적에서 빠지는 계약은요?,스영툴 18  · 설계사 · click · 실적에서 빠지는 계약은요?
 2026-12-30,8,수,open,18,fc,ko,open,page,7,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
 2026-12-30,8,수,action,18,fc,ko,pick,상위 직책 도전,1,sy18/fc/ko/pick/상위 직책 도전,스영툴 18  · 설계사 · pick · 상위 직책 도전
 2026-12-30,8,수,action,18,fc,ko,pick,승격 예상,1,sy18/fc/ko/pick/승격 예상,스영툴 18  · 설계사 · pick · 승격 예상
 2026-12-30,8,수,action,18,fc,ko,pick,유지 도전,3,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
 2026-12-30,8,수,action,18,fc,ko,pick,한눈에,1,sy18/fc/ko/pick/한눈에,스영툴 18  · 설계사 · pick · 한눈에
+2026-12-30,8,수,action,20,fc,ko,click,다음: 나는 어떤 걸 좋아할까?,1,sy20/fc/ko/click/다음: 나는 어떤 걸 좋아할까?,스영툴 20  · 설계사 · click · 다음: 나는 어떤 걸 좋아할까?
+2026-12-30,8,수,action,20,fc,ko,click,다음: 나는 어떻게 쉬는 걸 좋아할까?,1,sy20/fc/ko/click/다음: 나는 어떻게 쉬는 걸 좋아할까?,스영툴 20  · 설계사 · click · 다음: 나는 어떻게 쉬는 걸 좋아할까?
 2026-12-30,8,수,action,20,fc,ko,click,닫기,1,sy20/fc/ko/click/닫기,스영툴 20  · 설계사 · click · 닫기
 2026-12-30,8,수,action,20,fc,ko,click,저장하기,1,sy20/fc/ko/click/저장하기,스영툴 20  · 설계사 · click · 저장하기
 2026-12-30,8,수,action,20,fc,ko,done,나는 어떤 걸 좋아할까?,1,sy20/fc/ko/done/나는 어떤 걸 좋아할까?,스영툴 20  · 설계사 · done · 나는 어떤 걸 좋아할까?
@@ -18250,6 +18278,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,8,수,open,4,fc,ko,open,page,1,sy4/fc/ko/open/page,스영툴 4 수수료 계산기 · 설계사 · open · page
 2026-12-30,8,수,action,4,fc,ko,pick,대리점 설계사 내 코드가 #(으)로 시작해요…,1,sy4/fc/ko/pick/대리점 설계사 내 코드가 #(으)로 시작해요…,스영툴 4 수수료 계산기 · 설계사 · pick · 대리점 설계사 내 코드가 #(으)로 시작해요…
 2026-12-30,8,수,action,4,fc,ko,pick,천안본부우수인증,1,sy4/fc/ko/pick/천안본부우수인증,스영툴 4 수수료 계산기 · 설계사 · pick · 천안본부우수인증
+2026-12-30,8,수,action,9,cust,ko,pick,thyroid,1,sy9/cust/ko/pick/thyroid,스영툴 9 이달의 전략 제안 · 고객 · pick · thyroid
 2026-12-30,8,수,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
 2026-12-30,8,수,action,9,fc,ko,pick,통합#대 + #대순환계 진단비,1,sy9/fc/ko/pick/통합#대 + #대순환계 진단비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 통합#대 + #대순환계 진단비
 2026-12-30,8,수,hub_click,0,fc,,card,1 플래니,1,sytool-click-1,스영툴 · 카드 클릭: 플래니
@@ -18266,16 +18295,24 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,9,수,action,1,cust,ko,click,#만원,4,sy1/cust/ko/click/#만원,스영툴 1 플래니 · 고객 · click · #만원
 2026-12-30,9,수,action,1,cust,ko,click,#억 #만원,2,sy1/cust/ko/click/#억 #만원,스영툴 1 플래니 · 고객 · click · #억 #만원
+2026-12-30,9,수,action,1,cust,ko,click,간병인지원일반상해입원일당(Ⅰ)(#일이상#일한…,1,sy1/cust/ko/click/간병인지원일반상해입원일당(Ⅰ)(#일이상#일한…,스영툴 1 플래니 · 고객 · click · 간병인지원일반상해입원일당(Ⅰ)(#일이상#일한…
+2026-12-30,9,수,action,1,cust,ko,click,간병인지원질병입원일당(Ⅰ)(#일이상#일한도),1,sy1/cust/ko/click/간병인지원질병입원일당(Ⅰ)(#일이상#일한도),스영툴 1 플래니 · 고객 · click · 간병인지원질병입원일당(Ⅰ)(#일이상#일한도)
+2026-12-30,9,수,action,1,cust,ko,click,간병인지원질병입원일당(간호·간병통합서비스사용…,1,sy1/cust/ko/click/간병인지원질병입원일당(간호·간병통합서비스사용…,스영툴 1 플래니 · 고객 · click · 간병인지원질병입원일당(간호·간병통합서비스사용…
 2026-12-30,9,수,action,1,cust,ko,click,나머지 #가지 더 보기,1,sy1/cust/ko/click/나머지 #가지 더 보기,스영툴 1 보장 제안서 · 고객 · click · 나머지 #가지 더 보기
 2026-12-30,9,수,action,1,cust,ko,click,나머지 수술 #가지 보기,1,sy1/cust/ko/click/나머지 수술 #가지 보기,스영툴 1 플래니 · 고객 · click · 나머지 수술 #가지 보기
 2026-12-30,9,수,action,1,cust,ko,click,단계별로 보기,5,sy1/cust/ko/click/단계별로 보기,스영툴 1 보장 제안서 · 고객 · click · 단계별로 보기
 2026-12-30,9,수,action,1,cust,ko,click,병 이름 모두 보기,1,sy1/cust/ko/click/병 이름 모두 보기,스영툴 1 플래니 · 고객 · click · 병 이름 모두 보기
 2026-12-30,9,수,action,1,cust,ko,click,병마다 받는 돈 보기,2,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
 2026-12-30,9,수,action,1,cust,ko,click,병원·병 종류별 금액 보기,1,sy1/cust/ko/click/병원·병 종류별 금액 보기,스영툴 1 플래니 · 고객 · click · 병원·병 종류별 금액 보기
+2026-12-30,9,수,action,1,cust,ko,click,병원에 간 사람 수 보기,1,sy1/cust/ko/click/병원에 간 사람 수 보기,스영툴 1 플래니 · 고객 · click · 병원에 간 사람 수 보기
 2026-12-30,9,수,action,1,cust,ko,click,상해 사망,1,sy1/cust/ko/click/상해 사망,스영툴 1 플래니 · 고객 · click · 상해 사망
 2026-12-30,9,수,action,1,cust,ko,click,어디가 늘었는지 보기,2,sy1/cust/ko/click/어디가 늘었는지 보기,스영툴 1 플래니 · 고객 · click · 어디가 늘었는지 보기
+2026-12-30,9,수,action,1,cust,ko,click,자세히 보기,1,sy1/cust/ko/click/자세히 보기,스영툴 1 플래니 · 고객 · click · 자세히 보기
 2026-12-30,9,수,action,1,cust,ko,click,특정순환계질환 통합치료비,1,sy1/cust/ko/click/특정순환계질환 통합치료비,스영툴 1 플래니 · 고객 · click · 특정순환계질환 통합치료비
 2026-12-30,9,수,open,1,cust,ko,open,page,14,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
+2026-12-30,9,수,action,1,cust,ko,share,문자 보내기,1,sy1/cust/ko/share/문자 보내기,스영툴 1 보장 제안서 · 고객 · share · 문자 보내기
+2026-12-30,9,수,action,1,fc,ko,click,(H)뇌출혈진단,1,sy1/fc/ko/click/(H)뇌출혈진단,스영툴 1 플래니 · 설계사 · click · (H)뇌출혈진단
+2026-12-30,9,수,action,1,fc,ko,click,↺ 모두 기본으로,1,sy1/fc/ko/click/↺ 모두 기본으로,스영툴 1 플래니 · 설계사 · click · ↺ 모두 기본으로
 2026-12-30,9,수,action,1,fc,ko,click,① 요약형,10,sy1/fc/ko/click/① 요약형,스영툴 1 플래니 · 설계사 · click · ① 요약형
 2026-12-30,9,수,action,1,fc,ko,click,② PT형 (발표),6,sy1/fc/ko/click/② PT형 (발표),스영툴 1 플래니 · 설계사 · click · ② PT형 (발표)
 2026-12-30,9,수,action,1,fc,ko,click,③ 담보 풀이,7,sy1/fc/ko/click/③ 담보 풀이,스영툴 1 플래니 · 설계사 · click · ③ 담보 풀이
@@ -18285,11 +18322,13 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,1,fc,ko,click,✕,7,sy1/fc/ko/click/✕,스영툴 1 플래니 · 설계사 · click · ✕
 2026-12-30,9,수,action,1,fc,ko,click,✨ 부족한 보장과 추천 담보 보기,10,sy1/fc/ko/click/✨ 부족한 보장과 추천 담보 보기,스영툴 1 플래니 · 설계사 · click · ✨ 부족한 보장과 추천 담보 보기
 2026-12-30,9,수,action,1,fc,ko,click,✨ 추천 레포트 보기,10,sy1/fc/ko/click/✨ 추천 레포트 보기,스영툴 1 플래니 · 설계사 · click · ✨ 추천 레포트 보기
+2026-12-30,9,수,action,1,fc,ko,click,中文,1,sy1/fc/ko/click/中文,스영툴 1 보장 제안서 · 설계사 · click · 中文
 2026-12-30,9,수,action,1,fc,ko,click,가입제안서 넣기,4,sy1/fc/ko/click/가입제안서 넣기,스영툴 1 플래니 · 설계사 · click · 가입제안서 넣기
 2026-12-30,9,수,action,1,fc,ko,click,가입제안서·캡처 사진 넣기,6,sy1/fc/ko/click/가입제안서·캡처 사진 넣기,스영툴 1 플래니 · 설계사 · click · 가입제안서·캡처 사진 넣기
 2026-12-30,9,수,action,1,fc,ko,click,고객 화면 미리 보기,6,sy1/fc/ko/click/고객 화면 미리 보기,스영툴 1 보장 제안서 · 설계사 · click · 고객 화면 미리 보기
 2026-12-30,9,수,action,1,fc,ko,click,고치기,1,sy1/fc/ko/click/고치기,스영툴 1 보장 제안서 · 설계사 · click · 고치기
 2026-12-30,9,수,action,1,fc,ko,click,넣기,4,sy1/fc/ko/click/넣기,스영툴 1 플래니 · 설계사 · click · 넣기
+2026-12-30,9,수,action,1,fc,ko,click,뇌졸중진단비(간편고지Ⅱ),1,sy1/fc/ko/click/뇌졸중진단비(간편고지Ⅱ),스영툴 1 플래니 · 설계사 · click · 뇌졸중진단비(간편고지Ⅱ)
 2026-12-30,9,수,action,1,fc,ko,click,닫기,2,sy1/fc/ko/click/닫기,스영툴 1 보장 제안서 · 설계사 · click · 닫기
 2026-12-30,9,수,action,1,fc,ko,click,링크 만들기,11,sy1/fc/ko/click/링크 만들기,스영툴 1 플래니 · 설계사 · click · 링크 만들기
 2026-12-30,9,수,action,1,fc,ko,click,말로 바꾸기,3,sy1/fc/ko/click/말로 바꾸기,스영툴 1 플래니 · 설계사 · click · 말로 바꾸기
@@ -18299,11 +18338,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,1,fc,ko,click,보장분석 PDF는 어디서 받나요?,4,sy1/fc/ko/click/보장분석 PDF는 어디서 받나요?,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF는 어디서 받나요?
 2026-12-30,9,수,action,1,fc,ko,click,보험료·보장 요약,1,sy1/fc/ko/click/보험료·보장 요약,스영툴 1 보장 제안서 · 설계사 · click · 보험료·보장 요약
 2026-12-30,9,수,action,1,fc,ko,click,빼기,3,sy1/fc/ko/click/빼기,스영툴 1 보장 제안서 · 설계사 · click · 빼기
+2026-12-30,9,수,action,1,fc,ko,click,상해후유장해(#-#%)(#),1,sy1/fc/ko/click/상해후유장해(#-#%)(#),스영툴 1 플래니 · 설계사 · click · 상해후유장해(#-#%)(#)
 2026-12-30,9,수,action,1,fc,ko,click,새 고객 시작,4,sy1/fc/ko/click/새 고객 시작,스영툴 1 플래니 · 설계사 · click · 새 고객 시작
 2026-12-30,9,수,action,1,fc,ko,click,서류 없이 연습해 보기,4,sy1/fc/ko/click/서류 없이 연습해 보기,스영툴 1 플래니 · 설계사 · click · 서류 없이 연습해 보기
 2026-12-30,9,수,action,1,fc,ko,click,숫자 고치기,5,sy1/fc/ko/click/숫자 고치기,스영툴 1 보장 제안서 · 설계사 · click · 숫자 고치기
+2026-12-30,9,수,action,1,fc,ko,click,암수술비Ⅰ,1,sy1/fc/ko/click/암수술비Ⅰ,스영툴 1 플래니 · 설계사 · click · 암수술비Ⅰ
+2026-12-30,9,수,action,1,fc,ko,click,암수술비Ⅱ,1,sy1/fc/ko/click/암수술비Ⅱ,스영툴 1 플래니 · 설계사 · click · 암수술비Ⅱ
 2026-12-30,9,수,action,1,fc,ko,click,암진단비(유사암제외),1,sy1/fc/ko/click/암진단비(유사암제외),스영툴 1 플래니 · 설계사 · click · 암진단비(유사암제외)
 2026-12-30,9,수,action,1,fc,ko,click,연습 끝내기,2,sy1/fc/ko/click/연습 끝내기,스영툴 1 플래니 · 설계사 · click · 연습 끝내기
+2026-12-30,9,수,action,1,fc,ko,click,외상후스트레스장애진단비,1,sy1/fc/ko/click/외상후스트레스장애진단비,스영툴 1 플래니 · 설계사 · click · 외상후스트레스장애진단비
 2026-12-30,9,수,action,1,fc,ko,click,이 기준으로 보기,2,sy1/fc/ko/click/이 기준으로 보기,스영툴 1 플래니 · 설계사 · click · 이 기준으로 보기
 2026-12-30,9,수,action,1,fc,ko,click,이어서 보기,4,sy1/fc/ko/click/이어서 보기,스영툴 1 플래니 · 설계사 · click · 이어서 보기
 2026-12-30,9,수,action,1,fc,ko,click,이어서 쓰기,2,sy1/fc/ko/click/이어서 쓰기,스영툴 1 보장 제안서 · 설계사 · click · 이어서 쓰기
@@ -18312,6 +18355,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,1,fc,ko,click,제안서 보기,8,sy1/fc/ko/click/제안서 보기,스영툴 1 플래니 · 설계사 · click · 제안서 보기
 2026-12-30,9,수,action,1,fc,ko,click,지금 보험만 # · 눌러서 펼치기,2,sy1/fc/ko/click/지금 보험만 # · 눌러서 펼치기,스영툴 1 플래니 · 설계사 · click · 지금 보험만 # · 눌러서 펼치기
 2026-12-30,9,수,action,1,fc,ko,click,지우기,1,sy1/fc/ko/click/지우기,스영툴 1 보장 제안서 · 설계사 · click · 지우기
+2026-12-30,9,수,action,1,fc,ko,click,질병수술비,1,sy1/fc/ko/click/질병수술비,스영툴 1 플래니 · 설계사 · click · 질병수술비
+2026-12-30,9,수,action,1,fc,ko,click,특정복합부위통증증후군(CRPS)진단비,1,sy1/fc/ko/click/특정복합부위통증증후군(CRPS)진단비,스영툴 1 플래니 · 설계사 · click · 특정복합부위통증증후군(CRPS)진단비
+2026-12-30,9,수,action,1,fc,ko,click,파일 불러오기,1,sy1/fc/ko/click/파일 불러오기,스영툴 1 플래니 · 설계사 · click · 파일 불러오기
+2026-12-30,9,수,action,1,fc,ko,click,한국어,1,sy1/fc/ko/click/한국어,스영툴 1 보장 제안서 · 설계사 · click · 한국어
 2026-12-30,9,수,action,1,fc,ko,click,확인,3,sy1/fc/ko/click/확인,스영툴 1 플래니 · 설계사 · click · 확인
 2026-12-30,9,수,action,1,fc,ko,click,확인하고 반영하기,12,sy1/fc/ko/click/확인하고 반영하기,스영툴 1 플래니 · 설계사 · click · 확인하고 반영하기
 2026-12-30,9,수,action,1,fc,ko,click,확인하기,5,sy1/fc/ko/click/확인하기,스영툴 1 플래니 · 설계사 · click · 확인하기
@@ -18323,6 +18370,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,1,fc,ko,click,📄 PDF·사진으로 만들기,8,sy1/fc/ko/click/📄 PDF·사진으로 만들기,스영툴 1 플래니 · 설계사 · click · 📄 PDF·사진으로 만들기
 2026-12-30,9,수,action,1,fc,ko,click,📄 가입제안서 넣고 진짜 제안서 만들기,2,sy1/fc/ko/click/📄 가입제안서 넣고 진짜 제안서 만들기,스영툴 1 플래니 · 설계사 · click · 📄 가입제안서 넣고 진짜 제안서 만들기
 2026-12-30,9,수,action,1,fc,ko,click,📋 가입 담보 전체 풀이,2,sy1/fc/ko/click/📋 가입 담보 전체 풀이,스영툴 1 보장 제안서 · 설계사 · click · 📋 가입 담보 전체 풀이
+2026-12-30,9,수,action,1,fc,ko,click,📲 다른 기기로 옮기기,1,sy1/fc/ko/click/📲 다른 기기로 옮기기,스영툴 1 플래니 · 설계사 · click · 📲 다른 기기로 옮기기
 2026-12-30,9,수,action,1,fc,ko,click,🔀 순서·빼기,4,sy1/fc/ko/click/🔀 순서·빼기,스영툴 1 보장 제안서 · 설계사 · click · 🔀 순서·빼기
 2026-12-30,9,수,action,1,fc,ko,click,🔒 PDF와 사진은 이 기기에서만 읽어요,1,sy1/fc/ko/click/🔒 PDF와 사진은 이 기기에서만 읽어요,스영툴 1 플래니 · 설계사 · click · 🔒 PDF와 사진은 이 기기에서만 읽어요
 2026-12-30,9,수,action,1,fc,ko,click,🔗 고객에게 보낼 링크,11,sy1/fc/ko/click/🔗 고객에게 보낼 링크,스영툴 1 플래니 · 설계사 · click · 🔗 고객에게 보낼 링크
@@ -18339,15 +18387,22 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,1,fc,ko,pick,#위 🎗️ 대장암 로봇수술+표적항암진행성 …,1,sy1/fc/ko/pick/#위 🎗️ 대장암 로봇수술+표적항암진행성 …,스영툴 1 보장 제안서 · 설계사 · pick · #위 🎗️ 대장암 로봇수술+표적항암진행성 …
 2026-12-30,9,수,action,1,fc,ko,pick,#위 🥣 위암 면역항암+로봇수술진행성 위암…,1,sy1/fc/ko/pick/#위 🥣 위암 면역항암+로봇수술진행성 위암…,스영툴 1 보장 제안서 · 설계사 · pick · #위 🥣 위암 면역항암+로봇수술진행성 위암…
 2026-12-30,9,수,action,1,fc,ko,pick,#위 🫁 폐암 중입자+면역·표적항암진행성 …,1,sy1/fc/ko/pick/#위 🫁 폐암 중입자+면역·표적항암진행성 …,스영툴 1 보장 제안서 · 설계사 · pick · #위 🫁 폐암 중입자+면역·표적항암진행성 …
+2026-12-30,9,수,action,1,fc,ko,pick,#위 🫘 간암 수술+중입자+면역항암간암 ·…,1,sy1/fc/ko/pick/#위 🫘 간암 수술+중입자+면역항암간암 ·…,스영툴 1 보장 제안서 · 설계사 · pick · #위 🫘 간암 수술+중입자+면역항암간암 ·…
+2026-12-30,9,수,action,1,fc,ko,pick,동양생명 · (무)변액유니버셜통합CI-표준체…,1,sy1/fc/ko/pick/동양생명 · (무)변액유니버셜통합CI-표준체…,스영툴 1 플래니 · 설계사 · pick · 동양생명 · (무)변액유니버셜통합CI-표준체…
+2026-12-30,9,수,action,1,fc,ko,pick,동양생명 · (무)수호천사연금으로받을수있는플…,1,sy1/fc/ko/pick/동양생명 · (무)수호천사연금으로받을수있는플…,스영툴 1 플래니 · 설계사 · pick · 동양생명 · (무)수호천사연금으로받을수있는플…
+2026-12-30,9,수,action,1,fc,ko,pick,동양생명 · (무)엔젤독특한암보험(갱신형) …,1,sy1/fc/ko/pick/동양생명 · (무)엔젤독특한암보험(갱신형) …,스영툴 1 플래니 · 설계사 · pick · 동양생명 · (무)엔젤독특한암보험(갱신형) …
+2026-12-30,9,수,action,1,fc,ko,pick,메리츠화재 · 무배당웰스라이프보험(#종)월 …,1,sy1/fc/ko/pick/메리츠화재 · 무배당웰스라이프보험(#종)월 …,스영툴 1 플래니 · 설계사 · pick · 메리츠화재 · 무배당웰스라이프보험(#종)월 …
 2026-12-30,9,수,action,1,fc,ko,pick,한국어,1,sy1/fc/ko/pick/한국어,스영툴 1 보장 제안서 · 설계사 · pick · 한국어
 2026-12-30,9,수,action,1,fc,ko,pick,해지·삭제하는 계약이 없습니다,10,sy1/fc/ko/pick/해지·삭제하는 계약이 없습니다,스영툴 1 플래니 · 설계사 · pick · 해지·삭제하는 계약이 없습니다
 2026-12-30,9,수,action,1,fc,ko,pick,💓 심방세동 시술심방세동 · 상급종합병원 …,1,sy1/fc/ko/pick/💓 심방세동 시술심방세동 · 상급종합병원 …,스영툴 1 보장 제안서 · 설계사 · pick · 💓 심방세동 시술심방세동 · 상급종합병원 …
 2026-12-30,9,수,action,1,fc,ko,pick,📋 담보 목록,3,sy1/fc/ko/pick/📋 담보 목록,스영툴 1 보장 제안서 · 설계사 · pick · 📋 담보 목록
 2026-12-30,9,수,action,1,fc,ko,share,📤 공유하기 (카톡·문자 고르기),6,sy1/fc/ko/share/📤 공유하기 (카톡·문자 고르기),스영툴 1 플래니 · 설계사 · share · 📤 공유하기 (카톡·문자 고르기)
+2026-12-30,9,수,action,1,fc,zh,click,한국어,1,sy1/fc/zh/click/한국어,스영툴 1 보장 제안서 · 설계사 · click · 한국어
 2026-12-30,9,수,open,1,fc,zh,open,page,1,sy1/fc/zh/open/page,스영툴 1 보장 제안서 · 설계사 · open · page
 2026-12-30,9,수,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
 2026-12-30,9,수,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
 2026-12-30,9,수,action,11,fc,ko,click,#번 카드 고르기,2,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
+2026-12-30,9,수,action,11,fc,ko,click,ㄱ. 광주# 광주센텀 오은희 #위,1,sy11/fc/ko/click/ㄱ. 광주# 광주센텀 오은희 #위,스영툴 11  · 설계사 · click · ㄱ. 광주# 광주센텀 오은희 #위
 2026-12-30,9,수,action,11,fc,ko,click,고객 고르기,1,sy11/fc/ko/click/고객 고르기,스영툴 11  · 설계사 · click · 고객 고르기
 2026-12-30,9,수,action,11,fc,ko,click,그룹 만들기,1,sy11/fc/ko/click/그룹 만들기,스영툴 11  · 설계사 · click · 그룹 만들기
 2026-12-30,9,수,action,11,fc,ko,click,그룹 설정,2,sy11/fc/ko/click/그룹 설정,스영툴 11  · 설계사 · click · 그룹 설정
@@ -18357,6 +18412,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,11,fc,ko,click,명부에 넣기,1,sy11/fc/ko/click/명부에 넣기,스영툴 11  · 설계사 · click · 명부에 넣기
 2026-12-30,9,수,action,11,fc,ko,click,사용법,1,sy11/fc/ko/click/사용법,스영툴 11  · 설계사 · click · 사용법
 2026-12-30,9,수,action,11,fc,ko,click,세배,1,sy11/fc/ko/click/세배,스영툴 11  · 설계사 · click · 세배
+2026-12-30,9,수,action,11,fc,ko,click,어깨·무릎·디스크 수술 (골키퍼 건강보험),1,sy11/fc/ko/click/어깨·무릎·디스크 수술 (골키퍼 건강보험),스영툴 11  · 설계사 · click · 어깨·무릎·디스크 수술 (골키퍼 건강보험)
 2026-12-30,9,수,action,11,fc,ko,click,엑셀로 저장,1,sy11/fc/ko/click/엑셀로 저장,스영툴 11  · 설계사 · click · 엑셀로 저장
 2026-12-30,9,수,action,11,fc,ko,click,이전 화면,1,sy11/fc/ko/click/이전 화면,스영툴 11  · 설계사 · click · 이전 화면
 2026-12-30,9,수,action,11,fc,ko,click,저장,1,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
@@ -18365,9 +18421,13 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,11,fc,ko,click,🖼️ 다른 사진도 보기,1,sy11/fc/ko/click/🖼️ 다른 사진도 보기,스영툴 11  · 설계사 · click · 🖼️ 다른 사진도 보기
 2026-12-30,9,수,open,11,fc,ko,open,page,4,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-30,9,수,action,11,fc,ko,pick,on,1,sy11/fc/ko/pick/on,스영툴 11  · 설계사 · pick · on
+2026-12-30,9,수,action,11,fc,ko,pick,ㄴㄱ닞ㄱㅈ,1,sy11/fc/ko/pick/ㄴㄱ닞ㄱㅈ,스영툴 11  · 설계사 · pick · ㄴㄱ닞ㄱㅈ
+2026-12-30,9,수,action,11,fc,ko,pick,ㄴㄱ닞ㄱㅈ#,1,sy11/fc/ko/pick/ㄴㄱ닞ㄱㅈ#,스영툴 11  · 설계사 · pick · ㄴㄱ닞ㄱㅈ#
 2026-12-30,9,수,action,11,fc,ko,pick,고객 명부,2,sy11/fc/ko/pick/고객 명부,스영툴 11  · 설계사 · pick · 고객 명부
 2026-12-30,9,수,action,11,fc,ko,pick,고객 명부 (#),2,sy11/fc/ko/pick/고객 명부 (#),스영툴 11  · 설계사 · pick · 고객 명부 (#)
 2026-12-30,9,수,action,11,fc,ko,pick,만들기,3,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
+2026-12-30,9,수,action,11,fc,ko,pick,모르른사나,1,sy11/fc/ko/pick/모르른사나,스영툴 11  · 설계사 · pick · 모르른사나
+2026-12-30,9,수,action,11,fc,ko,pick,모르른사나#,1,sy11/fc/ko/pick/모르른사나#,스영툴 11  · 설계사 · pick · 모르른사나#
 2026-12-30,9,수,action,11,fc,ko,pick,보관함,1,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
 2026-12-30,9,수,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
 2026-12-30,9,수,action,11,fc,ko,pick,신정 그림으로 바꾸기,1,sy11/fc/ko/pick/신정 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 신정 그림으로 바꾸기
@@ -18377,16 +18437,23 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,11,fc,ko,share,단체 문자 보내기,1,sy11/fc/ko/share/단체 문자 보내기,스영툴 11  · 설계사 · share · 단체 문자 보내기
 2026-12-30,9,수,action,11,fc,ko,share,영업자료 보내기,1,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
 2026-12-30,9,수,action,11,fc,ko,share,영업자료 보내기 새 자료 #,3,sy11/fc/ko/share/영업자료 보내기 새 자료 #,스영툴 11  · 설계사 · share · 영업자료 보내기 새 자료 #
+2026-12-30,9,수,action,13,fc,ko,click,"#사마귀 치료, 실비 되나요?",1,"sy13/fc/ko/click/#사마귀 치료, 실비 되나요?","스영툴 13  · 설계사 · click · #사마귀 치료, 실비 되나요?"
 2026-12-30,9,수,action,13,fc,ko,click,AI에게 질문하기,1,sy13/fc/ko/click/AI에게 질문하기,스영툴 13  · 설계사 · click · AI에게 질문하기
 2026-12-30,9,수,action,13,fc,ko,click,질문하기,1,sy13/fc/ko/click/질문하기,스영툴 13  · 설계사 · click · 질문하기
 2026-12-30,9,수,action,13,fc,ko,nav,prev,1,sy13/fc/ko/nav/prev,스영툴 13  · 설계사 · nav · prev
 2026-12-30,9,수,open,13,fc,ko,open,page,2,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
+2026-12-30,9,수,action,13,fc,ko,pick,알릴의무·계약,1,sy13/fc/ko/pick/알릴의무·계약,스영툴 13  · 설계사 · pick · 알릴의무·계약
 2026-12-30,9,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-30,9,수,action,16,cust,ko,click,참석 신청하기,1,sy16/cust/ko/click/참석 신청하기,스영툴 16  · 고객 · click · 참석 신청하기
 2026-12-30,9,수,open,16,cust,ko,open,page,2,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
 2026-12-30,9,수,open,16,cust,zh,open,page,2,sy16/cust/zh/open/page,스영툴 16  · 고객 · open · page
+2026-12-30,9,수,action,16,fc,ko,click,Tiếng Việt,1,sy16/fc/ko/click/Tiếng Việt,스영툴 16  · 설계사 · click · Tiếng Việt
 2026-12-30,9,수,action,16,fc,ko,click,받는 분 화면 크게 미리 보기,1,sy16/fc/ko/click/받는 분 화면 크게 미리 보기,스영툴 16  · 설계사 · click · 받는 분 화면 크게 미리 보기
 2026-12-30,9,수,action,16,fc,ko,click,보험스쿨 초대,2,sy16/fc/ko/click/보험스쿨 초대,스영툴 16  · 설계사 · click · 보험스쿨 초대
+2026-12-30,9,수,action,16,fc,ko,click,외국인,1,sy16/fc/ko/click/외국인,스영툴 16  · 설계사 · click · 외국인
+2026-12-30,9,수,action,16,fc,ko,click,제#의 커리어,1,sy16/fc/ko/click/제#의 커리어,스영툴 16  · 설계사 · click · 제#의 커리어
 2026-12-30,9,수,action,16,fc,ko,click,주부 · 경력단절,1,sy16/fc/ko/click/주부 · 경력단절,스영툴 16  · 설계사 · click · 주부 · 경력단절
+2026-12-30,9,수,action,16,fc,ko,click,한국어,1,sy16/fc/ko/click/한국어,스영툴 16  · 설계사 · click · 한국어
 2026-12-30,9,수,action,16,fc,ko,copy,링크 복사,2,sy16/fc/ko/copy/링크 복사,스영툴 16  · 설계사 · copy · 링크 복사
 2026-12-30,9,수,open,16,fc,ko,open,page,3,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
 2026-12-30,9,수,action,16,fc,ko,share,카톡으로 보내기,2,sy16/fc/ko/share/카톡으로 보내기,스영툴 16  · 설계사 · share · 카톡으로 보내기
@@ -18397,6 +18464,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,18,fc,ko,pick,한눈에,1,sy18/fc/ko/pick/한눈에,스영툴 18  · 설계사 · pick · 한눈에
 2026-12-30,9,수,action,19,fc,ko,click,신입 학습,1,sy19/fc/ko/click/신입 학습,스영툴 19  · 설계사 · click · 신입 학습
 2026-12-30,9,수,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
+2026-12-30,9,수,action,2,cust,ko,click,이번 주,1,sy2/cust/ko/click/이번 주,스영툴 2 돈되는 정보 · 고객 · click · 이번 주
 2026-12-30,9,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
 2026-12-30,9,수,open,21,fc,ko,open,page,2,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
 2026-12-30,9,수,action,21,fc,ko,pick,#만 원,1,sy21/fc/ko/pick/#만 원,스영툴 21  · 설계사 · pick · #만 원
@@ -18413,8 +18481,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,9,수,action,25,fc,ko,pick,"운동·출근 사진, 이름, 경험치, 등급이 스…",1,"sy25/fc/ko/pick/운동·출근 사진, 이름, 경험치, 등급이 스…","스영툴 25  · 설계사 · pick · 운동·출근 사진, 이름, 경험치, 등급이 스…"
 2026-12-30,9,수,action,25,fc,ko,pick,"인바디 결과(체중, 골격근량, 체지방량, 결…",1,"sy25/fc/ko/pick/인바디 결과(체중, 골격근량, 체지방량, 결…","스영툴 25  · 설계사 · pick · 인바디 결과(체중, 골격근량, 체지방량, 결…"
 2026-12-30,9,수,open,26,fc,ko,open,page,1,sy26/fc/ko/open/page,스영툴 26  · 설계사 · open · page
+2026-12-30,9,수,action,27,fc,ko,nav,prev,1,sy27/fc/ko/nav/prev,스영툴 27  · 설계사 · nav · prev
 2026-12-30,9,수,open,27,fc,ko,open,page,2,sy27/fc/ko/open/page,스영툴 27  · 설계사 · open · page
 2026-12-30,9,수,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
+2026-12-30,9,수,action,30,fc,ko,click,저장,1,sy30/fc/ko/click/저장,스영툴 30  · 설계사 · click · 저장
 2026-12-30,9,수,action,30,fc,ko,pick,사망원인,1,sy30/fc/ko/pick/사망원인,스영툴 30  · 설계사 · pick · 사망원인
 2026-12-30,9,수,action,30,fc,ko,pick,심장,1,sy30/fc/ko/pick/심장,스영툴 30  · 설계사 · pick · 심장
 2026-12-30,9,수,action,30,fc,ko,share,공유,1,sy30/fc/ko/share/공유,스영툴 30  · 설계사 · share · 공유
@@ -18462,7 +18532,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,10,수,action,1,fc,ko,click,고치기,2,sy1/fc/ko/click/고치기,스영툴 1 보장 제안서 · 설계사 · click · 고치기
 2026-12-30,10,수,action,1,fc,ko,click,공식 통계,1,sy1/fc/ko/click/공식 통계,스영툴 1 보장 제안서 · 설계사 · click · 공식 통계
 2026-12-30,10,수,action,1,fc,ko,click,내 보험 한눈에,1,sy1/fc/ko/click/내 보험 한눈에,스영툴 1 보장 제안서 · 설계사 · click · 내 보험 한눈에
+2026-12-30,10,수,action,1,fc,ko,click,내 보험 한눈에 빼기,1,sy1/fc/ko/click/내 보험 한눈에 빼기,스영툴 1 보장 제안서 · 설계사 · click · 내 보험 한눈에 빼기
 2026-12-30,10,수,action,1,fc,ko,click,넣기,1,sy1/fc/ko/click/넣기,스영툴 1 플래니 · 설계사 · click · 넣기
+2026-12-30,10,수,action,1,fc,ko,click,뇌·심장 치료 사례,1,sy1/fc/ko/click/뇌·심장 치료 사례,스영툴 1 보장 제안서 · 설계사 · click · 뇌·심장 치료 사례
 2026-12-30,10,수,action,1,fc,ko,click,뇌·심장 치료 예시,1,sy1/fc/ko/click/뇌·심장 치료 예시,스영툴 1 플래니 · 설계사 · click · 뇌·심장 치료 예시
 2026-12-30,10,수,action,1,fc,ko,click,링크 만들기,1,sy1/fc/ko/click/링크 만들기,스영툴 1 플래니 · 설계사 · click · 링크 만들기
 2026-12-30,10,수,action,1,fc,ko,click,말로 바꾸기,1,sy1/fc/ko/click/말로 바꾸기,스영툴 1 플래니 · 설계사 · click · 말로 바꾸기
@@ -18482,9 +18554,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,10,수,action,1,fc,ko,click,수술비 빼기,1,sy1/fc/ko/click/수술비 빼기,스영툴 1 플래니 · 설계사 · click · 수술비 빼기
 2026-12-30,10,수,action,1,fc,ko,click,숫자 고치기,1,sy1/fc/ko/click/숫자 고치기,스영툴 1 보장 제안서 · 설계사 · click · 숫자 고치기
 2026-12-30,10,수,action,1,fc,ko,click,아프면 받는 돈,1,sy1/fc/ko/click/아프면 받는 돈,스영툴 1 보장 제안서 · 설계사 · click · 아프면 받는 돈
+2026-12-30,10,수,action,1,fc,ko,click,아프면 받는 돈 뒤로,1,sy1/fc/ko/click/아프면 받는 돈 뒤로,스영툴 1 보장 제안서 · 설계사 · click · 아프면 받는 돈 뒤로
 2026-12-30,10,수,action,1,fc,ko,click,암 치료 예시 #장,1,sy1/fc/ko/click/암 치료 예시 #장,스영툴 1 플래니 · 설계사 · click · 암 치료 예시 #장
 2026-12-30,10,수,action,1,fc,ko,click,암·뇌·심장 담보,1,sy1/fc/ko/click/암·뇌·심장 담보,스영툴 1 보장 제안서 · 설계사 · click · 암·뇌·심장 담보
 2026-12-30,10,수,action,1,fc,ko,click,연습 끝내기,1,sy1/fc/ko/click/연습 끝내기,스영툴 1 플래니 · 설계사 · click · 연습 끝내기
+2026-12-30,10,수,action,1,fc,ko,click,이 줄 지우기,1,sy1/fc/ko/click/이 줄 지우기,스영툴 1 보장 제안서 · 설계사 · click · 이 줄 지우기
 2026-12-30,10,수,action,1,fc,ko,click,이어서 보기,1,sy1/fc/ko/click/이어서 보기,스영툴 1 플래니 · 설계사 · click · 이어서 보기
 2026-12-30,10,수,action,1,fc,ko,click,이어서 쓰기,1,sy1/fc/ko/click/이어서 쓰기,스영툴 1 보장 제안서 · 설계사 · click · 이어서 쓰기
 2026-12-30,10,수,action,1,fc,ko,click,입원치료비,1,sy1/fc/ko/click/입원치료비,스영툴 1 보장 제안서 · 설계사 · click · 입원치료비
@@ -18536,16 +18610,24 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,10,수,action,1,fc,ko,pick,교보생명 · (무)교보내맘쏙건강보험월 #원,1,sy1/fc/ko/pick/교보생명 · (무)교보내맘쏙건강보험월 #원,스영툴 1 플래니 · 설계사 · pick · 교보생명 · (무)교보내맘쏙건강보험월 #원
 2026-12-30,10,수,action,1,fc,ko,pick,"급성심근경색증진단비(간편고지,갱신형)",1,"sy1/fc/ko/pick/급성심근경색증진단비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 급성심근경색증진단비(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"뇌경색증혈전용해치료비(#회한,간편고지,갱신형…",1,"sy1/fc/ko/pick/뇌경색증혈전용해치료비(#회한,간편고지,갱신형…","스영툴 1 플래니 · 설계사 · pick · 뇌경색증혈전용해치료비(#회한,간편고지,갱신형…"
+2026-12-30,10,수,action,1,fc,ko,pick,"뇌졸중진단비(간편고지,갱신형)",1,"sy1/fc/ko/pick/뇌졸중진단비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 뇌졸중진단비(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"뇌혈관질환수술비(#회한,간편고지,갱신형)",1,"sy1/fc/ko/pick/뇌혈관질환수술비(#회한,간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 뇌혈관질환수술비(#회한,간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"뇌혈관질환수술비(간편고지,갱신형)",1,"sy1/fc/ko/pick/뇌혈관질환수술비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 뇌혈관질환수술비(간편고지,갱신형)"
+2026-12-30,10,수,action,1,fc,ko,pick,"뇌혈관질환진단비(간편고지,갱신형)",1,"sy1/fc/ko/pick/뇌혈관질환진단비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 뇌혈관질환진단비(간편고지,갱신형)"
+2026-12-30,10,수,action,1,fc,ko,pick,다라생명 · 갱신형 건강보험(가상)월 #원,1,sy1/fc/ko/pick/다라생명 · 갱신형 건강보험(가상)월 #원,스영툴 1 플래니 · 설계사 · pick · 다라생명 · 갱신형 건강보험(가상)월 #원
+2026-12-30,10,수,action,1,fc,ko,pick,"보통약관(상해사망(간편고지,갱신형))",1,"sy1/fc/ko/pick/보통약관(상해사망(간편고지,갱신형))","스영툴 1 플래니 · 설계사 · pick · 보통약관(상해사망(간편고지,갱신형))"
+2026-12-30,10,수,action,1,fc,ko,pick,"상해#%이상후유장해(#)(간편고지,갱신형)",1,"sy1/fc/ko/pick/상해#%이상후유장해(#)(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 상해#%이상후유장해(#)(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"암(#대유사암제외)수술비(#회한,간편고지,갱…",1,"sy1/fc/ko/pick/암(#대유사암제외)수술비(#회한,간편고지,갱…","스영툴 1 플래니 · 설계사 · pick · 암(#대유사암제외)수술비(#회한,간편고지,갱…"
 2026-12-30,10,수,action,1,fc,ko,pick,"암(#대유사암제외)진단비(간편고지,갱신형)",1,"sy1/fc/ko/pick/암(#대유사암제외)진단비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 암(#대유사암제외)진단비(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"암수술비Ⅱ(간편고지,갱신형)",1,"sy1/fc/ko/pick/암수술비Ⅱ(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 암수술비Ⅱ(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"암요양병원입원비Ⅱ(#일이상#일한도,간편고지,…",1,"sy1/fc/ko/pick/암요양병원입원비Ⅱ(#일이상#일한도,간편고지,…","스영툴 1 플래니 · 설계사 · pick · 암요양병원입원비Ⅱ(#일이상#일한도,간편고지,…"
 2026-12-30,10,수,action,1,fc,ko,pick,"암직접치료입원비Ⅱ(요양병원제외,#일이상#일한…",1,"sy1/fc/ko/pick/암직접치료입원비Ⅱ(요양병원제외,#일이상#일한…","스영툴 1 플래니 · 설계사 · pick · 암직접치료입원비Ⅱ(요양병원제외,#일이상#일한…"
+2026-12-30,10,수,action,1,fc,ko,pick,자차손해보험 · 실손의료비보험(가상)월 #원,1,sy1/fc/ko/pick/자차손해보험 · 실손의료비보험(가상)월 #원,스영툴 1 플래니 · 설계사 · pick · 자차손해보험 · 실손의료비보험(가상)월 #원
+2026-12-30,10,수,action,1,fc,ko,pick,"질병#%이상후유장해(#)(간편고지,갱신형)",1,"sy1/fc/ko/pick/질병#%이상후유장해(#)(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 질병#%이상후유장해(#)(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"질병수술비(간편고지,갱신형)",1,"sy1/fc/ko/pick/질병수술비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 질병수술비(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"특정급성심근경색증혈전용해치료비(#회한,간편고…",1,"sy1/fc/ko/pick/특정급성심근경색증혈전용해치료비(#회한,간편고…","스영툴 1 플래니 · 설계사 · pick · 특정급성심근경색증혈전용해치료비(#회한,간편고…"
 2026-12-30,10,수,action,1,fc,ko,pick,풀담보,1,sy1/fc/ko/pick/풀담보,스영툴 1 플래니 · 설계사 · pick · 풀담보
+2026-12-30,10,수,action,1,fc,ko,pick,한화생명 · 한화생명H# #종신보험무배당보장…,1,sy1/fc/ko/pick/한화생명 · 한화생명H# #종신보험무배당보장…,스영툴 1 보장 제안서 · 설계사 · pick · 한화생명 · 한화생명H# #종신보험무배당보장…
 2026-12-30,10,수,action,1,fc,ko,pick,한화손보 · 무배당#등엄마의똑똑한자녀보험#월…,1,sy1/fc/ko/pick/한화손보 · 무배당#등엄마의똑똑한자녀보험#월…,스영툴 1 플래니 · 설계사 · pick · 한화손보 · 무배당#등엄마의똑똑한자녀보험#월…
 2026-12-30,10,수,action,1,fc,ko,pick,한화손보 · 무배당마이라이프투모로종합보험#월…,1,sy1/fc/ko/pick/한화손보 · 무배당마이라이프투모로종합보험#월…,스영툴 1 플래니 · 설계사 · pick · 한화손보 · 무배당마이라이프투모로종합보험#월…
 2026-12-30,10,수,action,1,fc,ko,pick,"항암방사선치료비(#회한,간편고지,갱신형)",1,"sy1/fc/ko/pick/항암방사선치료비(#회한,간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 항암방사선치료비(#회한,간편고지,갱신형)"
@@ -18556,8 +18638,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,10,수,action,1,fc,ko,pick,"허혈성심장질환수술비(간편고지,갱신형)",1,"sy1/fc/ko/pick/허혈성심장질환수술비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 허혈성심장질환수술비(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,"허혈성심장질환진단비(간편고지,갱신형)",1,"sy1/fc/ko/pick/허혈성심장질환진단비(간편고지,갱신형)","스영툴 1 플래니 · 설계사 · pick · 허혈성심장질환진단비(간편고지,갱신형)"
 2026-12-30,10,수,action,1,fc,ko,pick,현대해상 · 무배당굿앤굿어린이종합보험(Hi#…,1,sy1/fc/ko/pick/현대해상 · 무배당굿앤굿어린이종합보험(Hi#…,스영툴 1 플래니 · 설계사 · pick · 현대해상 · 무배당굿앤굿어린이종합보험(Hi#…
+2026-12-30,10,수,action,1,fc,ko,pick,현대해상 · 무배당굿앤굿어린이종합보험Q(Hi…,1,sy1/fc/ko/pick/현대해상 · 무배당굿앤굿어린이종합보험Q(Hi…,스영툴 1 보장 제안서 · 설계사 · pick · 현대해상 · 무배당굿앤굿어린이종합보험Q(Hi…
+2026-12-30,10,수,action,1,fc,ko,pick,현대해상 · 무배당실손의료비보장보험(갱신형)…,1,sy1/fc/ko/pick/현대해상 · 무배당실손의료비보장보험(갱신형)…,스영툴 1 보장 제안서 · 설계사 · pick · 현대해상 · 무배당실손의료비보장보험(갱신형)…
 2026-12-30,10,수,action,1,fc,ko,pick,흥국화재 · 무배당흥Good The편한운전자…,1,sy1/fc/ko/pick/흥국화재 · 무배당흥Good The편한운전자…,스영툴 1 플래니 · 설계사 · pick · 흥국화재 · 무배당흥Good The편한운전자…
 2026-12-30,10,수,action,1,fc,ko,pick,💓 심방세동 시술심방세동 · 상급종합병원 …,2,sy1/fc/ko/pick/💓 심방세동 시술심방세동 · 상급종합병원 …,스영툴 1 보장 제안서 · 설계사 · pick · 💓 심방세동 시술심방세동 · 상급종합병원 …
+2026-12-30,10,수,action,1,fc,ko,pick,🔪 갑상선 결절 수술갑상선을 여는 수술(다…,1,sy1/fc/ko/pick/🔪 갑상선 결절 수술갑상선을 여는 수술(다…,스영툴 1 보장 제안서 · 설계사 · pick · 🔪 갑상선 결절 수술갑상선을 여는 수술(다…
+2026-12-30,10,수,action,1,fc,ko,pick,🔪 편도 절제 수술편도염으로 편도를 떼어 …,1,sy1/fc/ko/pick/🔪 편도 절제 수술편도염으로 편도를 떼어 …,스영툴 1 보장 제안서 · 설계사 · pick · 🔪 편도 절제 수술편도염으로 편도를 떼어 …
 2026-12-30,10,수,action,1,fc,ko,pick,🧠 뇌경색 응급치료뇌경색 · 권역심뇌혈관센…,1,sy1/fc/ko/pick/🧠 뇌경색 응급치료뇌경색 · 권역심뇌혈관센…,스영툴 1 보장 제안서 · 설계사 · pick · 🧠 뇌경색 응급치료뇌경색 · 권역심뇌혈관센…
 2026-12-30,10,수,action,1,fc,ko,pick,🧠 뇌동맥류 코일 시술뇌동맥류(비파열) ·…,2,sy1/fc/ko/pick/🧠 뇌동맥류 코일 시술뇌동맥류(비파열) ·…,스영툴 1 보장 제안서 · 설계사 · pick · 🧠 뇌동맥류 코일 시술뇌동맥류(비파열) ·…
 2026-12-30,10,수,action,1,fc,ko,pick,🧠 뇌출혈 개두술뇌출혈 · 권역심뇌혈관센터…,1,sy1/fc/ko/pick/🧠 뇌출혈 개두술뇌출혈 · 권역심뇌혈관센터…,스영툴 1 보장 제안서 · 설계사 · pick · 🧠 뇌출혈 개두술뇌출혈 · 권역심뇌혈관센터…
@@ -18588,17 +18674,21 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,10,수,open,12,fc,ko,open,page,2,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-30,10,수,action,14,fc,ko,click,#월 천안 인기 담보 TOP #,1,sy14/fc/ko/click/#월 천안 인기 담보 TOP #,스영툴 14  · 설계사 · click · #월 천안 인기 담보 TOP #
 2026-12-30,10,수,action,14,fc,ko,click,#월이 마지막입니다 · #만원대로 #만원,1,sy14/fc/ko/click/#월이 마지막입니다 · #만원대로 #만원,스영툴 14  · 설계사 · click · #월이 마지막입니다 · #만원대로 #만원
+2026-12-30,10,수,action,14,fc,ko,click,고객 터치 #번,1,sy14/fc/ko/click/고객 터치 #번,스영툴 14  · 설계사 · click · 고객 터치 #번
 2026-12-30,10,수,action,14,fc,ko,click,심장보험 있는데 #원? 대동맥,1,sy14/fc/ko/click/심장보험 있는데 #원? 대동맥,스영툴 14  · 설계사 · click · 심장보험 있는데 #원? 대동맥
 2026-12-30,10,수,action,14,fc,ko,click,플래니로 제안서 만들러 가기,1,sy14/fc/ko/click/플래니로 제안서 만들러 가기,스영툴 14  · 설계사 · click · 플래니로 제안서 만들러 가기
 2026-12-30,10,수,action,14,fc,ko,click,💌,2,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
 2026-12-30,10,수,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
 2026-12-30,10,수,action,14,fc,ko,click,📚,2,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
 2026-12-30,10,수,open,14,fc,ko,open,page,3,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-30,10,수,action,16,fc,ko,click,中文,1,sy16/fc/ko/click/中文,스영툴 16  · 설계사 · click · 中文
 2026-12-30,10,수,action,16,fc,ko,click,모두 · 누구나,1,sy16/fc/ko/click/모두 · 누구나,스영툴 16  · 설계사 · click · 모두 · 누구나
 2026-12-30,10,수,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
 2026-12-30,10,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,10,수,open,20,cust,ko,open,page,1,sy20/cust/ko/open/page,스영툴 20  · 고객 · open · page
 2026-12-30,10,수,action,20,fc,ko,done,나는 뭘 할 때 좋을까?,1,sy20/fc/ko/done/나는 뭘 할 때 좋을까?,스영툴 20  · 설계사 · done · 나는 뭘 할 때 좋을까?
 2026-12-30,10,수,action,20,fc,ko,done,성격 유형 알기,2,sy20/fc/ko/done/성격 유형 알기,스영툴 20  · 설계사 · done · 성격 유형 알기
+2026-12-30,10,수,action,20,fc,ko,nav,prev,1,sy20/fc/ko/nav/prev,스영툴 20  · 설계사 · nav · prev
 2026-12-30,10,수,open,20,fc,ko,open,page,3,sy20/fc/ko/open/page,스영툴 20  · 설계사 · open · page
 2026-12-30,10,수,action,20,fc,ko,pick,나는 뭘 할 때 좋을까?,1,sy20/fc/ko/pick/나는 뭘 할 때 좋을까?,스영툴 20  · 설계사 · pick · 나는 뭘 할 때 좋을까?
 2026-12-30,10,수,action,20,fc,ko,pick,나는 어떻게 쉬는 걸 좋아할까?,1,sy20/fc/ko/pick/나는 어떻게 쉬는 걸 좋아할까?,스영툴 20  · 설계사 · pick · 나는 어떻게 쉬는 걸 좋아할까?
@@ -18636,9 +18726,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,10,수,hub_click,0,fc,,card,fav ,2,sytool-click-fav,스영툴 · 자주 쓰는 도구
 2026-12-30,11,수,pageview,0,fc,,visit,스영툴 첫 화면,5,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,11,수,pageview,0,fc,,visit,스영툴 첫 화면,4,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-30,11,수,action,1,cust,ko,click,닫기,1,sy1/cust/ko/click/닫기,스영툴 1 보장 제안서 · 고객 · click · 닫기
 2026-12-30,11,수,action,1,cust,ko,click,병마다 받는 돈 보기,1,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
 2026-12-30,11,수,action,1,cust,ko,click,병원에 다닌 적이 있는데 가입할 수 있나요?,1,sy1/cust/ko/click/병원에 다닌 적이 있는데 가입할 수 있나요?,스영툴 1 플래니 · 고객 · click · 병원에 다닌 적이 있는데 가입할 수 있나요?
 2026-12-30,11,수,action,1,cust,ko,click,보험료를 조금 줄일 수 있나요?,1,sy1/cust/ko/click/보험료를 조금 줄일 수 있나요?,스영툴 1 플래니 · 고객 · click · 보험료를 조금 줄일 수 있나요?
+2026-12-30,11,수,action,1,cust,ko,click,전화로 설명해 주세요,1,sy1/cust/ko/click/전화로 설명해 주세요,스영툴 1 플래니 · 고객 · click · 전화로 설명해 주세요
 2026-12-30,11,수,open,1,cust,ko,open,page,5,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
 2026-12-30,11,수,action,1,fc,ko,click,PT형 첫 화면에 부정맥 넣어줘,1,sy1/fc/ko/click/PT형 첫 화면에 부정맥 넣어줘,스영툴 1 플래니 · 설계사 · click · PT형 첫 화면에 부정맥 넣어줘
 2026-12-30,11,수,action,1,fc,ko,click,② PT형 (발표),1,sy1/fc/ko/click/② PT형 (발표),스영툴 1 플래니 · 설계사 · click · ② PT형 (발표)
@@ -18659,6 +18751,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,11,수,action,1,fc,ko,click,바꾸기,1,sy1/fc/ko/click/바꾸기,스영툴 1 플래니 · 설계사 · click · 바꾸기
 2026-12-30,11,수,action,1,fc,ko,click,병원 지도,1,sy1/fc/ko/click/병원 지도,스영툴 1 보장 제안서 · 설계사 · click · 병원 지도
 2026-12-30,11,수,action,1,fc,ko,click,보장 범위,2,sy1/fc/ko/click/보장 범위,스영툴 1 보장 제안서 · 설계사 · click · 보장 범위
+2026-12-30,11,수,action,1,fc,ko,click,보장 성적표 #장,1,sy1/fc/ko/click/보장 성적표 #장,스영툴 1 보장 제안서 · 설계사 · click · 보장 성적표 #장
 2026-12-30,11,수,action,1,fc,ko,click,보장분석 PDF는 어디서 받나요?,1,sy1/fc/ko/click/보장분석 PDF는 어디서 받나요?,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF는 어디서 받나요?
 2026-12-30,11,수,action,1,fc,ko,click,보험료·보장 요약,1,sy1/fc/ko/click/보험료·보장 요약,스영툴 1 보장 제안서 · 설계사 · click · 보험료·보장 요약
 2026-12-30,11,수,action,1,fc,ko,click,보험이 필요한 이유,1,sy1/fc/ko/click/보험이 필요한 이유,스영툴 1 보장 제안서 · 설계사 · click · 보험이 필요한 이유
@@ -18682,6 +18775,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,11,수,action,1,fc,ko,click,지금 보험과 메리츠 비교 앞으로,1,sy1/fc/ko/click/지금 보험과 메리츠 비교 앞으로,스영툴 1 플래니 · 설계사 · click · 지금 보험과 메리츠 비교 앞으로
 2026-12-30,11,수,action,1,fc,ko,click,지우기,2,sy1/fc/ko/click/지우기,스영툴 1 보장 제안서 · 설계사 · click · 지우기
 2026-12-30,11,수,action,1,fc,ko,click,질병입원의료비,1,sy1/fc/ko/click/질병입원의료비,스영툴 1 플래니 · 설계사 · click · 질병입원의료비
+2026-12-30,11,수,action,1,fc,ko,click,컨설팅 전 · 후 한눈에,1,sy1/fc/ko/click/컨설팅 전 · 후 한눈에,스영툴 1 보장 제안서 · 설계사 · click · 컨설팅 전 · 후 한눈에
 2026-12-30,11,수,action,1,fc,ko,click,컨설팅 전 · 후 한눈에 앞으로,1,sy1/fc/ko/click/컨설팅 전 · 후 한눈에 앞으로,스영툴 1 플래니 · 설계사 · click · 컨설팅 전 · 후 한눈에 앞으로
 2026-12-30,11,수,action,1,fc,ko,click,표지 · 아프면 받는 돈,1,sy1/fc/ko/click/표지 · 아프면 받는 돈,스영툴 1 보장 제안서 · 설계사 · click · 표지 · 아프면 받는 돈
 2026-12-30,11,수,action,1,fc,ko,click,표지 · 아프면 받는 돈 앞으로,1,sy1/fc/ko/click/표지 · 아프면 받는 돈 앞으로,스영툴 1 플래니 · 설계사 · click · 표지 · 아프면 받는 돈 앞으로
@@ -18693,6 +18787,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,11,수,action,1,fc,ko,click,🗂️ 고객 보관함 # 열어 봤어요 #,2,sy1/fc/ko/click/🗂️ 고객 보관함 # 열어 봤어요 #,스영툴 1 플래니 · 설계사 · click · 🗂️ 고객 보관함 # 열어 봤어요 #
 2026-12-30,11,수,action,1,fc,ko,click,🩺 보상 예시 고르기,2,sy1/fc/ko/click/🩺 보상 예시 고르기,스영툴 1 플래니 · 설계사 · click · 🩺 보상 예시 고르기
 2026-12-30,11,수,action,1,fc,ko,copy,링크만 복사,1,sy1/fc/ko/copy/링크만 복사,스영툴 1 플래니 · 설계사 · copy · 링크만 복사
+2026-12-30,11,수,action,10,fc,ko,click,돼지띠로 가기,1,sy10/fc/ko/click/돼지띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 돼지띠로 가기
 2026-12-30,11,수,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
 2026-12-30,11,수,action,10,fc,ko,click,사주팔자,2,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
 2026-12-30,11,수,action,10,fc,ko,click,이미지로 저장,1,sy10/fc/ko/click/이미지로 저장,스영툴 10 오늘의 운세 · 설계사 · click · 이미지로 저장
@@ -18703,10 +18798,13 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,11,수,action,10,fc,ko,share,카톡으로 보내기,1,sy10/fc/ko/share/카톡으로 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 카톡으로 보내기
 2026-12-30,11,수,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
 2026-12-30,11,수,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
+2026-12-30,11,수,action,12,fc,ko,click,간병인,1,sy12/fc/ko/click/간병인,스영툴 12  · 설계사 · click · 간병인
 2026-12-30,11,수,action,12,fc,ko,click,다음 장,3,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-30,11,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-30,11,수,action,12,fc,ko,click,닫기,2,sy12/fc/ko/click/닫기,스영툴 12  · 설계사 · click · 닫기
 2026-12-30,11,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-30,11,수,action,12,fc,ko,click,비법서 #권 · 수술비 특집,1,sy12/fc/ko/click/비법서 #권 · 수술비 특집,스영툴 12  · 설계사 · click · 비법서 #권 · 수술비 특집
+2026-12-30,11,수,action,12,fc,ko,click,질병·의료 통계북 #,1,sy12/fc/ko/click/질병·의료 통계북 #,스영툴 12  · 설계사 · click · 질병·의료 통계북 #
 2026-12-30,11,수,action,12,fc,ko,click,🎯 퀘스트로 돌아가기,1,sy12/fc/ko/click/🎯 퀘스트로 돌아가기,스영툴 12  · 설계사 · click · 🎯 퀘스트로 돌아가기
 2026-12-30,11,수,open,12,fc,ko,open,page,3,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-30,11,수,action,14,fc,ko,click,마음 배달 우체통 #편 · 고객 관리,1,sy14/fc/ko/click/마음 배달 우체통 #편 · 고객 관리,스영툴 14  · 설계사 · click · 마음 배달 우체통 #편 · 고객 관리
@@ -18737,9 +18835,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,11,수,action,27,fc,ko,click,청구 서류 만들기,1,sy27/fc/ko/click/청구 서류 만들기,스영툴 27  · 설계사 · click · 청구 서류 만들기
 2026-12-30,11,수,action,27,fc,ko,copy,삼성생명 안내 문구 복사,1,sy27/fc/ko/copy/삼성생명 안내 문구 복사,스영툴 27  · 설계사 · copy · 삼성생명 안내 문구 복사
 2026-12-30,11,수,action,27,fc,ko,out,청구서 양식,1,sy27/fc/ko/out/청구서 양식,스영툴 27  · 설계사 · out · 청구서 양식
+2026-12-30,11,수,action,27,fc,ko,pick,생명보험,1,sy27/fc/ko/pick/생명보험,스영툴 27  · 설계사 · pick · 생명보험
 2026-12-30,11,수,action,27,fc,ko,pick,손해보험,1,sy27/fc/ko/pick/손해보험,스영툴 27  · 설계사 · pick · 손해보험
 2026-12-30,11,수,open,29,fc,ko,open,page,1,sy29/fc/ko/open/page,스영툴 29  · 설계사 · open · page
 2026-12-30,11,수,action,3,fc,ko,copy,링크 복사,1,sy3/fc/ko/copy/링크 복사,스영툴 3 간병인보험 제안서 · 설계사 · copy · 링크 복사
+2026-12-30,11,수,action,3,fc,ko,copy,문장 + 링크 복사,1,sy3/fc/ko/copy/문장 + 링크 복사,스영툴 3 간병인보험 제안서 · 설계사 · copy · 문장 + 링크 복사
 2026-12-30,11,수,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
 2026-12-30,11,수,open,30,fc,ko,open,page,1,sy30/fc/ko/open/page,스영툴 30  · 설계사 · open · page
 2026-12-30,11,수,action,33,fc,ko,click,#억을 모은 날 일기장에 쓴 한 문장,1,sy33/fc/ko/click/#억을 모은 날 일기장에 쓴 한 문장,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · #억을 모은 날 일기장에 쓴 한 문장"
@@ -18775,7 +18875,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,12,수,action,1,fc,ko,click,보장분석 PDF 넣기,1,sy1/fc/ko/click/보장분석 PDF 넣기,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF 넣기
 2026-12-30,12,수,action,1,fc,ko,click,👨 남성으로 보기,1,sy1/fc/ko/click/👨 남성으로 보기,스영툴 1 플래니 · 설계사 · click · 👨 남성으로 보기
 2026-12-30,12,수,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
+2026-12-30,12,수,action,1,fc,ko,pick,메리츠화재 · (무) #오!간편건강보험(Ⅱ)…,1,sy1/fc/ko/pick/메리츠화재 · (무) #오!간편건강보험(Ⅱ)…,스영툴 1 보장 제안서 · 설계사 · pick · 메리츠화재 · (무) #오!간편건강보험(Ⅱ)…
 2026-12-30,12,수,action,10,fc,ko,click,개띠로 가기,1,sy10/fc/ko/click/개띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 개띠로 가기
+2026-12-30,12,수,action,10,fc,ko,click,쥐띠로 가기,1,sy10/fc/ko/click/쥐띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 쥐띠로 가기
 2026-12-30,12,수,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-30,12,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-30,12,수,action,12,fc,ko,click,보험이야기,1,sy12/fc/ko/click/보험이야기,스영툴 12  · 설계사 · click · 보험이야기
@@ -18811,9 +18913,12 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,13,수,action,1,fc,ko,click,지우기,1,sy1/fc/ko/click/지우기,스영툴 1 보장 제안서 · 설계사 · click · 지우기
 2026-12-30,13,수,action,1,fc,ko,click,👩 여성으로 보기,1,sy1/fc/ko/click/👩 여성으로 보기,스영툴 1 플래니 · 설계사 · click · 👩 여성으로 보기
 2026-12-30,13,수,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2026-12-30,13,수,action,10,fc,ko,click,소띠로 가기,1,sy10/fc/ko/click/소띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 소띠로 가기
 2026-12-30,13,수,action,10,fc,ko,click,양띠로 가기,1,sy10/fc/ko/click/양띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 양띠로 가기
 2026-12-30,13,수,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
 2026-12-30,13,수,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2026-12-30,13,수,action,10,fc,ko,share,소띠 운세 보내기,1,sy10/fc/ko/share/소띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 소띠 운세 보내기
+2026-12-30,13,수,action,10,fc,ko,share,양띠 운세 보내기,1,sy10/fc/ko/share/양띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 양띠 운세 보내기
 2026-12-30,13,수,action,10,fc,ko,share,쥐띠 운세 보내기,1,sy10/fc/ko/share/쥐띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 쥐띠 운세 보내기
 2026-12-30,13,수,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
 2026-12-30,13,수,action,11,fc,ko,click,🖼️ 다른 사진도 보기,1,sy11/fc/ko/click/🖼️ 다른 사진도 보기,스영툴 11  · 설계사 · click · 🖼️ 다른 사진도 보기
@@ -18824,6 +18929,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,13,수,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
 2026-12-30,13,수,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
 2026-12-30,13,수,action,11,fc,ko,pick,새해 복,1,sy11/fc/ko/pick/새해 복,스영툴 11  · 설계사 · pick · 새해 복
+2026-12-30,13,수,action,11,fc,ko,pick,새해에도,1,sy11/fc/ko/pick/새해에도,스영툴 11  · 설계사 · pick · 새해에도
 2026-12-30,13,수,action,11,fc,ko,pick,안개 낀 산 일출 그림으로 바꾸기,1,sy11/fc/ko/pick/안개 낀 산 일출 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 안개 낀 산 일출 그림으로 바꾸기
 2026-12-30,13,수,action,11,fc,ko,pick,정중하게,1,sy11/fc/ko/pick/정중하게,스영툴 11  · 설계사 · pick · 정중하게
 2026-12-30,13,수,action,11,fc,ko,pick,짧고 담백하게,1,sy11/fc/ko/pick/짧고 담백하게,스영툴 11  · 설계사 · pick · 짧고 담백하게
@@ -18838,10 +18944,16 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,13,수,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
 2026-12-30,13,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2026-12-30,13,수,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
+2026-12-30,13,수,action,2,cust,ko,click,NEW,1,sy2/cust/ko/click/NEW,스영툴 2 돈되는 정보 · 고객 · click · NEW
 2026-12-30,13,수,action,2,cust,ko,click,세금·절세,1,sy2/cust/ko/click/세금·절세,스영툴 2 돈되는 정보 · 고객 · click · 세금·절세
+2026-12-30,13,수,action,2,cust,ko,click,이번 주 자료,1,sy2/cust/ko/click/이번 주 자료,스영툴 2 돈되는 정보 · 고객 · click · 이번 주 자료
+2026-12-30,13,수,action,2,cust,ko,nav,home,1,sy2/cust/ko/nav/home,스영툴 2 돈되는 정보 · 고객 · nav · home
 2026-12-30,13,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,13,수,action,2,cust,ko,pick,금리·대출·부동산#,1,sy2/cust/ko/pick/금리·대출·부동산#,스영툴 2 돈되는 정보 · 고객 · pick · 금리·대출·부동산#
 2026-12-30,13,수,action,2,cust,ko,pick,생활비 절약#,1,sy2/cust/ko/pick/생활비 절약#,스영툴 2 돈되는 정보 · 고객 · pick · 생활비 절약#
+2026-12-30,13,수,action,2,cust,ko,pick,세금·절세#,1,sy2/cust/ko/pick/세금·절세#,스영툴 2 돈되는 정보 · 고객 · pick · 세금·절세#
 2026-12-30,13,수,action,2,cust,ko,pick,연금·노후#,1,sy2/cust/ko/pick/연금·노후#,스영툴 2 돈되는 정보 · 고객 · pick · 연금·노후#
+2026-12-30,13,수,action,2,cust,ko,pick,지원금·환급#,1,sy2/cust/ko/pick/지원금·환급#,스영툴 2 돈되는 정보 · 고객 · pick · 지원금·환급#
 2026-12-30,13,수,action,25,fc,ko,click,닫기,2,sy25/fc/ko/click/닫기,스영툴 25  · 설계사 · click · 닫기
 2026-12-30,13,수,open,25,fc,ko,open,page,2,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
 2026-12-30,13,수,action,27,fc,ko,click,청구 서류 만들기,1,sy27/fc/ko/click/청구 서류 만들기,스영툴 27  · 설계사 · click · 청구 서류 만들기
@@ -18862,6 +18974,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,14,수,action,1,fc,ko,click,새 고객 시작,1,sy1/fc/ko/click/새 고객 시작,스영툴 1 플래니 · 설계사 · click · 새 고객 시작
 2026-12-30,14,수,action,1,fc,ko,click,👨 남성으로 보기,1,sy1/fc/ko/click/👨 남성으로 보기,스영툴 1 플래니 · 설계사 · click · 👨 남성으로 보기
 2026-12-30,14,수,action,1,fc,ko,click,👩 여성으로 보기,1,sy1/fc/ko/click/👩 여성으로 보기,스영툴 1 플래니 · 설계사 · click · 👩 여성으로 보기
+2026-12-30,14,수,action,1,fc,ko,click,📄 PDF 넣기,1,sy1/fc/ko/click/📄 PDF 넣기,스영툴 1 보장 제안서 · 설계사 · click · 📄 PDF 넣기
 2026-12-30,14,수,action,1,fc,ko,pick,한화생명 · 한화생명New 스페셜암보험무배당…,1,sy1/fc/ko/pick/한화생명 · 한화생명New 스페셜암보험무배당…,스영툴 1 플래니 · 설계사 · pick · 한화생명 · 한화생명New 스페셜암보험무배당…
 2026-12-30,14,수,action,1,fc,ko,pick,한화생명 · 한화생명The H 건강보험(Ba…,1,sy1/fc/ko/pick/한화생명 · 한화생명The H 건강보험(Ba…,스영툴 1 플래니 · 설계사 · pick · 한화생명 · 한화생명The H 건강보험(Ba…
 2026-12-30,14,수,action,1,fc,ko,pick,한화생명 · 한화생명The 시그니처암보험무배…,1,sy1/fc/ko/pick/한화생명 · 한화생명The 시그니처암보험무배…,스영툴 1 플래니 · 설계사 · pick · 한화생명 · 한화생명The 시그니처암보험무배…
@@ -18874,6 +18987,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,14,수,action,11,fc,ko,click,첫 해돋이,1,sy11/fc/ko/click/첫 해돋이,스영툴 11  · 설계사 · click · 첫 해돋이
 2026-12-30,14,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-30,14,수,action,11,fc,ko,pick,오랜만의 안부,1,sy11/fc/ko/pick/오랜만의 안부,스영툴 11  · 설계사 · pick · 오랜만의 안부
+2026-12-30,14,수,action,11,fc,ko,pick,이관 첫인사,1,sy11/fc/ko/pick/이관 첫인사,스영툴 11  · 설계사 · pick · 이관 첫인사
 2026-12-30,14,수,action,12,fc,ko,click,뇌 · 세일즈북 #부,1,sy12/fc/ko/click/뇌 · 세일즈북 #부,스영툴 12  · 설계사 · click · 뇌 · 세일즈북 #부
 2026-12-30,14,수,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-30,14,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
@@ -18887,6 +19001,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,14,수,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
 2026-12-30,14,수,action,2,cust,ko,click,세금·절세,1,sy2/cust/ko/click/세금·절세,스영툴 2 돈되는 정보 · 고객 · click · 세금·절세
 2026-12-30,14,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
+2026-12-30,14,수,action,2,cust,ko,share,고객에게 보내기,1,sy2/cust/ko/share/고객에게 보내기,스영툴 2 돈되는 정보 · 고객 · share · 고객에게 보내기
 2026-12-30,14,수,open,2,fc,ko,open,page,1,sy2/fc/ko/open/page,스영툴 2 돈되는 정보 · 설계사 · open · page
 2026-12-30,14,수,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
 2026-12-30,14,수,action,21,fc,ko,pick,"#세대, #년 #월~#년 #월 가입",1,"sy21/fc/ko/pick/#세대, #년 #월~#년 #월 가입","스영툴 21  · 설계사 · pick · #세대, #년 #월~#년 #월 가입"
@@ -18936,6 +19051,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,15,수,open,1,cust,ko,open,page,2,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
 2026-12-30,15,수,action,1,fc,ko,click,고객 화면 미리 보기,1,sy1/fc/ko/click/고객 화면 미리 보기,스영툴 1 보장 제안서 · 설계사 · click · 고객 화면 미리 보기
 2026-12-30,15,수,action,1,fc,ko,click,닫기,1,sy1/fc/ko/click/닫기,스영툴 1 보장 제안서 · 설계사 · click · 닫기
+2026-12-30,15,수,action,1,fc,ko,click,담보군별 보장 그래프 빼기,1,sy1/fc/ko/click/담보군별 보장 그래프 빼기,스영툴 1 보장 제안서 · 설계사 · click · 담보군별 보장 그래프 빼기
+2026-12-30,15,수,action,1,fc,ko,click,보장 성적표 빼기,1,sy1/fc/ko/click/보장 성적표 빼기,스영툴 1 보장 제안서 · 설계사 · click · 보장 성적표 빼기
 2026-12-30,15,수,action,1,fc,ko,click,수술비 빼기,1,sy1/fc/ko/click/수술비 빼기,스영툴 1 플래니 · 설계사 · click · 수술비 빼기
 2026-12-30,15,수,action,1,fc,ko,click,이어서 쓰기,1,sy1/fc/ko/click/이어서 쓰기,스영툴 1 보장 제안서 · 설계사 · click · 이어서 쓰기
 2026-12-30,15,수,action,1,fc,ko,click,확인,1,sy1/fc/ko/click/확인,스영툴 1 플래니 · 설계사 · click · 확인
@@ -18961,21 +19078,27 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,15,수,action,11,fc,ko,click,떡국,1,sy11/fc/ko/click/떡국,스영툴 11  · 설계사 · click · 떡국
 2026-12-30,15,수,action,11,fc,ko,click,만들기,1,sy11/fc/ko/click/만들기,스영툴 11  · 설계사 · click · 만들기
 2026-12-30,15,수,action,11,fc,ko,click,명부에 넣기,3,sy11/fc/ko/click/명부에 넣기,스영툴 11  · 설계사 · click · 명부에 넣기
+2026-12-30,15,수,action,11,fc,ko,click,보기,1,sy11/fc/ko/click/보기,스영툴 11  · 설계사 · click · 보기
+2026-12-30,15,수,action,11,fc,ko,click,보이는 고객 모두 선택,1,sy11/fc/ko/click/보이는 고객 모두 선택,스영툴 11  · 설계사 · click · 보이는 고객 모두 선택
 2026-12-30,15,수,action,11,fc,ko,click,새 달력,1,sy11/fc/ko/click/새 달력,스영툴 11  · 설계사 · click · 새 달력
 2026-12-30,15,수,action,11,fc,ko,click,엑셀로 저장,1,sy11/fc/ko/click/엑셀로 저장,스영툴 11  · 설계사 · click · 엑셀로 저장
 2026-12-30,15,수,action,11,fc,ko,click,여러 명 한 번에 넣기,3,sy11/fc/ko/click/여러 명 한 번에 넣기,스영툴 11  · 설계사 · click · 여러 명 한 번에 넣기
+2026-12-30,15,수,action,11,fc,ko,click,연락할 날짜 (선택),1,sy11/fc/ko/click/연락할 날짜 (선택),스영툴 11  · 설계사 · click · 연락할 날짜 (선택)
 2026-12-30,15,수,action,11,fc,ko,click,"연말정산 간소화, #월 #일에 열려요",1,"sy11/fc/ko/click/연말정산 간소화, #월 #일에 열려요","스영툴 11  · 설계사 · click · 연말정산 간소화, #월 #일에 열려요"
 2026-12-30,15,수,action,11,fc,ko,click,저장,2,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
 2026-12-30,15,수,action,11,fc,ko,click,처음으로,1,sy11/fc/ko/click/처음으로,스영툴 11  · 설계사 · click · 처음으로
 2026-12-30,15,수,action,11,fc,ko,click,카운트다운,1,sy11/fc/ko/click/카운트다운,스영툴 11  · 설계사 · click · 카운트다운
 2026-12-30,15,수,action,11,fc,ko,click,🖼️ 다른 사진도 보기,1,sy11/fc/ko/click/🖼️ 다른 사진도 보기,스영툴 11  · 설계사 · click · 🖼️ 다른 사진도 보기
 2026-12-30,15,수,open,11,fc,ko,open,page,2,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-30,15,수,action,11,fc,ko,pick,+ 가족·지인,1,sy11/fc/ko/pick/+ 가족·지인,스영툴 11  · 설계사 · pick · + 가족·지인
 2026-12-30,15,수,action,11,fc,ko,pick,on,1,sy11/fc/ko/pick/on,스영툴 11  · 설계사 · pick · on
+2026-12-30,15,수,action,11,fc,ko,pick,가족,1,sy11/fc/ko/pick/가족,스영툴 11  · 설계사 · pick · 가족
 2026-12-30,15,수,action,11,fc,ko,pick,가족#,1,sy11/fc/ko/pick/가족#,스영툴 11  · 설계사 · pick · 가족#
 2026-12-30,15,수,action,11,fc,ko,pick,가족·지인,1,sy11/fc/ko/pick/가족·지인,스영툴 11  · 설계사 · pick · 가족·지인
 2026-12-30,15,수,action,11,fc,ko,pick,감사 인사,1,sy11/fc/ko/pick/감사 인사,스영툴 11  · 설계사 · pick · 감사 인사
 2026-12-30,15,수,action,11,fc,ko,pick,고객 명부,2,sy11/fc/ko/pick/고객 명부,스영툴 11  · 설계사 · pick · 고객 명부
 2026-12-30,15,수,action,11,fc,ko,pick,고객 명부 (#),1,sy11/fc/ko/pick/고객 명부 (#),스영툴 11  · 설계사 · pick · 고객 명부 (#)
+2026-12-30,15,수,action,11,fc,ko,pick,그룹 없음#,1,sy11/fc/ko/pick/그룹 없음#,스영툴 11  · 설계사 · pick · 그룹 없음#
 2026-12-30,15,수,action,11,fc,ko,pick,내 정보,1,sy11/fc/ko/pick/내 정보,스영툴 11  · 설계사 · pick · 내 정보
 2026-12-30,15,수,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
 2026-12-30,15,수,action,11,fc,ko,pick,지난 돈되는 정보,1,sy11/fc/ko/pick/지난 돈되는 정보,스영툴 11  · 설계사 · pick · 지난 돈되는 정보
@@ -19025,12 +19148,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,16,수,action,1,fc,ko,click,읽기 안내 #개,1,sy1/fc/ko/click/읽기 안내 #개,스영툴 1 플래니 · 설계사 · click · 읽기 안내 #개
 2026-12-30,16,수,action,1,fc,ko,click,확인하기,1,sy1/fc/ko/click/확인하기,스영툴 1 플래니 · 설계사 · click · 확인하기
 2026-12-30,16,수,action,1,fc,ko,click,👩 여성으로 보기,1,sy1/fc/ko/click/👩 여성으로 보기,스영툴 1 플래니 · 설계사 · click · 👩 여성으로 보기
+2026-12-30,16,수,action,1,fc,ko,pick,메리츠화재 · (무) 내Mom같은어린이보험#…,1,sy1/fc/ko/pick/메리츠화재 · (무) 내Mom같은어린이보험#…,스영툴 1 보장 제안서 · 설계사 · pick · 메리츠화재 · (무) 내Mom같은어린이보험#…
 2026-12-30,16,수,action,1,fc,ko,pick,메리츠화재 · (무) 메리츠The건강한내Mo…,1,sy1/fc/ko/pick/메리츠화재 · (무) 메리츠The건강한내Mo…,스영툴 1 플래니 · 설계사 · pick · 메리츠화재 · (무) 메리츠The건강한내Mo…
+2026-12-30,16,수,action,1,fc,ko,pick,에이스손보 · (무)더핏나만의종합보험Ⅱ(갱신…,1,sy1/fc/ko/pick/에이스손보 · (무)더핏나만의종합보험Ⅱ(갱신…,스영툴 1 보장 제안서 · 설계사 · pick · 에이스손보 · (무)더핏나만의종합보험Ⅱ(갱신…
 2026-12-30,16,수,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
 2026-12-30,16,수,action,11,fc,ko,click,누구와 연락했는지 보기,1,sy11/fc/ko/click/누구와 연락했는지 보기,스영툴 11  · 설계사 · click · 누구와 연락했는지 보기
 2026-12-30,16,수,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
 2026-12-30,16,수,action,11,fc,ko,click,윷놀이,1,sy11/fc/ko/click/윷놀이,스영툴 11  · 설계사 · click · 윷놀이
 2026-12-30,16,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-30,16,수,action,11,fc,ko,pick,+ 이관 고객,1,sy11/fc/ko/pick/+ 이관 고객,스영툴 11  · 설계사 · pick · + 이관 고객
 2026-12-30,16,수,action,11,fc,ko,pick,on,1,sy11/fc/ko/pick/on,스영툴 11  · 설계사 · pick · on
 2026-12-30,16,수,action,11,fc,ko,pick,단품가입,1,sy11/fc/ko/pick/단품가입,스영툴 11  · 설계사 · pick · 단품가입
 2026-12-30,16,수,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
@@ -19053,6 +19179,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,16,수,action,24,fc,ko,pick,내 인생 전체 사주풀이,1,sy24/fc/ko/pick/내 인생 전체 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · 내 인생 전체 사주풀이
 2026-12-30,16,수,action,24,fc,ko,pick,두 사람의 궁합,1,sy24/fc/ko/pick/두 사람의 궁합,스영툴 24 정통 사주 책 · 설계사 · pick · 두 사람의 궁합
 2026-12-30,16,수,action,24,fc,ko,share,링크 보내기,1,sy24/fc/ko/share/링크 보내기,스영툴 24 정통 사주 책 · 설계사 · share · 링크 보내기
+2026-12-30,16,수,action,24,fc,ko,share,사주 책,1,sy24/fc/ko/share/사주 책,스영툴 24 정통 사주 책 · 설계사 · share · 사주 책
 2026-12-30,16,수,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-30,16,수,action,9,cust,ko,pick,circ#,1,sy9/cust/ko/pick/circ#,스영툴 9 이달의 전략 제안 · 고객 · pick · circ#
 2026-12-30,16,수,action,9,fc,ko,pick,특정순환계질환 통합치료비 · #월 변화,1,sy9/fc/ko/pick/특정순환계질환 통합치료비 · #월 변화,스영툴 9 이달의 전략 제안 · 설계사 · pick · 특정순환계질환 통합치료비 · #월 변화
@@ -19063,6 +19190,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,17,수,pageview,0,fc,,visit,스영툴 첫 화면,5,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,17,수,pageview,0,fc,,visit,스영툴 첫 화면,2,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-30,17,수,action,1,cust,ko,click,병마다 받는 돈 보기,2,sy1/cust/ko/click/병마다 받는 돈 보기,스영툴 1 보장 제안서 · 고객 · click · 병마다 받는 돈 보기
+2026-12-30,17,수,action,1,cust,ko,click,제안 다시 보기,1,sy1/cust/ko/click/제안 다시 보기,스영툴 1 보장 제안서 · 고객 · click · 제안 다시 보기
 2026-12-30,17,수,open,1,cust,ko,open,page,2,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
 2026-12-30,17,수,action,1,fc,ko,click,고객 화면 미리 보기,1,sy1/fc/ko/click/고객 화면 미리 보기,스영툴 1 보장 제안서 · 설계사 · click · 고객 화면 미리 보기
 2026-12-30,17,수,action,1,fc,ko,click,보장분석 PDF는 어디서 받나요?,1,sy1/fc/ko/click/보장분석 PDF는 어디서 받나요?,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF는 어디서 받나요?
@@ -19079,9 +19207,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,17,수,action,11,fc,ko,click,세배,1,sy11/fc/ko/click/세배,스영툴 11  · 설계사 · click · 세배
 2026-12-30,17,수,action,11,fc,ko,click,처음으로,1,sy11/fc/ko/click/처음으로,스영툴 11  · 설계사 · click · 처음으로
 2026-12-30,17,수,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-30,17,수,action,11,fc,ko,pick,가입 후 첫 인사,1,sy11/fc/ko/pick/가입 후 첫 인사,스영툴 11  · 설계사 · pick · 가입 후 첫 인사
 2026-12-30,17,수,action,11,fc,ko,pick,감사 인사,1,sy11/fc/ko/pick/감사 인사,스영툴 11  · 설계사 · pick · 감사 인사
+2026-12-30,17,수,action,11,fc,ko,pick,명절 인사 그림으로 바꾸기,1,sy11/fc/ko/pick/명절 인사 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 명절 인사 그림으로 바꾸기
 2026-12-30,17,수,action,11,fc,ko,pick,보관함,1,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
+2026-12-30,17,수,action,11,fc,ko,pick,보장 점검 그림으로 바꾸기,1,sy11/fc/ko/pick/보장 점검 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 보장 점검 그림으로 바꾸기
 2026-12-30,17,수,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
+2026-12-30,17,수,action,11,fc,ko,pick,생일 축하 그림으로 바꾸기,1,sy11/fc/ko/pick/생일 축하 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 생일 축하 그림으로 바꾸기
+2026-12-30,17,수,action,11,fc,ko,pick,신규 계약 감사,1,sy11/fc/ko/pick/신규 계약 감사,스영툴 11  · 설계사 · pick · 신규 계약 감사
+2026-12-30,17,수,action,11,fc,ko,pick,안부 인사 그림으로 바꾸기,1,sy11/fc/ko/pick/안부 인사 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 안부 인사 그림으로 바꾸기
 2026-12-30,17,수,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
 2026-12-30,17,수,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2026-12-30,17,수,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
@@ -19100,6 +19234,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,17,수,action,9,fc,ko,click,새 창에서 보기,1,sy9/fc/ko/click/새 창에서 보기,스영툴 9 이달의 전략 제안 · 설계사 · click · 새 창에서 보기
 2026-12-30,17,수,action,9,fc,ko,copy,문장 + 링크 복사,1,sy9/fc/ko/copy/문장 + 링크 복사,스영툴 9 이달의 전략 제안 · 설계사 · copy · 문장 + 링크 복사
 2026-12-30,17,수,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2026-12-30,17,수,action,9,fc,ko,pick,#-#종 수술비 (체증형),1,sy9/fc/ko/pick/#-#종 수술비 (체증형),스영툴 9 이달의 전략 제안 · 설계사 · pick · #-#종 수술비 (체증형)
+2026-12-30,17,수,action,9,fc,ko,pick,#월 · 이번 달,1,sy9/fc/ko/pick/#월 · 이번 달,스영툴 9 이달의 전략 제안 · 설계사 · pick · #월 · 이번 달
 2026-12-30,17,수,action,9,fc,ko,pick,상해·질병 입원치료비,1,sy9/fc/ko/pick/상해·질병 입원치료비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 상해·질병 입원치료비
 2026-12-30,17,수,action,9,fc,ko,pick,순환계통합치료비 (순.통.치),1,sy9/fc/ko/pick/순환계통합치료비 (순.통.치),스영툴 9 이달의 전략 제안 · 설계사 · pick · 순환계통합치료비 (순.통.치)
 2026-12-30,17,수,action,9,fc,ko,pick,암통합치료비,1,sy9/fc/ko/pick/암통합치료비,스영툴 9 이달의 전략 제안 · 설계사 · pick · 암통합치료비
@@ -19134,15 +19270,20 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,18,수,action,1,fc,ko,nav,prev,1,sy1/fc/ko/nav/prev,스영툴 1 플래니 · 설계사 · nav · prev
 2026-12-30,18,수,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
 2026-12-30,18,수,action,1,fc,ko,pick,삼성화재 · 무배당삼성화재건강보험헤리티지클래…,1,sy1/fc/ko/pick/삼성화재 · 무배당삼성화재건강보험헤리티지클래…,스영툴 1 플래니 · 설계사 · pick · 삼성화재 · 무배당삼성화재건강보험헤리티지클래…
+2026-12-30,18,수,action,11,fc,ko,click,#대순환계질환진단비,1,sy11/fc/ko/click/#대순환계질환진단비,스영툴 11  · 설계사 · click · #대순환계질환진단비
 2026-12-30,18,수,action,11,fc,ko,click,#월 보험 점검,2,sy11/fc/ko/click/#월 보험 점검,스영툴 11  · 설계사 · click · #월 보험 점검
+2026-12-30,18,수,action,11,fc,ko,click,{고객} 넣기,1,sy11/fc/ko/click/{고객} 넣기,스영툴 11  · 설계사 · click · {고객} 넣기
 2026-12-30,18,수,action,11,fc,ko,click,① 사진 먼저 저장하기,1,sy11/fc/ko/click/① 사진 먼저 저장하기,스영툴 11  · 설계사 · click · ① 사진 먼저 저장하기
 2026-12-30,18,수,action,11,fc,ko,click,② 문자 열기,1,sy11/fc/ko/click/② 문자 열기,스영툴 11  · 설계사 · click · ② 문자 열기
 2026-12-30,18,수,action,11,fc,ko,click,"같은 발목, #배 차이 (골절 vs 인대)",1,"sy11/fc/ko/click/같은 발목, #배 차이 (골절 vs 인대)","스영툴 11  · 설계사 · click · 같은 발목, #배 차이 (골절 vs 인대)"
+2026-12-30,18,수,action,11,fc,ko,click,겨울 빙판길 낙상 골절 (상해 입원치료비),1,sy11/fc/ko/click/겨울 빙판길 낙상 골절 (상해 입원치료비),스영툴 11  · 설계사 · click · 겨울 빙판길 낙상 골절 (상해 입원치료비)
 2026-12-30,18,수,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
 2026-12-30,18,수,action,11,fc,ko,click,받는 사람 #명 (눌러서 확인·빼기),1,sy11/fc/ko/click/받는 사람 #명 (눌러서 확인·빼기),스영툴 11  · 설계사 · click · 받는 사람 #명 (눌러서 확인·빼기)
+2026-12-30,18,수,action,11,fc,ko,click,"병원을 옮겨도, 한 해 여러 번도 따로 (입…",1,"sy11/fc/ko/click/병원을 옮겨도, 한 해 여러 번도 따로 (입…","스영툴 11  · 설계사 · click · 병원을 옮겨도, 한 해 여러 번도 따로 (입…"
 2026-12-30,18,수,action,11,fc,ko,click,복주머니,1,sy11/fc/ko/click/복주머니,스영툴 11  · 설계사 · click · 복주머니
 2026-12-30,18,수,action,11,fc,ko,click,상해·질병 입원치료비,1,sy11/fc/ko/click/상해·질병 입원치료비,스영툴 11  · 설계사 · click · 상해·질병 입원치료비
 2026-12-30,18,수,action,11,fc,ko,click,세배,1,sy11/fc/ko/click/세배,스영툴 11  · 설계사 · click · 세배
+2026-12-30,18,수,action,11,fc,ko,click,앞·뒷면 사진 저장,1,sy11/fc/ko/click/앞·뒷면 사진 저장,스영툴 11  · 설계사 · click · 앞·뒷면 사진 저장
 2026-12-30,18,수,action,11,fc,ko,click,"조건으로 더 좁히기 (생일, 만기, 안부)",1,"sy11/fc/ko/click/조건으로 더 좁히기 (생일, 만기, 안부)","스영툴 11  · 설계사 · click · 조건으로 더 좁히기 (생일, 만기, 안부)"
 2026-12-30,18,수,action,11,fc,ko,click,"짧아지는 입원, 내 입원 보장은? (입원치료…",1,"sy11/fc/ko/click/짧아지는 입원, 내 입원 보장은? (입원치료…","스영툴 11  · 설계사 · click · 짧아지는 입원, 내 입원 보장은? (입원치료…"
 2026-12-30,18,수,action,11,fc,ko,click,카운트다운,1,sy11/fc/ko/click/카운트다운,스영툴 11  · 설계사 · click · 카운트다운
@@ -19156,6 +19297,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,18,수,action,11,fc,ko,pick,김원옥 · #-#-#,1,sy11/fc/ko/pick/김원옥 · #-#-#,스영툴 11  · 설계사 · pick · 김원옥 · #-#-#
 2026-12-30,18,수,action,11,fc,ko,pick,김재이 · #-#-#,1,sy11/fc/ko/pick/김재이 · #-#-#,스영툴 11  · 설계사 · pick · 김재이 · #-#-#
 2026-12-30,18,수,action,11,fc,ko,pick,김재훈 · #-#-#,1,sy11/fc/ko/pick/김재훈 · #-#-#,스영툴 11  · 설계사 · pick · 김재훈 · #-#-#
+2026-12-30,18,수,action,11,fc,ko,pick,내 이름·번호 붙이기,1,sy11/fc/ko/pick/내 이름·번호 붙이기,스영툴 11  · 설계사 · pick · 내 이름·번호 붙이기
+2026-12-30,18,수,action,11,fc,ko,pick,뒷면 (내 이름·번호),1,sy11/fc/ko/pick/뒷면 (내 이름·번호),스영툴 11  · 설계사 · pick · 뒷면 (내 이름·번호)
 2026-12-30,18,수,action,11,fc,ko,pick,박종철 · #-#-#,1,sy11/fc/ko/pick/박종철 · #-#-#,스영툴 11  · 설계사 · pick · 박종철 · #-#-#
 2026-12-30,18,수,action,11,fc,ko,pick,안미숙 · #-#-#,1,sy11/fc/ko/pick/안미숙 · #-#-#,스영툴 11  · 설계사 · pick · 안미숙 · #-#-#
 2026-12-30,18,수,action,11,fc,ko,pick,앞면,1,sy11/fc/ko/pick/앞면,스영툴 11  · 설계사 · pick · 앞면
@@ -19179,7 +19322,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,18,수,action,11,fc,ko,share,영상자료 보내기 (#),1,sy11/fc/ko/share/영상자료 보내기 (#),스영툴 11  · 설계사 · share · 영상자료 보내기 (#)
 2026-12-30,18,수,action,11,fc,ko,share,영상자료 보내기 (#)새 자료 #,1,sy11/fc/ko/share/영상자료 보내기 (#)새 자료 #,스영툴 11  · 설계사 · share · 영상자료 보내기 (#)새 자료 #
 2026-12-30,18,수,action,11,fc,ko,share,영업자료 보내기,2,sy11/fc/ko/share/영업자료 보내기,스영툴 11  · 설계사 · share · 영업자료 보내기
+2026-12-30,18,수,action,13,fc,ko,click,검색어 지우기,1,sy13/fc/ko/click/검색어 지우기,스영툴 13  · 설계사 · click · 검색어 지우기
 2026-12-30,18,수,action,13,fc,ko,click,"요실금 치료, 실비 되나요?",1,"sy13/fc/ko/click/요실금 치료, 실비 되나요?","스영툴 13  · 설계사 · click · 요실금 치료, 실비 되나요?"
+2026-12-30,18,수,action,13,fc,ko,nav,home,1,sy13/fc/ko/nav/home,스영툴 13  · 설계사 · nav · home
 2026-12-30,18,수,action,13,fc,ko,nav,prev,1,sy13/fc/ko/nav/prev,스영툴 13  · 설계사 · nav · prev
 2026-12-30,18,수,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2026-12-30,18,수,action,14,fc,ko,click,✏️ 수정하기,1,sy14/fc/ko/click/✏️ 수정하기,스영툴 14  · 설계사 · click · ✏️ 수정하기
@@ -19201,6 +19346,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,18,수,action,33,fc,ko,click,#억을 모은 날 일기장에 쓴 한 문장,1,sy33/fc/ko/click/#억을 모은 날 일기장에 쓴 한 문장,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · #억을 모은 날 일기장에 쓴 한 문장"
 2026-12-30,18,수,action,33,fc,ko,click,아주 하찮은 목표를 하루에 세 개에서 다섯 …,1,sy33/fc/ko/click/아주 하찮은 목표를 하루에 세 개에서 다섯 …,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 아주 하찮은 목표를 하루에 세 개에서 다섯 …"
 2026-12-30,18,수,open,33,fc,ko,open,page,1,sy33/fc/ko/open/page,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · open · page"
+2026-12-30,18,수,action,6,fc,ko,nav,home,1,sy6/fc/ko/nav/home,스영툴 6 운전자보험 제안서 · 설계사 · nav · home
 2026-12-30,18,수,open,6,fc,ko,open,page,1,sy6/fc/ko/open/page,스영툴 6 운전자보험 제안서 · 설계사 · open · page
 2026-12-30,18,수,open,9,cust,ko,open,page,4,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-30,18,수,action,9,cust,ko,pick,brainheart,5,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
@@ -19251,19 +19397,24 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,19,수,open,10,fc,ko,open,page,2,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
 2026-12-30,19,수,action,12,fc,ko,click,~# # 한정,1,sy12/fc/ko/click/~# # 한정,스영툴 12  · 설계사 · click · ~# # 한정
 2026-12-30,19,수,action,12,fc,ko,click,↩ 원래대로,1,sy12/fc/ko/click/↩ 원래대로,스영툴 12  · 설계사 · click · ↩ 원래대로
+2026-12-30,19,수,action,12,fc,ko,click,다빈치,1,sy12/fc/ko/click/다빈치,스영툴 12  · 설계사 · click · 다빈치
 2026-12-30,19,수,action,12,fc,ko,click,다음 장,2,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-30,19,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-30,19,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
 2026-12-30,19,수,action,12,fc,ko,click,앞 장,1,sy12/fc/ko/click/앞 장,스영툴 12  · 설계사 · click · 앞 장
+2026-12-30,19,수,action,12,fc,ko,click,연말정산,1,sy12/fc/ko/click/연말정산,스영툴 12  · 설계사 · click · 연말정산
 2026-12-30,19,수,action,12,fc,ko,click,"카티·키트루다, 비급여로 맞으면 얼마?",1,"sy12/fc/ko/click/카티·키트루다, 비급여로 맞으면 얼마?","스영툴 12  · 설계사 · click · 카티·키트루다, 비급여로 맞으면 얼마?"
 2026-12-30,19,수,action,12,fc,ko,click,🎯 퀘스트로 돌아가기,1,sy12/fc/ko/click/🎯 퀘스트로 돌아가기,스영툴 12  · 설계사 · click · 🎯 퀘스트로 돌아가기
+2026-12-30,19,수,action,12,fc,ko,click,📣 우리본부 조회자료,1,sy12/fc/ko/click/📣 우리본부 조회자료,스영툴 12  · 설계사 · click · 📣 우리본부 조회자료
 2026-12-30,19,수,action,12,fc,ko,click,🔍 크게,1,sy12/fc/ko/click/🔍 크게,스영툴 12  · 설계사 · click · 🔍 크게
+2026-12-30,19,수,action,12,fc,ko,click,🧰 영업서재,1,sy12/fc/ko/click/🧰 영업서재,스영툴 12  · 설계사 · click · 🧰 영업서재
 2026-12-30,19,수,open,12,fc,ko,open,page,2,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-30,19,수,action,14,fc,ko,click,#월 천안 인기 담보 TOP #,1,sy14/fc/ko/click/#월 천안 인기 담보 TOP #,스영툴 14  · 설계사 · click · #월 천안 인기 담보 TOP #
 2026-12-30,19,수,action,14,fc,ko,click,#월이 마지막입니다 · #만원대로 #만원,1,sy14/fc/ko/click/#월이 마지막입니다 · #만원대로 #만원,스영툴 14  · 설계사 · click · #월이 마지막입니다 · #만원대로 #만원
 2026-12-30,19,수,action,14,fc,ko,click,서재에서 다른 책 고르기,1,sy14/fc/ko/click/서재에서 다른 책 고르기,스영툴 14  · 설계사 · click · 서재에서 다른 책 고르기
 2026-12-30,19,수,action,14,fc,ko,click,플래니로 제안서 만들러 가기,1,sy14/fc/ko/click/플래니로 제안서 만들러 가기,스영툴 14  · 설계사 · click · 플래니로 제안서 만들러 가기
 2026-12-30,19,수,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2026-12-30,19,수,action,14,fc,ko,click,💰,1,sy14/fc/ko/click/💰,스영툴 14  · 설계사 · click · 💰
 2026-12-30,19,수,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
 2026-12-30,19,수,action,14,fc,ko,click,📚,2,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
 2026-12-30,19,수,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
@@ -19277,8 +19428,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,19,수,action,2,cust,ko,click,자료 더 보기,1,sy2/cust/ko/click/자료 더 보기,스영툴 2 돈되는 정보 · 고객 · click · 자료 더 보기
 2026-12-30,19,수,open,2,cust,ko,open,page,1,sy2/cust/ko/open/page,스영툴 2 돈되는 정보 · 고객 · open · page
 2026-12-30,19,수,open,2,fc,ko,open,page,1,sy2/fc/ko/open/page,스영툴 2 돈되는 정보 · 설계사 · open · page
+2026-12-30,19,수,action,2,fc,ko,pick,#년 달라지는 민생 지원 내 것만 골라보기,1,sy2/fc/ko/pick/#년 달라지는 민생 지원 내 것만 골라보기,스영툴 2 돈되는 정보 · 설계사 · pick · #년 달라지는 민생 지원 내 것만 골라보기
 2026-12-30,19,수,action,2,fc,ko,pick,나라가 빚을 갚아준다? 진짜 없어지는 빚과 …,1,sy2/fc/ko/pick/나라가 빚을 갚아준다? 진짜 없어지는 빚과 …,스영툴 2 돈되는 정보 · 설계사 · pick · 나라가 빚을 갚아준다? 진짜 없어지는 빚과 …
 2026-12-30,19,수,action,2,fc,ko,pick,놓친 연말정산 공제 지난 #년 치 돌려받기,1,sy2/fc/ko/pick/놓친 연말정산 공제 지난 #년 치 돌려받기,스영툴 2 돈되는 정보 · 설계사 · pick · 놓친 연말정산 공제 지난 #년 치 돌려받기
+2026-12-30,19,수,action,3,fc,ko,click,갱신형,1,sy3/fc/ko/click/갱신형,스영툴 3 간병인보험 제안서 · 설계사 · click · 갱신형
 2026-12-30,19,수,action,3,fc,ko,click,세만기 (납입 후 만기까지 보장),1,sy3/fc/ko/click/세만기 (납입 후 만기까지 보장),스영툴 3 간병인보험 제안서 · 설계사 · click · 세만기 (납입 후 만기까지 보장)
 2026-12-30,19,수,open,3,fc,ko,open,page,1,sy3/fc/ko/open/page,스영툴 3 간병인보험 제안서 · 설계사 · open · page
 2026-12-30,19,수,open,9,cust,ko,open,page,3,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
@@ -19286,6 +19439,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,19,수,action,9,cust,ko,pick,cancer,4,sy9/cust/ko/pick/cancer,스영툴 9 이달의 전략 제안 · 고객 · pick · cancer
 2026-12-30,19,수,action,9,cust,ko,pick,circ#,1,sy9/cust/ko/pick/circ#,스영툴 9 이달의 전략 제안 · 고객 · pick · circ#
 2026-12-30,19,수,action,9,cust,ko,pick,hosp,4,sy9/cust/ko/pick/hosp,스영툴 9 이달의 전략 제안 · 고객 · pick · hosp
+2026-12-30,19,수,action,9,cust,ko,share,kakao-ask,1,sy9/cust/ko/share/kakao-ask,스영툴 9 이달의 전략 제안 · 고객 · share · kakao-ask
 2026-12-30,19,수,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
 2026-12-30,19,수,action,9,fc,ko,pick,순환계통합치료비 (순.통.치),1,sy9/fc/ko/pick/순환계통합치료비 (순.통.치),스영툴 9 이달의 전략 제안 · 설계사 · pick · 순환계통합치료비 (순.통.치)
 2026-12-30,19,수,action,9,fc,ko,share,카톡으로 보내기,1,sy9/fc/ko/share/카톡으로 보내기,스영툴 9 이달의 전략 제안 · 설계사 · share · 카톡으로 보내기
@@ -19300,8 +19454,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,20,수,action,1,cust,ko,click,지금 보험에 부족한 게 있나요?,1,sy1/cust/ko/click/지금 보험에 부족한 게 있나요?,스영툴 1 플래니 · 고객 · click · 지금 보험에 부족한 게 있나요?
 2026-12-30,20,수,open,1,cust,ko,open,page,2,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
 2026-12-30,20,수,action,1,cust,ko,pick,관심 있어요,1,sy1/cust/ko/pick/관심 있어요,스영툴 1 플래니 · 고객 · pick · 관심 있어요
+2026-12-30,20,수,open,1,cust,vi,open,page,1,sy1/cust/vi/open/page,스영툴 1 보장 제안서 · 고객 · open · page
 2026-12-30,20,수,action,1,fc,ko,click,▲ 추천 레포트만 보기,1,sy1/fc/ko/click/▲ 추천 레포트만 보기,스영툴 1 플래니 · 설계사 · click · ▲ 추천 레포트만 보기
 2026-12-30,20,수,action,1,fc,ko,click,다른 파일 고르기,1,sy1/fc/ko/click/다른 파일 고르기,스영툴 1 플래니 · 설계사 · click · 다른 파일 고르기
+2026-12-30,20,수,action,1,fc,ko,click,담보군별 보장 그래프,1,sy1/fc/ko/click/담보군별 보장 그래프,스영툴 1 플래니 · 설계사 · click · 담보군별 보장 그래프
 2026-12-30,20,수,action,1,fc,ko,click,보장 성적표,1,sy1/fc/ko/click/보장 성적표,스영툴 1 플래니 · 설계사 · click · 보장 성적표
 2026-12-30,20,수,action,1,fc,ko,click,수술비,1,sy1/fc/ko/click/수술비,스영툴 1 플래니 · 설계사 · click · 수술비
 2026-12-30,20,수,action,1,fc,ko,click,회사별 담보,1,sy1/fc/ko/click/회사별 담보,스영툴 1 보장 제안서 · 설계사 · click · 회사별 담보
@@ -19377,13 +19533,20 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,22,수,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2026-12-30,22,수,action,14,fc,ko,click,서재에서 다른 책 고르기,1,sy14/fc/ko/click/서재에서 다른 책 고르기,스영툴 14  · 설계사 · click · 서재에서 다른 책 고르기
 2026-12-30,22,수,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
+2026-12-30,22,수,action,17,fc,ko,click,보장 있는 곳,1,sy17/fc/ko/click/보장 있는 곳,스영툴 17  · 설계사 · click · 보장 있는 곳
+2026-12-30,22,수,action,17,fc,ko,click,실손보험 있으면?,1,sy17/fc/ko/click/실손보험 있으면?,스영툴 17  · 설계사 · click · 실손보험 있으면?
 2026-12-30,22,수,open,17,fc,ko,open,page,1,sy17/fc/ko/open/page,스영툴 17  · 설계사 · open · page
+2026-12-30,22,수,action,19,fc,ko,click,가족한정의 “가족”에 형제자매는 없다,1,sy19/fc/ko/click/가족한정의 “가족”에 형제자매는 없다,스영툴 19  · 설계사 · click · 가족한정의 “가족”에 형제자매는 없다
 2026-12-30,22,수,action,19,fc,ko,click,돈 받고 반복해서 쓰면 보상에서 빠진다,1,sy19/fc/ko/click/돈 받고 반복해서 쓰면 보상에서 빠진다,스영툴 19  · 설계사 · click · 돈 받고 반복해서 쓰면 보상에서 빠진다
+2026-12-30,22,수,action,19,fc,ko,click,무보험차상해는 걸어가다가도 적용된다,1,sy19/fc/ko/click/무보험차상해는 걸어가다가도 적용된다,스영툴 19  · 설계사 · click · 무보험차상해는 걸어가다가도 적용된다
+2026-12-30,22,수,action,19,fc,ko,click,보상 칸이 없다,1,sy19/fc/ko/click/보상 칸이 없다,스영툴 19  · 설계사 · click · 보상 칸이 없다
 2026-12-30,22,수,action,19,fc,ko,click,보험금은 정해진 날부터 #일 안에,1,sy19/fc/ko/click/보험금은 정해진 날부터 #일 안에,스영툴 19  · 설계사 · click · 보험금은 정해진 날부터 #일 안에
 2026-12-30,22,수,action,19,fc,ko,click,보험사에 먼저 알리고 동의를 받는다,1,sy19/fc/ko/click/보험사에 먼저 알리고 동의를 받는다,스영툴 19  · 설계사 · click · 보험사에 먼저 알리고 동의를 받는다
+2026-12-30,22,수,action,19,fc,ko,click,보험은 자정에 시작해 자정에 끝난다,1,sy19/fc/ko/click/보험은 자정에 시작해 자정에 끝난다,스영툴 19  · 설계사 · click · 보험은 자정에 시작해 자정에 끝난다
 2026-12-30,22,수,action,19,fc,ko,click,사고당 #만원,1,sy19/fc/ko/click/사고당 #만원,스영툴 19  · 설계사 · click · 사고당 #만원
 2026-12-30,22,수,action,19,fc,ko,click,사고당 #억원,1,sy19/fc/ko/click/사고당 #억원,스영툴 19  · 설계사 · click · 사고당 #억원
 2026-12-30,22,수,action,19,fc,ko,click,사실대로 적고 맞는 특약을 찾는다,1,sy19/fc/ko/click/사실대로 적고 맞는 특약을 찾는다,스영툴 19  · 설계사 · click · 사실대로 적고 맞는 특약을 찾는다
+2026-12-30,22,수,action,19,fc,ko,click,상황 문의,1,sy19/fc/ko/click/상황 문의,스영툴 19  · 설계사 · click · 상황 문의
 2026-12-30,22,수,action,19,fc,ko,click,신입 설계사라면 여기부터,1,sy19/fc/ko/click/신입 설계사라면 여기부터,스영툴 19  · 설계사 · click · 신입 설계사라면 여기부터
 2026-12-30,22,수,action,19,fc,ko,click,신입 학습,1,sy19/fc/ko/click/신입 학습,스영툴 19  · 설계사 · click · 신입 학습
 2026-12-30,22,수,action,19,fc,ko,click,안 된다,1,sy19/fc/ko/click/안 된다,스영툴 19  · 설계사 · click · 안 된다
@@ -19393,6 +19556,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,22,수,action,19,fc,ko,click,음주 사고는 보험이 있어도 억대가 된다,1,sy19/fc/ko/click/음주 사고는 보험이 있어도 억대가 된다,스영툴 19  · 설계사 · click · 음주 사고는 보험이 있어도 억대가 된다
 2026-12-30,22,수,action,19,fc,ko,click,친구 차를 운전할 때도 내 보험이 도울 수 …,1,sy19/fc/ko/click/친구 차를 운전할 때도 내 보험이 도울 수 …,스영툴 19  · 설계사 · click · 친구 차를 운전할 때도 내 보험이 도울 수 …
 2026-12-30,22,수,action,19,fc,ko,click,피보험자에 해당한다,1,sy19/fc/ko/click/피보험자에 해당한다,스영툴 19  · 설계사 · click · 피보험자에 해당한다
+2026-12-30,22,수,action,19,fc,ko,click,합의부터 하면 안 된다,1,sy19/fc/ko/click/합의부터 하면 안 된다,스영툴 19  · 설계사 · click · 합의부터 하면 안 된다
 2026-12-30,22,수,action,19,fc,ko,click,형제자매를 포함한 특약이 아니면 안 된다,1,sy19/fc/ko/click/형제자매를 포함한 특약이 아니면 안 된다,스영툴 19  · 설계사 · click · 형제자매를 포함한 특약이 아니면 안 된다
 2026-12-30,22,수,action,19,fc,ko,click,회사 비교,1,sy19/fc/ko/click/회사 비교,스영툴 19  · 설계사 · click · 회사 비교
 2026-12-30,22,수,open,19,fc,ko,open,page,1,sy19/fc/ko/open/page,스영툴 19  · 설계사 · open · page
@@ -19404,7 +19568,10 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,22,수,action,24,fc,ko,pick,#년 사주풀이,1,sy24/fc/ko/pick/#년 사주풀이,스영툴 24 정통 사주 책 · 설계사 · pick · #년 사주풀이
 2026-12-30,22,수,action,24,fc,ko,pick,두 사람의 궁합,1,sy24/fc/ko/pick/두 사람의 궁합,스영툴 24 정통 사주 책 · 설계사 · pick · 두 사람의 궁합
 2026-12-30,22,수,open,25,fc,ko,open,page,1,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
+2026-12-30,22,수,action,26,fc,ko,click,스영툴 처음으로 回到首页,1,sy26/fc/ko/click/스영툴 처음으로 回到首页,스영툴 26  · 설계사 · click · 스영툴 처음으로 回到首页
 2026-12-30,22,수,action,26,fc,ko,click,암기,1,sy26/fc/ko/click/암기,스영툴 26  · 설계사 · click · 암기
+2026-12-30,22,수,action,29,fc,ko,click,플랜별로 다른 조건 (#년 #월 인수가이드),1,sy29/fc/ko/click/플랜별로 다른 조건 (#년 #월 인수가이드),스영툴 29  · 설계사 · click · 플랜별로 다른 조건 (#년 #월 인수가이드)
+2026-12-30,22,수,action,29,fc,ko,nav,prev,1,sy29/fc/ko/nav/prev,스영툴 29  · 설계사 · nav · prev
 2026-12-30,22,수,open,29,fc,ko,open,page,1,sy29/fc/ko/open/page,스영툴 29  · 설계사 · open · page
 2026-12-30,22,수,open,30,fc,ko,open,page,1,sy30/fc/ko/open/page,스영툴 30  · 설계사 · open · page
 2026-12-30,22,수,action,33,fc,ko,click,영상 더 보기,1,sy33/fc/ko/click/영상 더 보기,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 영상 더 보기"
@@ -19430,13 +19597,17 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-30,23,수,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-30,23,수,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-30,23,수,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
+2026-12-30,23,수,action,12,fc,ko,click,어르신 통신요금 감면,1,sy12/fc/ko/click/어르신 통신요금 감면,스영툴 12  · 설계사 · click · 어르신 통신요금 감면
 2026-12-30,23,수,action,12,fc,ko,click,🔍 크게,1,sy12/fc/ko/click/🔍 크게,스영툴 12  · 설계사 · click · 🔍 크게
 2026-12-30,23,수,action,17,fc,ko,click,충남,1,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
+2026-12-30,23,수,action,17,fc,ko,nav,prev,1,sy17/fc/ko/nav/prev,스영툴 17  · 설계사 · nav · prev
 2026-12-30,23,수,action,19,fc,ko,click,보상된다,1,sy19/fc/ko/click/보상된다,스영툴 19  · 설계사 · click · 보상된다
 2026-12-30,23,수,action,19,fc,ko,click,보상하지 않는다,1,sy19/fc/ko/click/보상하지 않는다,스영툴 19  · 설계사 · click · 보상하지 않는다
 2026-12-30,23,수,action,19,fc,ko,click,업무용이라고 돈 받고 태워도 되는 것은 아니…,1,sy19/fc/ko/click/업무용이라고 돈 받고 태워도 되는 것은 아니…,스영툴 19  · 설계사 · click · 업무용이라고 돈 받고 태워도 되는 것은 아니…
 2026-12-30,23,수,action,19,fc,ko,click,유상운송 특약 여부를 확인한다,1,sy19/fc/ko/click/유상운송 특약 여부를 확인한다,스영툴 19  · 설계사 · click · 유상운송 특약 여부를 확인한다
 2026-12-30,23,수,action,19,fc,ko,click,트럭 사고에서 실은 짐은 대물로 보상되지 않…,1,sy19/fc/ko/click/트럭 사고에서 실은 짐은 대물로 보상되지 않…,스영툴 19  · 설계사 · click · 트럭 사고에서 실은 짐은 대물로 보상되지 않…
+2026-12-30,23,수,action,19,fc,ko,pick,업무용,1,sy19/fc/ko/pick/업무용,스영툴 19  · 설계사 · pick · 업무용
+2026-12-30,23,수,action,19,fc,ko,pick,영업용,1,sy19/fc/ko/pick/영업용,스영툴 19  · 설계사 · pick · 영업용
 2026-12-30,23,수,action,2,cust,ko,click,금리·대출·부동산,1,sy2/cust/ko/click/금리·대출·부동산,스영툴 2 돈되는 정보 · 고객 · click · 금리·대출·부동산
 2026-12-30,23,수,action,2,cust,ko,click,장보기 비용을 줄이고 싶어요,1,sy2/cust/ko/click/장보기 비용을 줄이고 싶어요,스영툴 2 돈되는 정보 · 고객 · click · 장보기 비용을 줄이고 싶어요
 2026-12-30,23,수,action,2,cust,ko,click,"중소기업 정책자금, #월 #일부터 접수 시작",1,"sy2/cust/ko/click/중소기업 정책자금, #월 #일부터 접수 시작","스영툴 2 돈되는 정보 · 고객 · click · 중소기업 정책자금, #월 #일부터 접수 시작"
@@ -19474,6 +19645,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,0,목,action,12,fc,ko,click,다음 장,1,sy12/fc/ko/click/다음 장,스영툴 12  · 설계사 · click · 다음 장
 2026-12-31,0,목,action,12,fc,ko,click,다음 책 고르기,1,sy12/fc/ko/click/다음 책 고르기,스영툴 12  · 설계사 · click · 다음 책 고르기
 2026-12-31,0,목,action,12,fc,ko,click,보험이야기,1,sy12/fc/ko/click/보험이야기,스영툴 12  · 설계사 · click · 보험이야기
+2026-12-31,0,목,action,12,fc,ko,click,안 읽은 책,1,sy12/fc/ko/click/안 읽은 책,스영툴 12  · 설계사 · click · 안 읽은 책
 2026-12-31,0,목,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-31,0,목,action,14,fc,ko,click,#월 천안 인기 담보 TOP #,1,sy14/fc/ko/click/#월 천안 인기 담보 TOP #,스영툴 14  · 설계사 · click · #월 천안 인기 담보 TOP #
 2026-12-31,0,목,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
@@ -19501,6 +19673,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,5,목,action,27,fc,ko,click,표지와 팩스 설정,1,sy27/fc/ko/click/표지와 팩스 설정,스영툴 27  · 설계사 · click · 표지와 팩스 설정
 2026-12-31,5,목,action,27,fc,ko,click,화면에서 고객 서명받기,1,sy27/fc/ko/click/화면에서 고객 서명받기,스영툴 27  · 설계사 · click · 화면에서 고객 서명받기
 2026-12-31,5,목,open,27,fc,ko,open,page,1,sy27/fc/ko/open/page,스영툴 27  · 설계사 · open · page
+2026-12-31,5,목,action,27,fc,ko,pick,"고객에게 서류 전달 동의를 받았고, 내용을 …",1,"sy27/fc/ko/pick/고객에게 서류 전달 동의를 받았고, 내용을 …","스영툴 27  · 설계사 · pick · 고객에게 서류 전달 동의를 받았고, 내용을 …"
 2026-12-31,5,목,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
 2026-12-31,6,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-31,6,목,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
@@ -19549,9 +19722,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,7,목,action,1,fc,ko,click,🗂️ 고객 보관함 # 열어 봤어요 #,1,sy1/fc/ko/click/🗂️ 고객 보관함 # 열어 봤어요 #,스영툴 1 플래니 · 설계사 · click · 🗂️ 고객 보관함 # 열어 봤어요 #
 2026-12-31,7,목,action,1,fc,ko,nav,home,1,sy1/fc/ko/nav/home,스영툴 1 보장 제안서 · 설계사 · nav · home
 2026-12-31,7,목,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
+2026-12-31,7,목,action,1,fc,ko,pick,메리츠화재 · (무) 메리츠운전자상해종합보험…,1,sy1/fc/ko/pick/메리츠화재 · (무) 메리츠운전자상해종합보험…,스영툴 1 보장 제안서 · 설계사 · pick · 메리츠화재 · (무) 메리츠운전자상해종합보험…
 2026-12-31,7,목,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
 2026-12-31,7,목,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
 2026-12-31,7,목,action,10,fc,ko,share,쥐띠 운세 보내기,1,sy10/fc/ko/share/쥐띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 쥐띠 운세 보내기
+2026-12-31,7,목,action,10,fc,ko,share,토끼띠 운세 보내기,1,sy10/fc/ko/share/토끼띠 운세 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 토끼띠 운세 보내기
 2026-12-31,7,목,action,11,fc,ko,click,#번 카드 고르기,1,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
 2026-12-31,7,목,action,11,fc,ko,click,다른 #장 더 보기,1,sy11/fc/ko/click/다른 #장 더 보기,스영툴 11  · 설계사 · click · 다른 #장 더 보기
 2026-12-31,7,목,action,11,fc,ko,click,닫기,1,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
@@ -19620,13 +19795,19 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,8,목,action,11,fc,ko,copy,문구 복사,3,sy11/fc/ko/copy/문구 복사,스영툴 11  · 설계사 · copy · 문구 복사
 2026-12-31,8,목,open,11,fc,ko,open,page,6,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-31,8,목,action,11,fc,ko,pick,감성적으로,1,sy11/fc/ko/pick/감성적으로,스영툴 11  · 설계사 · pick · 감성적으로
+2026-12-31,8,목,action,11,fc,ko,pick,감자꽃,1,sy11/fc/ko/pick/감자꽃,스영툴 11  · 설계사 · pick · 감자꽃
 2026-12-31,8,목,action,11,fc,ko,pick,갤러리,1,sy11/fc/ko/pick/갤러리,스영툴 11  · 설계사 · pick · 갤러리
+2026-12-31,8,목,action,11,fc,ko,pick,그림 위 아래쪽,1,sy11/fc/ko/pick/그림 위 아래쪽,스영툴 11  · 설계사 · pick · 그림 위 아래쪽
 2026-12-31,8,목,action,11,fc,ko,pick,꾸미기,1,sy11/fc/ko/pick/꾸미기,스영툴 11  · 설계사 · pick · 꾸미기
+2026-12-31,8,목,action,11,fc,ko,pick,나눔손글씨 펜,1,sy11/fc/ko/pick/나눔손글씨 펜,스영툴 11  · 설계사 · pick · 나눔손글씨 펜
+2026-12-31,8,목,action,11,fc,ko,pick,대리석 위,1,sy11/fc/ko/pick/대리석 위,스영툴 11  · 설계사 · pick · 대리석 위
 2026-12-31,8,목,action,11,fc,ko,pick,따뜻한 새해,1,sy11/fc/ko/pick/따뜻한 새해,스영툴 11  · 설계사 · pick · 따뜻한 새해
+2026-12-31,8,목,action,11,fc,ko,pick,린넨 위,1,sy11/fc/ko/pick/린넨 위,스영툴 11  · 설계사 · pick · 린넨 위
 2026-12-31,8,목,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
 2026-12-31,8,목,action,11,fc,ko,pick,명랑하게,1,sy11/fc/ko/pick/명랑하게,스영툴 11  · 설계사 · pick · 명랑하게
 2026-12-31,8,목,action,11,fc,ko,pick,문구,1,sy11/fc/ko/pick/문구,스영툴 11  · 설계사 · pick · 문구
 2026-12-31,8,목,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
+2026-12-31,8,목,action,11,fc,ko,pick,사진 속 문장도 같은 글씨체로,1,sy11/fc/ko/pick/사진 속 문장도 같은 글씨체로,스영툴 11  · 설계사 · pick · 사진 속 문장도 같은 글씨체로
 2026-12-31,8,목,action,11,fc,ko,pick,새해 인사,1,sy11/fc/ko/pick/새해 인사,스영툴 11  · 설계사 · pick · 새해 인사
 2026-12-31,8,목,action,11,fc,ko,pick,송년 인사,3,sy11/fc/ko/pick/송년 인사,스영툴 11  · 설계사 · pick · 송년 인사
 2026-12-31,8,목,action,11,fc,ko,pick,아치 창,1,sy11/fc/ko/pick/아치 창,스영툴 11  · 설계사 · pick · 아치 창
@@ -19634,16 +19815,20 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,8,목,action,11,fc,ko,pick,엽서,1,sy11/fc/ko/pick/엽서,스영툴 11  · 설계사 · pick · 엽서
 2026-12-31,8,목,action,11,fc,ko,pick,올 한 해,1,sy11/fc/ko/pick/올 한 해,스영툴 11  · 설계사 · pick · 올 한 해
 2026-12-31,8,목,action,11,fc,ko,pick,재치있게,1,sy11/fc/ko/pick/재치있게,스영툴 11  · 설계사 · pick · 재치있게
+2026-12-31,8,목,action,11,fc,ko,pick,전날 알림,1,sy11/fc/ko/pick/전날 알림,스영툴 11  · 설계사 · pick · 전날 알림
 2026-12-31,8,목,action,11,fc,ko,pick,정중하게,1,sy11/fc/ko/pick/정중하게,스영툴 11  · 설계사 · pick · 정중하게
 2026-12-31,8,목,action,11,fc,ko,pick,지난 돈되는 정보,1,sy11/fc/ko/pick/지난 돈되는 정보,스영툴 11  · 설계사 · pick · 지난 돈되는 정보
 2026-12-31,8,목,action,11,fc,ko,pick,짧고 담백하게,1,sy11/fc/ko/pick/짧고 담백하게,스영툴 11  · 설계사 · pick · 짧고 담백하게
 2026-12-31,8,목,action,11,fc,ko,pick,친근하게,1,sy11/fc/ko/pick/친근하게,스영툴 11  · 설계사 · pick · 친근하게
+2026-12-31,8,목,action,11,fc,ko,pick,편지지,1,sy11/fc/ko/pick/편지지,스영툴 11  · 설계사 · pick · 편지지
+2026-12-31,8,목,action,11,fc,ko,pick,한지·찻잔 위,1,sy11/fc/ko/pick/한지·찻잔 위,스영툴 11  · 설계사 · pick · 한지·찻잔 위
 2026-12-31,8,목,action,11,fc,ko,share,# 새해 인사 보내기,2,sy11/fc/ko/share/# 새해 인사 보내기,스영툴 11  · 설계사 · share · # 새해 인사 보내기
 2026-12-31,8,목,action,11,fc,ko,share,카톡·문자로 보내기,2,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
 2026-12-31,8,목,action,11,fc,ko,share,카톡으로 보내기,1,sy11/fc/ko/share/카톡으로 보내기,스영툴 11  · 설계사 · share · 카톡으로 보내기
 2026-12-31,8,목,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
 2026-12-31,8,목,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
 2026-12-31,8,목,open,14,fc,ko,open,page,2,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-31,8,목,action,18,fc,ko,click,#월 달성 가능,1,sy18/fc/ko/click/#월 달성 가능,스영툴 18  · 설계사 · click · #월 달성 가능
 2026-12-31,8,목,action,18,fc,ko,click,닫기,1,sy18/fc/ko/click/닫기,스영툴 18  · 설계사 · click · 닫기
 2026-12-31,8,목,action,18,fc,ko,click,"승격, 질문해도 돼요!",2,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
 2026-12-31,8,목,open,18,fc,ko,open,page,4,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
@@ -19724,15 +19909,19 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,9,목,action,14,fc,ko,click,📝,1,sy14/fc/ko/click/📝,스영툴 14  · 설계사 · click · 📝
 2026-12-31,9,목,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
 2026-12-31,9,목,action,15,fc,ko,click,▶ 박 터트리기 시작,1,sy15/fc/ko/click/▶ 박 터트리기 시작,스영툴 15  · 설계사 · click · ▶ 박 터트리기 시작
+2026-12-31,9,목,action,15,fc,ko,click,▶ 숫자 눈치게임 시작,1,sy15/fc/ko/click/▶ 숫자 눈치게임 시작,스영툴 15  · 설계사 · click · ▶ 숫자 눈치게임 시작
 2026-12-31,9,목,action,15,fc,ko,click,다음 게임 고르기,1,sy15/fc/ko/click/다음 게임 고르기,스영툴 15  · 설계사 · click · 다음 게임 고르기
+2026-12-31,9,목,action,15,fc,ko,click,팀 줄이기,1,sy15/fc/ko/click/팀 줄이기,스영툴 15  · 설계사 · click · 팀 줄이기
 2026-12-31,9,목,action,15,fc,ko,click,＋ 내가 방 만들기 (진행자),1,sy15/fc/ko/click/＋ 내가 방 만들기 (진행자),스영툴 15  · 설계사 · click · ＋ 내가 방 만들기 (진행자)
 2026-12-31,9,목,action,15,fc,ko,click,🎊,1,sy15/fc/ko/click/🎊,스영툴 15  · 설계사 · click · 🎊
+2026-12-31,9,목,action,15,fc,ko,click,👀,1,sy15/fc/ko/click/👀,스영툴 15  · 설계사 · click · 👀
 2026-12-31,9,목,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
 2026-12-31,9,목,open,16,fc,ko,open,page,1,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
 2026-12-31,9,목,open,18,fc,ko,open,page,4,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
 2026-12-31,9,목,action,18,fc,ko,pick,유지 도전,3,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
 2026-12-31,9,목,action,18,fc,ko,pick,지점장 도전과정,1,sy18/fc/ko/pick/지점장 도전과정,스영툴 18  · 설계사 · pick · 지점장 도전과정
 2026-12-31,9,목,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2026-12-31,9,목,action,21,fc,ko,pick,"#세대, #년 #월~#년 #월 #일 가입",1,"sy21/fc/ko/pick/#세대, #년 #월~#년 #월 #일 가입","스영툴 21  · 설계사 · pick · #세대, #년 #월~#년 #월 #일 가입"
 2026-12-31,9,목,action,23,fc,ko,nav,prev,1,sy23/fc/ko/nav/prev,스영툴 23 오늘 연락할 고객 · 설계사 · nav · prev
 2026-12-31,9,목,open,23,fc,ko,open,page,2,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
 2026-12-31,9,목,open,24,fc,ko,open,page,2,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
@@ -19741,6 +19930,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,9,목,action,25,fc,ko,click,닫기,3,sy25/fc/ko/click/닫기,스영툴 25  · 설계사 · click · 닫기
 2026-12-31,9,목,action,25,fc,ko,click,스영툴 처음,1,sy25/fc/ko/click/스영툴 처음,스영툴 25  · 설계사 · click · 스영툴 처음
 2026-12-31,9,목,action,25,fc,ko,click,신청하기,1,sy25/fc/ko/click/신청하기,스영툴 25  · 설계사 · click · 신청하기
+2026-12-31,9,목,action,25,fc,ko,click,이전 화면,1,sy25/fc/ko/click/이전 화면,스영툴 25  · 설계사 · click · 이전 화면
 2026-12-31,9,목,action,25,fc,ko,click,입금 확인,1,sy25/fc/ko/click/입금 확인,스영툴 25  · 설계사 · click · 입금 확인
 2026-12-31,9,목,action,25,fc,ko,click,참가 신청하기,2,sy25/fc/ko/click/참가 신청하기,스영툴 25  · 설계사 · click · 참가 신청하기
 2026-12-31,9,목,open,25,fc,ko,open,page,8,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
@@ -19856,12 +20046,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,action,1,fc,ko,click,간병인 · 함께 확인할 점 빼기,1,sy1/fc/ko/click/간병인 · 함께 확인할 점 빼기,스영툴 1 보장 제안서 · 설계사 · click · 간병인 · 함께 확인할 점 빼기
 2026-12-31,11,목,action,1,fc,ko,click,공식 통계,1,sy1/fc/ko/click/공식 통계,스영툴 1 보장 제안서 · 설계사 · click · 공식 통계
 2026-12-31,11,목,action,1,fc,ko,click,공식 통계 앞으로,1,sy1/fc/ko/click/공식 통계 앞으로,스영툴 1 플래니 · 설계사 · click · 공식 통계 앞으로
+2026-12-31,11,목,action,1,fc,ko,click,뇌·심장 치료 예시 #장,1,sy1/fc/ko/click/뇌·심장 치료 예시 #장,스영툴 1 보장 제안서 · 설계사 · click · 뇌·심장 치료 예시 #장
 2026-12-31,11,목,action,1,fc,ko,click,뇌·심장 치료 예시 뒤로,1,sy1/fc/ko/click/뇌·심장 치료 예시 뒤로,스영툴 1 플래니 · 설계사 · click · 뇌·심장 치료 예시 뒤로
 2026-12-31,11,목,action,1,fc,ko,click,링크 만들기,1,sy1/fc/ko/click/링크 만들기,스영툴 1 플래니 · 설계사 · click · 링크 만들기
 2026-12-31,11,목,action,1,fc,ko,click,보장 범위,1,sy1/fc/ko/click/보장 범위,스영툴 1 보장 제안서 · 설계사 · click · 보장 범위
+2026-12-31,11,목,action,1,fc,ko,click,보장 범위 앞으로,1,sy1/fc/ko/click/보장 범위 앞으로,스영툴 1 보장 제안서 · 설계사 · click · 보장 범위 앞으로
 2026-12-31,11,목,action,1,fc,ko,click,보장분석 PDF 넣기,1,sy1/fc/ko/click/보장분석 PDF 넣기,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF 넣기
 2026-12-31,11,목,action,1,fc,ko,click,상해·골절,1,sy1/fc/ko/click/상해·골절,스영툴 1 보장 제안서 · 설계사 · click · 상해·골절
 2026-12-31,11,목,action,1,fc,ko,click,새 고객 시작,1,sy1/fc/ko/click/새 고객 시작,스영툴 1 플래니 · 설계사 · click · 새 고객 시작
+2026-12-31,11,목,action,1,fc,ko,click,수술비 #장,1,sy1/fc/ko/click/수술비 #장,스영툴 1 보장 제안서 · 설계사 · click · 수술비 #장
 2026-12-31,11,목,action,1,fc,ko,click,암 치료 예시 #장,1,sy1/fc/ko/click/암 치료 예시 #장,스영툴 1 플래니 · 설계사 · click · 암 치료 예시 #장
 2026-12-31,11,목,action,1,fc,ko,click,암·뇌·심장 담보 #장,1,sy1/fc/ko/click/암·뇌·심장 담보 #장,스영툴 1 보장 제안서 · 설계사 · click · 암·뇌·심장 담보 #장
 2026-12-31,11,목,action,1,fc,ko,click,암·뇌·심장 담보 뒤로,1,sy1/fc/ko/click/암·뇌·심장 담보 뒤로,스영툴 1 플래니 · 설계사 · click · 암·뇌·심장 담보 뒤로
@@ -19882,6 +20075,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,open,1,fc,ko,open,page,2,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
 2026-12-31,11,목,action,1,fc,ko,pick,☆ 맨 앞에,1,sy1/fc/ko/pick/☆ 맨 앞에,스영툴 1 플래니 · 설계사 · pick · ☆ 맨 앞에
 2026-12-31,11,목,action,1,fc,ko,pick,💓 부정맥(심방세동) 시술부정맥(심방세동)…,1,sy1/fc/ko/pick/💓 부정맥(심방세동) 시술부정맥(심방세동)…,스영툴 1 플래니 · 설계사 · pick · 💓 부정맥(심방세동) 시술부정맥(심방세동)…
+2026-12-31,11,목,action,1,fc,ko,pick,🔪 관상동맥 우회 수술가슴을 열고 심장 혈…,1,sy1/fc/ko/pick/🔪 관상동맥 우회 수술가슴을 열고 심장 혈…,스영툴 1 보장 제안서 · 설계사 · pick · 🔪 관상동맥 우회 수술가슴을 열고 심장 혈…
+2026-12-31,11,목,action,1,fc,ko,pick,🔪 뇌동맥류 코일 시술혈관으로 관을 넣어 …,1,sy1/fc/ko/pick/🔪 뇌동맥류 코일 시술혈관으로 관을 넣어 …,스영툴 1 보장 제안서 · 설계사 · pick · 🔪 뇌동맥류 코일 시술혈관으로 관을 넣어 …
+2026-12-31,11,목,action,1,fc,ko,pick,🔪 대동맥류 인조혈관 수술가슴이나 배를 열…,1,sy1/fc/ko/pick/🔪 대동맥류 인조혈관 수술가슴이나 배를 열…,스영툴 1 보장 제안서 · 설계사 · pick · 🔪 대동맥류 인조혈관 수술가슴이나 배를 열…
+2026-12-31,11,목,action,1,fc,ko,pick,🔪 부정맥(심방세동) 전극도자 절제술혈관으…,1,sy1/fc/ko/pick/🔪 부정맥(심방세동) 전극도자 절제술혈관으…,스영툴 1 보장 제안서 · 설계사 · pick · 🔪 부정맥(심방세동) 전극도자 절제술혈관으…
+2026-12-31,11,목,action,1,fc,ko,pick,🔪 쇄골·어깨·위팔 골절 수술넘어지거나 자…,1,sy1/fc/ko/pick/🔪 쇄골·어깨·위팔 골절 수술넘어지거나 자…,스영툴 1 보장 제안서 · 설계사 · pick · 🔪 쇄골·어깨·위팔 골절 수술넘어지거나 자…
 2026-12-31,11,목,action,1,fc,ko,pick,🧠 뇌동맥류 코일 시술뇌동맥류(비파열) ·…,1,sy1/fc/ko/pick/🧠 뇌동맥류 코일 시술뇌동맥류(비파열) ·…,스영툴 1 보장 제안서 · 설계사 · pick · 🧠 뇌동맥류 코일 시술뇌동맥류(비파열) ·…
 2026-12-31,11,목,action,1,fc,ko,pick,🧠 뇌출혈 개두술뇌출혈 · 권역심뇌혈관센터…,1,sy1/fc/ko/pick/🧠 뇌출혈 개두술뇌출혈 · 권역심뇌혈관센터…,스영툴 1 보장 제안서 · 설계사 · pick · 🧠 뇌출혈 개두술뇌출혈 · 권역심뇌혈관센터…
 2026-12-31,11,목,action,1,fc,ko,pick,🫀 대동맥 수술대동맥류 · 상급종합병원 ·…,1,sy1/fc/ko/pick/🫀 대동맥 수술대동맥류 · 상급종합병원 ·…,스영툴 1 보장 제안서 · 설계사 · pick · 🫀 대동맥 수술대동맥류 · 상급종합병원 ·…
@@ -19890,6 +20088,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,action,10,fc,ko,click,개띠로 가기,1,sy10/fc/ko/click/개띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 개띠로 가기
 2026-12-31,11,목,action,10,fc,ko,click,마법사,1,sy10/fc/ko/click/마법사,스영툴 10 오늘의 운세 · 설계사 · click · 마법사
 2026-12-31,11,목,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2026-12-31,11,목,action,10,fc,ko,click,원숭이띠로 가기,1,sy10/fc/ko/click/원숭이띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 원숭이띠로 가기
 2026-12-31,11,목,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
 2026-12-31,11,목,open,10,fc,ko,open,page,3,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
 2026-12-31,11,목,action,11,fc,ko,click,#번 카드 고르기,2,sy11/fc/ko/click/#번 카드 고르기,스영툴 11  · 설계사 · click · #번 카드 고르기
@@ -19911,6 +20110,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,action,11,fc,ko,click,🖼️ 다른 사진도 보기,1,sy11/fc/ko/click/🖼️ 다른 사진도 보기,스영툴 11  · 설계사 · click · 🖼️ 다른 사진도 보기
 2026-12-31,11,목,action,11,fc,ko,copy,① 사진 복사,1,sy11/fc/ko/copy/① 사진 복사,스영툴 11  · 설계사 · copy · ① 사진 복사
 2026-12-31,11,목,open,11,fc,ko,open,page,4,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
+2026-12-31,11,목,action,11,fc,ko,pick,Happy New Year,1,sy11/fc/ko/pick/Happy New Year,스영툴 11  · 설계사 · pick · Happy New Year
 2026-12-31,11,목,action,11,fc,ko,pick,가을 소풍 그림으로 바꾸기,1,sy11/fc/ko/pick/가을 소풍 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 가을 소풍 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,pick,가족#,1,sy11/fc/ko/pick/가족#,스영툴 11  · 설계사 · pick · 가족#
 2026-12-31,11,목,action,11,fc,ko,pick,감사 인사,1,sy11/fc/ko/pick/감사 인사,스영툴 11  · 설계사 · pick · 감사 인사
@@ -19921,17 +20121,21 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,action,11,fc,ko,pick,고객 명부 (#),1,sy11/fc/ko/pick/고객 명부 (#),스영툴 11  · 설계사 · pick · 고객 명부 (#)
 2026-12-31,11,목,action,11,fc,ko,pick,고요한 촛대 그림으로 바꾸기,1,sy11/fc/ko/pick/고요한 촛대 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 고요한 촛대 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,pick,과일 바구니 그림으로 바꾸기,1,sy11/fc/ko/pick/과일 바구니 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 과일 바구니 그림으로 바꾸기
+2026-12-31,11,목,action,11,fc,ko,pick,근엄하게,1,sy11/fc/ko/pick/근엄하게,스영툴 11  · 설계사 · pick · 근엄하게
 2026-12-31,11,목,action,11,fc,ko,pick,기본,2,sy11/fc/ko/pick/기본,스영툴 11  · 설계사 · pick · 기본
 2026-12-31,11,목,action,11,fc,ko,pick,꽃 피는 골목 그림으로 바꾸기,1,sy11/fc/ko/pick/꽃 피는 골목 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 꽃 피는 골목 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,pick,꾸미기,1,sy11/fc/ko/pick/꾸미기,스영툴 11  · 설계사 · pick · 꾸미기
 2026-12-31,11,목,action,11,fc,ko,pick,노란 튤립 그림으로 바꾸기,1,sy11/fc/ko/pick/노란 튤립 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 노란 튤립 그림으로 바꾸기
+2026-12-31,11,목,action,11,fc,ko,pick,따뜻한 대추차 그림으로 바꾸기,1,sy11/fc/ko/pick/따뜻한 대추차 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 따뜻한 대추차 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,pick,따뜻한 죽 그림으로 바꾸기,1,sy11/fc/ko/pick/따뜻한 죽 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 따뜻한 죽 그림으로 바꾸기
+2026-12-31,11,목,action,11,fc,ko,pick,딸기 케이크 그림으로 바꾸기,1,sy11/fc/ko/pick/딸기 케이크 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 딸기 케이크 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,pick,라벤더 선물 그림으로 바꾸기,1,sy11/fc/ko/pick/라벤더 선물 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 라벤더 선물 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,pick,만들기,1,sy11/fc/ko/pick/만들기,스영툴 11  · 설계사 · pick · 만들기
 2026-12-31,11,목,action,11,fc,ko,pick,명랑하게,1,sy11/fc/ko/pick/명랑하게,스영툴 11  · 설계사 · pick · 명랑하게
 2026-12-31,11,목,action,11,fc,ko,pick,문구,1,sy11/fc/ko/pick/문구,스영툴 11  · 설계사 · pick · 문구
 2026-12-31,11,목,action,11,fc,ko,pick,받는 분,1,sy11/fc/ko/pick/받는 분,스영툴 11  · 설계사 · pick · 받는 분
 2026-12-31,11,목,action,11,fc,ko,pick,보관함,1,sy11/fc/ko/pick/보관함,스영툴 11  · 설계사 · pick · 보관함
+2026-12-31,11,목,action,11,fc,ko,pick,보험금 청구 사진,1,sy11/fc/ko/pick/보험금 청구 사진,스영툴 11  · 설계사 · pick · 보험금 청구 사진
 2026-12-31,11,목,action,11,fc,ko,pick,사진,1,sy11/fc/ko/pick/사진,스영툴 11  · 설계사 · pick · 사진
 2026-12-31,11,목,action,11,fc,ko,pick,새해 인사,1,sy11/fc/ko/pick/새해 인사,스영툴 11  · 설계사 · pick · 새해 인사
 2026-12-31,11,목,action,11,fc,ko,pick,송년 인사,1,sy11/fc/ko/pick/송년 인사,스영툴 11  · 설계사 · pick · 송년 인사
@@ -19950,6 +20154,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,action,11,fc,ko,pick,친구#,1,sy11/fc/ko/pick/친구#,스영툴 11  · 설계사 · pick · 친구#
 2026-12-31,11,목,action,11,fc,ko,pick,친근하게,1,sy11/fc/ko/pick/친근하게,스영툴 11  · 설계사 · pick · 친근하게
 2026-12-31,11,목,action,11,fc,ko,pick,튤립과 현관 그림으로 바꾸기,1,sy11/fc/ko/pick/튤립과 현관 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 튤립과 현관 그림으로 바꾸기
+2026-12-31,11,목,action,11,fc,ko,pick,프리지어 그림으로 바꾸기,1,sy11/fc/ko/pick/프리지어 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 프리지어 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,pick,하얀 데이지 그림으로 바꾸기,1,sy11/fc/ko/pick/하얀 데이지 그림으로 바꾸기,스영툴 11  · 설계사 · pick · 하얀 데이지 그림으로 바꾸기
 2026-12-31,11,목,action,11,fc,ko,share,# 새해 인사 보내기,1,sy11/fc/ko/share/# 새해 인사 보내기,스영툴 11  · 설계사 · share · # 새해 인사 보내기
 2026-12-31,11,목,action,11,fc,ko,share,보험스쿨 포스터 보내기,1,sy11/fc/ko/share/보험스쿨 포스터 보내기,스영툴 11  · 설계사 · share · 보험스쿨 포스터 보내기
@@ -19962,6 +20167,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
 2026-12-31,11,목,action,14,fc,ko,click,📑,1,sy14/fc/ko/click/📑,스영툴 14  · 설계사 · click · 📑
 2026-12-31,11,목,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2026-12-31,11,목,action,16,cust,ko,click,상담 신청하기,1,sy16/cust/ko/click/상담 신청하기,스영툴 16  · 고객 · click · 상담 신청하기
 2026-12-31,11,목,open,16,cust,ko,open,page,2,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
 2026-12-31,11,목,action,16,fc,ko,click,모두 · 누구나,1,sy16/fc/ko/click/모두 · 누구나,스영툴 16  · 설계사 · click · 모두 · 누구나
 2026-12-31,11,목,action,16,fc,ko,click,받는 분 화면 크게 미리 보기,1,sy16/fc/ko/click/받는 분 화면 크게 미리 보기,스영툴 16  · 설계사 · click · 받는 분 화면 크게 미리 보기
@@ -19974,6 +20180,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,11,목,action,23,fc,ko,nav,home,1,sy23/fc/ko/nav/home,스영툴 23 오늘 연락할 고객 · 설계사 · nav · home
 2026-12-31,11,목,action,23,fc,ko,nav,prev,1,sy23/fc/ko/nav/prev,스영툴 23 오늘 연락할 고객 · 설계사 · nav · prev
 2026-12-31,11,목,open,23,fc,ko,open,page,2,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
+2026-12-31,11,목,action,3,cust,ko,click,#안 더 알아보기,1,sy3/cust/ko/click/#안 더 알아보기,스영툴 3 간병인보험 제안서 · 고객 · click · #안 더 알아보기
+2026-12-31,11,목,action,3,cust,ko,click,두 안 비교 설명 듣기,1,sy3/cust/ko/click/두 안 비교 설명 듣기,스영툴 3 간병인보험 제안서 · 고객 · click · 두 안 비교 설명 듣기
 2026-12-31,11,목,open,3,cust,ko,open,page,1,sy3/cust/ko/open/page,스영툴 3 간병인보험 제안서 · 고객 · open · page
 2026-12-31,11,목,action,33,fc,ko,click,#억을 모은 날 일기장에 쓴 한 문장,1,sy33/fc/ko/click/#억을 모은 날 일기장에 쓴 한 문장,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · #억을 모은 날 일기장에 쓴 한 문장"
 2026-12-31,11,목,open,33,fc,ko,open,page,1,sy33/fc/ko/open/page,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · open · page"
@@ -20044,6 +20252,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,12,목,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
 2026-12-31,12,목,action,14,fc,ko,click,✏️ 수정하기,1,sy14/fc/ko/click/✏️ 수정하기,스영툴 14  · 설계사 · click · ✏️ 수정하기
 2026-12-31,12,목,action,14,fc,ko,click,서재에서 다른 책 고르기,1,sy14/fc/ko/click/서재에서 다른 책 고르기,스영툴 14  · 설계사 · click · 서재에서 다른 책 고르기
+2026-12-31,12,목,action,14,fc,ko,click,승인 요청하기,1,sy14/fc/ko/click/승인 요청하기,스영툴 14  · 설계사 · click · 승인 요청하기
 2026-12-31,12,목,action,14,fc,ko,click,저장,1,sy14/fc/ko/click/저장,스영툴 14  · 설계사 · click · 저장
 2026-12-31,12,목,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
 2026-12-31,12,목,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
@@ -20053,6 +20262,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,12,목,action,15,fc,ko,click,들어가기,1,sy15/fc/ko/click/들어가기,스영툴 15  · 설계사 · click · 들어가기
 2026-12-31,12,목,action,15,fc,ko,click,멈춰!,2,sy15/fc/ko/click/멈춰!,스영툴 15  · 설계사 · click · 멈춰!
 2026-12-31,12,목,action,15,fc,ko,click,＋ 내가 방 만들기 (진행자),2,sy15/fc/ko/click/＋ 내가 방 만들기 (진행자),스영툴 15  · 설계사 · click · ＋ 내가 방 만들기 (진행자)
+2026-12-31,12,목,action,15,fc,ko,click,🏇,1,sy15/fc/ko/click/🏇,스영툴 15  · 설계사 · click · 🏇
 2026-12-31,12,목,open,15,fc,ko,open,page,3,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
 2026-12-31,12,목,open,16,cust,ko,open,page,1,sy16/cust/ko/open/page,스영툴 16  · 고객 · open · page
 2026-12-31,12,목,open,24,fc,ko,open,page,1,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
@@ -20105,7 +20315,9 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,13,목,action,12,fc,ko,click,보험이야기,1,sy12/fc/ko/click/보험이야기,스영툴 12  · 설계사 · click · 보험이야기
 2026-12-31,13,목,action,12,fc,ko,click,비밀서재 들어가기,1,sy12/fc/ko/click/비밀서재 들어가기,스영툴 12  · 설계사 · click · 비밀서재 들어가기
 2026-12-31,13,목,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2026-12-31,13,목,action,15,fc,ko,click,▶ OX 서바이벌 시작,1,sy15/fc/ko/click/▶ OX 서바이벌 시작,스영툴 15  · 설계사 · click · ▶ OX 서바이벌 시작
 2026-12-31,13,목,action,15,fc,ko,click,다음 게임 고르기,1,sy15/fc/ko/click/다음 게임 고르기,스영툴 15  · 설계사 · click · 다음 게임 고르기
+2026-12-31,13,목,action,15,fc,ko,click,🙆,1,sy15/fc/ko/click/🙆,스영툴 15  · 설계사 · click · 🙆
 2026-12-31,13,목,action,16,fc,ko,click,보험스쿨 초대,1,sy16/fc/ko/click/보험스쿨 초대,스영툴 16  · 설계사 · click · 보험스쿨 초대
 2026-12-31,13,목,open,16,fc,ko,open,page,1,sy16/fc/ko/open/page,스영툴 16  · 설계사 · open · page
 2026-12-31,13,목,open,23,fc,ko,open,page,2,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
@@ -20123,6 +20335,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,13,목,action,33,fc,ko,click,우재 표정 = 내 표정,1,sy33/fc/ko/click/우재 표정 = 내 표정,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · click · 우재 표정 = 내 표정"
 2026-12-31,13,목,open,33,fc,ko,open,page,3,sy33/fc/ko/open/page,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · open · page"
 2026-12-31,13,목,action,33,fc,ko,share,카톡 보내기,1,sy33/fc/ko/share/카톡 보내기,"스영툴 33 오늘의 유머, 동기부여 영상 · 설계사 · share · 카톡 보내기"
+2026-12-31,13,목,action,9,cust,ko,click,입원 보장,1,sy9/cust/ko/click/입원 보장,스영툴 9 이달의 전략 제안 · 고객 · click · 입원 보장
 2026-12-31,13,목,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2026-12-31,13,목,action,9,cust,ko,pick,brainheart,1,sy9/cust/ko/pick/brainheart,스영툴 9 이달의 전략 제안 · 고객 · pick · brainheart
 2026-12-31,13,목,action,9,cust,ko,pick,cancer,1,sy9/cust/ko/pick/cancer,스영툴 9 이달의 전략 제안 · 고객 · pick · cancer
@@ -20217,19 +20430,23 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,15,목,action,1,fc,ko,click,③ 담보 풀이,1,sy1/fc/ko/click/③ 담보 풀이,스영툴 1 플래니 · 설계사 · click · ③ 담보 풀이
 2026-12-31,15,목,action,1,fc,ko,click,간병인 · 함께 확인할 점 빼기,1,sy1/fc/ko/click/간병인 · 함께 확인할 점 빼기,스영툴 1 보장 제안서 · 설계사 · click · 간병인 · 함께 확인할 점 빼기
 2026-12-31,15,목,action,1,fc,ko,click,공식 통계,1,sy1/fc/ko/click/공식 통계,스영툴 1 보장 제안서 · 설계사 · click · 공식 통계
+2026-12-31,15,목,action,1,fc,ko,click,공식 통계 빼기,1,sy1/fc/ko/click/공식 통계 빼기,스영툴 1 보장 제안서 · 설계사 · click · 공식 통계 빼기
 2026-12-31,15,목,action,1,fc,ko,click,뇌·심장 치료 예시 빼기,1,sy1/fc/ko/click/뇌·심장 치료 예시 빼기,스영툴 1 플래니 · 설계사 · click · 뇌·심장 치료 예시 빼기
 2026-12-31,15,목,action,1,fc,ko,click,닫기,2,sy1/fc/ko/click/닫기,스영툴 1 보장 제안서 · 설계사 · click · 닫기
 2026-12-31,15,목,action,1,fc,ko,click,말로 바꾸기,1,sy1/fc/ko/click/말로 바꾸기,스영툴 1 플래니 · 설계사 · click · 말로 바꾸기
 2026-12-31,15,목,action,1,fc,ko,click,병원 지도,1,sy1/fc/ko/click/병원 지도,스영툴 1 보장 제안서 · 설계사 · click · 병원 지도
+2026-12-31,15,목,action,1,fc,ko,click,병원 지도 빼기,1,sy1/fc/ko/click/병원 지도 빼기,스영툴 1 보장 제안서 · 설계사 · click · 병원 지도 빼기
 2026-12-31,15,목,action,1,fc,ko,click,보장 범위,1,sy1/fc/ko/click/보장 범위,스영툴 1 보장 제안서 · 설계사 · click · 보장 범위
 2026-12-31,15,목,action,1,fc,ko,click,보장 범위 빼기,1,sy1/fc/ko/click/보장 범위 빼기,스영툴 1 플래니 · 설계사 · click · 보장 범위 빼기
 2026-12-31,15,목,action,1,fc,ko,click,보장분석 PDF는 어디서 받나요?,1,sy1/fc/ko/click/보장분석 PDF는 어디서 받나요?,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF는 어디서 받나요?
+2026-12-31,15,목,action,1,fc,ko,click,보험이 필요한 이유 빼기,1,sy1/fc/ko/click/보험이 필요한 이유 빼기,스영툴 1 보장 제안서 · 설계사 · click · 보험이 필요한 이유 빼기
 2026-12-31,15,목,action,1,fc,ko,click,숫자 고치기,1,sy1/fc/ko/click/숫자 고치기,스영툴 1 보장 제안서 · 설계사 · click · 숫자 고치기
 2026-12-31,15,목,action,1,fc,ko,click,암 치료 예시 #장,1,sy1/fc/ko/click/암 치료 예시 #장,스영툴 1 플래니 · 설계사 · click · 암 치료 예시 #장
 2026-12-31,15,목,action,1,fc,ko,click,암·뇌·심장 담보,1,sy1/fc/ko/click/암·뇌·심장 담보,스영툴 1 보장 제안서 · 설계사 · click · 암·뇌·심장 담보
 2026-12-31,15,목,action,1,fc,ko,click,인쇄 · PDF 저장,1,sy1/fc/ko/click/인쇄 · PDF 저장,스영툴 1 플래니 · 설계사 · click · 인쇄 · PDF 저장
 2026-12-31,15,목,action,1,fc,ko,click,입원치료비 빼기,1,sy1/fc/ko/click/입원치료비 빼기,스영툴 1 보장 제안서 · 설계사 · click · 입원치료비 빼기
 2026-12-31,15,목,action,1,fc,ko,click,전체 화면,1,sy1/fc/ko/click/전체 화면,스영툴 1 보장 제안서 · 설계사 · click · 전체 화면
+2026-12-31,15,목,action,1,fc,ko,click,제안 담보 하나씩 보기 빼기,1,sy1/fc/ko/click/제안 담보 하나씩 보기 빼기,스영툴 1 보장 제안서 · 설계사 · click · 제안 담보 하나씩 보기 빼기
 2026-12-31,15,목,action,1,fc,ko,click,제안서 만들기,1,sy1/fc/ko/click/제안서 만들기,스영툴 1 플래니 · 설계사 · click · 제안서 만들기
 2026-12-31,15,목,action,1,fc,ko,click,표지 · 아프면 받는 돈,1,sy1/fc/ko/click/표지 · 아프면 받는 돈,스영툴 1 보장 제안서 · 설계사 · click · 표지 · 아프면 받는 돈
 2026-12-31,15,목,action,1,fc,ko,click,👨 남성으로 보기,1,sy1/fc/ko/click/👨 남성으로 보기,스영툴 1 플래니 · 설계사 · click · 👨 남성으로 보기
@@ -20293,11 +20510,15 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,16,목,action,11,fc,ko,click,해를 눌러 여는 새해 카드,1,sy11/fc/ko/click/해를 눌러 여는 새해 카드,스영툴 11  · 설계사 · click · 해를 눌러 여는 새해 카드
 2026-12-31,16,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-31,16,목,action,13,fc,ko,click,닫기,1,sy13/fc/ko/click/닫기,스영툴 13  · 설계사 · click · 닫기
+2026-12-31,16,목,action,13,fc,ko,click,목록으로,1,sy13/fc/ko/click/목록으로,스영툴 13  · 설계사 · click · 목록으로
 2026-12-31,16,목,action,13,fc,ko,click,신경차단술도 질병수술비 나오나요?,1,sy13/fc/ko/click/신경차단술도 질병수술비 나오나요?,스영툴 13  · 설계사 · click · 신경차단술도 질병수술비 나오나요?
+2026-12-31,16,목,action,13,fc,ko,click,"허리디스크 치료, 어떤 보상 받나요?",1,"sy13/fc/ko/click/허리디스크 치료, 어떤 보상 받나요?","스영툴 13  · 설계사 · click · 허리디스크 치료, 어떤 보상 받나요?"
 2026-12-31,16,목,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2026-12-31,16,목,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
+2026-12-31,16,목,action,21,fc,ko,click,보상되는지 찾아보기,1,sy21/fc/ko/click/보상되는지 찾아보기,스영툴 21  · 설계사 · click · 보상되는지 찾아보기
 2026-12-31,16,목,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
 2026-12-31,16,목,action,21,fc,ko,pick,"#세대, #년 #월 #일부터 가입",1,"sy21/fc/ko/pick/#세대, #년 #월 #일부터 가입","스영툴 21  · 설계사 · pick · #세대, #년 #월 #일부터 가입"
+2026-12-31,16,목,action,21,fc,ko,pick,받을 보험금,1,sy21/fc/ko/pick/받을 보험금,스영툴 21  · 설계사 · pick · 받을 보험금
 2026-12-31,16,목,action,25,fc,ko,click,관리,1,sy25/fc/ko/click/관리,스영툴 25  · 설계사 · click · 관리
 2026-12-31,16,목,action,25,fc,ko,click,입금 확인,1,sy25/fc/ko/click/입금 확인,스영툴 25  · 설계사 · click · 입금 확인
 2026-12-31,16,목,open,25,fc,ko,open,page,2,sy25/fc/ko/open/page,스영툴 25  · 설계사 · open · page
@@ -20350,6 +20571,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,18,목,open,11,fc,ko,open,page,1,sy11/fc/ko/open/page,스영툴 11  · 설계사 · open · page
 2026-12-31,18,목,action,11,fc,ko,share,단체로 보내기,1,sy11/fc/ko/share/단체로 보내기,스영툴 11  · 설계사 · share · 단체로 보내기
 2026-12-31,18,목,action,11,fc,ko,share,카톡·문자로 보내기,1,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
+2026-12-31,18,목,action,13,fc,ko,click,병명으로 특약 찾기,1,sy13/fc/ko/click/병명으로 특약 찾기,스영툴 13  · 설계사 · click · 병명으로 특약 찾기
 2026-12-31,18,목,open,13,fc,ko,open,page,2,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2026-12-31,18,목,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
 2026-12-31,18,목,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
@@ -20376,6 +20598,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,18,목,action,9,cust,ko,pick,daily#,1,sy9/cust/ko/pick/daily#,스영툴 9 이달의 전략 제안 · 고객 · pick · daily#
 2026-12-31,18,목,action,9,cust,ko,pick,plan#,1,sy9/cust/ko/pick/plan#,스영툴 9 이달의 전략 제안 · 고객 · pick · plan#
 2026-12-31,18,목,action,9,cust,ko,pick,short-daily#,1,sy9/cust/ko/pick/short-daily#,스영툴 9 이달의 전략 제안 · 고객 · pick · short-daily#
+2026-12-31,18,목,action,9,cust,ko,pick,winter,1,sy9/cust/ko/pick/winter,스영툴 9 이달의 전략 제안 · 고객 · pick · winter
 2026-12-31,18,목,action,9,fc,ko,nav,home,1,sy9/fc/ko/nav/home,스영툴 9 이달의 전략 제안 · 설계사 · nav · home
 2026-12-31,18,목,open,9,fc,ko,open,page,2,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
 2026-12-31,18,목,hub_click,0,fc,,card,35 ,1,sytool-click-35,스영툴 · 카드 클릭: 천안 한눈에
@@ -20386,6 +20609,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,19,목,pageview,0,fc,,visit,스영툴 첫 화면,3,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-31,19,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?n=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2026-12-31,19,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?n=2,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-31,19,목,pageview,0,fc,,visit,스영툴 첫 화면,1,/?v=2,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2026-12-31,19,목,open,0,fc,ko,open,page,1,sy0/fc/ko/open/page,스영툴 0  · 설계사 · open · page
 2026-12-31,19,목,open,1,fc,ko,open,page,1,sy1/fc/ko/open/page,스영툴 1 플래니 · 설계사 · open · page
 2026-12-31,19,목,action,10,fc,ko,click,토끼띠로 가기,1,sy10/fc/ko/click/토끼띠로 가기,스영툴 10 오늘의 운세 · 설계사 · click · 토끼띠로 가기
 2026-12-31,19,목,action,10,fc,ko,click,🐭,1,sy10/fc/ko/click/🐭,스영툴 10 오늘의 운세 · 설계사 · click · 🐭
@@ -20394,6 +20619,8 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,19,목,action,11,fc,ko,click,GIF 저장,1,sy11/fc/ko/click/GIF 저장,스영툴 11  · 설계사 · click · GIF 저장
 2026-12-31,19,목,action,11,fc,ko,click,갱신 안내,1,sy11/fc/ko/click/갱신 안내,스영툴 11  · 설계사 · click · 갱신 안내
 2026-12-31,19,목,action,11,fc,ko,click,걱정 먹는 양 새해 카드,1,sy11/fc/ko/click/걱정 먹는 양 새해 카드,스영툴 11  · 설계사 · click · 걱정 먹는 양 새해 카드
+2026-12-31,19,목,action,11,fc,ko,click,고친 내용 저장,1,sy11/fc/ko/click/고친 내용 저장,스영툴 11  · 설계사 · click · 고친 내용 저장
+2026-12-31,19,목,action,11,fc,ko,click,기본 크기로,1,sy11/fc/ko/click/기본 크기로,스영툴 11  · 설계사 · click · 기본 크기로
 2026-12-31,19,목,action,11,fc,ko,click,내 정보를 넣어 주셔야 해요! 이름·전화번호…,2,sy11/fc/ko/click/내 정보를 넣어 주셔야 해요! 이름·전화번호…,스영툴 11  · 설계사 · click · 내 정보를 넣어 주셔야 해요! 이름·전화번호…
 2026-12-31,19,목,action,11,fc,ko,click,닫기,2,sy11/fc/ko/click/닫기,스영툴 11  · 설계사 · click · 닫기
 2026-12-31,19,목,action,11,fc,ko,click,떡국,2,sy11/fc/ko/click/떡국,스영툴 11  · 설계사 · click · 떡국
@@ -20407,6 +20634,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,19,목,action,11,fc,ko,click,소원 풍등,1,sy11/fc/ko/click/소원 풍등,스영툴 11  · 설계사 · click · 소원 풍등
 2026-12-31,19,목,action,11,fc,ko,click,열기,1,sy11/fc/ko/click/열기,스영툴 11  · 설계사 · click · 열기
 2026-12-31,19,목,action,11,fc,ko,click,저장,2,sy11/fc/ko/click/저장,스영툴 11  · 설계사 · click · 저장
+2026-12-31,19,목,action,11,fc,ko,click,처음부터 새로 만들기,1,sy11/fc/ko/click/처음부터 새로 만들기,스영툴 11  · 설계사 · click · 처음부터 새로 만들기
 2026-12-31,19,목,action,11,fc,ko,click,처음으로,1,sy11/fc/ko/click/처음으로,스영툴 11  · 설계사 · click · 처음으로
 2026-12-31,19,목,action,11,fc,ko,click,첫 해돋이,1,sy11/fc/ko/click/첫 해돋이,스영툴 11  · 설계사 · click · 첫 해돋이
 2026-12-31,19,목,action,11,fc,ko,click,카드 미리 보기,1,sy11/fc/ko/click/카드 미리 보기,스영툴 11  · 설계사 · click · 카드 미리 보기
@@ -20534,13 +20762,16 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2026-12-31,21,목,action,11,fc,ko,share,카톡·문자로 보내기,2,sy11/fc/ko/share/카톡·문자로 보내기,스영툴 11  · 설계사 · share · 카톡·문자로 보내기
 2026-12-31,21,목,action,18,fc,ko,click,닫기,1,sy18/fc/ko/click/닫기,스영툴 18  · 설계사 · click · 닫기
 2026-12-31,21,목,action,18,fc,ko,click,"승격, 질문해도 돼요!",1,"sy18/fc/ko/click/승격, 질문해도 돼요!","스영툴 18  · 설계사 · click · 승격, 질문해도 돼요!"
+2026-12-31,21,목,action,18,fc,ko,nav,prev,1,sy18/fc/ko/nav/prev,스영툴 18  · 설계사 · nav · prev
 2026-12-31,21,목,open,18,fc,ko,open,page,1,sy18/fc/ko/open/page,스영툴 18  · 설계사 · open · page
 2026-12-31,21,목,action,18,fc,ko,pick,기준·확인,1,sy18/fc/ko/pick/기준·확인,스영툴 18  · 설계사 · pick · 기준·확인
 2026-12-31,21,목,action,18,fc,ko,pick,도전권,1,sy18/fc/ko/pick/도전권,스영툴 18  · 설계사 · pick · 도전권
+2026-12-31,21,목,action,18,fc,ko,pick,본부별 찾기,1,sy18/fc/ko/pick/본부별 찾기,스영툴 18  · 설계사 · pick · 본부별 찾기
 2026-12-31,21,목,action,18,fc,ko,pick,상위 직책 도전,1,sy18/fc/ko/pick/상위 직책 도전,스영툴 18  · 설계사 · pick · 상위 직책 도전
 2026-12-31,21,목,action,18,fc,ko,pick,승격 예상,1,sy18/fc/ko/pick/승격 예상,스영툴 18  · 설계사 · pick · 승격 예상
 2026-12-31,21,목,action,18,fc,ko,pick,유지 도전,1,sy18/fc/ko/pick/유지 도전,스영툴 18  · 설계사 · pick · 유지 도전
 2026-12-31,21,목,action,18,fc,ko,pick,조금만 더,1,sy18/fc/ko/pick/조금만 더,스영툴 18  · 설계사 · pick · 조금만 더
+2026-12-31,21,목,action,18,fc,ko,pick,추가 후보,1,sy18/fc/ko/pick/추가 후보,스영툴 18  · 설계사 · pick · 추가 후보
 2026-12-31,21,목,action,18,fc,ko,share,보내기,1,sy18/fc/ko/share/보내기,스영툴 18  · 설계사 · share · 보내기
 2026-12-31,21,목,action,24,fc,ko,click,PDF 만들기,1,sy24/fc/ko/click/PDF 만들기,스영툴 24 정통 사주 책 · 설계사 · click · PDF 만들기
 2026-12-31,21,목,open,24,fc,ko,open,page,2,sy24/fc/ko/open/page,스영툴 24 정통 사주 책 · 설계사 · open · page
