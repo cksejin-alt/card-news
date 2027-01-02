@@ -779,4 +779,11 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-02,15,토,hub_click,0,fc,,card,13 이거 보험금 나와요?,1,sytool-click-13,스영툴 · 카드 클릭: 이거 보험금 나와요?
 2027-01-02,15,토,hub_click,0,fc,,card,3 간병인보험 제안서,1,sytool-click-3,스영툴 · 카드 클릭: 간병인보험 제안서
 2027-01-02,16,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-02,16,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-02,16,토,open,21,fc,ko,open,page,1,sy21/fc/ko/open/page,스영툴 21  · 설계사 · open · page
+2027-01-02,16,토,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
+2027-01-02,16,토,action,9,cust,ko,pick,plan#,1,sy9/cust/ko/pick/plan#,스영툴 9 이달의 전략 제안 · 고객 · pick · plan#
+2027-01-02,16,토,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2027-01-02,16,토,hub_click,0,fc,,card,21 실손보험 계산기,1,sytool-click-21,스영툴 · 카드 클릭: 실손보험 계산기
+2027-01-02,16,토,hub_click,0,fc,,card,9 이달의 전략 제안,1,sytool-click-9,스영툴 · 카드 클릭: 이달의 전략 제안
 2027-01-02,16,토,hub_click,0,fc,,card,guinness ,1,sytool-click-guinness,스영툴 · 12월 기네스 배너
