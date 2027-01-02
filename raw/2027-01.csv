@@ -585,6 +585,18 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-02,7,토,hub_click,0,fc,,card,27 보험금 청구 창구,1,sytool-click-27,스영툴 · 카드 클릭: 보험금 청구 창구
 2027-01-02,8,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
 2027-01-02,8,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/?app=1,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-02,8,토,action,10,fc,ko,click,사주팔자,1,sy10/fc/ko/click/사주팔자,스영툴 10 오늘의 운세 · 설계사 · click · 사주팔자
+2027-01-02,8,토,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
+2027-01-02,8,토,action,10,fc,ko,share,문자로 보내기,1,sy10/fc/ko/share/문자로 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 문자로 보내기
+2027-01-02,8,토,action,10,fc,ko,share,카톡으로 보내기,1,sy10/fc/ko/share/카톡으로 보내기,스영툴 10 오늘의 운세 · 설계사 · share · 카톡으로 보내기
+2027-01-02,8,토,action,12,fc,ko,click,🎯 퀘스트로 돌아가기,1,sy12/fc/ko/click/🎯 퀘스트로 돌아가기,스영툴 12  · 설계사 · click · 🎯 퀘스트로 돌아가기
+2027-01-02,8,토,open,12,fc,ko,open,page,1,sy12/fc/ko/open/page,스영툴 12  · 설계사 · open · page
+2027-01-02,8,토,action,14,fc,ko,click,마음 배달 우체통 #편 · 고객 관리,1,sy14/fc/ko/click/마음 배달 우체통 #편 · 고객 관리,스영툴 14  · 설계사 · click · 마음 배달 우체통 #편 · 고객 관리
+2027-01-02,8,토,action,14,fc,ko,click,💌,1,sy14/fc/ko/click/💌,스영툴 14  · 설계사 · click · 💌
+2027-01-02,8,토,action,14,fc,ko,click,📚,1,sy14/fc/ko/click/📚,스영툴 14  · 설계사 · click · 📚
+2027-01-02,8,토,action,14,fc,ko,click,🔮,1,sy14/fc/ko/click/🔮,스영툴 14  · 설계사 · click · 🔮
+2027-01-02,8,토,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
+2027-01-02,8,토,open,23,fc,ko,open,page,1,sy23/fc/ko/open/page,스영툴 23 오늘 연락할 고객 · 설계사 · open · page
 2027-01-02,8,토,open,9,cust,ko,open,page,1,sy9/cust/ko/open/page,스영툴 9 이달의 전략 제안 · 고객 · open · page
 2027-01-02,8,토,action,9,cust,ko,pick,plan#,1,sy9/cust/ko/pick/plan#,스영툴 9 이달의 전략 제안 · 고객 · pick · plan#
 2027-01-02,8,토,open,9,fc,ko,open,page,2,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
