@@ -669,7 +669,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-02,11,토,hub_click,0,fc,,card,11 마음 배달 우체통,1,sytool-click-11,스영툴 · 카드 클릭: 마음 배달 우체통
 2027-01-02,11,토,hub_click,0,fc,,card,fav ,3,sytool-click-fav,스영툴 · 자주 쓰는 도구
 2027-01-02,12,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
-2027-01-02,12,토,open,1,cust,ko,open,page,1,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
+2027-01-02,12,토,open,1,cust,ko,open,page,3,sy1/cust/ko/open/page,스영툴 1 플래니 · 고객 · open · page
 2027-01-02,12,토,action,1,fc,ko,click,링크 만들기,1,sy1/fc/ko/click/링크 만들기,스영툴 1 플래니 · 설계사 · click · 링크 만들기
 2027-01-02,12,토,action,1,fc,ko,click,모두 지우기,1,sy1/fc/ko/click/모두 지우기,스영툴 1 플래니 · 설계사 · click · 모두 지우기
 2027-01-02,12,토,action,1,fc,ko,click,보장분석 PDF 넣기,1,sy1/fc/ko/click/보장분석 PDF 넣기,스영툴 1 플래니 · 설계사 · click · 보장분석 PDF 넣기
@@ -685,6 +685,7 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-02,12,토,open,10,fc,ko,open,page,1,sy10/fc/ko/open/page,스영툴 10 오늘의 운세 · 설계사 · open · page
 2027-01-02,12,토,action,12,fc,ko,click,# # 다른 쪽으로 가기,1,sy12/fc/ko/click/# # 다른 쪽으로 가기,스영툴 12  · 설계사 · click · # # 다른 쪽으로 가기
 2027-01-02,12,토,action,12,fc,ko,click,이 장으로 가기,1,sy12/fc/ko/click/이 장으로 가기,스영툴 12  · 설계사 · click · 이 장으로 가기
+2027-01-02,12,토,action,13,fc,ko,click,더 보기 · #개 남음,1,sy13/fc/ko/click/더 보기 · #개 남음,스영툴 13  · 설계사 · click · 더 보기 · #개 남음
 2027-01-02,12,토,open,13,fc,ko,open,page,1,sy13/fc/ko/open/page,스영툴 13  · 설계사 · open · page
 2027-01-02,12,토,open,14,fc,ko,open,page,1,sy14/fc/ko/open/page,스영툴 14  · 설계사 · open · page
 2027-01-02,12,토,open,15,fc,ko,open,page,1,sy15/fc/ko/open/page,스영툴 15  · 설계사 · open · page
@@ -704,3 +705,21 @@ date,hour,weekday,kind,tool,role,lang,act,label,count,path,title
 2027-01-02,12,토,open,7,fc,ko,open,page,1,sy7/fc/ko/open/page,스영툴 7 수술비 제안서 · 설계사 · open · page
 2027-01-02,12,토,open,8,fc,ko,open,page,1,sy8/fc/ko/open/page,스영툴 8 모임 코스 짜기 · 설계사 · open · page
 2027-01-02,12,토,open,9,fc,ko,open,page,1,sy9/fc/ko/open/page,스영툴 9 이달의 전략 제안 · 설계사 · open · page
+2027-01-02,13,토,pageview,0,fc,,visit,스영툴 첫 화면,1,/,스영툴 · 메리츠화재 영업가족을 위한 스마트 영업TOOL
+2027-01-02,13,토,action,17,fc,ko,click,강원,1,sy17/fc/ko/click/강원,스영툴 17  · 설계사 · click · 강원
+2027-01-02,13,토,action,17,fc,ko,click,경기,1,sy17/fc/ko/click/경기,스영툴 17  · 설계사 · click · 경기
+2027-01-02,13,토,action,17,fc,ko,click,경북,1,sy17/fc/ko/click/경북,스영툴 17  · 설계사 · click · 경북
+2027-01-02,13,토,action,17,fc,ko,click,광주,1,sy17/fc/ko/click/광주,스영툴 17  · 설계사 · click · 광주
+2027-01-02,13,토,action,17,fc,ko,click,대구,1,sy17/fc/ko/click/대구,스영툴 17  · 설계사 · click · 대구
+2027-01-02,13,토,action,17,fc,ko,click,대전,1,sy17/fc/ko/click/대전,스영툴 17  · 설계사 · click · 대전
+2027-01-02,13,토,action,17,fc,ko,click,부산,1,sy17/fc/ko/click/부산,스영툴 17  · 설계사 · click · 부산
+2027-01-02,13,토,action,17,fc,ko,click,서울,1,sy17/fc/ko/click/서울,스영툴 17  · 설계사 · click · 서울
+2027-01-02,13,토,action,17,fc,ko,click,세종,1,sy17/fc/ko/click/세종,스영툴 17  · 설계사 · click · 세종
+2027-01-02,13,토,action,17,fc,ko,click,울산,1,sy17/fc/ko/click/울산,스영툴 17  · 설계사 · click · 울산
+2027-01-02,13,토,action,17,fc,ko,click,인천,1,sy17/fc/ko/click/인천,스영툴 17  · 설계사 · click · 인천
+2027-01-02,13,토,action,17,fc,ko,click,전국,1,sy17/fc/ko/click/전국,스영툴 17  · 설계사 · click · 전국
+2027-01-02,13,토,action,17,fc,ko,click,전남,1,sy17/fc/ko/click/전남,스영툴 17  · 설계사 · click · 전남
+2027-01-02,13,토,action,17,fc,ko,click,전북,1,sy17/fc/ko/click/전북,스영툴 17  · 설계사 · click · 전북
+2027-01-02,13,토,action,17,fc,ko,click,제주,1,sy17/fc/ko/click/제주,스영툴 17  · 설계사 · click · 제주
+2027-01-02,13,토,action,17,fc,ko,click,충남,1,sy17/fc/ko/click/충남,스영툴 17  · 설계사 · click · 충남
+2027-01-02,13,토,action,17,fc,ko,click,충북,1,sy17/fc/ko/click/충북,스영툴 17  · 설계사 · click · 충북
